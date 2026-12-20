@@ -1,0 +1,349 @@
+{
+  "light": {
+    "css": {
+      "borderRadiusCircle": {
+        "value": "50%",
+        "description": "Circular border radius",
+        "metadata": {
+          "type": "size",
+          "category": "radius",
+          "visibility": "public",
+          "sourceName": "border-radius-circle",
+          "source": "tokens/css.json#/light/css/borderRadiusCircle",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "fontSizeBase": {
+        "value": "100%",
+        "description": "Base font size applied to the html element, used for rem calculations",
+        "metadata": {
+          "category": "font-size",
+          "type": "font-size",
+          "visibility": "public",
+          "sourceName": "font-size-base",
+          "source": "tokens/css.json#/light/css/fontSizeBase",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "colorScheme": {
+        "value": "light",
+        "description": null,
+        "metadata": {
+          "type": "string",
+          "category": "color-scheme",
+          "visibility": "public",
+          "sourceName": "color-scheme",
+          "source": "tokens/css.json#/light/css/colorScheme",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      }
+    },
+    "negative": {
+      "spaceNegative100": {
+        "negate": "private.space-100-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-100",
+          "source": "tokens/css.json#/light/negative/spaceNegative100",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative200": {
+        "negate": "private.space-200-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-200",
+          "source": "tokens/css.json#/light/negative/spaceNegative200",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative90": {
+        "negate": "private.space-90-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-90",
+          "source": "tokens/css.json#/light/negative/spaceNegative90",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative80": {
+        "negate": "private.space-80-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-80",
+          "source": "tokens/css.json#/light/negative/spaceNegative80",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative70": {
+        "negate": "private.space-70-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-70",
+          "source": "tokens/css.json#/light/negative/spaceNegative70",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative60": {
+        "negate": "private.space-60-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-60",
+          "source": "tokens/css.json#/light/negative/spaceNegative60",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative50": {
+        "negate": "private.space-50-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-50",
+          "source": "tokens/css.json#/light/negative/spaceNegative50",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative40": {
+        "negate": "private.space-40-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-40",
+          "source": "tokens/css.json#/light/negative/spaceNegative40",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative30": {
+        "negate": "private.space-30-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-30",
+          "source": "tokens/css.json#/light/negative/spaceNegative30",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative20": {
+        "negate": "private.space-20-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-20",
+          "source": "tokens/css.json#/light/negative/spaceNegative20",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative10": {
+        "negate": "private.space-10-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-10",
+          "source": "tokens/css.json#/light/negative/spaceNegative10",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative190": {
+        "negate": "private.space-190-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-190",
+          "source": "tokens/css.json#/light/negative/spaceNegative190",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative180": {
+        "negate": "private.space-180-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-180",
+          "source": "tokens/css.json#/light/negative/spaceNegative180",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative170": {
+        "negate": "private.space-170-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-170",
+          "source": "tokens/css.json#/light/negative/spaceNegative170",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative160": {
+        "negate": "private.space-160-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-160",
+          "source": "tokens/css.json#/light/negative/spaceNegative160",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative150": {
+        "negate": "private.space-150-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-150",
+          "source": "tokens/css.json#/light/negative/spaceNegative150",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative140": {
+        "negate": "private.space-140-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-140",
+          "source": "tokens/css.json#/light/negative/spaceNegative140",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative130": {
+        "negate": "private.space-130-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-130",
+          "source": "tokens/css.json#/light/negative/spaceNegative130",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative120": {
+        "negate": "private.space-120-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-120",
+          "source": "tokens/css.json#/light/negative/spaceNegative120",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative110": {
+        "negate": "private.space-110-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-110",
+          "source": "tokens/css.json#/light/negative/spaceNegative110",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      }
+    }
+  },
+  "dark": {
+    "css": {
+      "colorScheme": {
+        "value": "dark",
+        "description": null,
+        "metadata": {
+          "type": "string",
+          "category": "color-scheme",
+          "visibility": "public",
+          "sourceName": "color-scheme",
+          "source": "tokens/css.json#/dark/css/colorScheme",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      }
+    },
+    "negative": {}
+  }
+}

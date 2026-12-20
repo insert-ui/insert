@@ -17,9 +17,30 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 
 ## Status
 
-This repository currently contains the TypeScript and Bun tooling scaffold.
-Design tokens and components are not implemented yet. The sections below describe
-the intended direction, not available features.
+Light and dark design tokens are implemented. Each theme has 461 public semantic
+tokens, category-specific types, and independent consumer overrides. Components
+and published packages are not available yet.
+
+## Use tokens locally
+
+```ts
+import { createTheme, lightTheme } from "./src/tokens/index.ts";
+
+const theme = createTheme(lightTheme, {
+  backgroundColors: { colorBackgroundBrand10: "#243b53" },
+});
+```
+
+An override changes only that named token. Other tokens keep their defaults, even
+when their source values share an alias. Names stay within their category. The
+helper checks keys and string values; it does not validate arbitrary CSS syntax.
+
+Import individual values or category maps from `src/tokens/light.ts` or
+`src/tokens/dark.ts`. Palette values and shared aliases stay private. Generated
+metadata is separate from runtime imports.
+
+The font stacks use Geist and Geist Mono. These tokens do not load font files.
+StyleX integration, Box/Text, and external-consumer packaging are separate work.
 
 ## Design principles
 
@@ -68,20 +89,50 @@ is the source of truth for plans, design documents, decisions, and work tracking
 
 ```bash
 bun install
+bun run test
 bun run check
 ```
 
-| Script                 | What it does                               |
-| ---------------------- | ------------------------------------------ |
-| `bun run check`        | Typecheck, lint, and check formatting      |
-| `bun run typecheck`    | Typecheck with `tsc`                       |
-| `bun run lint`         | Lint with oxlint                           |
-| `bun run lint:fix`     | Lint and apply fixes                       |
-| `bun run format`       | Format with oxfmt                          |
-| `bun run format:check` | Check formatting without changing any file |
+| Script                 | What it does                                    |
+| ---------------------- | ----------------------------------------------- |
+| `bun run check`        | Typecheck, lint, and check formatting           |
+| `bun run typecheck`    | Typecheck with `tsc`                            |
+| `bun run lint`         | Lint with oxlint                                |
+| `bun run lint:fix`     | Lint and apply fixes                            |
+| `bun run format`       | Format with oxfmt                               |
+| `bun run format:check` | Check formatting without changing any file      |
+| `bun run tokens:build` | Generate light/dark values, types, and metadata |
+| `bun run build`        | Generate the token modules for local consumers  |
+| `bun run test`         | Generate tokens and test the Insert contract    |
+
+Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
+in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
+consumers do not need it at runtime. The source is DTCG-based JSON with an explicit
+CSS companion for values that the standard cannot represent.
+
+Generated light/dark modules, types and metadata are local build output and are
+not committed. The build, typecheck and test scripts generate them before use.
+Commit the token sources, generator and handwritten API code. Insert builds and
+tests independently; no Paste package, checkout or copied comparison fixture is
+required.
+
+Retained tests cover Insert's export/category mapping, negative-spacing derivation,
+consumer overrides, source validation and TypeScript API boundaries. Prototype
+proofs remain historical evidence in Linear. Their harnesses and dependencies are
+not part of this token implementation.
+
+The [token contract](https://linear.app/sitaggart/document/token-source-and-consumer-contract-proposal-ec2663b52ee5)
+is the source of truth for the agreed boundaries and exceptions. The pinned Paste
+revision and one-time migration evidence are recorded in Linear. Ongoing tests
+check Insert's custom token logic and API boundaries.
 
 Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/SiTaggart/lint-config).
 
 ## License
 
 [MIT](LICENSE)
+
+Token data is derived from Twilio Paste at revision
+`080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
+The applicable MIT notice is retained in [tokens/LICENSE](tokens/LICENSE).
+This is attribution for imported source, not a runtime or build dependency.

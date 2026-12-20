@@ -1,0 +1,17 @@
+export const categories = {
+  "background-color": ["backgroundColors", "BackgroundColorToken", "BackgroundColor"],
+  "border-color": ["borderColors", "BorderColorToken", "BorderColor"],
+  "border-width": ["borderWidths", "BorderWidthToken", "BorderWidth<string>"],
+  "box-shadow": ["boxShadows", "BoxShadowToken", "BoxShadow"],
+  "color-scheme": ["colorSchemes", "ColorSchemeToken", "ColorScheme"],
+  "data-visualization": ["dataVisualization", "DataVisualizationToken", "Color"],
+  font: ["fonts", "FontToken", "FontFamily"],
+  "font-size": ["fontSizes", "FontSizeToken", "FontSize<string>"],
+  "font-weight": ["fontWeights", "FontWeightToken", "FontWeight"],
+  "line-height": ["lineHeights", "LineHeightToken", "LineHeight<string>"],
+  radius: ["radii", "RadiusToken", "BorderRadius<string>"],
+  sizing: ["sizings", "SizingToken", "Width<string>"],
+  spacing: ["spacings", "SpacingToken", "Margin<string>"],
+  "text-color": ["textColors", "TextColorToken", "Color"],
+  "z-index": ["zIndices", "ZIndexToken", "ZIndex"],
+} as const;

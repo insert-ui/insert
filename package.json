@@ -10,17 +10,25 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "bun run tokens:build && tsc --noEmit",
+    "build": "bun run tokens:build",
+    "tokens:build": "bun scripts/build-tokens.ts",
+    "test": "bun run tokens:build && bun test tests/tokens.test.ts"
   },
   "devDependencies": {
     "@nkzw/oxlint-config": "2.0.1",
     "@oxlint/plugins": "1.98.0",
     "@sitaggart/lint-config": "2.0.0",
+    "@terrazzo/parser": "2.11.0",
+    "@terrazzo/token-tools": "2.11.0",
     "@types/bun": "1.5.0",
+    "csstype": "3.2.4",
+    "jsonc-parser": "3.3.1",
     "oxfmt": "0.80.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "zod": "4.6.7"
   },
   "packageManager": "bun@1.5.0"
 }
