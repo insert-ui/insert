@@ -93,19 +93,17 @@ bun run test
 bun run check
 ```
 
-| Script                        | What it does                                    |
-| ----------------------------- | ----------------------------------------------- |
-| `bun run check`               | Typecheck, lint, and check formatting           |
-| `bun run typecheck`           | Typecheck with `tsc`                            |
-| `bun run lint`                | Lint with oxlint                                |
-| `bun run lint:fix`            | Lint and apply fixes                            |
-| `bun run format`              | Format with oxfmt                               |
-| `bun run format:check`        | Check formatting without changing any file      |
-| `bun run tokens:build`        | Generate light/dark values, types, and metadata |
-| `bun run build`               | Generate the token modules for local consumers  |
-| `bun run tokens:check`        | Build and verify that outputs match the source  |
-| `bun run test`                | Generate tokens and test the Insert contract    |
-| `bun run test:tokens:browser` | Compare all tokens through StyleX and Chromium  |
+| Script                 | What it does                                    |
+| ---------------------- | ----------------------------------------------- |
+| `bun run check`        | Typecheck, lint, and check formatting           |
+| `bun run typecheck`    | Typecheck with `tsc`                            |
+| `bun run lint`         | Lint with oxlint                                |
+| `bun run lint:fix`     | Lint and apply fixes                            |
+| `bun run format`       | Format with oxfmt                               |
+| `bun run format:check` | Check formatting without changing any file      |
+| `bun run tokens:build` | Generate light/dark values, types, and metadata |
+| `bun run build`        | Generate the token modules for local consumers  |
+| `bun run test`         | Generate tokens and test the Insert contract    |
 
 Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
 in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
@@ -118,15 +116,15 @@ Commit the token sources, generator and handwritten API code. Insert builds and
 tests independently; no Paste package, checkout or copied comparison fixture is
 required.
 
-Install Chromium once with `bunx playwright install chromium` before the browser
-check. The check writes temporary compiler output under `.ai/token-browser-proof/`.
-It verifies CSS values and geometry. It does not load Geist font assets or test
-every browser.
+Retained tests cover Insert's export/category mapping, negative-spacing derivation,
+consumer overrides, source validation and TypeScript API boundaries. Prototype
+proofs remain historical evidence in Linear. Their harnesses and dependencies are
+not part of this token implementation.
 
 The [token contract](https://linear.app/sitaggart/document/token-source-and-consumer-contract-proposal-ec2663b52ee5)
 is the source of truth for the agreed boundaries and exceptions. The pinned Paste
 revision and one-time migration evidence are recorded in Linear. Ongoing tests
-check Insert's own token contract and compiled CSS behavior.
+check Insert's custom token logic and API boundaries.
 
 Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/SiTaggart/lint-config).
 

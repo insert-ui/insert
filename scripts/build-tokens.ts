@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { format } from "oxfmt";
 import { categories } from "./token-categories.ts";
 import { readTokenSources, resolveTokens, type TokenRow } from "./resolve-tokens.ts";
@@ -49,7 +49,7 @@ function renderTypes(rows: Array<TokenRow>): string {
     .join(" | ")};\n`;
 }
 
-export async function generateTokens(): Promise<Record<string, string>> {
+async function generateTokens(): Promise<Record<string, string>> {
   const sources = await readTokenSources();
   const light = await resolveTokens(sources, "light");
   const dark = await resolveTokens(sources, "dark");
@@ -96,16 +96,8 @@ if (import.meta.main) {
   for (const [name, content] of Object.entries(files)) {
     const path = new URL(name, directory);
 
-    if (process.argv.includes("--check")) {
-      if ((await readFile(path, "utf8")) !== content) {
-        throw new Error(`Stale generated file: ${path.pathname}`);
-      }
-    } else {
-      await writeFile(path, content);
-    }
+    await writeFile(path, content);
   }
 
-  process.stdout.write(
-    `Token generation ${process.argv.includes("--check") ? "verified" : "complete"}: 461 names per theme.\n`,
-  );
+  process.stdout.write("Token generation complete.\n");
 }

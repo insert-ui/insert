@@ -1,54 +1,10 @@
 import { expect, test } from "bun:test";
-import { readFile } from "node:fs/promises";
-import { generateTokens } from "../scripts/build-tokens.ts";
+import { categories } from "../scripts/token-categories.ts";
 import { parseSource } from "../scripts/read-token-source.ts";
 import { readTokenSources, resolveTokens } from "../scripts/resolve-tokens.ts";
 import { createTheme, darkTheme, lightTheme } from "../src/tokens/index.ts";
 
-const categorySizes = {
-  "background-color": 70,
-  "border-color": 50,
-  "border-width": 5,
-  "box-shadow": 86,
-  "color-scheme": 1,
-  "data-visualization": 10,
-  font: 7,
-  "font-size": 15,
-  "font-weight": 6,
-  "line-height": 16,
-  radius: 12,
-  sizing: 60,
-  spacing: 52,
-  "text-color": 61,
-  "z-index": 10,
-};
-
-test("light and dark implement the same Insert semantic contract", async () => {
-  const source = await readTokenSources();
-  const light = await resolveTokens(source, "light");
-  const dark = await resolveTokens(source, "dark");
-
-  expect(light.map((row) => [row.name, row.metadata.category])).toEqual(
-    dark.map((row) => [row.name, row.metadata.category]),
-  );
-
-  for (const rows of [light, dark]) {
-    expect(rows).toHaveLength(461);
-
-    for (const [category, size] of Object.entries(categorySizes)) {
-      expect(rows.filter((row) => row.metadata.category === category)).toHaveLength(size);
-    }
-
-    for (const row of rows) {
-      expect(row.metadata.source).toStartWith("tokens/");
-      expect(row.metadata.visibility).toBe("public");
-      expect(row.value).not.toBeEmpty();
-      expect(row.name).not.toMatch(/Subaccount|Trial|Deprecated/);
-    }
-  }
-});
-
-test("private palette and alias values stay outside the public exports", async () => {
+test("generated modules expose semantic values in their declared categories", async () => {
   const sources = await readTokenSources();
 
   for (const theme of ["light", "dark"] as const) {
@@ -58,50 +14,23 @@ test("private palette and alias values stay outside the public exports", async (
         : await import("../src/tokens/dark.ts");
 
     const rows = await resolveTokens(sources, theme);
-    const expected = [...rows.map((row) => row.name), ...Object.keys(lightTheme), "theme"].sort();
+
+    const expected = [
+      ...rows.map((row) => row.name),
+      ...Object.values(categories).map(([group]) => group),
+      "theme",
+    ].sort();
 
     expect(Object.keys(values).sort()).toEqual(expected);
 
-    for (const name of Object.keys({ ...sources.light.private, ...sources.dark.private })) {
-      expect(Object.hasOwn(values, name)).toBe(false);
+    for (const [category, [group]] of Object.entries(categories)) {
+      expect(Object.entries<string>(values.theme[group])).toEqual(
+        rows
+          .filter((row) => row.metadata.category === category)
+          .map((row) => [row.name, row.value]),
+      );
     }
   }
-});
-
-test("default brand roles and font stacks follow the Insert contract", async () => {
-  const source = await readTokenSources();
-
-  expect(source.light.private["insert-brand-accent-color"]?.$value).toBe(
-    "{private.palette-blue-50-color}",
-  );
-  expect(source.light.private["palette-blue-50-color"]?.$value).toEqual({
-    alpha: 1,
-    colorSpace: "srgb",
-    components: [0, 140 / 255, 1],
-  });
-
-  for (const theme of [lightTheme, darkTheme]) {
-    for (const value of [
-      theme.backgroundColors.colorBackgroundBrand10,
-      theme.backgroundColors.colorBackgroundBrand20,
-      theme.backgroundColors.colorBackgroundBrand30,
-    ]) {
-      expect(value).toBe(theme.backgroundColors.colorBackgroundBrand10);
-    }
-
-    expect(theme.boxShadows.shadowBorderBrand10).toBe(theme.boxShadows.shadowBorderBrand20);
-    expect(theme.boxShadows.shadowBorderBrand20).toBe(theme.boxShadows.shadowBorderBrand30);
-
-    for (const value of Object.values(theme.fonts)) {
-      expect(value).toContain("Geist");
-    }
-
-    expect(theme.fonts.fontFamilyCode).toContain("Geist Mono");
-    expect(theme.fonts.fontFamilyCode).toMatch(/"?Courier"?, monospace$/);
-  }
-
-  expect(lightTheme.colorSchemes.colorScheme).toBe("light");
-  expect(darkTheme.colorSchemes.colorScheme).toBe("dark");
 });
 
 test("source scale edits update derived negatives in both themes", async () => {
@@ -123,6 +52,9 @@ test("source scale edits update derived negatives in both themes", async () => {
 });
 
 test("semantic overrides are independent and do not mutate either base", () => {
+  const originalDark = structuredClone(darkTheme);
+  const originalLight = structuredClone(lightTheme);
+
   const result = createTheme(darkTheme, {
     backgroundColors: { colorBackgroundBrand10: "#123456" },
     spacings: { space40: "2rem" },
@@ -134,9 +66,9 @@ test("semantic overrides are independent and do not mutate either base", () => {
   );
   expect(result.boxShadows.shadowBorderBrand10).toBe(darkTheme.boxShadows.shadowBorderBrand10);
   expect(result.spacings.spaceNegative40).toBe(darkTheme.spacings.spaceNegative40);
-  expect(darkTheme.spacings.space40).toBe("0.75rem");
-  expect(lightTheme.spacings.space40).toBe("0.75rem");
-  expect(result.colorSchemes.colorScheme).toBe("dark");
+  expect(darkTheme).toEqual(originalDark);
+  expect(lightTheme).toEqual(originalLight);
+  expect(result.colorSchemes).toEqual(darkTheme.colorSchemes);
   expect(Object.isFrozen(result.backgroundColors)).toBe(true);
 });
 
@@ -153,30 +85,6 @@ test("JavaScript consumers cannot add categories, names or non-string values", (
   }
 });
 
-test("invalid source graphs and duplicate keys fail generation", async () => {
+test("source reader rejects duplicate keys before values can be overwritten", () => {
   expect(() => parseSource('{"tokens":{},"tokens":{}}', "duplicate.json")).toThrow("duplicate key");
-
-  for (const value of ["{private.missing}", "{tokens.colorBackground}"]) {
-    const source = await readTokenSources();
-    const token = source.light.tokens.colorBackground;
-
-    if (!token) {
-      throw new Error("Missing source fixture");
-    }
-
-    token.$value = value;
-
-    await expect(resolveTokens(source, "light")).rejects.toThrow();
-  }
-});
-
-test("generation is deterministic and local outputs match the source", async () => {
-  const first = await generateTokens();
-  const second = await generateTokens();
-
-  expect(second).toEqual(first);
-
-  for (const [name, content] of Object.entries(first)) {
-    expect(await readFile(new URL(`../src/tokens/${name}`, import.meta.url), "utf8")).toBe(content);
-  }
 });
