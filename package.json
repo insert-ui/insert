@@ -1,0 +1,25 @@
+{
+  "name": "insert",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun run typecheck && bun run lint && bun run format:check",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@nkzw/oxlint-config": "2.0.1",
+    "@oxlint/plugins": "1.98.0",
+    "@sitaggart/lint-config": "2.0.0",
+    "@types/bun": "1.5.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2"
+  },
+  "packageManager": "bun@1.5.0"
+}
