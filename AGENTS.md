@@ -8,7 +8,10 @@ includes all components, tokens, themes, APIs, accessibility work, patterns, des
 guidelines, documentation, examples, and supporting assets.
 
 Read [README.md](README.md) for the project purpose, principles, and development
-commands. Keep temporary plans and open implementation questions under `.ai/`.
+commands. Use the [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
+for plans, design documents, decisions, and work tracking. Read relevant project
+documents and issues before starting work. Use the personal Linear connection
+and the Sitaggart (`SIT`) team for this project.
 
 ## Design rules
 
@@ -35,8 +38,9 @@ commands. Keep temporary plans and open implementation questions under `.ai/`.
 - Preserve accessibility guidance. Check semantics, keyboard use, focus behavior,
   and relevant assistive technology behavior when implementing components.
 - Use plain English in documentation. Explain why in comments.
-- Keep generated agent artifacts under `.ai/`. Update canonical project documents
-  directly; create lasting notes only when they have reusable value.
+- Keep temporary agent artifacts under `.ai/`. Publish lasting plans and design
+  documents in Linear and link them to related issues. Do not keep duplicate
+  project context in the repository.
 - Keep secrets and environment files out of commits. Do not push to `main` or
   `master`. Leave PR merging, auto-merge, and merge queues to the maintainer.
 

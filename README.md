@@ -56,8 +56,8 @@ Read [AGENTS.md](AGENTS.md) for contribution rules. Keep documentation and examp
 with the features they describe. Record the upstream revision and retain applicable
 copyright and license notices when importing Paste material.
 
-The [initial implementation plan](.ai/plans/initial-implementation.md) records the
-starting sequence and open technical questions.
+The [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
+is the source of truth for plans, design documents, decisions, and work tracking.
 
 ## Requirements
 
