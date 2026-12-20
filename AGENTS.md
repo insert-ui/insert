@@ -7,13 +7,11 @@ system so people can continue to benefit from it after Twilio retires it. This
 includes all components, tokens, themes, APIs, accessibility work, patterns, design
 guidelines, documentation, examples, and supporting assets.
 
-Read [README.md](README.md) for the project direction, current status, and
-implementation sequence. Keep that file as the project brief.
+Read [README.md](README.md) for the project purpose, principles, and development
+commands. Keep temporary plans and open implementation questions under `.ai/`.
 
 ## Design rules
 
-- Start with design tokens, then prove Box and Text before adding components.
-  This is the order of work, not a reduction in the preservation scope.
 - Track coverage against the full Paste system. Keep guidance and examples with
   the features they describe. Get agreement before omitting upstream features or
   content; make intentional API and behavior changes explicit.
@@ -21,10 +19,6 @@ implementation sequence. Keep that file as the project brief.
   categories, aliases, descriptions, and theme relationships when porting.
 - Preserve Paste's Box and Text prop APIs as closely as practical. Restrict
   token-based props to the correct category; use CSS types for other props.
-- Try StyleX first. Prove the build-time CSS path in a consumer before committing
-  to it. Document a concrete limitation before proposing another styling engine.
-- Keep Style Dictionary with JSON as a candidate until the token format and
-  generation requirements are verified.
 - Use behavior libraries directly where practical. Add wrappers only when they
   provide behavior or a stable component contract beyond forwarding props.
 - Build compound components primarily from atomic components. Keep a supported
@@ -34,9 +28,9 @@ implementation sequence. Keep that file as the project brief.
 
 ## Working rules
 
-- Verify behavior in source. Use the Paste reference paths in the README, and
-  record the upstream revision and license notices for imported material.
-- Keep changes within the agreed milestone. Resolve routine choices from
+- Verify behavior in source. Record the upstream revision and retain applicable
+  copyright and license notices for imported material.
+- Keep changes within the agreed scope. Resolve routine choices from
   evidence; ask when a decision materially changes the public API or scope.
 - Preserve accessibility guidance. Check semantics, keyboard use, focus behavior,
   and relevant assistive technology behavior when implementing components.

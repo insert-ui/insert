@@ -32,8 +32,6 @@ the intended direction, not available features.
   text colors accept text tokens. Properties such as `display` use CSS values.
 - Keep Box and Text close to Paste's JSX prop APIs, including their extension path.
 - Prefer a coordinated release model over independent versions for every component.
-  Package boundaries and publishing details remain open. Keep repository structure
-  provisional until the token-to-Box/Text prototype establishes the build needs.
 
 ## Architecture
 
@@ -48,56 +46,18 @@ Consumers should start with compound components, move to atomic components when
 needed, and use styling and behavior primitives for custom UI. Each level provides
 a supported way to extend the design language.
 
-Behavior libraries, such as Base UI or React Aria, can supply functional primitives
-directly. Avoid a separate package layer that only renames or forwards their APIs.
-Prototype how their behavior combines with Box and Text while preserving props,
-refs, event handling, and TypeScript inference. The choice of libraries and an
-`as`, `asChild`, or render-based composition API remains open.
+Accessible behavior and styling should compose without losing props, refs,
+event handling, or type information. Use behavior libraries directly where
+practical and add wrappers when they provide a useful component contract.
 
-## Implementation sequence
+## Contributing
 
-The sequence below sets the order of work, not the limit of the project. Inventory
-the full upstream system, including its documentation and supporting assets, and
-track coverage as it is ported. Any proposed omission needs an explicit decision.
+Read [AGENTS.md](AGENTS.md) for contribution rules. Keep documentation and examples
+with the features they describe. Record the upstream revision and retain applicable
+copyright and license notices when importing Paste material.
 
-1. **Port the design tokens.** Inventory Paste's tokens, aliases, categories,
-   descriptions, and themes. Preserve their meaning and values in a modern token
-   package. Style Dictionary with JSON is the starting candidate. Define the
-   public token API and generated formats before implementation.
-2. **Prove Box and Text.** Use StyleX first. Test how build-time CSS generation
-   supports typed JSX style props, theme changes, responsive styles, state styles,
-   and consumer builds. Preserve the API as closely as practical. If a required
-   behavior cannot be supported, document the evidence before evaluating Panda CSS
-   or Tailwind.
-3. **Prove accessible composition.** Combine styling primitives with a behavior
-   library, then build representative atomic and compound components. Verify
-   keyboard behavior, focus handling, semantics, and type inference.
-4. **Carry forward the full system.** Port the complete component collection,
-   patterns, content, design guidelines, examples, and supporting assets. Keep
-   documentation and accessibility guidance with the features they describe.
-   Make deliberate updates once the foundation works.
-
-The first implementation PR should cover the token port. It should include source
-provenance, retained license notices, reproducible generation, and checks for
-token and theme parity. Box, Text, and behavior-library integration follow in
-separate work.
-
-The long-term result must let people install and use the system in other projects,
-find its guidance, and extend it through supported APIs. A working token package
-or a few representative components completes a milestone, not the preservation
-goal. Package publication and documentation hosting are still to be designed.
-
-## Paste reference
-
-Use Paste's `packages/paste-design-tokens`, `packages/paste-style-props`, and
-`packages/paste-core/primitives/{box,text}` as the initial source references.
-The full checkout is the reference for the wider preservation work; these initial
-paths do not define its scope.
-The current local checkout is at `/home/sitaggart/dev/opensource/paste`; this is
-a reference location, not a build dependency.
-
-Record the upstream revision when importing material. Retain the applicable
-Twilio copyright and MIT license notices with imported code and content.
+The [initial implementation plan](.ai/plans/initial-implementation.md) records the
+starting sequence and open technical questions.
 
 ## Requirements
 
