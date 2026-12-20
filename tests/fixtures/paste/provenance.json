@@ -1,0 +1,50 @@
+{
+  "repository": "https://github.com/twilio-labs/paste",
+  "revision": "080ab853ecbe94008f8337c68d917d4e1f637d85",
+  "package": "@twilio-paste/design-tokens",
+  "version": "10.15.0",
+  "generator": "Theo 8.1.5 with the unchanged Paste ES6 formatter",
+  "light": "tokens/tokens.yml",
+  "dark": "tokens/themes/dark/tokens.yml",
+  "removed": [
+    "color-background-subaccount",
+    "color-text-subaccount",
+    "shadow-border-subaccount",
+    "shadow-border-bottom-subaccount",
+    "color-background-trial",
+    "shadow-high",
+    "shadow",
+    "shadow-low",
+    "shadow-card"
+  ],
+  "internalized": [
+    "color-gray-0",
+    "color-gray-10",
+    "color-gray-20",
+    "color-gray-30",
+    "color-gray-40",
+    "color-gray-50",
+    "color-gray-60",
+    "color-gray-70",
+    "color-gray-80",
+    "color-gray-90",
+    "color-gray-100",
+    "color-brand",
+    "color-brand-highlight"
+  ],
+  "omittedAliases": [
+    "sky",
+    "mint",
+    "saffron",
+    "amaranth-accent",
+    "black",
+    "ink-accent",
+    "paper-accent",
+    "sun",
+    "white-accent",
+    "deprecated-shadow-elevation-0",
+    "deprecated-shadow-elevation-10",
+    "deprecated-shadow-elevation-20",
+    "deprecated-shadow-elevation-30"
+  ]
+}

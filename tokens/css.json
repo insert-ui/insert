@@ -1,0 +1,373 @@
+{
+  "light": {
+    "css": {
+      "borderRadiusCircle": {
+        "value": "50%",
+        "description": "Circular border radius",
+        "metadata": {
+          "type": "size",
+          "category": "radius",
+          "visibility": "public",
+          "sourceName": "border-radius-circle",
+          "sourceExpression": "{!border-radius-circle}",
+          "source": "packages/paste-design-tokens/tokens/global/border-radius.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "fontSizeBase": {
+        "value": "100%",
+        "description": "Base font size applied to the html element, used for rem calculations",
+        "metadata": {
+          "category": "font-size",
+          "type": "font-size",
+          "visibility": "public",
+          "sourceName": "font-size-base",
+          "sourceExpression": "100%",
+          "source": "packages/paste-design-tokens/tokens/global/font-size.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "colorScheme": {
+        "value": "light",
+        "description": null,
+        "metadata": {
+          "type": "string",
+          "category": "color-scheme",
+          "visibility": "public",
+          "sourceName": "color-scheme",
+          "sourceExpression": "light",
+          "source": "packages/paste-design-tokens/tokens/global/color-scheme.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      }
+    },
+    "negative": {
+      "spaceNegative100": {
+        "negate": "private.space-100-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-100",
+          "sourceExpression": "-{!space-100}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative200": {
+        "negate": "private.space-200-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-200",
+          "sourceExpression": "-{!space-200}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative90": {
+        "negate": "private.space-90-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-90",
+          "sourceExpression": "-{!space-90}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative80": {
+        "negate": "private.space-80-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-80",
+          "sourceExpression": "-{!space-80}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative70": {
+        "negate": "private.space-70-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-70",
+          "sourceExpression": "-{!space-70}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative60": {
+        "negate": "private.space-60-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-60",
+          "sourceExpression": "-{!space-60}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative50": {
+        "negate": "private.space-50-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-50",
+          "sourceExpression": "-{!space-50}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative40": {
+        "negate": "private.space-40-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-40",
+          "sourceExpression": "-{!space-40}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative30": {
+        "negate": "private.space-30-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-30",
+          "sourceExpression": "-{!space-30}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative20": {
+        "negate": "private.space-20-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-20",
+          "sourceExpression": "-{!space-20}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative10": {
+        "negate": "private.space-10-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-10",
+          "sourceExpression": "-{!space-10}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative190": {
+        "negate": "private.space-190-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-190",
+          "sourceExpression": "-{!space-190}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative180": {
+        "negate": "private.space-180-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-180",
+          "sourceExpression": "-{!space-180}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative170": {
+        "negate": "private.space-170-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-170",
+          "sourceExpression": "-{!space-170}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative160": {
+        "negate": "private.space-160-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-160",
+          "sourceExpression": "-{!space-160}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative150": {
+        "negate": "private.space-150-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-150",
+          "sourceExpression": "-{!space-150}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative140": {
+        "negate": "private.space-140-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-140",
+          "sourceExpression": "-{!space-140}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative130": {
+        "negate": "private.space-130-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-130",
+          "sourceExpression": "-{!space-130}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative120": {
+        "negate": "private.space-120-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-120",
+          "sourceExpression": "-{!space-120}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      },
+      "spaceNegative110": {
+        "negate": "private.space-110-dimension",
+        "description": null,
+        "metadata": {
+          "category": "spacing",
+          "type": "size",
+          "visibility": "public",
+          "sourceName": "space-negative-110",
+          "sourceExpression": "-{!space-110}",
+          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      }
+    }
+  },
+  "dark": {
+    "css": {
+      "colorScheme": {
+        "value": "dark",
+        "description": null,
+        "metadata": {
+          "type": "string",
+          "category": "color-scheme",
+          "visibility": "public",
+          "sourceName": "color-scheme",
+          "sourceExpression": "dark",
+          "source": "packages/paste-design-tokens/tokens/themes/dark/global/color-scheme.yml",
+          "text_contrast_pairing": null,
+          "uicontrol_contrast_pairing": null,
+          "data_visualization_contrast_pairing": null
+        }
+      }
+    },
+    "negative": {}
+  }
+}
