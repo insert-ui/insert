@@ -1,5 +1,0 @@
-src/tokens/light.ts linguist-generated=true
-src/tokens/dark.ts linguist-generated=true
-src/tokens/types.ts linguist-generated=true
-src/tokens/metadata.json linguist-generated=true
-tests/fixtures/paste/*.json linguist-vendored=true

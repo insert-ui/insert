@@ -1,5 +1,9 @@
 node_modules/
 .ai/
+src/tokens/light.ts
+src/tokens/dark.ts
+src/tokens/types.ts
+src/tokens/metadata.json
 dist/
 coverage/
 *.log

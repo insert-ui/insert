@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 import { createTheme, lightTheme, darkTheme } from "../src/tokens/index.ts";
 import { readTokenSources, resolveTokens } from "../scripts/resolve-tokens.ts";
 import { createRequire } from "node:module";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const root = new URL("../", import.meta.url);
@@ -15,8 +15,6 @@ const root = new URL("../", import.meta.url);
 const out = new URL(".ai/token-browser-proof/", root);
 
 await mkdir(out, { recursive: true });
-
-const read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 
 const sample = await resolveTokens(await readTokenSources(), "light");
 
@@ -56,19 +54,12 @@ const current = {
   ),
 };
 
+// Compare compiled StyleX styles with direct CSS from Insert source values.
 const values = { current, oracle: {} };
 
-const approved = await read("tests/fixtures/approved-values.json");
-
 for (const theme of ["light", "dark"]) {
-  const upstream = await read(`tests/fixtures/paste/${theme}.json`);
-  values.oracle[theme] = Object.fromEntries(
-    sample.map((row) => [
-      row.name,
-      approved[theme][row.name]?.value ??
-        upstream.props.find((p) => p.name === row.metadata.sourceName).value,
-    ]),
-  );
+  const rows = await resolveTokens(await readTokenSources(), theme);
+  values.oracle[theme] = Object.fromEntries(rows.map((row) => [row.name, row.value]));
 }
 
 const require = createRequire(import.meta.url);
@@ -174,7 +165,9 @@ function markup(tool, theme) {
             ? `${map[n].replaceAll(/[A-Z]/g, (c) => "-" + c.toLowerCase())}:${v[n]}`
             : "";
 
-        return `<div data-name="${n}" class="row ${fixture?.consumer.rows[n].className ?? ""}" style="${style}">${n} — Aa 0123 ${n === "colorScheme" ? '<input aria-label="test" value="Theme">' : ""}</div>`;
+        const attribute = style.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+
+        return `<div data-name="${n}" class="row ${fixture?.consumer.rows[n].className ?? ""}" style="${attribute}">${n} — Aa 0123 ${n === "colorScheme" ? '<input aria-label="test" value="Theme">' : ""}</div>`;
       })
       .join("")}</section>`;
 
@@ -233,6 +226,8 @@ try {
       );
 
       captures[tool] = { computed };
+      assert.equal(computed.colorBackgroundBrand20.value, "rgb(0, 140, 255)");
+      assert.equal(computed.colorBackgroundBrand30.value, "rgb(0, 140, 255)");
 
       if (theme === "override") {
         const sibling = await page

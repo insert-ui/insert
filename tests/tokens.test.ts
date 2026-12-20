@@ -4,95 +4,51 @@ import { generateTokens } from "../scripts/build-tokens.ts";
 import { parseSource } from "../scripts/read-token-source.ts";
 import { readTokenSources, resolveTokens } from "../scripts/resolve-tokens.ts";
 import { createTheme, darkTheme, lightTheme } from "../src/tokens/index.ts";
-import darkBaseline from "./fixtures/paste/dark.json";
-import lightBaseline from "./fixtures/paste/light.json";
-import provenance from "./fixtures/paste/provenance.json";
-import approvedValues from "./fixtures/approved-values.json";
 
-interface UpstreamProperty {
-  category: string;
-  comment?: string;
-  data_visualization_contrast_pairing?: Array<string>;
-  name: string;
-  text_contrast_pairing?: Array<string>;
-  uicontrol_contrast_pairing?: Array<string>;
-}
+const categorySizes = {
+  "background-color": 70,
+  "border-color": 50,
+  "border-width": 5,
+  "box-shadow": 86,
+  "color-scheme": 1,
+  "data-visualization": 10,
+  font: 7,
+  "font-size": 15,
+  "font-weight": 6,
+  "line-height": 16,
+  radius: 12,
+  sizing: 60,
+  spacing: 52,
+  "text-color": 61,
+  "z-index": 10,
+};
 
-test("the port retains every agreed name, category, description and contrast pairing", async () => {
+test("light and dark implement the same Insert semantic contract", async () => {
   const source = await readTokenSources();
+  const light = await resolveTokens(source, "light");
+  const dark = await resolveTokens(source, "dark");
 
-  for (const [theme, baseline] of [
-    ["light", lightBaseline],
-    ["dark", darkBaseline],
-  ] as const) {
-    const rows = await resolveTokens(source, theme);
+  expect(light.map((row) => [row.name, row.metadata.category])).toEqual(
+    dark.map((row) => [row.name, row.metadata.category]),
+  );
 
-    const retained: Array<UpstreamProperty> = baseline.props.filter(
-      (token) => token.category !== "color" && !provenance.removed.includes(token.name),
-    );
-
+  for (const rows of [light, dark]) {
     expect(rows).toHaveLength(461);
-    expect(rows.map((row) => row.metadata.sourceName).sort()).toEqual(
-      retained.map((token) => token.name).sort(),
-    );
 
-    for (const token of retained) {
-      const row = rows.find((entry) => entry.metadata.sourceName === token.name);
-
-      expect(row?.name).toBe(
-        token.name.replaceAll(/-([a-z0-9])/g, (_, part: string) => part.toUpperCase()),
-      );
-      expect(row?.metadata.category).toBe(token.category);
-      expect(row?.metadata.description).toBe("comment" in token ? token.comment : undefined);
-
-      for (const field of [
-        "text_contrast_pairing",
-        "uicontrol_contrast_pairing",
-        "data_visualization_contrast_pairing",
-      ] as const) {
-        const original = field in token ? token[field] : undefined;
-
-        expect(row?.metadata[field]).toEqual(
-          original?.filter((name) => !provenance.removed.includes(name)),
-        );
-      }
+    for (const [category, size] of Object.entries(categorySizes)) {
+      expect(rows.filter((row) => row.metadata.category === category)).toHaveLength(size);
     }
 
-    expect(
-      Object.keys(
-        Object.assign({}, ...Object.values(theme === "light" ? lightTheme : darkTheme)),
-      ).sort(),
-    ).toEqual(rows.map((row) => row.name).sort());
-  }
-});
-
-test("all palette entries remain private, including unused entries", async () => {
-  const { dark, light } = await readTokenSources();
-
-  for (const [source, baseline] of [
-    [light.private, lightBaseline],
-    [{ ...light.private, ...dark.private }, darkBaseline],
-  ] as const) {
-    const aliases = Object.keys(baseline.aliases).filter((name) => name.startsWith("palette-"));
-
-    for (const name of aliases) {
-      expect(source[`${name}-color`]?.$type).toBe("color");
-    }
-
-    for (const omitted of provenance.omittedAliases) {
-      expect(
-        Object.keys(source).some(
-          (name) =>
-            name === omitted ||
-            name.startsWith(`${omitted}-color`) ||
-            name.startsWith(`${omitted}-shadow`),
-        ),
-      ).toBe(false);
+    for (const row of rows) {
+      expect(row.metadata.source).toStartWith("tokens/");
+      expect(row.metadata.visibility).toBe("public");
+      expect(row.value).not.toBeEmpty();
+      expect(row.name).not.toMatch(/Subaccount|Trial|Deprecated/);
     }
   }
 });
 
-test("value modules expose only semantic values and category groups", async () => {
+test("private palette and alias values stay outside the public exports", async () => {
   const sources = await readTokenSources();
 
   for (const theme of ["light", "dark"] as const) {
@@ -105,8 +61,47 @@ test("value modules expose only semantic values and category groups", async () =
     const expected = [...rows.map((row) => row.name), ...Object.keys(lightTheme), "theme"].sort();
 
     expect(Object.keys(values).sort()).toEqual(expected);
-    expect(Object.keys(approvedValues[theme])).toHaveLength(16);
+
+    for (const name of Object.keys({ ...sources.light.private, ...sources.dark.private })) {
+      expect(Object.hasOwn(values, name)).toBe(false);
+    }
   }
+});
+
+test("default brand roles and font stacks follow the Insert contract", async () => {
+  const source = await readTokenSources();
+
+  expect(source.light.private["insert-brand-accent-color"]?.$value).toBe(
+    "{private.palette-blue-50-color}",
+  );
+  expect(source.light.private["palette-blue-50-color"]?.$value).toEqual({
+    alpha: 1,
+    colorSpace: "srgb",
+    components: [0, 140 / 255, 1],
+  });
+
+  for (const theme of [lightTheme, darkTheme]) {
+    for (const value of [
+      theme.backgroundColors.colorBackgroundBrand10,
+      theme.backgroundColors.colorBackgroundBrand20,
+      theme.backgroundColors.colorBackgroundBrand30,
+    ]) {
+      expect(value).toBe(theme.backgroundColors.colorBackgroundBrand10);
+    }
+
+    expect(theme.boxShadows.shadowBorderBrand10).toBe(theme.boxShadows.shadowBorderBrand20);
+    expect(theme.boxShadows.shadowBorderBrand20).toBe(theme.boxShadows.shadowBorderBrand30);
+
+    for (const value of Object.values(theme.fonts)) {
+      expect(value).toContain("Geist");
+    }
+
+    expect(theme.fonts.fontFamilyCode).toContain("Geist Mono");
+    expect(theme.fonts.fontFamilyCode).toMatch(/"?Courier"?, monospace$/);
+  }
+
+  expect(lightTheme.colorSchemes.colorScheme).toBe("light");
+  expect(darkTheme.colorSchemes.colorScheme).toBe("dark");
 });
 
 test("source scale edits update derived negatives in both themes", async () => {
@@ -175,7 +170,7 @@ test("invalid source graphs and duplicate keys fail generation", async () => {
   }
 });
 
-test("generation is deterministic and checked-in outputs are current", async () => {
+test("generation is deterministic and local outputs match the source", async () => {
   const first = await generateTokens();
   const second = await generateTokens();
 

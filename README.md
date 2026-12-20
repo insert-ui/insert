@@ -89,28 +89,34 @@ is the source of truth for plans, design documents, decisions, and work tracking
 
 ```bash
 bun install
-bun run tokens:check
-bun test tests/tokens.test.ts
+bun run test
 bun run check
 ```
 
-| Script                          | What it does                                    |
-| ------------------------------- | ----------------------------------------------- |
-| `bun run check`                 | Typecheck, lint, and check formatting           |
-| `bun run typecheck`             | Typecheck with `tsc`                            |
-| `bun run lint`                  | Lint with oxlint                                |
-| `bun run lint:fix`              | Lint and apply fixes                            |
-| `bun run format`                | Format with oxfmt                               |
-| `bun run format:check`          | Check formatting without changing any file      |
-| `bun run tokens:build`          | Generate light/dark values, types, and metadata |
-| `bun run tokens:check`          | Check that generated files match the source     |
-| `bun test tests/tokens.test.ts` | Check token structure, metadata, and overrides  |
-| `bun run test:tokens:browser`   | Compare all tokens through StyleX and Chromium  |
+| Script                        | What it does                                    |
+| ----------------------------- | ----------------------------------------------- |
+| `bun run check`               | Typecheck, lint, and check formatting           |
+| `bun run typecheck`           | Typecheck with `tsc`                            |
+| `bun run lint`                | Lint with oxlint                                |
+| `bun run lint:fix`            | Lint and apply fixes                            |
+| `bun run format`              | Format with oxfmt                               |
+| `bun run format:check`        | Check formatting without changing any file      |
+| `bun run tokens:build`        | Generate light/dark values, types, and metadata |
+| `bun run build`               | Generate the token modules for local consumers  |
+| `bun run tokens:check`        | Build and verify that outputs match the source  |
+| `bun run test`                | Generate tokens and test the Insert contract    |
+| `bun run test:tokens:browser` | Compare all tokens through StyleX and Chromium  |
 
 Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
 in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
 consumers do not need it at runtime. The source is DTCG-based JSON with an explicit
 CSS companion for values that the standard cannot represent.
+
+Generated light/dark modules, types and metadata are local build output and are
+not committed. The build, typecheck and test scripts generate them before use.
+Commit the token sources, generator and handwritten API code. Insert builds and
+tests independently; no Paste package, checkout or copied comparison fixture is
+required.
 
 Install Chromium once with `bunx playwright install chromium` before the browser
 check. The check writes temporary compiler output under `.ai/token-browser-proof/`.
@@ -119,8 +125,8 @@ every browser.
 
 The [token contract](https://linear.app/sitaggart/document/token-source-and-consumer-contract-proposal-ec2663b52ee5)
 is the source of truth for the agreed boundaries and exceptions. The pinned Paste
-baseline and exact approved value changes are in `tests/fixtures/`. Generation
-does not require a Paste checkout.
+revision and one-time migration evidence are recorded in Linear. Ongoing tests
+check Insert's own token contract and compiled CSS behavior.
 
 Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/SiTaggart/lint-config).
 
@@ -131,3 +137,4 @@ Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/Si
 Token data is derived from Twilio Paste at revision
 `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
 The applicable MIT notice is retained in [tokens/LICENSE](tokens/LICENSE).
+This is attribution for imported source, not a runtime or build dependency.

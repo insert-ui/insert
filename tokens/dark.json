@@ -10,8 +10,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-110",
-          "sourceExpression": "#0D131C"
+          "sourceName": "palette-gray-110"
         }
       }
     },
@@ -25,8 +24,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-30",
-          "sourceExpression": "rgba(0, 0, 0, 0.3)"
+          "sourceName": "palette-black-transparent-30"
         }
       }
     },
@@ -40,8 +38,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-20",
-          "sourceExpression": "rgba(0, 0, 0, 0.2)"
+          "sourceName": "palette-black-transparent-20"
         }
       }
     },
@@ -55,8 +52,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-90",
-          "sourceExpression": "rgba(75, 86, 113, 0.9)"
+          "sourceName": "palette-gray-70-transparent-90"
         }
       }
     },
@@ -70,8 +66,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-80",
-          "sourceExpression": "rgba(75, 86, 113, 0.8)"
+          "sourceName": "palette-gray-70-transparent-80"
         }
       }
     },
@@ -85,8 +80,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-90",
-          "sourceExpression": "rgba(57, 71, 98, 0.9)"
+          "sourceName": "palette-gray-80-transparent-90"
         }
       }
     },
@@ -100,8 +94,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-70",
-          "sourceExpression": "rgba(75, 86, 113, 0.7)"
+          "sourceName": "palette-gray-70-transparent-70"
         }
       }
     },
@@ -115,8 +108,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-80",
-          "sourceExpression": "rgba(57, 71, 98, 0.8)"
+          "sourceName": "palette-gray-80-transparent-80"
         }
       }
     },
@@ -130,8 +122,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-60",
-          "sourceExpression": "rgba(75, 86, 113, 0.6)"
+          "sourceName": "palette-gray-70-transparent-60"
         }
       }
     },
@@ -145,8 +136,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-70",
-          "sourceExpression": "rgba(57, 71, 98, 0.7)"
+          "sourceName": "palette-gray-80-transparent-70"
         }
       }
     },
@@ -160,8 +150,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-90",
-          "sourceExpression": "rgba(0, 0, 0, 0.9)"
+          "sourceName": "palette-black-transparent-90"
         }
       }
     },
@@ -175,8 +164,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-50",
-          "sourceExpression": "rgba(75, 86, 113, 0.5)"
+          "sourceName": "palette-gray-70-transparent-50"
         }
       }
     },
@@ -190,8 +178,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-60",
-          "sourceExpression": "rgba(57, 71, 98, 0.6)"
+          "sourceName": "palette-gray-80-transparent-60"
         }
       }
     },
@@ -205,8 +192,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-80",
-          "sourceExpression": "rgba(0, 0, 0, 0.8)"
+          "sourceName": "palette-black-transparent-80"
         }
       }
     },
@@ -220,8 +206,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-40",
-          "sourceExpression": "rgba(75, 86, 113, 0.4)"
+          "sourceName": "palette-gray-70-transparent-40"
         }
       }
     },
@@ -235,8 +220,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-50",
-          "sourceExpression": "rgba(57, 71, 98, 0.5)"
+          "sourceName": "palette-gray-80-transparent-50"
         }
       }
     },
@@ -250,8 +234,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-70",
-          "sourceExpression": "rgba(0, 0, 0, 0.7)"
+          "sourceName": "palette-black-transparent-70"
         }
       }
     },
@@ -265,8 +248,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-30",
-          "sourceExpression": "rgba(75, 86, 113, 0.3)"
+          "sourceName": "palette-gray-70-transparent-30"
         }
       }
     },
@@ -280,8 +262,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-40",
-          "sourceExpression": "rgba(57, 71, 98, 0.4)"
+          "sourceName": "palette-gray-80-transparent-40"
         }
       }
     },
@@ -295,8 +276,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-60",
-          "sourceExpression": "rgba(0, 0, 0, 0.6)"
+          "sourceName": "palette-black-transparent-60"
         }
       }
     },
@@ -310,8 +290,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-20",
-          "sourceExpression": "rgba(75, 86, 113, 0.2)"
+          "sourceName": "palette-gray-70-transparent-20"
         }
       }
     },
@@ -325,8 +304,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-30",
-          "sourceExpression": "rgba(57, 71, 98, 0.3)"
+          "sourceName": "palette-gray-80-transparent-30"
         }
       }
     },
@@ -340,8 +318,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-50",
-          "sourceExpression": "rgba(0, 0, 0, 0.5)"
+          "sourceName": "palette-black-transparent-50"
         }
       }
     },
@@ -355,8 +332,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-10",
-          "sourceExpression": "rgba(75, 86, 113, 0.1)"
+          "sourceName": "palette-gray-70-transparent-10"
         }
       }
     },
@@ -370,8 +346,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-20",
-          "sourceExpression": "rgba(57, 71, 98, 0.2)"
+          "sourceName": "palette-gray-80-transparent-20"
         }
       }
     },
@@ -385,8 +360,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-black-transparent-100",
-          "sourceExpression": "rgba(0, 0, 0, 1)"
+          "sourceName": "palette-black-transparent-100"
         }
       }
     },
@@ -400,8 +374,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-10",
-          "sourceExpression": "rgba(57, 71, 98, 0.1)"
+          "sourceName": "palette-gray-80-transparent-10"
         }
       }
     },
@@ -415,8 +388,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-80-transparent-100",
-          "sourceExpression": "rgba(57, 71, 98, 1)"
+          "sourceName": "palette-gray-80-transparent-100"
         }
       }
     },
@@ -430,8 +402,7 @@
       "$extensions": {
         "app.insert": {
           "visibility": "private",
-          "sourceName": "palette-gray-70-transparent-100",
-          "sourceExpression": "rgba(75, 86, 113, 1)"
+          "sourceName": "palette-gray-70-transparent-100"
         }
       }
     }
@@ -447,8 +418,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-user",
-          "sourceExpression": "{!palette-purple-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundUser",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -465,8 +435,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary-stronger",
-          "sourceExpression": "{!palette-blue-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimaryStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -483,8 +452,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive-stronger",
-          "sourceExpression": "{!palette-red-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructiveStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -501,8 +469,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary-weaker",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimaryWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -519,8 +486,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive-weaker",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructiveWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -537,8 +503,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-body-elevation",
-          "sourceExpression": "{!palette-gray-95}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBodyElevation",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -555,8 +520,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-warning",
-          "sourceExpression": "{!palette-orange-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWarning",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -573,8 +537,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-elevation",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundElevation",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -591,8 +554,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-warning-weakest",
-          "sourceExpression": "{!palette-orange-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWarningWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -609,8 +571,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-inverse-strong",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundInverseStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -627,8 +588,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-weaker-elevation",
-          "sourceExpression": "{!palette-gray-95}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWeakerElevation",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -645,8 +605,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-new",
-          "sourceExpression": "{!palette-purple-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundNew",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -663,8 +622,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-strong",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -681,8 +639,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-new-weakest",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundNewWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -699,8 +656,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive",
-          "sourceExpression": "{!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructive",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -717,8 +673,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-weak",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -735,8 +690,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary",
-          "sourceExpression": "{!palette-blue-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimary",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -753,8 +707,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary-weakest",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimaryWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -771,8 +724,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-busy",
-          "sourceExpression": "{!palette-orange-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBusy",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -789,8 +741,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-success",
-          "sourceExpression": "{!palette-green-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundSuccess",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -807,8 +758,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive-weakest",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructiveWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -825,8 +775,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-offline",
-          "sourceExpression": "{!palette-gray-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundOffline",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -843,8 +792,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-row-striped",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundRowStriped",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -861,8 +809,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary-strongest",
-          "sourceExpression": "{!palette-blue-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimaryStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -879,8 +826,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-success-weakest",
-          "sourceExpression": "{!palette-green-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundSuccessWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -897,8 +843,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive-strongest",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructiveStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -915,8 +860,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-error-strong",
-          "sourceExpression": "{!palette-red-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundErrorStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -933,8 +877,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-brand-strong",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBrandStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -951,8 +894,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-brand",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBrand",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -969,8 +911,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-error",
-          "sourceExpression": "{!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundError",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -987,8 +928,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-neutral-weakest",
-          "sourceExpression": "{!palette-blue-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundNeutralWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1005,8 +945,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-available",
-          "sourceExpression": "{!palette-green-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundAvailable",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1023,8 +962,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-error-weakest",
-          "sourceExpression": "{!palette-red-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundErrorWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1041,8 +979,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-error-strongest",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundErrorStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1059,8 +996,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-decorative-40-weakest",
-          "sourceExpression": "{!palette-purple-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDecorative40Weakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1077,8 +1013,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-inverse-stronger",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundInverseStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1095,8 +1030,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-decorative-30-weakest",
-          "sourceExpression": "{!palette-green-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDecorative30Weakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1113,8 +1047,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-body",
-          "sourceExpression": "{!palette-gray-110}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBody",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1131,8 +1064,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary-strong",
-          "sourceExpression": "{!palette-blue-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimaryStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1149,8 +1081,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-decorative-20-weakest",
-          "sourceExpression": "{!palette-blue-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDecorative20Weakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1167,8 +1098,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive-strong",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructiveStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1185,8 +1115,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-destructive-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDestructiveWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1203,8 +1132,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-decorative-10-weakest",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundDecorative10Weakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1221,8 +1149,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background",
-          "sourceExpression": "{!palette-gray-95}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackground",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1239,8 +1166,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-primary-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundPrimaryWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1257,8 +1183,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-weakest",
-          "sourceExpression": "{!palette-gray-110}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1275,8 +1200,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-stronger",
-          "sourceExpression": "{!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1293,8 +1217,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-brand-highlight",
-          "sourceExpression": "{!amaranth}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBrandHighlight",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1311,8 +1234,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-brand-highlight-weakest",
-          "sourceExpression": "{!amaranth-transparent-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBrandHighlightWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1329,8 +1251,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-strongest",
-          "sourceExpression": "{!palette-gray-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1347,8 +1268,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-weaker",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1365,8 +1285,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-body-inverse",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBodyInverse",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1383,8 +1302,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-inverse",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundInverse",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1401,8 +1319,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-overlay",
-          "sourceExpression": "{!palette-gray-100-transparent-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundOverlay",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1419,8 +1336,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-unavailable",
-          "sourceExpression": "{!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundUnavailable",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1437,8 +1353,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-strong-elevation",
-          "sourceExpression": "{!palette-gray-85}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundStrongElevation",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1455,8 +1370,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-body-elevation-primary",
-          "sourceExpression": "{!palette-gray-95}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBodyElevationPrimary",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1473,8 +1387,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-weak-elevation",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundWeakElevation",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1491,8 +1404,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-error-stronger",
-          "sourceExpression": "{!palette-red-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundErrorStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1509,8 +1421,7 @@
           "category": "background-color",
           "visibility": "public",
           "sourceName": "color-background-brand-stronger",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/background-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBackgroundBrandStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1527,8 +1438,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error-stronger",
-          "sourceExpression": "{!palette-red-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderErrorStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1545,8 +1455,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-warning-weak",
-          "sourceExpression": "{!palette-orange-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWarningWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1563,8 +1472,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-decorative-40-weaker",
-          "sourceExpression": "{!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDecorative40Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1581,8 +1489,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error-weaker",
-          "sourceExpression": "{!palette-red-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderErrorWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1599,8 +1506,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-user",
-          "sourceExpression": "{!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderUser",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1617,8 +1523,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-neutral-weaker",
-          "sourceExpression": "{!palette-blue-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderNeutralWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1635,8 +1540,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-warning",
-          "sourceExpression": "{!palette-orange-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWarning",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1653,8 +1557,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-success-weaker",
-          "sourceExpression": "{!palette-green-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderSuccessWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1671,8 +1574,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary-stronger",
-          "sourceExpression": "{!palette-blue-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimaryStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1689,8 +1591,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive-stronger",
-          "sourceExpression": "{!palette-red-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructiveStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1707,8 +1608,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-warning-weakest",
-          "sourceExpression": "{!palette-orange-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWarningWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1725,8 +1625,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary-weaker",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimaryWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1743,8 +1642,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive-weaker",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructiveWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1761,8 +1659,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-new-weaker",
-          "sourceExpression": "{!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderNewWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1779,8 +1676,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive",
-          "sourceExpression": "{!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructive",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1797,8 +1693,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary",
-          "sourceExpression": "{!palette-blue-55}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimary",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1815,8 +1710,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary-weakest",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimaryWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1833,8 +1727,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-success",
-          "sourceExpression": "{!palette-green-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderSuccess",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1851,8 +1744,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive-weakest",
-          "sourceExpression": "{!palette-gray-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructiveWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1869,8 +1761,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive-strongest",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructiveStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1887,8 +1778,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary-strongest",
-          "sourceExpression": "{!palette-blue-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimaryStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1905,8 +1795,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-success-weakest",
-          "sourceExpression": "{!palette-green-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderSuccessWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1923,8 +1812,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-warning-weaker",
-          "sourceExpression": "{!palette-orange-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWarningWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1941,8 +1829,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-strong",
-          "sourceExpression": "{!palette-gray-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1959,8 +1846,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1977,8 +1863,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-neutral",
-          "sourceExpression": "{!palette-blue-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderNeutral",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -1995,8 +1880,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error",
-          "sourceExpression": "{!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderError",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2013,8 +1897,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error-weakest",
-          "sourceExpression": "{!palette-red-100}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderErrorWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2031,8 +1914,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error-strongest",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderErrorStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2049,8 +1931,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error-strong",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderErrorStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2067,8 +1948,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-error-weak",
-          "sourceExpression": "{!palette-red-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderErrorWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2085,8 +1965,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-neutral-weak",
-          "sourceExpression": "{!palette-blue-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderNeutralWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2103,8 +1982,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border",
-          "sourceExpression": "{!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorder",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2121,8 +1999,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-weakest",
-          "sourceExpression": "{!palette-gray-110}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2139,8 +2016,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-success-weak",
-          "sourceExpression": "{!palette-green-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderSuccessWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2157,8 +2033,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary-strong",
-          "sourceExpression": "{!palette-blue-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimaryStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2175,8 +2050,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive-strong",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructiveStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2193,8 +2067,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-primary-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderPrimaryWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2211,8 +2084,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-destructive-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDestructiveWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2229,8 +2101,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-new-weak",
-          "sourceExpression": "{!palette-purple-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderNewWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2247,8 +2118,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-weaker",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2265,8 +2135,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-decorative-10-weaker",
-          "sourceExpression": "{!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDecorative10Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2283,8 +2152,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-decorative-20-weaker",
-          "sourceExpression": "{!palette-blue-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDecorative20Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2301,8 +2169,7 @@
           "category": "border-color",
           "visibility": "public",
           "sourceName": "color-border-decorative-30-weaker",
-          "sourceExpression": "{!palette-green-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/border-color.yml",
+          "source": "tokens/dark.json#/tokens/colorBorderDecorative30Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2331,8 +2198,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-new-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomNewWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2358,8 +2224,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-05",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevation05",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2385,8 +2250,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-destructive-stronger",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDestructiveStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2412,8 +2276,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-success-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-green-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderSuccessWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2439,8 +2302,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-inverse-new-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderInverseNewWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2466,8 +2328,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-primary-stronger",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-blue-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderPrimaryStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2496,8 +2357,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-warning-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-orange-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomWarningWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2523,8 +2383,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-destructive-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDestructiveWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2550,8 +2409,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-primary-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderPrimaryWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2577,8 +2435,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-new-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderNewWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2620,8 +2477,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-left-20",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-95}, {!offset-negative-20} {!offset-0} {!offset-40} {!offset-0} {!palette-black-transparent-30}, {!offset-negative-60} {!offset-0} {!offset-90} {!offset-0} {!palette-black-transparent-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevationLeft20",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2647,8 +2503,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-warning-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-orange-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderWarningWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2674,8 +2529,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-bottom-05",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!offset-0} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevationBottom05",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2701,8 +2555,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-strong",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2728,8 +2581,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-focus",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-20} {!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowFocus",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2755,8 +2607,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-weak",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2782,8 +2633,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-focus-inverse",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-20} {!palette-gray-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowFocusInverse",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2809,8 +2659,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-primary",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-blue-55}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderPrimary",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2836,8 +2685,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-destructive",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDestructive",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2863,8 +2711,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-right",
-          "sourceExpression": "{!offset-negative-20} {!offset-0} {!offset-40} {!offset-negative-20} {!palette-black-transparent-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowRight",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2890,8 +2737,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-error-strong",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderErrorStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2917,8 +2763,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-primary-strongest",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-blue-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderPrimaryStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2944,8 +2789,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-destructive-strongest",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDestructiveStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -2971,8 +2815,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-error-weak",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderErrorWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3014,8 +2857,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-top-20",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-95}, {!offset-0} {!offset-30} {!offset-40} {!offset-0} {!palette-black-transparent-30}, {!offset-60} {!offset-60} {!offset-90} {!offset-0} {!palette-black-transparent-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevationTop20",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3041,8 +2883,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-left",
-          "sourceExpression": "{!offset-20} {!offset-0} {!offset-40} {!offset-negative-20} {!palette-black-transparent-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowLeft",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3068,8 +2909,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-error",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderError",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3098,8 +2938,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-decorative-10-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomDecorative10Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3128,8 +2967,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-primary",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-blue-55}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomPrimary",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3158,8 +2996,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-decorative-20-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-blue-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomDecorative20Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3185,8 +3022,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-weak-inset",
-          "sourceExpression": "inset {!offset-0} {!offset-negative-05} {!offset-0} {!offset-0} {!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomWeakInset",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3212,8 +3048,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-error-strongest",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderErrorStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3239,8 +3074,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-destructive-strong",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDestructiveStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3269,8 +3103,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-decorative-30-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-green-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomDecorative30Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3296,8 +3129,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-primary-strong",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-blue-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderPrimaryStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3323,8 +3155,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-primary-weak",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderPrimaryWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3358,8 +3189,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-focus-shadow-border",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-20} {!palette-gray-60}, {!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowFocusShadowBorder",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3388,8 +3218,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-decorative-40-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomDecorative40Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3415,8 +3244,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-destructive-weak",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDestructiveWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3445,8 +3273,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-top-primary-strongest",
-          "sourceExpression": "{!offset-0} {!offset-negative-05} {!offset-0} {!palette-blue-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderTopPrimaryStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3475,8 +3302,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-error-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-red-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomErrorWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3502,8 +3328,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3529,8 +3354,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorder",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3559,8 +3383,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-neutral-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-blue-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomNeutralWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3586,8 +3409,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-decorative-10-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDecorative10Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3613,8 +3435,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-top-05",
-          "sourceExpression": "{!offset-0} {!offset-negative-05} {!offset-0} {!offset-0} {!palette-gray-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevationTop05",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3640,8 +3461,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-decorative-20-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-blue-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDecorative20Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3667,8 +3487,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-focus-inset",
-          "sourceExpression": "inset {!offset-0} {!offset-0} {!offset-0} {!offset-10} {!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowFocusInset",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3702,8 +3521,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-20",
-          "sourceExpression": "{!offset-0} {!offset-30} {!offset-40} {!offset-0} {!palette-black-transparent-30}, {!offset-60} {!offset-60} {!offset-90} {!offset-0} {!palette-black-transparent-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevation20",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3737,8 +3555,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-elevation-10",
-          "sourceExpression": "{!offset-0} {!offset-negative-05} {!offset-0} {!offset-0} {!palette-gray-90}, {!offset-0} {!offset-15} {!offset-20} {!offset-0} {!palette-black-transparent-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowElevation10",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3764,8 +3581,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-decorative-30-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-green-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDecorative30Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3794,8 +3610,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-inverse-new-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomInverseNewWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3824,8 +3639,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom-success-weaker",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!palette-green-90}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottomSuccessWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3851,8 +3665,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-decorative-40-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderDecorative40Weaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3878,8 +3691,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-error-stronger",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderErrorStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3905,8 +3717,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-error-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-red-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderErrorWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3932,8 +3743,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-bottom",
-          "sourceExpression": "{!offset-0} {!offset-05} {!offset-0} {!offset-0} {!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderBottom",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3959,8 +3769,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-user",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-purple-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderUser",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -3986,8 +3795,7 @@
           "category": "box-shadow",
           "visibility": "public",
           "sourceName": "shadow-border-neutral-weaker",
-          "sourceExpression": "{!offset-0} {!offset-0} {!offset-0} {!offset-05} {!palette-blue-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/box-shadow.yml",
+          "source": "tokens/dark.json#/tokens/shadowBorderNeutralWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4004,8 +3812,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-10",
-          "sourceExpression": "{!palette-yellow-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization10",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4022,8 +3829,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-1",
-          "sourceExpression": "{!palette-blue-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization1",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4040,8 +3846,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-2",
-          "sourceExpression": "{!palette-purple-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization2",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4058,8 +3863,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-3",
-          "sourceExpression": "{!palette-gray-60}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization3",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4076,8 +3880,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-4",
-          "sourceExpression": "{!palette-blue-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization4",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4094,8 +3897,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-5",
-          "sourceExpression": "{!palette-green-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization5",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4112,8 +3914,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-6",
-          "sourceExpression": "{!palette-orange-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization6",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4130,8 +3931,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-7",
-          "sourceExpression": "{!palette-orange-70}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization7",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4148,8 +3948,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-8",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization8",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4166,8 +3965,7 @@
           "category": "data-visualization",
           "visibility": "public",
           "sourceName": "color-data-visualization-9",
-          "sourceExpression": "{!palette-purple-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/data-visualization.yml",
+          "source": "tokens/dark.json#/tokens/colorDataVisualization9",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4184,8 +3982,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-destructive-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkDestructiveWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4202,8 +3999,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-stronger",
-          "sourceExpression": "{!palette-blue-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4220,8 +4016,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-user",
-          "sourceExpression": "{!palette-gray-0}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextUser",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4238,8 +4033,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-new",
-          "sourceExpression": "{!palette-purple-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconNew",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4267,8 +4061,7 @@
           ],
           "visibility": "public",
           "sourceName": "color-text-destructive-stronger",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDestructiveStronger",
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
         }
@@ -4284,8 +4077,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-offline",
-          "sourceExpression": "{!palette-gray-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconOffline",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4302,8 +4094,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-destructive",
-          "sourceExpression": "{!palette-red-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkDestructive",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4320,8 +4111,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-primary-stronger",
-          "sourceExpression": "{!palette-blue-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextPrimaryStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4338,8 +4128,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-success",
-          "sourceExpression": "{!palette-green-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconSuccess",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4356,8 +4145,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-warning",
-          "sourceExpression": "{!palette-orange-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextWarning",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4374,8 +4162,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-destructive-strongest",
-          "sourceExpression": "{!palette-gray-0}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkDestructiveStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4392,8 +4179,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-neutral",
-          "sourceExpression": "{!palette-blue-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconNeutral",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4410,8 +4196,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-new",
-          "sourceExpression": "{!palette-purple-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextNew",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4428,8 +4213,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-error",
-          "sourceExpression": "{!palette-red-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconError",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4446,8 +4230,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-available",
-          "sourceExpression": "{!palette-green-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconAvailable",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4464,8 +4247,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-destructive-stronger",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkDestructiveStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4491,8 +4273,7 @@
           ],
           "visibility": "public",
           "sourceName": "color-text-destructive",
-          "sourceExpression": "{!palette-red-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDestructive",
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
         }
@@ -4508,8 +4289,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-primary",
-          "sourceExpression": "{!palette-blue-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextPrimary",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4526,8 +4306,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-success",
-          "sourceExpression": "{!palette-green-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextSuccess",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4544,8 +4323,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-inverse-new",
-          "sourceExpression": "{!palette-purple-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextInverseNew",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4573,8 +4351,7 @@
           ],
           "visibility": "public",
           "sourceName": "color-text-destructive-strongest",
-          "sourceExpression": "{!palette-gray-0}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDestructiveStrongest",
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
         }
@@ -4590,8 +4367,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-weak",
-          "sourceExpression": "{!palette-gray-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4608,8 +4384,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-primary-strongest",
-          "sourceExpression": "{!palette-gray-0}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextPrimaryStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4626,8 +4401,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon",
-          "sourceExpression": "{!palette-gray-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIcon",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4644,8 +4418,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link",
-          "sourceExpression": "{!palette-blue-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLink",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4662,8 +4435,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-neutral",
-          "sourceExpression": "{!palette-blue-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextNeutral",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4680,8 +4452,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-strongest",
-          "sourceExpression": "{!palette-gray-0}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4698,8 +4469,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-error",
-          "sourceExpression": "{!palette-red-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextError",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4716,8 +4486,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-inverse",
-          "sourceExpression": "{!palette-gray-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconInverse",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4734,8 +4503,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-error-strong",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextErrorStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4752,8 +4520,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-unavailable",
-          "sourceExpression": "{!palette-red-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconUnavailable",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4770,8 +4537,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-error-weak",
-          "sourceExpression": "{!palette-red-50}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextErrorWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4788,8 +4554,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-decorative-40",
-          "sourceExpression": "{!palette-purple-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDecorative40",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4806,8 +4571,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-strong",
-          "sourceExpression": "{!palette-blue-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4824,8 +4588,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-brand-inverse",
-          "sourceExpression": "{!palette-gray-0}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextBrandInverse",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4842,8 +4605,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-error-strongest",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextErrorStrongest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4860,8 +4622,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-decorative-30",
-          "sourceExpression": "{!palette-green-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDecorative30",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4878,8 +4639,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4896,8 +4656,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-decorative-20",
-          "sourceExpression": "{!palette-blue-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDecorative20",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4914,8 +4673,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-decorative-10",
-          "sourceExpression": "{!palette-gray-20}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDecorative10",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4932,8 +4690,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text",
-          "sourceExpression": "{!palette-gray-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorText",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4950,8 +4707,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-busy",
-          "sourceExpression": "{!palette-orange-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconBusy",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4968,8 +4724,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-weakest",
-          "sourceExpression": "{!palette-gray-110}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextWeakest",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -4979,15 +4734,14 @@
     "colorTextBrandHighlight": {
       "$type": "color",
       "$value": "{private.amaranth-color}",
-      "$description": "Twilio brand red, accessible on large text only.",
+      "$description": "Brand highlight text color, accessible on large text only.",
       "$extensions": {
         "app.insert": {
           "type": "color",
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-brand-highlight",
-          "sourceExpression": "{!amaranth}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextBrandHighlight",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5015,8 +4769,7 @@
           ],
           "visibility": "public",
           "sourceName": "color-text-destructive-strong",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDestructiveStrong",
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
         }
@@ -5032,8 +4785,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-primary-strong",
-          "sourceExpression": "{!palette-blue-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextPrimaryStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5050,8 +4802,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-primary-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextPrimaryWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5068,8 +4819,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-destructive-weak",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextDestructiveWeak",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5086,8 +4836,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-weaker",
-          "sourceExpression": "{!palette-gray-80}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextWeaker",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5104,8 +4853,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-warning-strong",
-          "sourceExpression": "{!palette-orange-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextWarningStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5122,8 +4870,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-icon-warning",
-          "sourceExpression": "{!palette-orange-40}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextIconWarning",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5140,8 +4887,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-error-stronger",
-          "sourceExpression": "{!palette-red-10}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextErrorStronger",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -5158,8 +4904,7 @@
           "category": "text-color",
           "visibility": "public",
           "sourceName": "color-text-link-destructive-strong",
-          "sourceExpression": "{!palette-red-30}",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/text-color.yml",
+          "source": "tokens/dark.json#/tokens/colorTextLinkDestructiveStrong",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null

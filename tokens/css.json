@@ -9,8 +9,7 @@
           "category": "radius",
           "visibility": "public",
           "sourceName": "border-radius-circle",
-          "sourceExpression": "{!border-radius-circle}",
-          "source": "packages/paste-design-tokens/tokens/global/border-radius.yml",
+          "source": "tokens/css.json#/light/css/borderRadiusCircle",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -24,8 +23,7 @@
           "type": "font-size",
           "visibility": "public",
           "sourceName": "font-size-base",
-          "sourceExpression": "100%",
-          "source": "packages/paste-design-tokens/tokens/global/font-size.yml",
+          "source": "tokens/css.json#/light/css/fontSizeBase",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -39,8 +37,7 @@
           "category": "color-scheme",
           "visibility": "public",
           "sourceName": "color-scheme",
-          "sourceExpression": "light",
-          "source": "packages/paste-design-tokens/tokens/global/color-scheme.yml",
+          "source": "tokens/css.json#/light/css/colorScheme",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -56,8 +53,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-100",
-          "sourceExpression": "-{!space-100}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative100",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -71,8 +67,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-200",
-          "sourceExpression": "-{!space-200}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative200",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -86,8 +81,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-90",
-          "sourceExpression": "-{!space-90}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative90",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -101,8 +95,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-80",
-          "sourceExpression": "-{!space-80}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative80",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -116,8 +109,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-70",
-          "sourceExpression": "-{!space-70}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative70",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -131,8 +123,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-60",
-          "sourceExpression": "-{!space-60}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative60",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -146,8 +137,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-50",
-          "sourceExpression": "-{!space-50}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative50",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -161,8 +151,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-40",
-          "sourceExpression": "-{!space-40}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative40",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -176,8 +165,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-30",
-          "sourceExpression": "-{!space-30}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative30",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -191,8 +179,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-20",
-          "sourceExpression": "-{!space-20}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative20",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -206,8 +193,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-10",
-          "sourceExpression": "-{!space-10}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative10",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -221,8 +207,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-190",
-          "sourceExpression": "-{!space-190}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative190",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -236,8 +221,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-180",
-          "sourceExpression": "-{!space-180}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative180",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -251,8 +235,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-170",
-          "sourceExpression": "-{!space-170}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative170",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -266,8 +249,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-160",
-          "sourceExpression": "-{!space-160}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative160",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -281,8 +263,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-150",
-          "sourceExpression": "-{!space-150}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative150",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -296,8 +277,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-140",
-          "sourceExpression": "-{!space-140}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative140",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -311,8 +291,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-130",
-          "sourceExpression": "-{!space-130}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative130",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -326,8 +305,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-120",
-          "sourceExpression": "-{!space-120}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative120",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -341,8 +319,7 @@
           "type": "size",
           "visibility": "public",
           "sourceName": "space-negative-110",
-          "sourceExpression": "-{!space-110}",
-          "source": "packages/paste-design-tokens/tokens/global/spacing.yml",
+          "source": "tokens/css.json#/light/negative/spaceNegative110",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null
@@ -360,8 +337,7 @@
           "category": "color-scheme",
           "visibility": "public",
           "sourceName": "color-scheme",
-          "sourceExpression": "dark",
-          "source": "packages/paste-design-tokens/tokens/themes/dark/global/color-scheme.yml",
+          "source": "tokens/css.json#/dark/css/colorScheme",
           "text_contrast_pairing": null,
           "uicontrol_contrast_pairing": null,
           "data_visualization_contrast_pairing": null

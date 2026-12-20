@@ -10,11 +10,12 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun run tokens:build && tsc --noEmit",
+    "build": "bun run tokens:build",
     "tokens:build": "bun scripts/build-tokens.ts",
-    "tokens:check": "bun scripts/build-tokens.ts --check",
-    "test": "bun test tests/tokens.test.ts",
-    "test:tokens:browser": "bun tests/stylex-parity.mjs"
+    "tokens:check": "bun run tokens:build && bun scripts/build-tokens.ts --check",
+    "test": "bun run tokens:build && bun test tests/tokens.test.ts",
+    "test:tokens:browser": "bun run tokens:build && bun tests/stylex-parity.mjs"
   },
   "devDependencies": {
     "@babel/core": "8.1.9",

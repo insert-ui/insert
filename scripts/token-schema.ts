@@ -6,7 +6,6 @@ export const metadataSchema = z.strictObject({
   data_visualization_contrast_pairing: z.array(z.string()).nullish(),
   description: z.string().nullish(),
   source: z.string(),
-  sourceExpression: z.string(),
   sourceName: z.string(),
   text_contrast_pairing: z.array(z.string()).nullish(),
   type: z.string(),
