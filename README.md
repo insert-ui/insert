@@ -26,3 +26,7 @@ bun run check
 | `bun run format:check` | Check formatting without changing any file |
 
 Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/SiTaggart/lint-config).
+
+## License
+
+[MIT](LICENSE)
