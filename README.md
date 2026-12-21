@@ -18,8 +18,9 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 ## Status
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
-tokens, category-specific types, and independent consumer overrides. Components
-and published packages are not available yet.
+tokens, category-specific types, and independent consumer overrides. Box, Text
+and the Insert configuration for Panda CSS are available as local source modules.
+Package publication and installed-consumer checks are separate work.
 
 ## Use tokens locally
 
@@ -40,7 +41,94 @@ Import individual values or category maps from `src/tokens/light.ts` or
 metadata is separate from runtime imports.
 
 The font stacks use Geist and Geist Mono. These tokens do not load font files.
-StyleX integration, Box/Text, and external-consumer packaging are separate work.
+
+## Use Box and Text locally
+
+Run `bun run build` in Insert to generate the token modules and Panda's
+`styled-system/` directory. Use React 19 and enable `allowImportingTsExtensions`
+for local imports. Install `@pandacss/dev` 2.7.0 in the app.
+
+In the app's `panda.config.ts`, include the primitive source and the files
+that use Insert. These paths assume the app and Insert are sibling directories.
+
+```ts
+import { insertConfig } from "../insert/src/panda.ts";
+
+export default insertConfig(["../insert/src/index.ts", "./src/**/*.{ts,tsx}"]);
+```
+
+Use Panda's PostCSS plugin in `postcss.config.mjs` for Vite, TanStack Start
+or Next.js. If the app already uses PostCSS, add the plugin to that list.
+For Turbopack, make sure the project root includes the local Insert source.
+
+```js
+export default { plugins: { "@pandacss/dev/postcss": {} } };
+```
+
+Import a global stylesheet with the following layer order from the app entry.
+
+```css
+@layer reset, base, tokens, recipes, utilities;
+```
+
+Panda scans the included files and generates one shared stylesheet. Repeated
+styles share rules. Lazy routes and unused files in the scan can add rules to
+the initial CSS. Keep test fixtures and unrelated apps outside the scan.
+
+### Style a component
+
+```tsx
+import { Box, Text, type StyleProps } from "../../insert/src/index.ts";
+
+export function Notice() {
+  const styles: StyleProps[] = [
+    { padding: ["space20", "space40", null, "space60"], _hover: { opacity: 0.8 } },
+    { padding: [null, null, "space50"] },
+  ];
+
+  return (
+    <Box as="section" css={styles}>
+      <Text as="h2">Account</Text>
+      <Text as="a" href="/settings" color="colorTextLink">
+        Edit settings
+      </Text>
+    </Box>
+  );
+}
+```
+
+Both components render a div by default. Box sets border-box sizing. Text
+resets margin and padding and uses `colorText`, `fontSize30` and `lineHeight30`.
+Use an element that conveys the meaning. Give controls an accessible name
+and a visible focus indicator.
+
+Use `as={Button}` for a component that forwards `className`, `style`, attributes
+and the React 19 ref. That component owns its events and keyboard behavior.
+Pass a string to `className`. Panda combines it with the generated classes.
+Use an adapter for components that require a class name callback or a prop
+that Panda consumes, such as `unstyled` or `css`.
+Use `htmlWidth`, `htmlHeight`, `htmlTranslate` or `htmlContent` for the matching
+HTML attributes. If a component needs a conflicting prop such as numeric
+`size`, use an adapter that accepts a different name. Insert's `size` sets
+width and height.
+
+### Style rules
+
+- Use full names such as `padding` and `backgroundColor`. TypeScript restricts
+  design props to their semantic category, including in states and responsive
+  values. Margins accept negative spacing tokens. Padding and gaps require
+  nonnegative tokens. Other properties use Panda's generated CSS types. Skipping type
+  checks lets Panda process raw values.
+- Responsive arrays start at the base size, then 400, 1024 and 1232 px.
+  A null entry skips that breakpoint. Use the `css` array to combine defaults,
+  variants and overrides in order. Inline `style` takes final precedence.
+- Keep values visible in scanned JSX or local objects. Panda can miss values
+  that only exist at runtime. Use inline styles or CSS variables for those
+  values. Use `style` for browser properties that Panda does not support.
+- Light is the default. Set `data-panda-theme="dark"` or
+  `data-panda-theme="light"` on a container. To add a theme, pass
+  `{ brand: theme }` as the second argument to `insertConfig` and use
+  `data-panda-theme="brand"`.
 
 ## Design principles
 
@@ -102,8 +190,8 @@ bun run check
 | `bun run format`       | Format with oxfmt                               |
 | `bun run format:check` | Check formatting without changing any file      |
 | `bun run tokens:build` | Generate light/dark values, types, and metadata |
-| `bun run build`        | Generate the token modules for local consumers  |
-| `bun run test`         | Generate tokens and test the Insert contract    |
+| `bun run build`        | Generate tokens and Panda modules               |
+| `bun run test`         | Build and test the Insert contract              |
 
 Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
 in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
@@ -132,7 +220,7 @@ Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/Si
 
 [MIT](LICENSE)
 
-Token data is derived from Twilio Paste at revision
+Token data and interaction selectors are derived from Twilio Paste at revision
 `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
 The applicable MIT notice is retained in [tokens/LICENSE](tokens/LICENSE).
 This is attribution for imported source, not a runtime or build dependency.

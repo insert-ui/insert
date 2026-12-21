@@ -33,18 +33,25 @@ and the Sitaggart (`SIT`) team for this project.
   and state coordination. Provide accessible defaults without customization.
 - Preserve Paste's Box and Text styling API across all visual components and
   public parts. Support responsive values, interaction states, `className`, and
-  `style`. Restrict tokens to the correct category. Use CSS types for other values.
+  `style`. Restrict tokens to the correct category. Use Panda's generated types
+  for other CSS props. Do not maintain a separate list of missing properties.
+- Forward style props under their original names. For example, pass `padding`
+  through to Box. Renaming it to `spacing` can prevent Panda from detecting
+  the style at the call site. Define variant and size styles with explicit
+  values that Panda can extract. Use inline styles or CSS variables for
+  values known only at runtime.
 - Use themes for shared semantic token values. Use style props for individual
   instances. This replaces Paste's component customization registry.
 - Apply defaults, variant and size styles, then consumer overrides. Merge by
   property, breakpoint, and state so an override preserves unrelated styles.
   Give explicit inline styles final precedence over Insert styles.
-- Use Panda CSS as the sole styling engine. Require the Insert build plugin.
-  Insert owns the Panda configuration and maps public style props to Panda.
-  Keep Panda private so consumers only configure the Insert plugin.
-- Compile styles from Insert and consumer components at build time. Use CSS
-  variables for dynamic values. Do not generate stylesheets at runtime or
-  maintain a fallback engine. Verify server rendering and lazy navigation.
+- Use Panda CSS and its standard build integration. Insert supplies the theme,
+  conditions, utility mappings and TypeScript restrictions. Use Panda for
+  extraction, merging and CSS generation. Do not add an Insert build plugin.
+- Scan Insert and consumer components at build time. Exclude unrelated files
+  because Panda can emit unique styles from any file it scans.
+  Do not generate stylesheets at runtime or maintain a fallback engine.
+  Verify server rendering and lazy navigation.
 - Use the same styling rules in development and production. Preserve readable
   component and style names, source maps to original TSX, and useful diagnostics
   in development. Exclude development checks from production bundles.
