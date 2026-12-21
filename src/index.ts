@@ -8,11 +8,18 @@ import type {
 } from "../styled-system/types/system.d.ts";
 
 import type { categories } from "./styling/contract.ts";
-import type { Theme } from "./tokens/types.ts";
+import type { SpacingToken, Theme } from "./tokens/types.ts";
+
+type TokenFor<K extends keyof typeof categories> = K extends
+  | `padding${string}`
+  | "gap"
+  | `${string}Gap`
+  ? Exclude<SpacingToken, `spaceNegative${string}`>
+  : keyof Theme[(typeof categories)[K]];
 
 export type StyleProps = {
   [K in keyof SystemStyleObject]?: K extends keyof typeof categories
-    ? ConditionalValue<keyof Theme[(typeof categories)[K]]>
+    ? ConditionalValue<TokenFor<K>>
     : K extends keyof NestedStyles
       ? StyleProps
       : SystemStyleObject[K];
@@ -22,7 +29,10 @@ type Target =
   | (keyof HTMLElementTagNameMap & keyof JSX.IntrinsicElements)
   | Exclude<ElementType, string>;
 
-type Conflicts<P> = Pick<P, Extract<keyof P, keyof StyleProps | "as">>;
+type Conflicts<P> = Pick<
+  P,
+  Extract<keyof P, keyof StyleProps | keyof PatchedHTMLProps | "as" | "css" | "unstyled">
+>;
 
 // Panda consumes style props. A component that needs one of these names requires an adapter.
 type Props<P> = P extends object
@@ -31,11 +41,17 @@ type Props<P> = P extends object
     : never
   : never;
 
-type StyledProps = StyleProps & PatchedHTMLProps & { css?: StyleProps | Array<StyleProps> };
+type StyledProps = StyleProps &
+  PatchedHTMLProps & {
+    className?: string;
+    css?: StyleProps | Array<StyleProps>;
+    unstyled?: never;
+  };
 
-export type BoxProps<C extends Target = "div"> = StyledProps &
-  Props<ComponentPropsWithRef<NoInfer<C>>> &
-  (C extends "div" ? { as?: C } : { as: C });
+// Keep each target with its own attributes and ref when C is a union.
+export type BoxProps<C extends Target = "div"> = C extends Target
+  ? StyledProps & Props<ComponentPropsWithRef<C>> & (C extends "div" ? { as?: C } : { as: C })
+  : never;
 
 export type TextProps<C extends Target = "div"> = BoxProps<C>;
 

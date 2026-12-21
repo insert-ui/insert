@@ -104,7 +104,9 @@ and a visible focus indicator.
 
 Use `as={Button}` for a component that forwards `className`, `style`, attributes
 and the React 19 ref. That component owns its events and keyboard behavior.
-Panda consumes style props before it passes attributes to the element.
+Pass a string to `className`. Panda combines it with the generated classes.
+Use an adapter for components that require a class name callback or a prop
+that Panda consumes, such as `unstyled` or `css`.
 Use `htmlWidth`, `htmlHeight`, `htmlTranslate` or `htmlContent` for the matching
 HTML attributes. If a component needs a conflicting prop such as numeric
 `size`, use an adapter that accepts a different name. Insert's `size` sets
@@ -114,7 +116,8 @@ width and height.
 
 - Use full names such as `padding` and `backgroundColor`. TypeScript restricts
   design props to their semantic category, including in states and responsive
-  values. Other properties use Panda's generated CSS types. Skipping type
+  values. Margins accept negative spacing tokens. Padding and gaps require
+  nonnegative tokens. Other properties use Panda's generated CSS types. Skipping type
   checks lets Panda process raw values.
 - Responsive arrays start at the base size, then 400, 1024 and 1232 px.
   A null entry skips that breakpoint. Use the `css` array to combine defaults,

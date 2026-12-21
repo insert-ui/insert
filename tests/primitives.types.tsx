@@ -99,3 +99,38 @@ void (<Box as={Badge} size="size40" />);
 
 // @ts-expect-error Panda's arbitrary value syntax cannot bypass Insert's spacing scale.
 void (<Box _hover={{ padding: "[13px]" }} />);
+
+declare function Stateful(props: {
+  className?: string | ((active: boolean) => string);
+}): React.JSX.Element;
+
+void (<Box as={Stateful} className="action" />);
+
+// @ts-expect-error Panda merges strings and drops className callbacks.
+void (<Box as={Stateful} className={() => "action"} />);
+
+void (<Box<"a" | "button"> as="a" href="/" ref={anchor} />);
+
+// @ts-expect-error An explicit union must still match the button ref.
+void (<Box<"a" | "button"> as="button" ref={anchor} />);
+
+// @ts-expect-error A button cannot receive the anchor's attributes.
+void (<Text<"a" | "button"> as="button" href="/" />);
+
+void (<Box margin="spaceNegative40" marginX={["spaceNegative20", "space0"]} padding="space0" />);
+
+// @ts-expect-error Padding cannot be negative.
+void (<Box padding="spaceNegative40" />);
+
+// @ts-expect-error Axis padding uses the same rule at every breakpoint.
+void (<Box paddingX={["space0", "spaceNegative20"]} />);
+
+// @ts-expect-error Nested gaps cannot be negative.
+void (<Text _hover={{ rowGap: "spaceNegative20" }} />);
+
+function Label({ unstyled }: { unstyled: boolean }) {
+  return <span>{String(unstyled)}</span>;
+}
+
+// @ts-expect-error Panda consumes unstyled before Label receives its props.
+void (<Box as={Label} unstyled />);
