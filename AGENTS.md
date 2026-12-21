@@ -20,14 +20,34 @@ and the Sitaggart (`SIT`) team for this project.
   content; make intentional API and behavior changes explicit.
 - Keep semantic tokens public and palette values internal. Preserve token
   categories, aliases, descriptions, and theme relationships when porting.
-- Preserve Paste's Box and Text prop APIs as closely as practical. Restrict
-  token-based props to the correct category; use CSS types for other props.
 - Use behavior libraries directly where practical. Add wrappers only when they
   provide behavior or a stable component contract beyond forwarding props.
-- Build compound components primarily from atomic components. Keep a supported
-  path to lower-level primitives for custom UI.
 - Prefer coordinated releases. Do not recreate independent component versioning
   without an agreed need.
+
+## Component architecture
+
+- Use composition for customization. Build from public primitives and expose
+  meaningful visual parts so consumers can style or replace them. Keep internal
+  layout details private. Components own semantics, focus, keyboard behavior,
+  and state coordination. Provide accessible defaults without customization.
+- Preserve Paste's Box and Text styling API across all visual components and
+  public parts. Support responsive values, interaction states, `className`, and
+  `style`. Restrict tokens to the correct category. Use CSS types for other values.
+- Use themes for shared semantic token values. Use style props for individual
+  instances. This replaces Paste's component customization registry.
+- Apply defaults, variant and size styles, then consumer overrides. Merge by
+  property, breakpoint, and state so an override preserves unrelated styles.
+  Give explicit inline styles final precedence over Insert styles.
+- Use Panda CSS as the sole styling engine. Require the Insert build plugin.
+  Insert owns the Panda configuration and maps public style props to Panda.
+  Keep Panda private so consumers only configure the Insert plugin.
+- Compile styles from Insert and consumer components at build time. Use CSS
+  variables for dynamic values. Do not generate stylesheets at runtime or
+  maintain a fallback engine. Verify server rendering and lazy navigation.
+- Use the same styling rules in development and production. Preserve readable
+  component and style names, source maps to original TSX, and useful diagnostics
+  in development. Exclude development checks from production bundles.
 
 ## Working rules
 
