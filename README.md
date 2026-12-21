@@ -18,8 +18,9 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 ## Status
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
-tokens, category-specific types, and independent consumer overrides. Components
-and published packages are not available yet.
+tokens, category-specific types, and independent consumer overrides. Box, Text
+and the required Insert build plugin are available as local source modules.
+Package publication and installed-consumer checks are separate work.
 
 ## Use tokens locally
 
@@ -40,7 +41,96 @@ Import individual values or category maps from `src/tokens/light.ts` or
 metadata is separate from runtime imports.
 
 The font stacks use Geist and Geist Mono. These tokens do not load font files.
-StyleX integration, Box/Text, and external-consumer packaging are separate work.
+
+## Use Box and Text locally
+
+Run `bun run build` first. Use React 19 and enable `allowImportingTsExtensions`
+when importing the local source. Add the Insert plugin to the application.
+For Vite, use the following configuration. For TanStack Start, put
+`tanstackStart()` before `insert()`.
+
+```ts
+import react from "@vitejs/plugin-react";
+import { insert } from "./src/plugin.ts";
+
+export default { plugins: [insert(), react()] };
+```
+
+For Next.js with Turbopack, use `export default await insertNext()` in
+`next.config.mjs`. Import `insertNext` from the same plugin module. If the
+application is in a subdirectory, adjust the imports and set the Turbopack root
+to include Insert. Keep the returned `resolveAlias` when you set the root.
+
+The plugin reads the primitive defaults and scans the application's `src`
+directory. Set `sources` to include other component directories, for example
+`insert({ sources: ["app", "components"] })`. It reads JSX attributes and
+object keys. Keep property names and nested state paths visible in source.
+Values may come from conditions, variables or spreads. For a computed key,
+include the possible keys in a style object in the scanned source. A missing
+rule throws an error that names the key and breakpoint.
+
+Panda compiles classes and theme rules into `.insert/`. The plugin supplies
+the CSS and class map through the `insert-styles` import. Ignore that directory
+in Git. React selects the compiled classes and passes values through CSS
+variables. No application Panda configuration is needed.
+
+```tsx
+import { Box, Text, mergeStyles, type StyleProps } from "./src/index.ts";
+
+function Notice({ styles }: { styles: StyleProps }) {
+  const defaults: StyleProps = {
+    display: "grid",
+    padding: ["space20", "space40", null, "space60"],
+    _hover: { color: "colorTextLink", opacity: 0.8 },
+  };
+
+  return (
+    <Box as="section" {...mergeStyles(defaults, styles)}>
+      <Text as="h2">Account</Text>
+      <Text as="a" href="/settings">
+        Edit settings
+      </Text>
+    </Box>
+  );
+}
+```
+
+Both primitives render a `div` by default. Box sets `boxSizing="border-box"`.
+Text resets margin and padding and uses `colorText`, `fontSize30` and
+`lineHeight30`. Choose the element for its meaning. Use a button for an
+action and a link for navigation. Give controls an accessible name and keep
+a visible focus indicator.
+
+Use `as={Button}` for a component that passes `className`, `style`, attributes
+and the React 19 ref to its element. The selected component owns events,
+focus and keyboard behavior. Supply required props directly. Use
+`nativeProps` for names that also set styles, as in
+`<Box as="input" nativeProps={{ size: 12 }} />`. The top-level `size`
+sets width and height. Use `data-*` for identifiers. Composition replaces
+the Paste customization registry.
+
+### Style rules
+
+- [The category map](src/styling/contract.ts) restricts spacing, dimensions,
+  colors, borders, typography, shadows and stacking to semantic names.
+  For example, use `padding="space40"`. Use `style` for a literal override.
+  Other properties use `csstype`. It checks closed keywords but cannot parse
+  arbitrary strings such as grid tracks or `calc()`. Include units on lengths.
+  Use camel case for vendor properties and `--name` for custom properties.
+- Array positions apply at the base size, 25rem, 64rem and 77rem. Use
+  `null` to skip a position. State objects such as `_hover` and
+  `_focusVisible` support the same values. Use a nested state for a more
+  specific combination. Otherwise the CSS cascade resolves simultaneous states.
+- Use `mergeStyles(defaults, variant, size, overrides)`. A later layer replaces
+  only the supplied property, state and breakpoint. Within a layer, edge
+  values take precedence over axis values, then shorthand values. The map
+  lists the expanded shorthands. Other CSS shorthands follow the cascade.
+  Explicit inline styles take precedence over Insert classes.
+- Light is the default theme. Set `data-insert-theme="dark"` on an ancestor
+  to switch themes. Register a custom theme with
+  `insert({ themes: { brand: createTheme(lightTheme, overrides) } })`
+  and select it with `data-insert-theme="brand"`. The same options apply to
+  `insertNext`.
 
 ## Design principles
 
@@ -132,7 +222,7 @@ Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/Si
 
 [MIT](LICENSE)
 
-Token data is derived from Twilio Paste at revision
+Token data and interaction selectors are derived from Twilio Paste at revision
 `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
 The applicable MIT notice is retained in [tokens/LICENSE](tokens/LICENSE).
 This is attribution for imported source, not a runtime or build dependency.
