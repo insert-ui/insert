@@ -1,60 +1,44 @@
-import { expect, mock, test } from "bun:test";
+import { expect, test } from "bun:test";
+import type { ComponentPropsWithRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { collect, compile, properties } from "../src/styling/build.ts";
+import { Box, Text } from "../src/index.ts";
 
-const keys = collect(
-  await Bun.file(new URL("../src/index.ts", import.meta.url)).text(),
-  "index.ts",
-);
-
-const { classes } = await compile(new Set([...keys, "padding", "_hover", "opacity", "size"]));
-
-await mock.module("insert-styles", () => ({ classes, cssKeys: properties, tokens: undefined }));
-
-const { Box, Text } = await import("../src/index.ts");
-
-test("Box forwards HTML attributes and separates native size from styling", () => {
+test("Box separates HTML dimensions from style props", () => {
   const html = renderToStaticMarkup(
     <Box
       aria-label="Label"
       as="input"
       className="field"
-      data-test="input"
-      nativeProps={{ size: 3 }}
+      htmlWidth={20}
       padding="space20"
       size="size40"
     />,
   );
 
   expect(html).toContain("<input");
-  expect(html).toContain('size="3"');
+  expect(html).toContain('width="20"');
   expect(html).toContain('aria-label="Label"');
-  expect(html).toContain('data-test="input"');
   expect(html).toContain("field");
-  expect(html).toContain("var(--insert-size40)");
+  expect(html).toContain("size_size40");
   expect(html).not.toContain(" padding=");
 });
 
-const Link = ({ to, ...props }: { to: string }) => (
-  <a {...props} href={to}>
-    Read
-  </a>
-);
+function Link({ _id, ...props }: ComponentPropsWithRef<"a"> & { _id: string }) {
+  return (
+    <a {...props} href={`/records/${_id}`}>
+      Read
+    </a>
+  );
+}
 
-test("Text preserves defaults, state classes and inline precedence on a custom element", () => {
+test("Text preserves custom props, typography, states and inline styles", () => {
   const html = renderToStaticMarkup(
-    <Text _hover={{ opacity: 0.5 }} as={Link} style={{ opacity: 1 }} to="/docs" />,
+    <Text _hover={{ opacity: 0.5 }} _id="abc" as={Link} style={{ opacity: 1 }} />,
   );
 
   expect(html).toStartWith("<a ");
-  expect(html).toContain('href="/docs"');
-  expect(html).toContain("var(--insert-fontSize30)");
+  expect(html).toContain('href="/records/abc"');
+  expect(html).toContain("font-size_fontSize30");
   expect(html).toContain("hover:opacity");
   expect(html).toContain("opacity:1");
-});
-
-test("uncompiled properties fail with the key and remedy", () => {
-  expect(() => renderToStaticMarkup(<Box cursor="pointer" />)).toThrow(
-    "cursor at breakpoint 0. Include",
-  );
 });

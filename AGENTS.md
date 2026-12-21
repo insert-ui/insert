@@ -39,9 +39,9 @@ and the Sitaggart (`SIT`) team for this project.
 - Apply defaults, variant and size styles, then consumer overrides. Merge by
   property, breakpoint, and state so an override preserves unrelated styles.
   Give explicit inline styles final precedence over Insert styles.
-- Use Panda CSS as the sole styling engine. Require the Insert build plugin.
-  Insert owns the Panda configuration and maps public style props to Panda.
-  Keep Panda private so consumers only configure the Insert plugin.
+- Use Panda CSS and its standard build integration. Insert supplies the theme,
+  conditions, utility mappings and TypeScript restrictions. Use Panda for
+  extraction, merging and CSS generation. Do not add an Insert build plugin.
 - Compile styles from Insert and consumer components at build time. Use CSS
   variables for dynamic values. Do not generate stylesheets at runtime or
   maintain a fallback engine. Verify server rendering and lazy navigation.

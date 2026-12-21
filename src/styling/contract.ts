@@ -1,23 +1,11 @@
 import type { Properties } from "csstype";
 import type { Theme } from "../tokens/types.ts";
-import type { states } from "./states.ts";
 
 export const expand = {
   "-webkit-opacity": ["opacity"],
   "-webkit-text-fill-color": ["WebkitTextFillColor"],
-  borderColor: ["borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor"],
-  borderRadius: [
-    "borderTopLeftRadius",
-    "borderTopRightRadius",
-    "borderBottomLeftRadius",
-    "borderBottomRightRadius",
-  ],
-  borderWidth: ["borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth"],
-  gap: ["rowGap", "columnGap"],
-  margin: ["marginTop", "marginRight", "marginBottom", "marginLeft"],
   marginX: ["marginLeft", "marginRight"],
   marginY: ["marginTop", "marginBottom"],
-  padding: ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"],
   paddingX: ["paddingLeft", "paddingRight"],
   paddingY: ["paddingTop", "paddingBottom"],
   size: ["width", "height"],
@@ -112,22 +100,3 @@ export const categories = {
   width: "sizings",
   zIndex: "zIndices",
 } as const satisfies Partial<Record<PropertyName, keyof Theme>>;
-
-type Value<K extends PropertyName> = K extends keyof typeof categories
-  ? keyof Theme[(typeof categories)[K]]
-  : K extends keyof Properties
-    ? Properties[K]
-    : K extends keyof typeof expand
-      ? Properties[(typeof expand)[K][number]]
-      : string | number;
-
-type Responsive<T> = T | ReadonlyArray<T | null | undefined>;
-
-export type StyleProps = { [K in PropertyName]?: Responsive<Value<K>> } & {
-  [K in keyof typeof states]?: StyleProps;
-};
-
-export function longhands(key: string): ReadonlyArray<string> {
-  // SAFETY: The own property check excludes inherited and unknown names.
-  return Object.hasOwn(expand, key) ? expand[key as keyof typeof expand] : [key];
-}

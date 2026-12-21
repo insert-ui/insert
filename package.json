@@ -10,18 +10,15 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "typecheck": "bun run tokens:build && tsc --noEmit",
-    "build": "bun run tokens:build",
+    "typecheck": "bun run build && tsc --noEmit",
+    "build": "bun run tokens:build && panda codegen",
     "tokens:build": "bun scripts/build-tokens.ts",
-    "test": "bun run tokens:build && bun test tests"
+    "test": "bun run build && bun test tests"
   },
   "devDependencies": {
-    "@babel/parser": "8.1.9",
-    "@babel/types": "8.1.8",
     "@nkzw/oxlint-config": "2.0.1",
     "@oxlint/plugins": "1.98.0",
-    "@pandacss/config": "1.12.3",
-    "@pandacss/core": "1.12.3",
+    "@pandacss/dev": "2.7.0",
     "@sitaggart/lint-config": "2.0.0",
     "@terrazzo/parser": "2.11.0",
     "@terrazzo/token-tools": "2.11.0",
@@ -36,7 +33,6 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.1.2",
-    "vite": "8.4.4",
     "zod": "4.6.7"
   },
   "packageManager": "bun@1.5.0"

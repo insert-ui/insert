@@ -33,7 +33,7 @@ void (<Box as="a" href="/" ref={anchor} />);
 
 void (<Text as={Action} color="colorText" label="Save" ref={button} />);
 
-void (<Box as="input" nativeProps={{ size: 5 }} size="size40" />);
+void (<Box as="input" htmlWidth={5} size="size40" />);
 
 // @ts-expect-error Default Text is a div.
 void (<Text href="/" />);
@@ -68,11 +68,34 @@ void (<Box paddding="space20" />);
 // @ts-expect-error Invalid closed CSS keyword.
 void (<Text position="floating" />);
 
-function Sized({ size }: { size: number }) {
-  return <input size={size} />;
+type ControlProps = { kind: "icon"; label: string } | { caption: string; kind: "text" };
+
+function Control(props: ControlProps) {
+  return <button type="button">{props.kind === "icon" ? props.label : props.caption}</button>;
 }
 
-void (<Box as={Sized} nativeProps={{ size: 4 }} />);
+void (<Text as={Control} kind="icon" label="Save" />);
 
-// @ts-expect-error A required target prop must survive a name collision.
-void (<Text as={Sized} size="size40" />);
+// @ts-expect-error The selected union member requires a label.
+void (<Text as={Control} kind="icon" />);
+
+declare const maybeButton: "button" | undefined;
+
+// @ts-expect-error The default div cannot receive a button ref.
+void (<Box as={maybeButton} disabled ref={button} />);
+
+// @ts-expect-error Use full spacing names.
+void (<Box p="space40" />);
+
+// @ts-expect-error Use full background names.
+void (<Box bg="colorBackground" />);
+
+function Badge({ size }: { size: number }) {
+  return <span>{size}</span>;
+}
+
+// @ts-expect-error Panda consumes size before Badge can read it.
+void (<Box as={Badge} size="size40" />);
+
+// @ts-expect-error Panda's arbitrary value syntax cannot bypass Insert's spacing scale.
+void (<Box _hover={{ padding: "[13px]" }} />);

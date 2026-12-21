@@ -1,71 +1,69 @@
-import {
-  createElement,
-  type ComponentPropsWithRef,
-  type CSSProperties,
-  type ElementType,
-  type JSX,
-} from "react";
-import type { StyleProps } from "./styling/contract.ts";
-import { styledProps } from "./styling/props.ts";
+import type { ComponentPropsWithRef, ElementType, JSX } from "react";
+import { styled } from "../styled-system/jsx/index.js";
+import type {
+  PatchedHTMLProps,
+  SystemStyleObject,
+  ConditionalValue,
+  NestedStyles,
+} from "../styled-system/types/system.d.ts";
 
-export { mergeStyles } from "./styling/merge.ts";
+import type { categories } from "./styling/contract.ts";
+import type { Theme } from "./tokens/types.ts";
 
-export type { StyleProps } from "./styling/contract.ts";
+export type StyleProps = {
+  [K in keyof SystemStyleObject]?: K extends keyof typeof categories
+    ? ConditionalValue<keyof Theme[(typeof categories)[K]]>
+    : K extends keyof NestedStyles
+      ? StyleProps
+      : SystemStyleObject[K];
+};
 
 type Target =
   | (keyof HTMLElementTagNameMap & keyof JSX.IntrinsicElements)
   | Exclude<ElementType, string>;
 
-type Native<C extends Target> = ComponentPropsWithRef<NoInfer<C>>;
+type Conflicts<P> = Pick<P, Extract<keyof P, keyof StyleProps | "as">>;
 
-type Collisions<C extends Target> = Pick<
-  Native<C>,
-  Extract<keyof Native<C>, keyof StyleProps | "as">
->;
+// Panda consumes style props. A component that needs one of these names requires an adapter.
+type Props<P> = P extends object
+  ? Partial<Conflicts<P>> extends Conflicts<P>
+    ? Omit<P, keyof Conflicts<P>>
+    : never
+  : never;
 
-type Forwarded<C extends Target> =
-  Partial<Collisions<C>> extends Collisions<C>
-    ? { nativeProps?: Collisions<C> }
-    : { nativeProps: Collisions<C> };
+type StyledProps = StyleProps & PatchedHTMLProps & { css?: StyleProps | Array<StyleProps> };
 
-export type BoxProps<C extends Target = "div"> = StyleProps & {
-  as?: C;
-  className?: string;
-  style?: CSSProperties;
-} & Forwarded<C> &
-  Omit<Native<C>, keyof StyleProps | "as" | "className" | "style">;
+export type BoxProps<C extends Target = "div"> = StyledProps &
+  Props<ComponentPropsWithRef<NoInfer<C>>> &
+  (C extends "div" ? { as?: C } : { as: C });
 
 export type TextProps<C extends Target = "div"> = BoxProps<C>;
 
-function render(
-  {
-    as: Component = "div",
-    nativeProps,
-    ...props
-  }: StyleProps & {
-    as?: ElementType;
-    className?: string;
-    nativeProps?: object;
-    style?: CSSProperties;
-  },
-  defaults: StyleProps,
-) {
-  return createElement(Component, {
-    ...nativeProps,
-    ...styledProps(defaults, props),
-  });
+type Primitive = <C extends Target = "div">(props: BoxProps<C>) => JSX.Element;
+
+function namedPrimitive(
+  name: string,
+  component: (props: { as?: Target }) => JSX.Element,
+): Primitive {
+  return Object.assign(component, { displayName: name });
 }
 
-export function Box<C extends Target = "div">(props: BoxProps<C>) {
-  return render(props, { boxSizing: "border-box" });
-}
+export const Box = /* @__PURE__ */ namedPrimitive(
+  "Box",
+  /* @__PURE__ */ styled("div", {
+    base: { boxSizing: "border-box" },
+  }),
+);
 
-export function Text<C extends Target = "div">(props: TextProps<C>) {
-  return render(props, {
-    color: "colorText",
-    fontSize: "fontSize30",
-    lineHeight: "lineHeight30",
-    margin: "space0",
-    padding: "space0",
-  });
-}
+export const Text = /* @__PURE__ */ namedPrimitive(
+  "Text",
+  /* @__PURE__ */ styled("div", {
+    base: {
+      color: "colorText",
+      fontSize: "fontSize30",
+      lineHeight: "lineHeight30",
+      margin: "space0",
+      padding: "space0",
+    },
+  }),
+);
