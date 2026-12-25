@@ -125,6 +125,9 @@ width and height.
 - A narrower spacing property wins over a broader one, even from an earlier
   `css` array entry. To override `paddingInlineStart`, set `paddingInlineStart`.
   `width`, `height`, `inlineSize` and `blockSize` win over `size` the same way.
+  This holds within one breakpoint and state. A broader property set at a larger
+  breakpoint, or in a state such as `_hover`, wins while that breakpoint or state
+  applies. Set the narrower property there too.
 - `paddingX` and `paddingInline` are two names for one property, as are the
   other X, Y, inline and block pairs. Use one name per element. They follow the
   writing direction.
@@ -198,8 +201,21 @@ bun run check:static
 | `bun run tokens:build` | Generate light/dark values, types, and metadata |
 | `bun run build`        | Generate tokens and Panda modules               |
 | `bun run test`         | Build and test the Insert contract              |
+| `bun run test:browser` | Build and test rendered styles in Chromium      |
 
-CI runs `bun run check:static` and `bun run test` on every pull request and on `main`.
+CI runs `bun run check:static`, `bun run test` and `bun run test:browser` on every
+pull request and on `main`.
+
+### Tests
+
+- `tests/*.test.ts(x)` run in Bun. Use them for token logic, exports, class names
+  and generated CSS.
+- `tests/browser/*.browser.tsx` render Box and Text in Chromium and read computed
+  styles. Use them when the question is which style wins: overlapping props,
+  overrides, breakpoints, states and themes.
+- Run `bunx playwright install chromium --only-shell` once before the browser tests.
+- Browser tests share one stylesheet, as an app does. Write style values in the
+  test's JSX so Panda can find them.
 
 Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
 in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
@@ -212,10 +228,11 @@ Commit the token sources, generator and handwritten API code. Insert builds and
 tests independently; no Paste package, checkout or copied comparison fixture is
 required.
 
-Retained tests cover Insert's export/category mapping, negative-spacing derivation,
-consumer overrides, source validation and TypeScript API boundaries. Prototype
-proofs remain historical evidence in Linear. Their harnesses and dependencies are
-not part of this token implementation.
+Retained tests cover Insert's export/category mapping, negative-spacing
+derivation, consumer overrides, source validation, TypeScript API boundaries and
+which style wins in a browser. Prototype proofs remain historical evidence in
+Linear. Their harnesses and dependencies are not part of this token
+implementation.
 
 The [token contract](https://linear.app/sitaggart/document/token-source-and-consumer-contract-proposal-ec2663b52ee5)
 is the source of truth for the agreed boundaries and exceptions. The pinned Paste

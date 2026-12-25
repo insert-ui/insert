@@ -13,7 +13,8 @@
     "typecheck": "bun run build && bun check",
     "build": "bun run tokens:build && panda codegen",
     "tokens:build": "bun scripts/build-tokens.ts",
-    "test": "bun run build && bun test tests"
+    "test": "bun run build && bun test tests",
+    "test:browser": "bun run build && vitest run"
   },
   "devDependencies": {
     "@nkzw/oxlint-config": "2.0.1",
@@ -25,14 +26,18 @@
     "@types/bun": "1.5.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vitest/browser-playwright": "5.1.2",
     "csstype": "3.2.4",
     "jsonc-parser": "3.3.1",
     "oxfmt": "0.80.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
+    "playwright": "1.66.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
     "zod": "4.6.7"
   },
   "packageManager": "bun@1.5.0"
