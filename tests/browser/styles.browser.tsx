@@ -251,6 +251,7 @@ test.each([
 // other test uses, or that test's rule hides the bug.
 test.fails("paddingX applies when a later paddingInline is undefined", () => {
   const isOpen: boolean = document.body.hasAttribute("data-open");
+
   const box = render(
     <Box css={[{ paddingX: "space70" }, { paddingInline: isOpen ? "space20" : undefined }]} />,
   );
