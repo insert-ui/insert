@@ -154,7 +154,7 @@ test("a later css entry replaces the same prop but not a narrower one", () => {
 test("responsive values apply from their breakpoint and keep the narrower prop on top", async () => {
   const box = render(
     <Box
-      paddingInlineStart={[null, "space20"]}
+      paddingInlineStart={[null, "space20", null, "space40"]}
       paddingX={["space40", "space100", null, "space60"]}
     />,
   );
@@ -165,7 +165,7 @@ test("responsive values apply from their breakpoint and keep the narrower prop o
     [399, space40, space40],
     [400, space20, space100],
     [1231, space20, space100],
-    [1232, space20, space60],
+    [1232, space40, space60],
   ] as const) {
     await page.viewport(width, 600);
     expect(padding()).toEqual([resolve("padding-left", left), resolve("padding-right", right)]);
@@ -251,7 +251,7 @@ test.each([
 // other test uses, or that test's rule hides the bug.
 test.fails("paddingX applies when paddingInline is undefined", () => {
   const isOpen: boolean = document.body.hasAttribute("data-open");
-  const box = render(<Box paddingInline={isOpen ? "space20" : undefined} paddingX="space70" />);
+  const box = render(<Box paddingX="space70" paddingInline={isOpen ? "space20" : undefined} />);
 
   expect(computed(box, "padding-left")).toBe(resolve("padding-left", space70));
 });
