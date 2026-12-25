@@ -190,7 +190,7 @@ bun run check
 | Script                 | What it does                                    |
 | ---------------------- | ----------------------------------------------- |
 | `bun run check`        | Typecheck, lint, and check formatting           |
-| `bun run typecheck`    | Typecheck with `tsc`                            |
+| `bun run typecheck`    | Typecheck with `bun check`                      |
 | `bun run lint`         | Lint with oxlint                                |
 | `bun run lint:fix`     | Lint and apply fixes                            |
 | `bun run format`       | Format with oxfmt                               |

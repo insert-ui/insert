@@ -78,6 +78,10 @@ custom logic or supported API behavior. Do not retain tests that only prove a
 third-party library works as designed. Integration tests must protect behavior
 that Insert owns.
 
+Test rendered UI in a real browser, through what a person sees and does. Do not
+add jsdom, happy-dom or component unit tests that assert on markup. Token logic,
+types and generated CSS do not need a browser.
+
 Keep prototype and migration proof code under `.ai/`. Record useful findings in
 Linear, then remove the proof harnesses, scripts and dependencies from the
 deliverable. Do not promote prototype checks into regression tests by default.

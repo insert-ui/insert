@@ -10,7 +10,7 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "typecheck": "bun run build && tsc --noEmit",
+    "typecheck": "bun run build && bun check --no-script",
     "build": "bun run tokens:build && panda codegen",
     "tokens:build": "bun scripts/build-tokens.ts",
     "test": "bun run build && bun test tests"
