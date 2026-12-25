@@ -33,7 +33,7 @@ jobs:
 
       - run: bun install --frozen-lockfile
         id: install
-      - run: bun run check
+      - run: bun run check:static
 
       - run: bun run test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

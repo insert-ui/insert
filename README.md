@@ -184,12 +184,12 @@ is the source of truth for plans, design documents, decisions, and work tracking
 ```bash
 bun install
 bun run test
-bun run check
+bun run check:static
 ```
 
 | Script                 | What it does                                    |
 | ---------------------- | ----------------------------------------------- |
-| `bun run check`        | Typecheck, lint, and check formatting           |
+| `bun run check:static` | Typecheck, lint, and check formatting           |
 | `bun run typecheck`    | Typecheck with `bun check`                      |
 | `bun run lint`         | Lint with oxlint                                |
 | `bun run lint:fix`     | Lint and apply fixes                            |
@@ -199,7 +199,7 @@ bun run check
 | `bun run build`        | Generate tokens and Panda modules               |
 | `bun run test`         | Build and test the Insert contract              |
 
-CI runs `bun run check` and `bun run test` on every pull request and on `main`.
+CI runs `bun run check:static` and `bun run test` on every pull request and on `main`.
 
 Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
 in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
