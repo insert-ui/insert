@@ -18,7 +18,7 @@ type TokenFor<K extends keyof typeof categories> = K extends
   : keyof Theme[(typeof categories)[K]];
 
 export type StyleProps = {
-  [K in keyof SystemStyleObject]?: K extends keyof typeof categories
+  [K in keyof SystemStyleObject as Exclude<K, "baseInsertSize">]?: K extends keyof typeof categories
     ? ConditionalValue<TokenFor<K>>
     : K extends keyof NestedStyles
       ? StyleProps

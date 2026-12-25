@@ -124,6 +124,7 @@ width and height.
   variants and overrides in order. Inline `style` takes final precedence.
 - A narrower spacing property wins over a broader one, even from an earlier
   `css` array entry. To override `paddingInlineStart`, set `paddingInlineStart`.
+  `width`, `height`, `inlineSize` and `blockSize` win over `size` the same way.
 - `paddingX` and `paddingInline` are two names for one property, as are the
   other X, Y, inline and block pairs. Use one name per element. They follow the
   writing direction.

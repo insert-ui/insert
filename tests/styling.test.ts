@@ -31,38 +31,51 @@ function compileUtilities(source: string) {
 }
 
 const overlaps = [
-  ["marginX", "marginInlineStart"],
-  ["marginX", "marginInlineEnd"],
-  ["marginY", "marginBlockStart"],
-  ["marginY", "marginBlockEnd"],
-  ["paddingX", "paddingInlineStart"],
-  ["paddingX", "paddingInlineEnd"],
-  ["paddingY", "paddingBlockStart"],
-  ["paddingY", "paddingBlockEnd"],
+  ["marginX", "marginInlineStart", "space100", "space20"],
+  ["marginX", "marginInlineEnd", "space100", "space20"],
+  ["marginY", "marginBlockStart", "space100", "space20"],
+  ["marginY", "marginBlockEnd", "space100", "space20"],
+  ["paddingX", "paddingInlineStart", "space100", "space20"],
+  ["paddingX", "paddingInlineEnd", "space100", "space20"],
+  ["paddingY", "paddingBlockStart", "space100", "space20"],
+  ["paddingY", "paddingBlockEnd", "space100", "space20"],
+  ["size", "inlineSize", "size40", "size10"],
+  ["size", "blockSize", "size40", "size10"],
+  ["size", "width", "size40", "size10"],
+  ["size", "height", "size40", "size10"],
 ] as const;
 
-test.each(overlaps)("%s yields to %s", (axis, edge) => {
+test.each(overlaps)("%s yields to %s", (broad, narrow, broadToken, narrowToken) => {
   for (const source of [
-    `<Box ${axis}="space100" ${edge}="space20" />`,
-    `<Box ${edge}="space20" ${axis}="space100" />`,
-    `<Box css={[{ ${axis}: "space100" }, { ${edge}: "space20" }]} />`,
-    `<Box css={[{ ${edge}: "space20" }, { ${axis}: "space100" }]} />`,
-    `<Box ${axis}={[null, "space100"]} ${edge}={[null, "space20"]} />`,
-    `<Box _hover={{ ${axis}: "space100", ${edge}: "space20" }} />`,
+    `<Box ${broad}="${broadToken}" ${narrow}="${narrowToken}" />`,
+    `<Box ${narrow}="${narrowToken}" ${broad}="${broadToken}" />`,
+    `<Box css={[{ ${broad}: "${broadToken}" }, { ${narrow}: "${narrowToken}" }]} />`,
+    `<Box css={[{ ${narrow}: "${narrowToken}" }, { ${broad}: "${broadToken}" }]} />`,
+    `<Box ${broad}={[null, "${broadToken}"]} ${narrow}={[null, "${narrowToken}"]} />`,
+    `<Box _hover={{ ${broad}: "${broadToken}", ${narrow}: "${narrowToken}" }} />`,
   ]) {
     const css = compileUtilities(source);
 
     // Both rules have equal specificity, so the later one wins.
-    expect(css).toContain("var(--spacings-space100)");
-    expect(css.indexOf("var(--spacings-space20)")).toBeGreaterThan(
-      css.lastIndexOf("var(--spacings-space100)"),
-    );
+    expect(css).toContain(`-${broadToken})`);
+    expect(css.indexOf(`-${narrowToken})`)).toBeGreaterThan(css.lastIndexOf(`-${broadToken})`));
   }
 });
 
-test("Box renders the class names generated for the axis props", () => {
+test("size applies when a narrower prop is undefined", () => {
+  const css = compileUtilities('<Box size="size40" inlineSize={open ? "size10" : undefined} />');
+
+  const markup = renderToStaticMarkup(
+    createElement(Box, { inlineSize: undefined, size: "size40" }),
+  );
+
+  expect(css).toContain(".size_size40 {");
+  expect(markup).toContain("size_size40");
+});
+
+test("Box renders the class names generated for aliased props", () => {
   const css = compileUtilities(
-    '<Box marginX="space100" marginY="space100" paddingX="space100" paddingY="space100" />',
+    '<Box marginX="space100" marginY="space100" paddingX="space100" paddingY="space100" size="size40" />',
   );
 
   const markup = renderToStaticMarkup(
@@ -71,12 +84,13 @@ test("Box renders the class names generated for the axis props", () => {
       marginY: "space100",
       paddingX: "space100",
       paddingY: "space100",
+      size: "size40",
     }),
   );
 
-  const classNames = css.match(/[\w-]+_space100/g) ?? [];
+  const classNames = css.match(/[\w-]+_(?:size40|space100)/g) ?? [];
 
-  expect(classNames).toHaveLength(4);
+  expect(classNames).toHaveLength(5);
 
   for (const className of classNames) {
     expect(markup).toContain(className);
