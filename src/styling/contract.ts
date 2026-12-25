@@ -4,14 +4,19 @@ import type { Theme } from "../tokens/types.ts";
 export const expand = {
   "-webkit-opacity": ["opacity"],
   "-webkit-text-fill-color": ["WebkitTextFillColor"],
-  marginX: ["marginLeft", "marginRight"],
-  marginY: ["marginTop", "marginBottom"],
-  paddingX: ["paddingLeft", "paddingRight"],
-  paddingY: ["paddingTop", "paddingBottom"],
   size: ["width", "height"],
 } as const;
 
-type PropertyName = keyof Properties | keyof typeof expand | `--${string}`;
+// Panda orders rules by property name and does not know these four. As aliases they sort with the
+// logical shorthand, so the narrower start and end props still win.
+export const axes = {
+  marginX: "marginInline",
+  marginY: "marginBlock",
+  paddingX: "paddingInline",
+  paddingY: "paddingBlock",
+} as const;
+
+type PropertyName = keyof Properties | keyof typeof axes | keyof typeof expand | `--${string}`;
 
 export const categories = {
   backgroundColor: "backgroundColors",

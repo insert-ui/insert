@@ -1,11 +1,17 @@
 import { defineConfig, type PropertyConfig } from "@pandacss/dev";
 import { lightTheme, darkTheme, type Theme } from "./tokens/index.ts";
-import { categories, expand } from "./styling/contract.ts";
+import { axes, categories, expand } from "./styling/contract.ts";
 import { states } from "./styling/states.ts";
 
 const utilities: Record<string, PropertyConfig> = Object.fromEntries(
-  Object.entries(categories).map(([name, values]) => [name, { values }]),
+  Object.entries(categories)
+    .filter(([name]) => !Object.hasOwn(axes, name))
+    .map(([name, values]) => [name, { values }]),
 );
+
+for (const [shorthand, property] of Object.entries(axes)) {
+  utilities[property] = { ...utilities[property], shorthand };
+}
 
 for (const [name, properties] of Object.entries(expand)) {
   utilities[name] = {
@@ -43,7 +49,7 @@ export function insertConfig(include: Array<string>, overrides: Record<string, T
     jsxFramework: "react",
     jsxMatchTag: [{ tag: "Box" }, { tag: "Text" }],
     preflight: false,
-    shorthands: false,
+    shorthands: true,
     staticCss: { themes: Object.keys(themes) },
     strictPropertyValues: true,
     strictTokens: true,
