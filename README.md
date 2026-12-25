@@ -187,13 +187,13 @@ is the source of truth for plans, design documents, decisions, and work tracking
 ```bash
 bun install
 bun run test
-bun run check
+bun run check:static
 ```
 
 | Script                 | What it does                                    |
 | ---------------------- | ----------------------------------------------- |
-| `bun run check`        | Typecheck, lint, and check formatting           |
-| `bun run typecheck`    | Typecheck with `tsc`                            |
+| `bun run check:static` | Typecheck, lint, and check formatting           |
+| `bun run typecheck`    | Typecheck with `bun check`                      |
 | `bun run lint`         | Lint with oxlint                                |
 | `bun run lint:fix`     | Lint and apply fixes                            |
 | `bun run format`       | Format with oxfmt                               |
@@ -203,8 +203,8 @@ bun run check
 | `bun run test`         | Build and test the Insert contract              |
 | `bun run test:browser` | Build and test rendered styles in Chromium      |
 
-CI runs `bun run check`, `bun run test` and `bun run test:browser` on every pull
-request and on `main`.
+CI runs `bun run check:static`, `bun run test` and `bun run test:browser` on every
+pull request and on `main`.
 
 ### Tests
 
