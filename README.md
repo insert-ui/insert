@@ -122,6 +122,11 @@ width and height.
 - Responsive arrays start at the base size, then 400, 1024 and 1232 px.
   A null entry skips that breakpoint. Use the `css` array to combine defaults,
   variants and overrides in order. Inline `style` takes final precedence.
+- A narrower spacing property wins over a broader one, even from an earlier
+  `css` array entry. To override `paddingInlineStart`, set `paddingInlineStart`.
+- `paddingX` and `paddingInline` are two names for one property, as are the
+  other X, Y, inline and block pairs. Use one name per element. They follow the
+  writing direction.
 - Keep values visible in scanned JSX or local objects. Panda can miss values
   that only exist at runtime. Use inline styles or CSS variables for those
   values. Use `style` for browser properties that Panda does not support.

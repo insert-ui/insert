@@ -4,13 +4,12 @@ import { axes, categories, expand } from "./styling/contract.ts";
 import { states } from "./styling/states.ts";
 
 const utilities: Record<string, PropertyConfig> = Object.fromEntries(
-  Object.entries(categories)
-    .filter(([name]) => !Object.hasOwn(axes, name))
-    .map(([name, values]) => [name, { values }]),
+  Object.entries(categories).map(([name, values]) => [name, { values }]),
 );
 
 for (const [shorthand, property] of Object.entries(axes)) {
-  utilities[property] = { ...utilities[property], shorthand };
+  const className = property.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  utilities[property] = { ...utilities[property], className, shorthand };
 }
 
 for (const [name, properties] of Object.entries(expand)) {
