@@ -23,6 +23,10 @@ for (const [name, properties] of Object.entries(expand)) {
   };
 }
 
+// Panda ranks size level with blockSize and inlineSize, then sorts by name. This internal name sorts
+// before both, so the narrower props win. StyleProps leaves it out.
+utilities.baseInsertSize = { ...utilities.size, shorthand: "size" };
+
 function tokens(theme: Theme) {
   return Object.fromEntries(
     Object.entries(theme).map(([group, values]) => [

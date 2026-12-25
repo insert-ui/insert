@@ -62,6 +62,9 @@ void (<Text color="blue50" />);
 // @ts-expect-error Token props reject unrestricted strings.
 void (<Box padding={String(42)} />);
 
+// @ts-expect-error The internal name behind size stays private.
+void (<Box baseInsertSize="size40" />);
+
 // @ts-expect-error Misspelled property.
 void (<Box paddding="space20" />);
 
