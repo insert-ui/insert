@@ -249,9 +249,11 @@ test.each([
 
 // Known bug: Box renders the paddingX class, but Panda generates no rule for it. Use a token that no
 // other test uses, or that test's rule hides the bug.
-test.fails("paddingX applies when paddingInline is undefined", () => {
+test.fails("paddingX applies when a later paddingInline is undefined", () => {
   const isOpen: boolean = document.body.hasAttribute("data-open");
-  const box = render(<Box paddingX="space70" paddingInline={isOpen ? "space20" : undefined} />);
+  const box = render(
+    <Box css={[{ paddingX: "space70" }, { paddingInline: isOpen ? "space20" : undefined }]} />,
+  );
 
   expect(computed(box, "padding-left")).toBe(resolve("padding-left", space70));
 });
