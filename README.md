@@ -199,6 +199,8 @@ bun run check
 | `bun run build`        | Generate tokens and Panda modules               |
 | `bun run test`         | Build and test the Insert contract              |
 
+CI runs `bun run check` and `bun run test` on every pull request and on `main`.
+
 Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
 in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
 consumers do not need it at runtime. The source is DTCG-based JSON with an explicit
