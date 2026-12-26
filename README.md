@@ -19,66 +19,105 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
 tokens, category-specific types, and independent consumer overrides. Box, Text
-and the Insert configuration for Panda CSS are available as local source modules.
-Package publication and installed-consumer checks are separate work.
+and the themes build into one package, `@insert-ui/react`. It is not on npm yet.
+Until then, [pack it from source](#build-the-package).
 
-## Use tokens locally
+## Install
+
+Insert needs React 19 and Panda CSS 2. Panda reads your code at build time and
+generates the CSS for the styles you use.
+
+```bash
+npm install @insert-ui/react
+npm install --save-dev @pandacss/dev
+```
+
+1. Create `panda.config.ts`. Set `include` to the files that use Insert.
+
+   ```ts
+   import { defineConfig } from "@pandacss/dev";
+
+   export default defineConfig({
+     designSystem: "@insert-ui/react",
+     include: ["./src/**/*.{ts,tsx}"],
+   });
+   ```
+
+   Do not add Insert to `include`. The package already contains its styles.
+
+2. Add Panda to `postcss.config.mjs`. This works for Vite, TanStack Start and Next.js.
+
+   ```js
+   export default { plugins: { "@pandacss/dev/postcss": {} } };
+   ```
+
+3. Import a global stylesheet with this layer order from the app entry.
+
+   ```css
+   @layer reset, base, tokens, recipes, utilities;
+   ```
+
+Panda writes a `styled-system/` directory during the first build. Add it to
+`.gitignore`.
+
+Panda generates one shared stylesheet. Repeated styles share rules. Lazy routes and
+unused files in the scan can add rules to the initial CSS. Keep test fixtures and
+unrelated apps outside the scan.
+
+### Package entries
+
+| Entry                                     | Use                                                        |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `@insert-ui/react`                        | Box, Text and their types                                  |
+| `@insert-ui/react/theme`                  | `createTheme`, `lightTheme`, `darkTheme` and `themePreset` |
+| `/css`, `/jsx`, `/tokens`, and the others | Panda needs these to build. Do not import them in an app.  |
+
+Panda's raw `css` and `styled` functions are not supported. They accept values
+such as `[13px]`, which Box and Text reject.
+
+### Themes
+
+Light is the default. Set `data-panda-theme="dark"` or `data-panda-theme="light"` on a
+container to change the theme inside it.
+
+To add a theme, override the tokens you want to change. Then pass it to `themePreset`
+in `panda.config.ts`.
 
 ```ts
-import { createTheme, lightTheme } from "./src/tokens/index.ts";
+import { defineConfig } from "@pandacss/dev";
+import { createTheme, lightTheme, themePreset } from "@insert-ui/react/theme";
 
-const theme = createTheme(lightTheme, {
+const brand = createTheme(lightTheme, {
   backgroundColors: { colorBackgroundBrand10: "#243b53" },
+});
+
+export default defineConfig({
+  designSystem: "@insert-ui/react",
+  include: ["./src/**/*.{ts,tsx}"],
+  presets: [themePreset({ brand })],
 });
 ```
 
-An override changes only that named token. Other tokens keep their defaults, even
-when their source values share an alias. Names stay within their category. The
-helper checks keys and string values; it does not validate arbitrary CSS syntax.
+Use `data-panda-theme="brand"` to select it. Use `themePreset` instead of Panda's
+`themes` option. Panda generates CSS only for listed themes, and `themePreset` adds
+yours to the list without removing light and dark.
 
-Import individual values or category maps from `src/tokens/light.ts` or
-`src/tokens/dark.ts`. Palette values and shared aliases stay private. Generated
-metadata is separate from runtime imports.
+An override changes only that named token. Other tokens keep their defaults, even
+when their source values share an alias. Names stay within their category.
+`createTheme` checks keys and string values. It does not validate arbitrary CSS syntax.
+Each added theme contains every token, so it adds to the size of the stylesheet.
+
+Palette values and shared aliases stay private. Box and Text accept only Insert's
+token names, so they reject tokens that an app adds to Panda.
 
 The font stacks use Geist and Geist Mono. These tokens do not load font files.
 
-## Use Box and Text locally
-
-Run `bun run build` in Insert to generate the token modules and Panda's
-`styled-system/` directory. Use React 19 and enable `allowImportingTsExtensions`
-for local imports. Install `@pandacss/dev` 2.7.0 in the app.
-
-In the app's `panda.config.ts`, include the primitive source and the files
-that use Insert. These paths assume the app and Insert are sibling directories.
-
-```ts
-import { insertConfig } from "../insert/src/panda.ts";
-
-export default insertConfig(["../insert/src/index.ts", "./src/**/*.{ts,tsx}"]);
-```
-
-Use Panda's PostCSS plugin in `postcss.config.mjs` for Vite, TanStack Start
-or Next.js. If the app already uses PostCSS, add the plugin to that list.
-For Turbopack, make sure the project root includes the local Insert source.
-
-```js
-export default { plugins: { "@pandacss/dev/postcss": {} } };
-```
-
-Import a global stylesheet with the following layer order from the app entry.
-
-```css
-@layer reset, base, tokens, recipes, utilities;
-```
-
-Panda scans the included files and generates one shared stylesheet. Repeated
-styles share rules. Lazy routes and unused files in the scan can add rules to
-the initial CSS. Keep test fixtures and unrelated apps outside the scan.
+## Use Box and Text
 
 ### Style a component
 
 ```tsx
-import { Box, Text, type StyleProps } from "../../insert/src/index.ts";
+import { Box, Text, type StyleProps } from "@insert-ui/react";
 
 export function Notice() {
   const styles: StyleProps[] = [
@@ -134,10 +173,6 @@ width and height.
 - Keep values visible in scanned JSX or local objects. Panda can miss values
   that only exist at runtime. Use inline styles or CSS variables for those
   values. Use `style` for browser properties that Panda does not support.
-- Light is the default. Set `data-panda-theme="dark"` or
-  `data-panda-theme="light"` on a container. To add a theme, pass
-  `{ brand: theme }` as the second argument to `insertConfig` and use
-  `data-panda-theme="brand"`.
 
 ## Design principles
 
@@ -190,21 +225,44 @@ bun run test
 bun run check:static
 ```
 
-| Script                 | What it does                                    |
-| ---------------------- | ----------------------------------------------- |
-| `bun run check:static` | Typecheck, lint, and check formatting           |
-| `bun run typecheck`    | Typecheck with `bun check`                      |
-| `bun run lint`         | Lint with oxlint                                |
-| `bun run lint:fix`     | Lint and apply fixes                            |
-| `bun run format`       | Format with oxfmt                               |
-| `bun run format:check` | Check formatting without changing any file      |
-| `bun run tokens:build` | Generate light/dark values, types, and metadata |
-| `bun run build`        | Generate tokens and Panda modules               |
-| `bun run test`         | Build and test the Insert contract              |
-| `bun run test:browser` | Build and test rendered styles in Chromium      |
+| Script                  | What it does                                    |
+| ----------------------- | ----------------------------------------------- |
+| `bun run check:static`  | Typecheck, lint, and check formatting           |
+| `bun run typecheck`     | Typecheck with `bun check`                      |
+| `bun run lint`          | Lint with oxlint                                |
+| `bun run lint:fix`      | Lint and apply fixes                            |
+| `bun run format`        | Format with oxfmt                               |
+| `bun run format:check`  | Check formatting without changing any file      |
+| `bun run tokens:build`  | Generate light/dark values, types, and metadata |
+| `bun run build`         | Generate tokens and Panda modules               |
+| `bun run build:package` | Build everything that the package ships         |
+| `bun run test`          | Build and test the Insert contract              |
+| `bun run test:browser`  | Build and test rendered styles in Chromium      |
 
 CI runs `bun run check:static`, `bun run test` and `bun run test:browser` on every
-pull request and on `main`.
+pull request and on `main`. It also packs the package and loads it in Node.
+
+### Build the package
+
+```bash
+bun pm pack
+```
+
+This builds the package and writes `insert-ui-react-<version>.tgz`. It is the same file
+that npm downloads during an install. To try it in an app, run
+`npm install <path to the .tgz file>`.
+
+`bun run build:package` runs these steps in order:
+
+1. Generate the token modules.
+2. Generate `styled-system/` with `panda codegen`.
+3. Compile `src/` to JavaScript, types and source maps in `dist/`.
+4. Write `dist/panda/` with `panda lib`. This also updates the generated entries in
+   `package.json`. Commit any change it makes.
+
+The build does not remove old files from `dist/`. Use a clean checkout for a release.
+If Panda cannot read the styles stored in the package, it scans the files passed to
+`panda lib --files`. Add new component files to that option.
 
 ### Tests
 
