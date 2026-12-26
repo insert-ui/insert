@@ -1,5 +1,6 @@
 import { defineConfig, type PropertyConfig } from "@pandacss/dev";
-import { lightTheme, darkTheme, type Theme } from "./tokens/index.ts";
+import { lightTheme, darkTheme } from "./tokens/index.ts";
+import { createSemanticTokens, themePreset } from "./theme-preset.ts";
 import { axes, categories, expand } from "./styling/contract.ts";
 import { states } from "./styling/states.ts";
 
@@ -27,40 +28,25 @@ for (const [name, properties] of Object.entries(expand)) {
 // before both, so the narrower props win. StyleProps leaves it out.
 utilities.baseInsertSize = { ...utilities.size, shorthand: "size" };
 
-function tokens(theme: Theme) {
-  return Object.fromEntries(
-    Object.entries(theme).map(([group, values]) => [
-      group,
-      Object.fromEntries(Object.entries(values).map(([key, value]) => [key, { value }])),
-    ]),
-  );
-}
-
-export function insertConfig(include: Array<string>, overrides: Record<string, Theme> = {}) {
-  const themes = Object.fromEntries(
-    Object.entries({ dark: darkTheme, light: lightTheme, ...overrides }).map(([name, theme]) => [
-      name,
-      { semanticTokens: tokens(theme) },
-    ]),
-  );
-
+export function insertConfig(include: Array<string>) {
   return defineConfig({
     conditions: Object.fromEntries(
       Object.entries(states).map(([key, value]) => [key.slice(1), value]),
     ),
+    // Node cannot resolve Panda's extensionless imports when it renders the installed package.
+    forceImportExtension: true,
     include,
     jsxFramework: "react",
     jsxMatchTag: [{ tag: "Box" }, { tag: "Text" }],
     preflight: false,
+    presets: [themePreset({ dark: darkTheme, light: lightTheme })],
     shorthands: true,
-    staticCss: { themes: Object.keys(themes) },
     strictPropertyValues: true,
     strictTokens: true,
     theme: {
       breakpoints: { lg: "1232px", md: "1024px", sm: "400px" },
-      semanticTokens: tokens(lightTheme),
+      semanticTokens: createSemanticTokens(lightTheme),
     },
-    themes,
     utilities,
   });
 }

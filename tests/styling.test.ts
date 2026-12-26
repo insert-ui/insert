@@ -4,16 +4,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box } from "../src/index.ts";
 import { insertConfig } from "../src/panda.ts";
-import { createTheme, lightTheme, darkTheme } from "../src/tokens/index.ts";
 import { categories } from "../src/styling/contract.ts";
 
-test("Insert registers independent semantic themes and category-specific utilities", () => {
-  const brand = createTheme(lightTheme, { textColors: { colorText: "#123456" } });
-  const config = insertConfig(["src/**/*.tsx"], { brand });
-  expect(config.themes.brand?.semanticTokens.textColors?.colorText).toEqual({ value: "#123456" });
-  expect(config.themes.dark?.semanticTokens.textColors?.colorText).toEqual({
-    value: darkTheme.textColors.colorText,
-  });
+test("Insert registers category-specific utilities", () => {
+  const config = insertConfig([]);
 
   for (const [key, group] of Object.entries(categories)) {
     expect(config.utilities[key]?.values).toBe(group);
@@ -25,7 +19,7 @@ function compileUtilities(source: string) {
     createConfigSnapshot({ ...insertConfig([]), cwd: ".", outdir: "styled-system" }),
   );
 
-  compiler.parseFileSource("app.tsx", `import { Box } from "insert";\n${source}`);
+  compiler.parseFileSource("app.tsx", `import { Box } from "@insert-ui/react";\n${source}`);
 
   return compiler.getLayerCss({ layers: ["utilities"] }).css;
 }
