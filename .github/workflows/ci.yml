@@ -38,6 +38,14 @@ jobs:
       - run: bun run test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
 
+      # panda lib writes package.json exports, and apps render the package in Node.
+      - name: Pack and load the package
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          bun pm pack --destination "$RUNNER_TEMP"
+          git diff --exit-code package.json
+          node --input-type=module -e 'await import("@insert-ui/react"); await import("@insert-ui/react/theme")'
+
   browser-tests:
     name: Browser tests
     runs-on: ubuntu-24.04
