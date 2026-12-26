@@ -1,7 +1,6 @@
 {
   "name": "@insert-ui/react",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Accessible React design system based on Twilio Paste",
   "license": "MIT",
   "repository": {
@@ -52,6 +51,9 @@
     "./types": {
       "types": "./styled-system/types/index.d.ts"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "check:static": "bun run typecheck && bun run lint && bun run format:check",
