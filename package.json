@@ -1,9 +1,58 @@
 {
-  "name": "insert",
+  "name": "@insert-ui/react",
   "version": "0.0.0",
   "private": true,
+  "description": "Accessible React design system based on Twilio Paste",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/insert-ui/insert.git"
+  },
+  "files": [
+    "dist",
+    "styled-system",
+    "tokens/LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./panda/*": "./dist/panda/*",
+    "./css": {
+      "types": "./styled-system/css/index.d.ts",
+      "default": "./styled-system/css/index.js"
+    },
+    "./css/*": {
+      "types": "./styled-system/css/*.d.ts",
+      "default": "./styled-system/css/*.js"
+    },
+    "./jsx": {
+      "types": "./styled-system/jsx/index.d.ts",
+      "default": "./styled-system/jsx/index.js"
+    },
+    "./jsx/*": {
+      "types": "./styled-system/jsx/*.d.ts",
+      "default": "./styled-system/jsx/*.js"
+    },
+    "./tokens": {
+      "types": "./styled-system/tokens/index.d.ts",
+      "default": "./styled-system/tokens/index.js"
+    },
+    "./helpers": {
+      "types": "./styled-system/helpers.d.ts",
+      "default": "./styled-system/helpers.js"
+    },
+    "./types": {
+      "types": "./styled-system/types/index.d.ts"
+    }
+  },
   "scripts": {
     "check:static": "bun run typecheck && bun run lint && bun run format:check",
     "format": "oxfmt",
@@ -14,7 +63,12 @@
     "build": "bun run tokens:build && panda codegen",
     "tokens:build": "bun scripts/build-tokens.ts",
     "test": "bun run build && bun test tests",
-    "test:browser": "bun run build && vitest run"
+    "test:browser": "bun run build && vitest run",
+    "build:package": "bun run build && tsc -p tsconfig.build.json && panda lib --files ./index.js",
+    "prepack": "bun run build:package"
+  },
+  "dependencies": {
+    "csstype": "3.2.4"
   },
   "devDependencies": {
     "@nkzw/oxlint-config": "2.0.1",
@@ -27,7 +81,6 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitest/browser-playwright": "5.1.2",
-    "csstype": "3.2.4",
     "jsonc-parser": "3.3.1",
     "oxfmt": "0.80.0",
     "oxlint": "1.98.0",
@@ -39,6 +92,10 @@
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@pandacss/dev": "^2.0.0",
+    "react": "^19.0.0"
   },
   "packageManager": "bun@1.5.0"
 }
