@@ -169,6 +169,21 @@ width and height.
 - `paddingX` and `paddingInline` are two names for one property, as are the
   other X, Y, inline and block pairs. Use one name per element. They follow the
   writing direction.
+- Do not let a prop that can be `undefined` follow a value for the same property.
+  Panda 2.7 and 2.8 leave out the CSS for the first value, so the style can
+  disappear. This is not limited to spacing. Give both values in one place:
+
+  ```tsx
+  // The base color can be missing when isActive is false.
+  <Box css={[{ color: "colorText" }, { color: isActive ? "colorTextLink" : undefined }]} />
+
+  // Both colors are generated.
+  <Box color={isActive ? "colorTextLink" : "colorText"} />
+  <Box css={[{ color: "colorText" }, isActive ? { color: "colorTextLink" } : {}]} />
+  ```
+
+  `isActive && { color: "colorTextLink" }` in a `css` array has the same problem.
+
 - Keep values visible in scanned JSX or local objects. Panda can miss values
   that only exist at runtime. Use inline styles or CSS variables for those
   values. Use `style` for browser properties that Panda does not support.
