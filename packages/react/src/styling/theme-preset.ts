@@ -1,5 +1,5 @@
 import type { Preset } from "@pandacss/dev";
-import type { Theme } from "./tokens/types.ts";
+import type { Theme } from "../tokens/types.ts";
 
 export function createSemanticTokens(theme: Theme) {
   return Object.fromEntries(

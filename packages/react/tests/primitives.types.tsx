@@ -1,5 +1,5 @@
 import { createRef, type ComponentPropsWithRef } from "react";
-import { Box, Text, type StyleProps } from "../src/index.ts";
+import { Box, Text, type StyleProps } from "@insert-ui/react";
 
 function Action({ label, ...props }: ComponentPropsWithRef<"button"> & { label: string }) {
   return (

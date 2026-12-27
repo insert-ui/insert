@@ -17,6 +17,6 @@ export default defineConfig({
       provider: playwright(),
       screenshotFailures: false,
     },
-    include: ["tests/browser/**/*.browser.tsx"],
+    include: ["src/components/**/*.browser.tsx"],
   },
 });

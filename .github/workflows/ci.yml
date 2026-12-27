@@ -41,6 +41,7 @@ jobs:
       # panda lib writes package.json exports, and apps render the package in Node.
       - name: Pack and load the package
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: packages/react
         run: |
           bun pm pack --destination "$RUNNER_TEMP"
           git diff --exit-code package.json
@@ -66,4 +67,5 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bunx playwright install chromium --only-shell
+        working-directory: packages/react
       - run: bun run test:browser

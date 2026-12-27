@@ -3,7 +3,7 @@ import { expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box } from "../src/index.ts";
-import { insertConfig } from "../src/panda.ts";
+import { insertConfig } from "../src/styling/panda-config.ts";
 import { categories } from "../src/styling/contract.ts";
 
 test("Insert registers category-specific utilities", () => {

@@ -40,6 +40,13 @@ and the Sitaggart (`SIT`) team for this project.
   the style at the call site. Define variant and size styles with explicit
   values that Panda can extract. Use inline styles or CSS variables for
   values known only at runtime.
+- Use style props in components, examples and guidance. Do not recommend the `css`
+  prop. It stays supported and typed. Put a choice between single values in the style
+  prop, such as `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates
+  CSS for each choice.
+- Define component variants with `cva` and apply them with `styled(Box, variants)`. Pass
+  consumer style props to the styled component, so Panda merges them with the variant by
+  property, breakpoint and state.
 - Use themes for shared semantic token values. Use style props for individual
   instances. This replaces Paste's component customization registry.
 - Apply defaults, variant and size styles, then consumer overrides. Merge by
@@ -55,6 +62,33 @@ and the Sitaggart (`SIT`) team for this project.
 - Use the same styling rules in development and production. Preserve readable
   component and style names, source maps to original TSX, and useful diagnostics
   in development. Exclude development checks from production bundles.
+
+## Component folders
+
+- Give each component one kebab-case folder in `packages/react/src/components`. Do not
+  add category folders. Categories belong in documentation navigation, so a category
+  change does not move code.
+- Use these files. Add only the files that the component needs:
+
+  ```text
+  button/
+    index.ts              public exports only
+    button.tsx            component and prop types
+    button.stories.tsx    examples and states
+    button.browser.tsx    browser tests
+    button.mdx            usage and accessibility guidance
+    button.styles.ts      styles, when button.tsx is too large
+    button.types.tsx      type tests
+  ```
+
+- Use one file per part of a compound component, such as `dialog-title.tsx`, in the
+  same folder.
+- Export the folder from `packages/react/src/index.ts`, which contains public exports
+  only.
+- Put styling rules and types that components share in `packages/react/src/styling`.
+  Panda scans only `src/components`, so keep component styles there.
+- Keep the `.stories`, `.browser` and `.types` suffixes. Panda uses them to exclude
+  these files from the published styles.
 
 ## Working rules
 

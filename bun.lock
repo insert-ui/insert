@@ -4,24 +4,32 @@
   "workspaces": {
     "": {
       "name": "insert",
+      "devDependencies": {
+        "@nkzw/oxlint-config": "2.0.1",
+        "@oxlint/plugins": "1.98.0",
+        "@sitaggart/lint-config": "2.0.0",
+        "@types/bun": "1.5.0",
+        "oxfmt": "0.80.0",
+        "oxlint": "1.98.0",
+        "oxlint-tsgolint": "7.1.2000",
+        "typescript": "7.1.2",
+      },
+    },
+    "packages/react": {
+      "name": "@insert-ui/react",
+      "version": "0.1.0",
       "dependencies": {
         "csstype": "3.2.4",
       },
       "devDependencies": {
-        "@nkzw/oxlint-config": "2.0.1",
-        "@oxlint/plugins": "1.98.0",
         "@pandacss/dev": "2.7.0",
-        "@sitaggart/lint-config": "2.0.0",
         "@terrazzo/parser": "2.11.0",
         "@terrazzo/token-tools": "2.11.0",
-        "@types/bun": "1.5.0",
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
         "@vitest/browser-playwright": "5.1.2",
         "jsonc-parser": "3.3.1",
         "oxfmt": "0.80.0",
-        "oxlint": "1.98.0",
-        "oxlint-tsgolint": "7.1.2000",
         "playwright": "1.66.1",
         "react": "19.3.1",
         "react-dom": "19.3.1",
@@ -78,6 +86,8 @@
     "@humanwhocodes/momoa": ["@humanwhocodes/momoa@3.3.16", "", {}, "sha512-DCWRt3+bpkqufboz3ITteXTTK/O59SZ9g+j3uuzhgcS7gk5QzWVN38ghNpXfwRJmyG3JIpBwR2sonTlgw7fE+A=="],
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
+
+    "@insert-ui/react": ["@insert-ui/react@workspace:packages/react"],
 
     "@isaacs/nonrecursive-glob-match": ["@isaacs/nonrecursive-glob-match@1.1.9", "", {}, "sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA=="],
 

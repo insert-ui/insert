@@ -5,6 +5,7 @@
     "jsx": "react-jsx",
     "module": "Preserve",
     "moduleResolution": "Bundler",
+    "customConditions": ["@insert-ui/source"],
     "moduleDetection": "force",
     "types": ["bun"],
     "allowImportingTsExtensions": true,
