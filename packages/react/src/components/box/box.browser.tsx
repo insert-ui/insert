@@ -1,53 +1,8 @@
-/// <reference types="vite/client" />
-import type { JSX } from "react";
-import { flushSync } from "react-dom";
-import { createRoot, type Root } from "react-dom/client";
-import { afterEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { Box, Text } from "../../src/index.ts";
-import { darkTheme, lightTheme } from "../../src/tokens/index.ts";
-import "./styles.css";
-
-let root: Root | undefined;
-
-function render(element: JSX.Element) {
-  const container = document.createElement("div");
-
-  document.body.append(container);
-  root = createRoot(container);
-  flushSync(() => root?.render(element));
-
-  const target = container.querySelector("[data-target]") ?? container.firstElementChild;
-
-  if (!target) {
-    throw new Error("Nothing rendered");
-  }
-
-  return target;
-}
-
-afterEach(() => {
-  root?.unmount();
-  document.body.replaceChildren();
-});
-
-/** The value Chromium computes for a CSS value on an unstyled element. */
-function resolve(property: string, value: string) {
-  const probe = document.createElement("div");
-
-  document.body.append(probe);
-  probe.style.setProperty(property, value);
-
-  const resolved = getComputedStyle(probe).getPropertyValue(property);
-
-  probe.remove();
-
-  return resolved;
-}
-
-function computed(element: Element, property: string) {
-  return getComputedStyle(element).getPropertyValue(property);
-}
+import { computed, render, resolve } from "../../../tests/browser/render.ts";
+import { lightTheme } from "../../tokens/index.ts";
+import { Box } from "./index.ts";
 
 const { space100, space20, space40, space60, space70 } = lightTheme.spacings;
 
@@ -193,58 +148,6 @@ test("inline style beats a style prop", () => {
   const box = render(<Box padding="space100" style={{ padding: 1 }} />);
 
   expect(computed(box, "padding-left")).toBe("1px");
-});
-
-test("style props replace Text defaults and browser defaults", () => {
-  const text = render(
-    <Text as="h2" color="colorTextLink" paddingX="space40">
-      Heading
-    </Text>,
-  );
-
-  expect(computed(text, "color")).toBe(resolve("color", lightTheme.textColors.colorTextLink));
-  expect(computed(text, "font-size")).toBe(resolve("font-size", lightTheme.fontSizes.fontSize30));
-  expect(computed(text, "margin-top")).toBe("0px");
-  expect(computed(text, "padding-left")).toBe(resolve("padding-left", space40));
-});
-
-test.each([
-  {
-    color: lightTheme.textColors.colorText,
-    element: <Text data-target />,
-    name: "light by default",
-  },
-  {
-    color: darkTheme.textColors.colorText,
-    element: (
-      <div data-panda-theme="dark">
-        <Text data-target />
-      </div>
-    ),
-    name: "dark in a dark container",
-  },
-  {
-    color: lightTheme.textColors.colorText,
-    element: (
-      <div data-panda-theme="dark">
-        <div data-panda-theme="light">
-          <Text data-target />
-        </div>
-      </div>
-    ),
-    name: "light inside dark",
-  },
-  {
-    color: "rgb(1 2 3)",
-    element: (
-      <div data-panda-theme="brand">
-        <Text data-target />
-      </div>
-    ),
-    name: "a custom theme",
-  },
-])("theme: $name", ({ color, element }) => {
-  expect(computed(render(element), "color")).toBe(resolve("color", color));
 });
 
 // Known bug: Box renders the paddingX class, but Panda generates no rule for it. Use a token that no

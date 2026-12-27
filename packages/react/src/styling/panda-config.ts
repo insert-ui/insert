@@ -1,8 +1,8 @@
 import { defineConfig, type PropertyConfig } from "@pandacss/dev";
-import { lightTheme, darkTheme } from "./tokens/index.ts";
+import { lightTheme, darkTheme } from "../tokens/index.ts";
 import { createSemanticTokens, themePreset } from "./theme-preset.ts";
-import { axes, categories, expand } from "./styling/contract.ts";
-import { states } from "./styling/states.ts";
+import { axes, categories, expand } from "./contract.ts";
+import { states } from "./states.ts";
 
 const utilities: Record<string, PropertyConfig> = Object.fromEntries(
   Object.entries(categories).map(([name, values]) => [name, { values }]),

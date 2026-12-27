@@ -17,10 +17,12 @@
   "sideEffects": false,
   "exports": {
     ".": {
+      "@insert-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./theme": {
+      "@insert-ui/source": "./src/theme.ts",
       "types": "./dist/theme.d.ts",
       "default": "./dist/theme.js"
     },
@@ -61,7 +63,7 @@
     "tokens:build": "bun scripts/build-tokens.ts",
     "test": "bun run build && bun test tests",
     "test:browser": "bun run build && vitest run",
-    "build:package": "bun run build && tsc -p tsconfig.build.json && panda lib --files ./index.js",
+    "build:package": "bun run build && tsc -p tsconfig.build.json && panda lib --files './components/**/*.js'",
     "prepack": "bun run build:package"
   },
   "dependencies": {

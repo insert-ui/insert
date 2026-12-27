@@ -1,3 +1,3 @@
 export * from "./tokens/index.ts";
 
-export { themePreset } from "./theme-preset.ts";
+export { themePreset } from "./styling/theme-preset.ts";
