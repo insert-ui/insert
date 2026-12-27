@@ -1,9 +1,9 @@
 node_modules/
 .ai/
-src/tokens/light.ts
-src/tokens/dark.ts
-src/tokens/types.ts
-src/tokens/metadata.json
+packages/react/src/tokens/light.ts
+packages/react/src/tokens/dark.ts
+packages/react/src/tokens/types.ts
+packages/react/src/tokens/metadata.json
 dist/
 coverage/
 *.log
