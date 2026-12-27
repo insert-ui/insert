@@ -1,12 +1,17 @@
+import type { FC } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../tests/browser/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
-import { Box } from "./index.ts";
+import { cva } from "../../../styled-system/css/index.js";
+import { styled } from "../../../styled-system/jsx/index.js";
+import { Box, type BoxProps } from "./index.ts";
 
 const { space100, space20, space40, space60, space70 } = lightTheme.spacings;
 
 const { size10, size40 } = lightTheme.sizings;
+
+const { colorText, colorTextError } = lightTheme.textColors;
 
 test.each([
   {
@@ -91,21 +96,6 @@ test.each([
   expect(computed(box, broad)).toBe(resolve(broad, size40));
 });
 
-test("a later css entry replaces the same prop but not a narrower one", () => {
-  const box = render(
-    <Box
-      css={[
-        { paddingInlineStart: "space20", paddingX: "space100" },
-        { paddingX: "space40", paddingY: "space60" },
-      ]}
-    />,
-  );
-
-  expect(computed(box, "padding-left")).toBe(resolve("padding-left", space20));
-  expect(computed(box, "padding-right")).toBe(resolve("padding-right", space40));
-  expect(computed(box, "padding-top")).toBe(resolve("padding-top", space60));
-});
-
 test("responsive values apply from their breakpoint and keep the narrower prop on top", async () => {
   const box = render(
     <Box
@@ -150,14 +140,69 @@ test("inline style beats a style prop", () => {
   expect(computed(box, "padding-left")).toBe("1px");
 });
 
-// Known bug: Box renders the paddingX class, but Panda generates no rule for it. Use a token that no
-// other test uses, or that test's rule hides the bug.
-test.fails("paddingX applies when a later paddingInline is undefined", () => {
+const Action = styled(
+  // SAFETY: Box accepts these props. The cast fixes the element, because styled() cannot infer it.
+  Box as FC<BoxProps<"button">>,
+  cva({
+    base: { _hover: { color: "colorTextLink", opacity: 0.5 }, color: "colorText" },
+    variants: { size: { small: { padding: ["space20", "space40", "space60"] } } },
+  }),
+);
+
+test("style props replace a variant's styles only for the same breakpoint and state", async () => {
+  const button = render(
+    <Action
+      _hover={{ color: "colorTextError" }}
+      as="button"
+      padding={[null, null, "space100"]}
+      size="small"
+    />,
+  );
+
+  for (const [width, padding] of [
+    [399, space20],
+    [400, space40],
+    [1024, space100],
+  ] as const) {
+    await page.viewport(width, 600);
+    expect(computed(button, "padding-left")).toBe(resolve("padding-left", padding));
+  }
+
+  expect(computed(button, "color")).toBe(resolve("color", colorText));
+
+  await userEvent.hover(button);
+
+  expect(computed(button, "color")).toBe(resolve("color", colorTextError));
+  expect(computed(button, "opacity")).toBe("0.5");
+});
+
+test("Box and its variants ignore css and keep it off the element", () => {
+  // JSON hides css from TypeScript, as untyped JavaScript would.
+  const untyped = JSON.parse('{ "css": { "padding": "space100" } }');
+
+  const target = render(
+    <div data-target>
+      <Box padding="space100" />
+      <Box {...untyped} />
+      <Action {...untyped} as="button" size="small" />
+    </div>,
+  );
+
+  const [control, box, button] = target.children;
+
+  expect(computed(control!, "padding-top")).toBe(resolve("padding-top", space100));
+  expect(computed(box!, "padding-top")).toBe("0px");
+  expect(computed(button!, "padding-top")).not.toBe(resolve("padding-top", space100));
+  expect(box!.hasAttribute("css")).toBe(false);
+  expect(button!.hasAttribute("css")).toBe(false);
+});
+
+// Known bug: Box renders the paddingInline class, but Panda generates no rule for it. The bug needs the
+// conditional prop last. Use a token that no other test uses, or that test's rule hides the bug.
+test.fails("paddingInline applies when a later paddingX is undefined", () => {
   const isOpen: boolean = document.body.hasAttribute("data-open");
 
-  const box = render(
-    <Box css={[{ paddingX: "space70" }, { paddingInline: isOpen ? "space20" : undefined }]} />,
-  );
+  const box = render(<Box paddingInline="space70" paddingX={isOpen ? "space20" : undefined} />);
 
   expect(computed(box, "padding-left")).toBe(resolve("padding-left", space70));
 });

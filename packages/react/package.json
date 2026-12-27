@@ -59,7 +59,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "bun run tokens:build && panda codegen",
+    "build": "bun run tokens:build && panda codegen --config panda.codegen.config.ts",
     "tokens:build": "bun scripts/build-tokens.ts",
     "test": "bun run build && bun test tests",
     "test:browser": "bun run build && vitest run",

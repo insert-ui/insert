@@ -43,8 +43,6 @@ test.each(overlaps)("%s yields to %s", (broad, narrow, broadToken, narrowToken) 
   for (const source of [
     `<Box ${broad}="${broadToken}" ${narrow}="${narrowToken}" />`,
     `<Box ${narrow}="${narrowToken}" ${broad}="${broadToken}" />`,
-    `<Box css={[{ ${broad}: "${broadToken}" }, { ${narrow}: "${narrowToken}" }]} />`,
-    `<Box css={[{ ${narrow}: "${narrowToken}" }, { ${broad}: "${broadToken}" }]} />`,
     `<Box ${broad}={[null, "${broadToken}"]} ${narrow}={[null, "${narrowToken}"]} />`,
     `<Box _hover={{ ${broad}: "${broadToken}", ${narrow}: "${narrowToken}" }} />`,
   ]) {
@@ -89,4 +87,13 @@ test("Box renders the class names generated for aliased props", () => {
   for (const className of classNames) {
     expect(markup).toContain(className);
   }
+});
+
+test("the package exports cva but not css", async () => {
+  const cssEntry = await import("@insert-ui/react/css");
+  const cssFile = await import("@insert-ui/react/css/css");
+
+  expect(cssEntry).toHaveProperty("cva");
+  expect(cssEntry).not.toHaveProperty("css");
+  expect(cssFile).not.toHaveProperty("css");
 });

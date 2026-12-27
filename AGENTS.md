@@ -40,10 +40,13 @@ and the Sitaggart (`SIT`) team for this project.
   the style at the call site. Define variant and size styles with explicit
   values that Panda can extract. Use inline styles or CSS variables for
   values known only at runtime.
-- Use style props in components, examples and guidance. Do not recommend the `css`
-  prop. It stays supported and typed. Put a choice between single values in the style
-  prop, such as `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates
-  CSS for each choice.
+- Use style props as the one way to style components, in code, examples and guidance.
+  Put a choice between single values in the style prop, such as
+  `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates CSS for each
+  choice.
+- Keep Panda's `css` prop and `css()` out of the generated code with
+  `src/styling/remove-css.ts`. Run it from `panda.codegen.config.ts`, because `panda lib`
+  publishes the plugins in `panda.config.ts` to apps.
 - Define component variants with `cva` and apply them with `styled(Box, variants)`. Pass
   consumer style props to the styled component, so Panda merges them with the variant by
   property, breakpoint and state.
