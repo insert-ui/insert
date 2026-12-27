@@ -21,157 +21,10 @@ Light and dark design tokens are implemented. Each theme has 461 public semantic
 tokens, category-specific types, and independent consumer overrides. Box, Text
 and the themes are in one package, `@insert-ui/react`. The API can change before 1.0.
 
-## Install
+## Install and use
 
-Insert needs React 19 and Panda CSS 2. Panda reads your code at build time and
-generates the CSS for the styles you use.
-
-```bash
-npm install @insert-ui/react
-npm install --save-dev @pandacss/dev
-```
-
-1. Create `panda.config.ts`. Set `include` to the files that use Insert.
-
-   ```ts
-   import { defineConfig } from "@pandacss/dev";
-
-   export default defineConfig({
-     designSystem: "@insert-ui/react",
-     include: ["./src/**/*.{ts,tsx}"],
-   });
-   ```
-
-   Do not add Insert to `include`. The package already contains its styles.
-
-2. Add Panda to `postcss.config.mjs`. This works for Vite, TanStack Start and Next.js.
-
-   ```js
-   export default { plugins: { "@pandacss/dev/postcss": {} } };
-   ```
-
-3. Import a global stylesheet with this layer order from the app entry.
-
-   ```css
-   @layer reset, base, tokens, recipes, utilities;
-   ```
-
-Panda writes a `styled-system/` directory during the first build. Add it to
-`.gitignore`.
-
-Panda generates one shared stylesheet. Repeated styles share rules. Lazy routes and
-unused files in the scan can add rules to the initial CSS. Keep test fixtures and
-unrelated apps outside the scan.
-
-### Package entries
-
-| Entry                                     | Use                                                        |
-| ----------------------------------------- | ---------------------------------------------------------- |
-| `@insert-ui/react`                        | Box, Text and their types                                  |
-| `@insert-ui/react/theme`                  | `createTheme`, `lightTheme`, `darkTheme` and `themePreset` |
-| `/css`, `/jsx`, `/tokens`, and the others | Panda needs these to build. Do not import them in an app.  |
-
-Panda's raw `css` and `styled` functions are not supported. They accept values
-such as `[13px]`, which Box and Text reject.
-
-### Themes
-
-Light is the default. Set `data-panda-theme="dark"` or `data-panda-theme="light"` on a
-container to change the theme inside it.
-
-To add a theme, override the tokens you want to change. Then pass it to `themePreset`
-in `panda.config.ts`.
-
-```ts
-import { defineConfig } from "@pandacss/dev";
-import { createTheme, lightTheme, themePreset } from "@insert-ui/react/theme";
-
-const brand = createTheme(lightTheme, {
-  backgroundColors: { colorBackgroundBrand10: "#243b53" },
-});
-
-export default defineConfig({
-  designSystem: "@insert-ui/react",
-  include: ["./src/**/*.{ts,tsx}"],
-  presets: [themePreset({ brand })],
-});
-```
-
-Use `data-panda-theme="brand"` to select it. Use `themePreset` instead of Panda's
-`themes` option. Panda generates CSS only for listed themes, and `themePreset` adds
-yours to the list without removing light and dark.
-
-An override changes only that named token. Other tokens keep their defaults, even
-when their source values share an alias. Names stay within their category.
-`createTheme` checks keys and string values. It does not validate arbitrary CSS syntax.
-Each added theme contains every token, so it adds to the size of the stylesheet.
-
-Palette values and shared aliases stay private. Box and Text accept only Insert's
-token names, so they reject tokens that an app adds to Panda.
-
-The font stacks use Geist and Geist Mono. These tokens do not load font files.
-
-## Use Box and Text
-
-### Style a component
-
-```tsx
-import { Box, Text, type StyleProps } from "@insert-ui/react";
-
-export function Notice() {
-  const styles: StyleProps[] = [
-    { padding: ["space20", "space40", null, "space60"], _hover: { opacity: 0.8 } },
-    { padding: [null, null, "space50"] },
-  ];
-
-  return (
-    <Box as="section" css={styles}>
-      <Text as="h2">Account</Text>
-      <Text as="a" href="/settings" color="colorTextLink">
-        Edit settings
-      </Text>
-    </Box>
-  );
-}
-```
-
-Both components render a div by default. Box sets border-box sizing. Text
-resets margin and padding and uses `colorText`, `fontSize30` and `lineHeight30`.
-Use an element that conveys the meaning. Give controls an accessible name
-and a visible focus indicator.
-
-Use `as={Button}` for a component that forwards `className`, `style`, attributes
-and the React 19 ref. That component owns its events and keyboard behavior.
-Pass a string to `className`. Panda combines it with the generated classes.
-Use an adapter for components that require a class name callback or a prop
-that Panda consumes, such as `unstyled` or `css`.
-Use `htmlWidth`, `htmlHeight`, `htmlTranslate` or `htmlContent` for the matching
-HTML attributes. If a component needs a conflicting prop such as numeric
-`size`, use an adapter that accepts a different name. Insert's `size` sets
-width and height.
-
-### Style rules
-
-- Use full names such as `padding` and `backgroundColor`. TypeScript restricts
-  design props to their semantic category, including in states and responsive
-  values. Margins accept negative spacing tokens. Padding and gaps require
-  nonnegative tokens. Other properties use Panda's generated CSS types. Skipping type
-  checks lets Panda process raw values.
-- Responsive arrays start at the base size, then 400, 1024 and 1232 px.
-  A null entry skips that breakpoint. Use the `css` array to combine defaults,
-  variants and overrides in order. Inline `style` takes final precedence.
-- A narrower spacing property wins over a broader one, even from an earlier
-  `css` array entry. To override `paddingInlineStart`, set `paddingInlineStart`.
-  `width`, `height`, `inlineSize` and `blockSize` win over `size` the same way.
-  This holds within one breakpoint and state. A broader property set at a larger
-  breakpoint, or in a state such as `_hover`, wins while that breakpoint or state
-  applies. Set the narrower property there too.
-- `paddingX` and `paddingInline` are two names for one property, as are the
-  other X, Y, inline and block pairs. Use one name per element. They follow the
-  writing direction.
-- Keep values visible in scanned JSX or local objects. Panda can miss values
-  that only exist at runtime. Use inline styles or CSS variables for those
-  values. Use `style` for browser properties that Panda does not support.
+Read the [`@insert-ui/react` README](packages/react/README.md) to install Insert, set up
+Panda CSS, add a theme and use Box and Text.
 
 ## Design principles
 
@@ -208,6 +61,12 @@ Read [AGENTS.md](AGENTS.md) for contribution rules. Keep documentation and examp
 with the features they describe. Record the upstream revision and retain applicable
 copyright and license notices when importing Paste material.
 
+The repository is a private Bun workspace. Each package has its own README.
+
+| Path             | Contents                                              |
+| ---------------- | ----------------------------------------------------- |
+| `packages/react` | `@insert-ui/react`, the only package published to npm |
+
 The [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
 is the source of truth for plans, design documents, decisions, and work tracking.
 
@@ -223,6 +82,8 @@ bun install
 bun run test
 bun run check:static
 ```
+
+Run these scripts from the repository root.
 
 | Script                  | What it does                                    |
 | ----------------------- | ----------------------------------------------- |
@@ -244,6 +105,7 @@ pull request and on `main`. It also packs the package and loads it in Node.
 ### Build the package
 
 ```bash
+cd packages/react
 bun pm pack
 ```
 
@@ -251,7 +113,7 @@ This builds the package and writes `insert-ui-react-<version>.tgz`. It is the sa
 that npm downloads during an install. To try it in an app, run
 `npm install <path to the .tgz file>`.
 
-`bun run build:package` runs these steps in order:
+`bun run build:package` runs these steps in order. Paths are relative to `packages/react`.
 
 1. Generate the token modules.
 2. Generate `styled-system/` with `panda codegen`.
@@ -261,16 +123,33 @@ that npm downloads during an install. To try it in an app, run
 
 The build does not remove old files from `dist/`. Use a clean checkout for a release.
 If Panda cannot read the styles stored in the package, it scans the files passed to
-`panda lib --files`. Add new component files to that option.
+`panda lib --files`. That option covers every built file in `dist/components/`.
+
+Panda scans every TypeScript file in `src/components/` except stories, browser tests and
+type tests. Those files and guidance are not published.
+
+### Load the source in a workspace app
+
+`@insert-ui/react` and `@insert-ui/react/theme` have an export condition named
+`@insert-ui/source` that points to the TypeScript source. The root `tsconfig.json` enables
+it, so type checks do not need `dist/`. Extend that file in a workspace app, and add the
+condition to the app's development bundler. Without the condition, every tool loads `dist/`,
+as it does for people who install the package.
+
+The condition does not update CSS. In development, use a Panda config that also scans
+`packages/react/src/components/`.
 
 ### Tests
 
+Paths are relative to `packages/react`.
+
 - `tests/*.test.ts(x)` run in Bun. Use them for token logic, exports, class names
   and generated CSS.
-- `tests/browser/*.browser.tsx` render Box and Text in Chromium and read computed
+- `src/components/*/*.browser.tsx` render a component in Chromium and read computed
   styles. Use them when the question is which style wins: overlapping props,
-  overrides, breakpoints, states and themes.
-- Run `bunx playwright install chromium --only-shell` once before the browser tests.
+  overrides, breakpoints, states and themes. `tests/browser/` has the shared setup.
+- Run `bunx playwright install chromium --only-shell` in `packages/react` once before
+  the browser tests.
 - Browser tests share one stylesheet, as an app does. Write style values in the
   test's JSX so Panda can find them.
 
@@ -304,5 +183,6 @@ Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/Si
 
 Token data and interaction selectors are derived from Twilio Paste at revision
 `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
-The applicable MIT notice is retained in [tokens/LICENSE](tokens/LICENSE).
+The applicable MIT notice is retained in
+[packages/react/tokens/LICENSE](packages/react/tokens/LICENSE).
 This is attribution for imported source, not a runtime or build dependency.

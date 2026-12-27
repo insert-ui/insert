@@ -1,6 +1,6 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="https://raw.githubusercontent.com/insert-ui/insert/main/assets/icon.svg" width="64" height="64" alt="">
 
-# insert
+# @insert-ui/react
 
 A project to preserve and evolve Twilio Paste as a complete, reusable, open-source
 React design system on a modern foundation.
@@ -116,17 +116,18 @@ The font stacks use Geist and Geist Mono. These tokens do not load font files.
 ### Style a component
 
 ```tsx
-import { Box, Text, type StyleProps } from "@insert-ui/react";
+import { Box, Text } from "@insert-ui/react";
 
-export function Notice() {
-  const styles: StyleProps[] = [
-    { padding: ["space20", "space40", null, "space60"], _hover: { opacity: 0.8 } },
-    { padding: [null, null, "space50"] },
-  ];
-
+export function Notice({ isActive }: { isActive: boolean }) {
   return (
-    <Box as="section" css={styles}>
-      <Text as="h2">Account</Text>
+    <Box
+      as="section"
+      padding={["space20", "space40", "space50", "space60"]}
+      _hover={{ opacity: 0.8 }}
+    >
+      <Text as="h2" color={isActive ? "colorTextLink" : "colorText"}>
+        Account
+      </Text>
       <Text as="a" href="/settings" color="colorTextLink">
         Edit settings
       </Text>
@@ -158,10 +159,10 @@ width and height.
   nonnegative tokens. Other properties use Panda's generated CSS types. Skipping type
   checks lets Panda process raw values.
 - Responsive arrays start at the base size, then 400, 1024 and 1232 px.
-  A null entry skips that breakpoint. Use the `css` array to combine defaults,
-  variants and overrides in order. Inline `style` takes final precedence.
-- A narrower spacing property wins over a broader one, even from an earlier
-  `css` array entry. To override `paddingInlineStart`, set `paddingInlineStart`.
+  A null entry skips that breakpoint. Inline `style` takes final precedence.
+- To choose between values, put the choice in the style prop, such as
+  `color={isActive ? "colorTextLink" : "colorText"}`.
+- A narrower spacing property wins over a broader one, in any order. To override `paddingInlineStart`, set `paddingInlineStart`.
   `width`, `height`, `inlineSize` and `blockSize` win over `size` the same way.
   This holds within one breakpoint and state. A broader property set at a larger
   breakpoint, or in a state such as `_hover`, wins while that breakpoint or state
@@ -173,130 +174,10 @@ width and height.
   that only exist at runtime. Use inline styles or CSS variables for those
   values. Use `style` for browser properties that Panda does not support.
 
-## Design principles
-
-- Carry forward the complete Paste design system. Treat components, behavior,
-  accessibility, and guidance as parts of the same deliverable.
-- Modernize the implementation while preserving the system's design intent and
-  usability. Make changes to APIs, behavior, or coverage explicit.
-- Expose semantic tokens as the public styling API. Keep palette values internal.
-- Type style props by their purpose. Background colors accept background tokens;
-  text colors accept text tokens. Properties such as `display` use CSS values.
-- Keep Box and Text close to Paste's JSX prop APIs, including their extension path.
-- Prefer a coordinated release model over independent versions for every component.
-
-## Architecture
-
-The design system has three levels above its design tokens:
-
-1. **Styling primitives:** Box and Text apply typed styles to UI elements.
-2. **Atomic components:** focused elements such as buttons and inputs combine
-   styling with accessible behavior.
-3. **Compound components:** larger patterns primarily compose atomic components.
-
-Consumers should start with compound components, move to atomic components when
-needed, and use styling and behavior primitives for custom UI. Each level provides
-a supported way to extend the design language.
-
-Accessible behavior and styling should compose without losing props, refs,
-event handling, or type information. Use behavior libraries directly where
-practical and add wrappers when they provide a useful component contract.
-
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) for contribution rules. Keep documentation and examples
-with the features they describe. Record the upstream revision and retain applicable
-copyright and license notices when importing Paste material.
-
-The [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
-is the source of truth for plans, design documents, decisions, and work tracking.
-
-## Requirements
-
-- Bun 1.5.0, from `packageManager`
-- Node.js 22.18 or later, which oxlint and oxfmt use to load their TypeScript configs
-
-## Develop
-
-```bash
-bun install
-bun run test
-bun run check:static
-```
-
-| Script                  | What it does                                    |
-| ----------------------- | ----------------------------------------------- |
-| `bun run check:static`  | Typecheck, lint, and check formatting           |
-| `bun run typecheck`     | Typecheck with `bun check`                      |
-| `bun run lint`          | Lint with oxlint                                |
-| `bun run lint:fix`      | Lint and apply fixes                            |
-| `bun run format`        | Format with oxfmt                               |
-| `bun run format:check`  | Check formatting without changing any file      |
-| `bun run tokens:build`  | Generate light/dark values, types, and metadata |
-| `bun run build`         | Generate tokens and Panda modules               |
-| `bun run build:package` | Build everything that the package ships         |
-| `bun run test`          | Build and test the Insert contract              |
-| `bun run test:browser`  | Build and test rendered styles in Chromium      |
-
-CI runs `bun run check:static`, `bun run test` and `bun run test:browser` on every
-pull request and on `main`. It also packs the package and loads it in Node.
-
-### Build the package
-
-```bash
-bun pm pack
-```
-
-This builds the package and writes `insert-ui-react-<version>.tgz`. It is the same file
-that npm downloads during an install. To try it in an app, run
-`npm install <path to the .tgz file>`.
-
-`bun run build:package` runs these steps in order:
-
-1. Generate the token modules.
-2. Generate `styled-system/` with `panda codegen`.
-3. Compile `src/` to JavaScript, types and source maps in `dist/`.
-4. Write `dist/panda/` with `panda lib`. This also updates the generated entries in
-   `package.json`. Commit any change it makes.
-
-The build does not remove old files from `dist/`. Use a clean checkout for a release.
-If Panda cannot read the styles stored in the package, it scans the files passed to
-`panda lib --files`. Add new component files to that option.
-
-### Tests
-
-- `tests/*.test.ts(x)` run in Bun. Use them for token logic, exports, class names
-  and generated CSS.
-- `tests/browser/*.browser.tsx` render Box and Text in Chromium and read computed
-  styles. Use them when the question is which style wins: overlapping props,
-  overrides, breakpoints, states and themes.
-- Run `bunx playwright install chromium --only-shell` once before the browser tests.
-- Browser tests share one stylesheet, as an app does. Write style values in the
-  test's JSX so Panda can find them.
-
-Edit `tokens/light.json`, `tokens/dark.json`, or the CSS/negative-spacing entries
-in `tokens/css.json`, then run `bun run tokens:build`. The build uses Terrazzo;
-consumers do not need it at runtime. The source is DTCG-based JSON with an explicit
-CSS companion for values that the standard cannot represent.
-
-Generated light/dark modules, types and metadata are local build output and are
-not committed. The build, typecheck and test scripts generate them before use.
-Commit the token sources, generator and handwritten API code. Insert builds and
-tests independently; no Paste package, checkout or copied comparison fixture is
-required.
-
-Retained tests cover Insert's export/category mapping, negative-spacing
-derivation, consumer overrides, source validation, TypeScript API boundaries and
-which style wins in a browser. Prototype proofs remain historical evidence in
-Linear. Their harnesses and dependencies are not part of this token
-implementation.
-
-The [token contract](https://linear.app/sitaggart/document/token-source-and-consumer-contract-proposal-ec2663b52ee5)
-is the source of truth for the agreed boundaries and exceptions. The pinned Paste
-revision and one-time migration evidence are recorded in Linear. Ongoing tests
-check Insert's custom token logic and API boundaries.
-
-Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/SiTaggart/lint-config).
+Insert is developed at [insert-ui/insert](https://github.com/insert-ui/insert). Its README
+explains how to build and test the package.
 
 ## License
 
