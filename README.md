@@ -19,8 +19,7 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
 tokens, category-specific types, and independent consumer overrides. Box, Text
-and the themes build into one package, `@insert-ui/react`. It is not on npm yet.
-Until then, [pack it from source](#build-the-package).
+and the themes are in one package, `@insert-ui/react`. The API can change before 1.0.
 
 ## Install
 
