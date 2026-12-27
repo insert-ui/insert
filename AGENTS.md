@@ -41,9 +41,12 @@ and the Sitaggart (`SIT`) team for this project.
   values that Panda can extract. Use inline styles or CSS variables for
   values known only at runtime.
 - Use style props in components, examples and guidance. Do not recommend the `css`
-  prop. It stays supported and typed. Put variant choices in the style prop, such as
-  `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates CSS for each
-  choice.
+  prop. It stays supported and typed. Put a choice between single values in the style
+  prop, such as `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates
+  CSS for each choice.
+- Define component variants with `cva` and apply them with `styled(Box, variants)`. Pass
+  consumer style props to the styled component, so Panda merges them with the variant by
+  property, breakpoint and state.
 - Use themes for shared semantic token values. Use style props for individual
   instances. This replaces Paste's component customization registry.
 - Apply defaults, variant and size styles, then consumer overrides. Merge by
