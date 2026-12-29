@@ -89,11 +89,32 @@ declare const maybeButton: "button" | undefined;
 // @ts-expect-error The default div cannot receive a button ref.
 void (<Box as={maybeButton} disabled ref={button} />);
 
-// @ts-expect-error Use full spacing names.
-void (<Box p="space40" />);
+void (
+  <Box
+    _hover={{ bg: "colorBackground" }}
+    flexDir="column"
+    mx={["spaceNegative20", "space0"]}
+    p="space40"
+    w="size40"
+  />
+);
 
-// @ts-expect-error Use full background names.
-void (<Box bg="colorBackground" />);
+void (<Box as="ol" start={3} />);
+
+// @ts-expect-error A shorthand rejects raw values, as its full name does.
+void (<Box p="12px" />);
+
+// @ts-expect-error Panda's arbitrary value syntax cannot bypass the scale through a shorthand.
+void (<Box _hover={{ px: "[13px]" }} />);
+
+// @ts-expect-error Shorthand padding cannot be negative.
+void (<Box pt={["space0", "spaceNegative20"]} />);
+
+// @ts-expect-error Insert's bg takes background tokens. Panda's accepts any CSS background.
+void (<Box bg="red" />);
+
+// @ts-expect-error Text tokens do not set a background.
+void (<Box bg="colorText" />);
 
 function Badge({ size }: { size: number }) {
   return <span>{size}</span>;

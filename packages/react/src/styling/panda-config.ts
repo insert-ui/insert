@@ -1,16 +1,21 @@
 import { defineConfig, type PropertyConfig } from "@pandacss/dev";
 import { lightTheme, darkTheme } from "../tokens/index.ts";
 import { createSemanticTokens, themePreset } from "./theme-preset.ts";
-import { axes, categories, expand } from "./contract.ts";
+import { categories, expand, shorthands } from "./contract.ts";
 import { states } from "./states.ts";
 
 const utilities: Record<string, PropertyConfig> = Object.fromEntries(
   Object.entries(categories).map(([name, values]) => [name, { values }]),
 );
 
-for (const [shorthand, property] of Object.entries(axes)) {
-  const className = property.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-  utilities[property] = { ...utilities[property], className, shorthand };
+const namesByProperty = Map.groupBy(Object.entries(shorthands), ([, property]) => property);
+
+for (const [property, names] of namesByProperty) {
+  utilities[property] = {
+    ...utilities[property],
+    className: property.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`),
+    shorthand: names.map(([shorthand]) => shorthand),
+  };
 }
 
 for (const [name, properties] of Object.entries(expand)) {

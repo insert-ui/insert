@@ -160,7 +160,11 @@ width and height.
 
 ### Style rules
 
-- Use full names such as `padding` and `backgroundColor`. TypeScript restricts
+- Box and Text accept Panda's shorthand names, such as `p`, `px`, `mt`, `w` and
+  `rounded`. A shorthand accepts the same values as its full name. Two names differ from
+  Panda: `bg` sets `backgroundColor`, so it accepts only background tokens, and `start`
+  and `end` are `insetStart` and `insetEnd`, so `<ol start>` still works.
+- TypeScript restricts
   design props to their semantic category, including in states and responsive
   values. Margins accept negative spacing tokens. Padding and gaps require
   nonnegative tokens. Other properties use Panda's generated CSS types. Skipping type
@@ -174,9 +178,10 @@ width and height.
   This holds within one breakpoint and state. A broader property set at a larger
   breakpoint, or in a state such as `_hover`, wins while that breakpoint or state
   applies. Set the narrower property there too.
-- `paddingX` and `paddingInline` are two names for one property, as are the
-  other X, Y, inline and block pairs. Use one name per element. They follow the
-  writing direction.
+- `p` and `padding` are two names for one property, as are `paddingX` and
+  `paddingInline`. Use one name per element. If you use both and the last one is
+  `undefined`, Panda can leave out the rule for the first. The X, Y, inline and block
+  names follow the writing direction.
 - Keep values visible in scanned JSX or local objects. Panda can miss values
   that only exist at runtime. Use inline styles or CSS variables for those
   values. Use `style` for browser properties that Panda does not support.

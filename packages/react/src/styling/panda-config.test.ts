@@ -3,8 +3,9 @@ import { expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Box } from "../index.ts";
+import { lightTheme } from "../tokens/index.ts";
 import { insertConfig } from "./panda-config.ts";
-import { categories } from "./contract.ts";
+import { categories, shorthands } from "./contract.ts";
 
 test("Insert registers category-specific utilities", () => {
   const config = insertConfig([]);
@@ -52,6 +53,15 @@ test.each(overlaps)("%s yields to %s", (broad, narrow, broadToken, narrowToken) 
     expect(css).toContain(`-${broadToken})`);
     expect(css.indexOf(`-${narrowToken})`)).toBeGreaterThan(css.lastIndexOf(`-${broadToken})`));
   }
+});
+
+test.each(Object.entries(shorthands))("%s generates the same CSS as %s", (shorthand, property) => {
+  const group = new Map<string, keyof typeof lightTheme>(Object.entries(categories)).get(property);
+  const value = group ? Object.keys(lightTheme[group])[0] : "inherit";
+  const css = compileUtilities(`<Box ${shorthand}="${value}" />`);
+
+  expect(css).toContain(`_${value}`);
+  expect(css).toBe(compileUtilities(`<Box ${property}="${value}" />`));
 });
 
 test("size applies when a narrower prop is undefined", () => {

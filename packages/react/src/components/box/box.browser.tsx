@@ -176,6 +176,28 @@ test("style props replace a variant's styles only for the same breakpoint and st
   expect(computed(button, "opacity")).toBe("0.5");
 });
 
+test("a shorthand and its full name replace each other", () => {
+  const target = render(
+    <div data-target>
+      <Action as="button" p="space100" size="small" />
+      <Box {...{ padding: "space40" }} {...{ p: "space60" }} />
+      <Box {...{ p: "space60" }} {...{ padding: "space40" }} />
+      <Box p="space100" pl="space20" />
+      <Box size="size40" w="size10" />
+    </div>,
+  );
+
+  const [variant, shorthandLast, fullNameLast, narrower, sized] = target.children;
+
+  expect(computed(variant!, "padding-left")).toBe(resolve("padding-left", space100));
+  expect(computed(shorthandLast!, "padding-left")).toBe(resolve("padding-left", space60));
+  expect(computed(fullNameLast!, "padding-left")).toBe(resolve("padding-left", space40));
+  expect(computed(narrower!, "padding-left")).toBe(resolve("padding-left", space20));
+  expect(computed(narrower!, "padding-right")).toBe(resolve("padding-right", space100));
+  expect(computed(sized!, "width")).toBe(resolve("width", size10));
+  expect(computed(sized!, "height")).toBe(resolve("height", size40));
+});
+
 test("Box and its variants ignore css and keep it off the element", () => {
   // JSON hides css from TypeScript, as untyped JavaScript would.
   const untyped = JSON.parse('{ "css": { "padding": "space100" } }');
