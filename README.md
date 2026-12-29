@@ -183,12 +183,21 @@ Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/Si
 
 ## Release
 
-A merged pull request that changes the version starts a release. CI stages the package on
-npm, and a maintainer approves it. GitHub stores no npm token.
+Add a changeset to each pull request that changes what people install. A changeset is a
+small file with the size of the change and its release note.
 
-1. Open a pull request that changes `version` in `packages/react/package.json`. In
-   [CHANGELOG.md](packages/react/CHANGELOG.md), rename "Unreleased" to that version. Before
-   1.0, increase the minor version for a breaking change.
+```bash
+bunx changeset
+```
+
+Before 1.0, choose "minor" for a breaking change and start the note with `**Breaking:**`.
+
+[Changesets](https://changesets.dev) keeps a "Version Packages" pull request open. It
+collects the notes, changes the version and updates
+[CHANGELOG.md](packages/react/CHANGELOG.md). GitHub stores no npm token.
+
+1. Open the "Version Packages" pull request and select "Approve workflows to run". GitHub
+   holds the checks on pull requests that a workflow opens.
 2. Merge it. When the checks pass on `main`, the "Stage release on npm" job uploads the
    package that CI tested.
 3. Run `bunx npm@11 stage list @insert-ui/react`, then `bunx npm@11 stage approve <stage-id>`.
@@ -196,12 +205,17 @@ npm, and a maintainer approves it. GitHub stores no npm token.
    authentication. People can install the version after you approve it.
 
 If only the staging job fails, fix the cause and run the job again. If the release needs a
-code change, change the version again in that pull request, because CI stages a package only
-when the version changes.
+code change, merge the fix with a changeset, then merge the next "Version Packages" pull
+request.
 
-### Connect npm to this repository
+### Set up releases
 
-Do this once, on the day of the first automated release. npm removes the connection if
+Do both steps once.
+
+In the repository settings, under Actions > General, select "Allow GitHub Actions to create
+and approve pull requests". Changesets needs it to open its pull request.
+
+Connect npm to this repository on the day of the first automated release. npm removes the connection if
 nothing is published within two days.
 
 ```bash

@@ -1,10 +1,4 @@
-# Changelog
-
-## Unreleased
-
-- **Breaking:** Box and Text no longer accept Panda's `css` prop. Use style props.
-- Box and Text accept Panda's shorthand style props, such as `p`, `px` and `mt`, with
-  Insert's token names.
+# @insert-ui/react
 
 ## 0.1.0
 

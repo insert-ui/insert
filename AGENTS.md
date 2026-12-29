@@ -104,6 +104,8 @@ and the Sitaggart (`SIT`) team for this project.
 - Preserve accessibility guidance. Check semantics, keyboard use, focus behavior,
   and relevant assistive technology behavior when implementing components.
 - Use plain English in documentation. Explain why in comments.
+- Add a changeset to each pull request that changes what people install. Write the release
+  note for people who use Insert. [README.md](README.md#release) has the steps.
 - Keep temporary agent artifacts under `.ai/`. Publish lasting plans and design
   documents in Linear and link them to related issues. Do not keep duplicate
   project context in the repository.
