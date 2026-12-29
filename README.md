@@ -121,7 +121,8 @@ that npm downloads during an install. To try it in an app, run
 4. Write `dist/panda/` with `panda lib`. This also updates the generated entries in
    `package.json`. Commit any change it makes.
 
-The build does not remove old files from `dist/`. Use a clean checkout for a release.
+The build does not remove old files from `dist/`. CI builds each release from a clean
+checkout.
 If Panda cannot read the styles stored in the package, it scans the files passed to
 `panda lib --files`. That option covers every built file in `dist/components/`.
 
@@ -179,6 +180,36 @@ revision and one-time migration evidence are recorded in Linear. Ongoing tests
 check Insert's custom token logic and API boundaries.
 
 Lint and format rules come from [`@sitaggart/lint-config`](https://github.com/SiTaggart/lint-config).
+
+## Release
+
+A merged pull request that changes the version starts a release. CI stages the package on
+npm, and a maintainer approves it. GitHub stores no npm token.
+
+1. Open a pull request that changes `version` in `packages/react/package.json`. In
+   [CHANGELOG.md](packages/react/CHANGELOG.md), rename "Unreleased" to that version. Before
+   1.0, increase the minor version for a breaking change.
+2. Merge it. When the checks pass on `main`, the "Stage release on npm" job uploads the
+   package that CI tested.
+3. Run `bunx npm@11 stage list @insert-ui/react`, then `bunx npm@11 stage approve <stage-id>`.
+   You can also approve it in "Staged Packages" on npmjs.com. Both ask for two-factor
+   authentication. People can install the version after you approve it.
+
+If only the staging job fails, fix the cause and run the job again. If the release needs a
+code change, change the version again in that pull request, because CI stages a package only
+when the version changes.
+
+### Connect npm to this repository
+
+Do this once, on the day of the first automated release. npm removes the connection if
+nothing is published within two days.
+
+```bash
+bunx npm@11 trust github @insert-ui/react --file ci.yml --repo insert-ui/insert --allow-stage-publish
+```
+
+After that release, open the package settings on npmjs.com and select "Require two-factor
+authentication and disallow tokens".
 
 ## License
 
