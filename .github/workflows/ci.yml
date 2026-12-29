@@ -17,6 +17,8 @@ jobs:
     name: Check and test
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      new-version: ${{ steps.version.outputs.new-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -47,6 +49,28 @@ jobs:
           git diff --exit-code package.json
           node --input-type=module -e 'await import("@insert-ui/react"); await import("@insert-ui/react/theme")'
 
+      - name: Find a new version
+        id: version
+        if: github.event_name == 'push'
+        # Turns on pipefail, so an unreadable old version fails instead of starting a release.
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --depth=1 origin "$BEFORE"
+          before=$(git show FETCH_HEAD:packages/react/package.json | jq -r .version)
+          after=$(jq -r .version packages/react/package.json)
+          if [ "$before" != "$after" ]; then
+            echo "new-version=$after" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.version.outputs.new-version
+        with:
+          name: package
+          path: ${{ runner.temp }}/insert-ui-react-*.tgz
+          if-no-files-found: error
+
   browser-tests:
     name: Browser tests
     runs-on: ubuntu-24.04
@@ -69,3 +93,24 @@ jobs:
       - run: bunx playwright install chromium --only-shell
         working-directory: packages/react
       - run: bun run test:browser
+
+  # npm trusts this workflow by its filename, ci.yml. Renaming the file stops releases.
+  stage-release:
+    name: Stage release on npm
+    needs: [check-and-test, browser-tests]
+    if: needs.check-and-test.outputs.new-version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22.18.0
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: package
+
+      - run: npx --yes npm@11.21.3 stage publish ./insert-ui-react-*.tgz

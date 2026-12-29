@@ -17,9 +17,11 @@
     "tokens:build": "bun run --cwd packages/react tokens:build",
     "test": "bun run --cwd packages/react test",
     "test:browser": "bun run --cwd packages/react test:browser",
-    "build:package": "bun run --cwd packages/react build:package"
+    "build:package": "bun run --cwd packages/react build:package",
+    "version-packages": "changeset version && bun install --lockfile-only"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "@nkzw/oxlint-config": "2.0.1",
     "@oxlint/plugins": "1.98.0",
     "@sitaggart/lint-config": "2.0.0",
