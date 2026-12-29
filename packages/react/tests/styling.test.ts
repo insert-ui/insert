@@ -88,12 +88,3 @@ test("Box renders the class names generated for aliased props", () => {
     expect(markup).toContain(className);
   }
 });
-
-test("the package exports cva but not css", async () => {
-  const cssEntry = await import("@insert-ui/react/css");
-  const cssFile = await import("@insert-ui/react/css/css");
-
-  expect(cssEntry).toHaveProperty("cva");
-  expect(cssEntry).not.toHaveProperty("css");
-  expect(cssFile).not.toHaveProperty("css");
-});

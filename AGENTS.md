@@ -44,8 +44,9 @@ and the Sitaggart (`SIT`) team for this project.
   Put a choice between single values in the style prop, such as
   `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates CSS for each
   choice.
-- Keep Panda's `css` prop and `css()` out of the generated code with
-  `src/styling/remove-css.ts`. Run it from `panda.codegen.config.ts`, because `panda lib`
+- Keep Panda's `css` prop off Box, Text and their variants with
+  `src/styling/remove-css-prop.ts`. Keep `css()` in the generated code, because each app's
+  `styled-system/css` re-exports it. Run it from `panda.codegen.config.ts`, because `panda lib`
   publishes the plugins in `panda.config.ts` to apps.
 - Define component variants with `cva` and apply them with `styled(Box, variants)`. Pass
   consumer style props to the styled component, so Panda merges them with the variant by
