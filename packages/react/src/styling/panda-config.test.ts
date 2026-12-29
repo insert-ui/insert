@@ -2,9 +2,9 @@ import { createCompilerFromSnapshot, createConfigSnapshot } from "@pandacss/dev/
 import { expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Box } from "../src/index.ts";
-import { insertConfig } from "../src/styling/panda-config.ts";
-import { categories } from "../src/styling/contract.ts";
+import { Box } from "../index.ts";
+import { insertConfig } from "./panda-config.ts";
+import { categories } from "./contract.ts";
 
 test("Insert registers category-specific utilities", () => {
   const config = insertConfig([]);

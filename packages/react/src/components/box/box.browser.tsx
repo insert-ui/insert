@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { computed, render, resolve } from "../../../tests/browser/render.ts";
+import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import { cva } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";

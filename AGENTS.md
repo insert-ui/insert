@@ -82,6 +82,7 @@ and the Sitaggart (`SIT`) team for this project.
     button.browser.tsx    browser tests
     button.mdx            usage and accessibility guidance
     button.styles.ts      styles, when button.tsx is too large
+    button.test.tsx       Bun tests for logic, not rendered UI
     button.types.tsx      type tests
   ```
 
@@ -91,7 +92,7 @@ and the Sitaggart (`SIT`) team for this project.
   only.
 - Put styling rules and types that components share in `packages/react/src/styling`.
   Panda scans only `src/components`, so keep component styles there.
-- Keep the `.stories`, `.browser` and `.types` suffixes. Panda uses them to exclude
+- Keep the `.stories`, `.browser`, `.test` and `.types` suffixes. Panda uses them to exclude
   these files from the published styles.
 
 ## Working rules
@@ -110,6 +111,9 @@ and the Sitaggart (`SIT`) team for this project.
   `master`. Leave PR merging, auto-merge, and merge queues to the maintainer.
 
 ## Verification
+
+Put each test next to the file it tests, with the same base name, such as
+`create-theme.test.ts` beside `create-theme.ts`.
 
 Keep source code that produces Insert's output and tests that verify Insert's
 custom logic or supported API behavior. Do not retain tests that only prove a

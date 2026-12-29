@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { computed, render, resolve } from "../../../tests/browser/render.ts";
+import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { darkTheme, lightTheme } from "../../tokens/index.ts";
 import { Text } from "./index.ts";
 

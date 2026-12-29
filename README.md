@@ -125,7 +125,7 @@ The build does not remove old files from `dist/`. Use a clean checkout for a rel
 If Panda cannot read the styles stored in the package, it scans the files passed to
 `panda lib --files`. That option covers every built file in `dist/components/`.
 
-Panda scans every TypeScript file in `src/components/` except stories, browser tests and
+Panda scans every TypeScript file in `src/components/` except stories, tests and
 type tests. Those files and guidance are not published.
 
 ### Load the source in a workspace app
@@ -143,11 +143,14 @@ The condition does not update CSS. In development, use a Panda config that also 
 
 Paths are relative to `packages/react`.
 
-- `tests/*.test.ts(x)` run in Bun. Use them for token logic, exports, class names
+Put each test next to the file it tests, with the same base name.
+
+- `*.test.ts(x)` run in Bun. Use them for token logic, exports, class names
   and generated CSS.
 - `src/components/*/*.browser.tsx` render a component in Chromium and read computed
   styles. Use them when the question is which style wins: overlapping props,
-  overrides, breakpoints, states and themes. `tests/browser/` has the shared setup.
+  overrides, breakpoints, states and themes. `browser-setup/` has the shared setup.
+- `*.types.ts(x)` check which types TypeScript accepts. The type check covers them.
 - Run `bunx playwright install chromium --only-shell` in `packages/react` once before
   the browser tests.
 - Browser tests share one stylesheet, as an app does. Write style values in the

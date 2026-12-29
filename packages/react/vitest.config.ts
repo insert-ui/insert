@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   css: {
     postcss: {
-      plugins: [pandacss({ codegen: false, configPath: "tests/browser/panda.config.ts" })],
+      plugins: [pandacss({ codegen: false, configPath: "browser-setup/panda.config.ts" })],
     },
   },
   optimizeDeps: { include: ["react", "react-dom", "react-dom/client", "react/jsx-dev-runtime"] },
