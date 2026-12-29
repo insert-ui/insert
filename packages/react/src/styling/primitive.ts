@@ -21,7 +21,7 @@ type Props<P> = P extends object
 type StyledProps = StyleProps &
   PatchedHTMLProps & {
     className?: string;
-    css?: StyleProps | Array<StyleProps>;
+    css?: never;
     unstyled?: never;
   };
 

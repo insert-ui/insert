@@ -40,10 +40,14 @@ and the Sitaggart (`SIT`) team for this project.
   the style at the call site. Define variant and size styles with explicit
   values that Panda can extract. Use inline styles or CSS variables for
   values known only at runtime.
-- Use style props in components, examples and guidance. Do not recommend the `css`
-  prop. It stays supported and typed. Put a choice between single values in the style
-  prop, such as `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates
-  CSS for each choice.
+- Use style props as the one way to style components, in code, examples and guidance.
+  Put a choice between single values in the style prop, such as
+  `color={isActive ? "colorTextLink" : "colorText"}`, so Panda generates CSS for each
+  choice.
+- Keep Panda's `css` prop off Box, Text and their variants with
+  `src/styling/remove-css-prop.ts`. Keep `css()` in the generated code, because each app's
+  `styled-system/css` re-exports it. Run it from `panda.codegen.config.ts`, because `panda lib`
+  publishes the plugins in `panda.config.ts` to apps.
 - Define component variants with `cva` and apply them with `styled(Box, variants)`. Pass
   consumer style props to the styled component, so Panda merges them with the variant by
   property, breakpoint and state.
@@ -78,6 +82,7 @@ and the Sitaggart (`SIT`) team for this project.
     button.browser.tsx    browser tests
     button.mdx            usage and accessibility guidance
     button.styles.ts      styles, when button.tsx is too large
+    button.test.tsx       Bun tests for logic, not rendered UI
     button.types.tsx      type tests
   ```
 
@@ -87,7 +92,7 @@ and the Sitaggart (`SIT`) team for this project.
   only.
 - Put styling rules and types that components share in `packages/react/src/styling`.
   Panda scans only `src/components`, so keep component styles there.
-- Keep the `.stories`, `.browser` and `.types` suffixes. Panda uses them to exclude
+- Keep the `.stories`, `.browser`, `.test` and `.types` suffixes. Panda uses them to exclude
   these files from the published styles.
 
 ## Working rules
@@ -106,6 +111,9 @@ and the Sitaggart (`SIT`) team for this project.
   `master`. Leave PR merging, auto-merge, and merge queues to the maintainer.
 
 ## Verification
+
+Put each test next to the file it tests, with the same base name, such as
+`create-theme.test.ts` beside `create-theme.ts`.
 
 Keep source code that produces Insert's output and tests that verify Insert's
 custom logic or supported API behavior. Do not retain tests that only prove a

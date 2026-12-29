@@ -65,14 +65,21 @@ unrelated apps outside the scan.
 
 ### Package entries
 
-| Entry                                     | Use                                                        |
-| ----------------------------------------- | ---------------------------------------------------------- |
-| `@insert-ui/react`                        | Box, Text and their types                                  |
-| `@insert-ui/react/theme`                  | `createTheme`, `lightTheme`, `darkTheme` and `themePreset` |
-| `/css`, `/jsx`, `/tokens`, and the others | Panda needs these to build. Do not import them in an app.  |
+| Entry                          | Use                                                        |
+| ------------------------------ | ---------------------------------------------------------- |
+| `@insert-ui/react`             | Box, Text and their types                                  |
+| `@insert-ui/react/theme`       | `createTheme`, `lightTheme`, `darkTheme` and `themePreset` |
+| `/css`, `/jsx`, and the others | Panda needs these to build. Do not import them in an app.  |
 
-Panda's raw `css` and `styled` functions are not supported. They accept values
-such as `[13px]`, which Box and Text reject.
+Style props are the one way to style Box and Text. They have no `css` prop.
+
+Import `cva` from your app's `styled-system/css` to define variants. `cva` accepts values
+such as `[13px]`, which Box and Text reject. Use token names in variants to stay within
+Insert's scale.
+
+Panda also puts its `css` function in `styled-system/css`. Use it for elements that are not
+Insert components. Panda does not merge its classes with style props, so on Box or Text the
+stylesheet order decides which style applies. Panda's `styled` function is not supported.
 
 ### Themes
 

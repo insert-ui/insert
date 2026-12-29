@@ -4,7 +4,7 @@ import {
   lightTheme,
   type BackgroundColorToken,
   type TextColorToken,
-} from "../src/tokens/index.ts";
+} from "./index.ts";
 
 createTheme(lightTheme, {
   backgroundColors: { colorBackgroundBrand10: "#123456" },

@@ -2,9 +2,9 @@ import { createCompilerFromSnapshot, createConfigSnapshot } from "@pandacss/dev/
 import { expect, test } from "bun:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Box } from "../src/index.ts";
-import { insertConfig } from "../src/styling/panda-config.ts";
-import { categories } from "../src/styling/contract.ts";
+import { Box } from "../index.ts";
+import { insertConfig } from "./panda-config.ts";
+import { categories } from "./contract.ts";
 
 test("Insert registers category-specific utilities", () => {
   const config = insertConfig([]);
@@ -43,8 +43,6 @@ test.each(overlaps)("%s yields to %s", (broad, narrow, broadToken, narrowToken) 
   for (const source of [
     `<Box ${broad}="${broadToken}" ${narrow}="${narrowToken}" />`,
     `<Box ${narrow}="${narrowToken}" ${broad}="${broadToken}" />`,
-    `<Box css={[{ ${broad}: "${broadToken}" }, { ${narrow}: "${narrowToken}" }]} />`,
-    `<Box css={[{ ${narrow}: "${narrowToken}" }, { ${broad}: "${broadToken}" }]} />`,
     `<Box ${broad}={[null, "${broadToken}"]} ${narrow}={[null, "${narrowToken}"]} />`,
     `<Box _hover={{ ${broad}: "${broadToken}", ${narrow}: "${narrowToken}" }} />`,
   ]) {

@@ -1,5 +1,7 @@
-import { createRef, type ComponentPropsWithRef } from "react";
-import { Box, Text, type StyleProps } from "@insert-ui/react";
+import { createRef, type ComponentPropsWithRef, type FC } from "react";
+import { Box, Text, type BoxProps, type StyleProps } from "@insert-ui/react";
+import { cva } from "@insert-ui/react/css";
+import { styled } from "@insert-ui/react/jsx";
 
 function Action({ label, ...props }: ComponentPropsWithRef<"button"> & { label: string }) {
   return (
@@ -137,3 +139,17 @@ function Label({ unstyled }: { unstyled: boolean }) {
 
 // @ts-expect-error Panda consumes unstyled before Label receives its props.
 void (<Box as={Label} unstyled />);
+
+// @ts-expect-error Style props are the one way to style Box.
+void (<Box css={{ color: "colorText" }} />);
+
+// @ts-expect-error Style props are the one way to style Text.
+void (<Text css={{ color: "colorText" }} />);
+
+// SAFETY: Box accepts these props. The cast fixes the element, because styled() cannot infer it.
+const Variant = styled(Box as FC<BoxProps<"button">>, cva({ variants: { size: { small: {} } } }));
+
+void (<Variant as="button" size="small" type="button" />);
+
+// @ts-expect-error Components built from Box follow Box.
+void (<Variant as="button" css={{ color: "colorText" }} />);
