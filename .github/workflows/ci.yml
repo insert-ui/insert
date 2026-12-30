@@ -48,6 +48,7 @@ jobs:
           bun pm pack --destination "$RUNNER_TEMP"
           git diff --exit-code package.json
           node --input-type=module -e 'await import("@insert-ui/react"); await import("@insert-ui/react/theme")'
+          bun scripts/check-package.ts "$RUNNER_TEMP"/insert-ui-react-*.tgz
 
       # Loads the built package as an app does, so it finds styles that the package leaves out.
       - run: bun run storybook:build
