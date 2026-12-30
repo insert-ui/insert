@@ -82,17 +82,21 @@ Inline styles take precedence over Insert styles.
 Pass an array to set a value for each breakpoint. The values apply from the base size, then from
 400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
 
+Use an ordered list for steps. The numbers show the order even when the steps
+span two rows. Removing the markers can also
+[hide the list from assistive technology in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
+
 ```tsx
 import { Box } from "@insert-ui/react";
 
 export function ProjectSteps() {
   return (
     <Box
-      as="ul"
+      as="ol"
       display="grid"
       gap={["space20", "space50", null, "space70"]}
       gridTemplateColumns={["1fr", "1fr 1fr", null, "repeat(4, 1fr)"]}
-      listStyleType="none"
+      listStylePosition="inside"
       margin="space0"
       padding="space0"
     >
@@ -108,8 +112,9 @@ export function ProjectSteps() {
 ## Style states
 
 Use `_hover` for a pointer and `_focusVisible` for keyboard focus. Both take
-style props. For example, `_hover={{ padding: "space30" }}` changes spacing,
-but that can move the button under the pointer. This button changes color and keeps its size.
+style props. Paste pairs `_hover={{ padding: "space30" }}` with
+`transition="all 200ms ease-in"`. A change in padding can move a control
+under the pointer. This button changes color and keeps its size.
 
 ```tsx
 import { Box } from "@insert-ui/react";
@@ -186,12 +191,16 @@ export function InvoiceSummary() {
 }
 ```
 
-You can use the same header, body and footer in a modal dialog. The layout alone
-provides no dialog behavior. Use a native `dialog` or the `dialog` role. Give it an accessible
-name.
-Move focus inside, keep it there while open and prevent interaction with the rest
-of the page. Support Escape and return focus to the opener on close.
-Insert does not yet export a dialog component.
+You can reuse this layout in a modal dialog. Insert does not yet export one.
+Give the dialog an accessible name and a close button.
+
+Open a [native `dialog`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+with `showModal()` to block interaction with the rest of the page. The `open` attribute
+alone shows a non-modal dialog.
+
+If you use `role="dialog"` with `aria-modal="true"`, your component must provide the
+behavior. Move focus inside, keep it there and block interaction outside. Support
+Escape and return focus to the opener on close.
 
 ## Style a custom component
 
