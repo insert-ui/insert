@@ -30,7 +30,14 @@ export const states = {
   _focusWithin: "&:focus-within",
   _grabbed: "&[aria-grabbed=true]",
   _groupHover: "[role=group]:hover &",
-  _hover: "&:hover, &[data-hovered]",
+  // React Aria sets data-hovered for a mouse, but not for touch or a disabled control. A tap leaves
+  // :hover on, so elements with data-rac ignore it. Panda sorts hover after active if this is one selector.
+  _hover: {
+    "&:hover, &[data-hovered]": {
+      "&:where(:not(:disabled, [aria-disabled=true], [data-rac]:not([data-hovered])))":
+        "@slot" as const,
+    },
+  },
   _invalid: "&:invalid, &[aria-invalid=true]",
   _last: "&:last-of-type",
   _mixed: "&:indeterminate, &[aria-checked=mixed]",
