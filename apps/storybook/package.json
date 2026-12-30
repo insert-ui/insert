@@ -1,0 +1,26 @@
+{
+  "name": "@insert-ui/storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --cwd ../../packages/react build && storybook dev --port 6006",
+    "build": "bun run --cwd ../../packages/react build:package && storybook build",
+    "test": "bun run --cwd ../../packages/react build && vitest run"
+  },
+  "devDependencies": {
+    "@insert-ui/react": "workspace:*",
+    "@pandacss/dev": "2.7.0",
+    "@storybook/addon-a11y": "11.1.2",
+    "@storybook/addon-vitest": "11.1.2",
+    "@storybook/react-vite": "11.1.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "11.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

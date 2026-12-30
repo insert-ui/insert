@@ -49,6 +49,10 @@ jobs:
           git diff --exit-code package.json
           node --input-type=module -e 'await import("@insert-ui/react"); await import("@insert-ui/react/theme")'
 
+      # Loads the built package as an app does, so it finds styles that the package leaves out.
+      - run: bun run storybook:build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+
       - name: Find a new version
         id: version
         if: github.event_name == 'push'
