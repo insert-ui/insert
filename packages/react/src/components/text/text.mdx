@@ -1,0 +1,223 @@
+# Text
+
+Use Text for headings, paragraphs, labels and inline text. Use [Box](../box/box.mdx)
+for layout. Both accept the same style props.
+
+Prefer a dedicated component when one fits. Insert does not yet export Heading,
+Paragraph or InputLabel. For now, use Text with the matching HTML element.
+Plain HTML alone does not get Insert's typography.
+
+When you and a designer need a new text style, build it with tokens. Avoid
+recreating an existing component for a small visual change.
+
+[Set up Insert and Panda CSS](../../../README.md#install) first. Include the files
+that use Text in Panda's scan.
+
+## Choose the element
+
+Set `as` each time you use Text. The default `div` gives assistive technology
+no specific role. A large font alone cannot identify a heading.
+
+- Use `h1` to `h6` for headings. Choose the level from the page structure, then set the size with
+  style props.
+- Use `p` for a paragraph and `li` for a list item.
+- Use `strong` for importance, `em` for emphasis and `code` for code.
+- Use `label` with `htmlFor` set to the form control's `id`.
+- Use `span` for inline text that needs a style and no added meaning.
+
+The `as` value determines the attributes, events and ref that TypeScript accepts. For example,
+`href` works with `as="a"` and fails with `as="p"`.
+
+## Style basic text
+
+```tsx
+import { Text } from "@insert-ui/react";
+
+export function SuccessMessage() {
+  return (
+    <Text
+      as="p"
+      color="colorTextSuccess"
+      fontSize="fontSize30"
+      fontWeight="fontWeightMedium"
+      marginBottom="space40"
+    >
+      Your changes are saved
+    </Text>
+  );
+}
+```
+
+Text applies these defaults to every element.
+
+- `color` is `colorText`.
+- `fontSize` is `fontSize30`.
+- `lineHeight` is `lineHeight30`.
+- `margin` and `padding` are `space0`.
+
+Text leaves the font family and weight to the page and browser. For example, a heading can still
+appear bold.
+
+Each design prop accepts tokens from one category. For example, `color` accepts only text color
+tokens, and `fontSize` accepts only font size tokens. TypeScript rejects a token from another
+category and a raw value such as `fontSize="18px"`. The same rules apply inside states and
+responsive arrays. Other props, such as `textAlign`, accept CSS values.
+
+Don't use color alone to give meaning. Say it in the words too, as this example does.
+
+## Set typography
+
+Set `fontSize` and `lineHeight` together. Text keeps `lineHeight30` when you change only the size,
+which can make large text overlap. Start with matching numbers, such as `fontSize70` with
+`lineHeight70`.
+
+```tsx
+import { Text } from "@insert-ui/react";
+
+export function ArticleIntro() {
+  return (
+    <>
+      <Text
+        as="h2"
+        fontFamily="fontFamilyDisplay"
+        fontSize="fontSize70"
+        fontWeight="fontWeightMedium"
+        lineHeight="lineHeight70"
+        marginBottom="space50"
+      >
+        Install the package
+      </Text>
+      <Text as="p" fontFamily="fontFamilyText">
+        Run{" "}
+        <Text as="code" fontFamily="fontFamilyCode">
+          npm install
+        </Text>{" "}
+        before you start the app.
+      </Text>
+    </>
+  );
+}
+```
+
+A nested Text applies its own default color, size and line height. It does not inherit them from
+the outer Text. To match the outer Text, repeat any overrides on the nested Text.
+
+The text and display stacks start with Geist. The code stack starts with Geist Mono. Load the font
+files in your app.
+
+## Change text at breakpoints
+
+Pass an array to set a value for each breakpoint. The values apply from the base size, then from
+400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
+
+```tsx
+import { Text } from "@insert-ui/react";
+
+export function ResponsiveText() {
+  return (
+    <Text
+      as="p"
+      color={["colorTextWeak", null, "colorText"]}
+      fontSize={["fontSize20", "fontSize40", "fontSize60"]}
+      lineHeight={["lineHeight20", "lineHeight40", "lineHeight60"]}
+    >
+      Invoice summary
+    </Text>
+  );
+}
+```
+
+At 400px the type grows and the color stays the same. At 1024px both change.
+
+Paste demonstrates breakpoints with `colorTextBrandHighlight`, `colorTextSuccess`
+and `colorTextError`. Reserve the highlight token for large text. Choose success
+and error colors based on the message, regardless of screen size.
+
+## Style states
+
+Give a link a descriptive name and an underline so people can find it without relying on color.
+Use state props for hover and keyboard focus.
+
+```tsx
+import { Text } from "@insert-ui/react";
+
+export function SettingsLink() {
+  return (
+    <Text
+      as="a"
+      color="colorTextLink"
+      href="/settings"
+      textDecoration="underline"
+      _hover={{ color: "colorTextLinkStrong" }}
+      _focusVisible={{ boxShadow: "shadowFocus" }}
+    >
+      Edit settings
+    </Text>
+  );
+}
+```
+
+State props change appearance only. Use `as="a"` with `href` for navigation and
+`as="button"` for actions. Keep the focus indicator visible. Check contrast in
+each state and theme. Avoid making static text look interactive.
+
+See the [state selectors](../../styling/states.ts) for the full list.
+
+## Style a custom component
+
+Pass a component to `as` to style it with Text props. The component must forward `className`,
+`style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
+props forwards it.
+
+```tsx
+import { Text } from "@insert-ui/react";
+import type { ComponentPropsWithRef } from "react";
+
+function ExternalLink(props: ComponentPropsWithRef<"a">) {
+  return <a rel="noreferrer" {...props} />;
+}
+
+export function DocumentationLink() {
+  return (
+    <Text
+      as={ExternalLink}
+      color="colorTextLink"
+      href="https://github.com/insert-ui/insert"
+      textDecoration="underline"
+    >
+      Read the Insert source
+    </Text>
+  );
+}
+```
+
+The custom component owns its semantics, events and keyboard behavior. Text passes the generated
+class names and the other props to it. If the component needs a prop with the same name as a style
+prop, [write an adapter](../../../README.md#style-a-component).
+
+## Move from Paste
+
+- Paste's guide says that `as` is required and that Text falls back to a `span`. Paste's code
+  renders a `div`. Insert also renders a `div`, and its types make `as` optional.
+- You can also pass a React component to `as`. Its props determine the accepted attributes,
+  events and ref.
+- Panda CSS generates styles at build time. Keep the choices in the prop, such as
+  `color={hasError ? "colorTextError" : "colorText"}`.
+- Text has no `css` prop. Use style props.
+- Insert replaces Paste's customization registry. Text has no `element` or `variant` prop for that
+  registry. Use composition and style props for one instance. Use
+  [themes](../../../README.md#themes) for shared token values.
+
+## Find more detail
+
+- [Text source and prop types](./text.tsx)
+- [Style prop types](../../styling/style-props.ts) and
+  [token categories](../../styling/contract.ts)
+- [Light tokens](../../../tokens/light.json) and [dark tokens](../../../tokens/dark.json)
+- [Text stories](./text.stories.tsx)
+
+## Attribution
+
+Paste directed teams to Twilio's Design System Office Hours for help with new text styles.
+
+This guide is adapted from the Twilio Paste [Text guidelines](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/text/index.mdx) and [Text API page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/text/api.mdx) at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).

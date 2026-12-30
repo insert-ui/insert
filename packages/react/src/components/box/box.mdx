@@ -1,0 +1,257 @@
+# Box
+
+Use Box to lay out a page, add space around a component or build a new component.
+Use [Text](../text/text.mdx) for typography.
+
+First check whether an existing component meets your needs. A small visual change rarely
+justifies building a second version. You would have to maintain its keyboard
+behavior and accessibility too.
+
+[Set up Insert and Panda CSS](../../../README.md#install) first. Include the files
+that use Box in Panda's scan.
+
+## Choose the element
+
+Box renders a `div` by default. A `div` has no specific meaning. Set `as` to the element that
+matches the meaning, such as `article`, `nav`, `ul` or `button`.
+
+The `as` value determines the attributes, events and ref that TypeScript accepts. For example,
+`href` works with `as="a"` and fails with `as="button"`.
+
+Box adds no role or behavior of its own.
+
+- Use `as="button"` for an action and `as="a"` with `href` for navigation. The browser then
+  provides focus and keyboard behavior.
+- Give each control an accessible name and a visible focus indicator.
+- Avoid adding `onClick` to a plain `div`. Keyboard users cannot activate it.
+
+## Set styles with tokens
+
+The CSS box model puts padding between the content and the border. The margin
+sits outside the border. Box sets `box-sizing: border-box`, so its width includes
+padding and borders. The browser can still supply defaults such as list margins.
+
+Use `as` to style an HTML element directly with Box props. This article gives each status
+its own background and padding. The theme supplies the token values.
+
+```tsx
+import { Box } from "@insert-ui/react";
+
+export function ImportStatus() {
+  return (
+    <Box as="article" backgroundColor="colorBackgroundBody" color="colorText" padding="space60">
+      Import results{" "}
+      <Box backgroundColor="colorBackgroundSuccessWeakest" display="inline-block" padding="space40">
+        12 imported
+      </Box>
+      <Box backgroundColor="colorBackgroundPrimaryWeak" display="inline-block" padding="space40">
+        2 pending
+      </Box>
+    </Box>
+  );
+}
+```
+
+Choose tokens by purpose.
+
+- `backgroundColor` accepts background color tokens, `color` accepts text color tokens and
+  `borderColor` accepts border color tokens.
+- `margin`, `padding` and `gap` accept spacing tokens. Only margins accept negative spacing
+  tokens.
+- `width`, `height` and `size` accept sizing tokens.
+- `borderWidth`, `borderRadius`, `boxShadow` and `zIndex` each accept their own category.
+
+TypeScript rejects a token from the wrong category and a raw value such as `padding="12px"`. The
+same limits apply in states and responsive arrays. Props without a token category, such as
+`display` and `gridTemplateColumns`, accept CSS values.
+
+Keep the prop names and values visible in scanned code. For example, forward
+`padding` as `padding` so Panda can find it. Choose between values inside the
+prop, such as `padding={compact ? "space20" : "space50"}`.
+
+Use one name per property. For example, `paddingX` and `paddingInline` set
+the same property. If you pass both and the last value is `undefined`, Panda
+can omit the rule. See the [style rules](../../../README.md#style-rules).
+
+Prefer style props to class names or inline CSS for styles Box supports.
+For values you know only at runtime, use a CSS variable or `style`.
+Inline styles take precedence over Insert styles.
+
+## Change styles at breakpoints
+
+Pass an array to set a value for each breakpoint. The values apply from the base size, then from
+400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
+
+Use an ordered list for steps. The numbers show the order even when the steps
+span two rows. Removing the markers can also
+[hide the list from assistive technology in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
+
+```tsx
+import { Box } from "@insert-ui/react";
+
+export function ProjectSteps() {
+  return (
+    <Box
+      as="ol"
+      display="grid"
+      gap={["space20", "space50", null, "space70"]}
+      gridTemplateColumns={["1fr", "1fr 1fr", null, "repeat(4, 1fr)"]}
+      listStylePosition="inside"
+      margin="space0"
+      padding="space0"
+    >
+      <Box as="li">Plan</Box>
+      <Box as="li">Build</Box>
+      <Box as="li">Test</Box>
+      <Box as="li">Release</Box>
+    </Box>
+  );
+}
+```
+
+## Style states
+
+Use `_hover` for a pointer and `_focusVisible` for keyboard focus. Both take
+style props. Paste pairs `_hover={{ padding: "space30" }}` with
+`transition="all 200ms ease-in"`. A change in padding can move a control
+under the pointer. This button changes color and keeps its size.
+
+```tsx
+import { Box } from "@insert-ui/react";
+
+export function PrintButton({ disabled = false }: { disabled?: boolean }) {
+  return (
+    <Box
+      as="button"
+      type="button"
+      disabled={disabled}
+      onClick={() => window.print()}
+      backgroundColor="colorBackgroundPrimary"
+      borderRadius="borderRadius20"
+      borderWidth="borderWidth0"
+      color="colorTextInverse"
+      cursor="pointer"
+      font="inherit"
+      paddingX="space50"
+      paddingY="space30"
+      _hover={{ backgroundColor: "colorBackgroundPrimaryStrong", color: "colorTextWeakest" }}
+      _focusVisible={{ boxShadow: "shadowFocus" }}
+      _disabled={{
+        backgroundColor: "colorBackgroundStrong",
+        color: "colorTextWeaker",
+        cursor: "not-allowed",
+      }}
+    >
+      Print invoice
+    </Box>
+  );
+}
+```
+
+Use `disabled` on a native button to prevent activation. The `_disabled` prop
+only styles it. The selector also matches `aria-disabled="true"`, which requires
+you to prevent activation yourself.
+
+Keep the focus outline visible. Check contrast in each state and theme.
+See the [state selectors](../../styling/states.ts) for the full list, including
+`_active` for a press and `_pressed` for `aria-pressed="true"`.
+
+## Compose a layout
+
+Use a Box for each part that needs its own spacing or background.
+
+```tsx
+import { Box, Text } from "@insert-ui/react";
+
+export function InvoiceSummary() {
+  return (
+    <Box
+      as="article"
+      borderColor="colorBorderPrimaryWeak"
+      borderRadius="borderRadius20"
+      borderStyle="solid"
+      borderWidth="borderWidth10"
+      color="colorText"
+      overflow="hidden"
+    >
+      <Box as="header" backgroundColor="colorBackgroundPrimaryWeak" padding="space40">
+        <Text as="h2">Invoice summary</Text>
+      </Box>
+      <Box backgroundColor="colorBackgroundPrimaryWeakest" padding="space40">
+        Amount due
+        <Box marginY="space30" padding="space30" width="size20">
+          $120.00
+        </Box>
+      </Box>
+      <Box as="footer" backgroundColor="colorBackgroundPrimaryWeak" padding="space40">
+        Due on 15 May
+      </Box>
+    </Box>
+  );
+}
+```
+
+You can reuse this layout in a modal dialog. Insert does not yet export one.
+Give the dialog an accessible name and a close button.
+
+Open a [native `dialog`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+with `showModal()` to block interaction with the rest of the page. The `open` attribute
+alone shows a non-modal dialog.
+
+If you use `role="dialog"` with `aria-modal="true"`, your component must provide the
+behavior. Move focus inside, keep it there and block interaction outside. Support
+Escape and return focus to the opener on close.
+
+## Style a custom component
+
+Pass a component to `as` to style it with Box props. The component must forward `className`,
+`style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
+props forwards it.
+
+```tsx
+import { Box } from "@insert-ui/react";
+import type { ComponentPropsWithRef } from "react";
+
+function InvoiceLink(props: ComponentPropsWithRef<"a">) {
+  return <a href="/invoices" {...props} />;
+}
+
+export function InvoiceNavigation() {
+  return (
+    <Box as={InvoiceLink} color="colorTextLink" display="inline-block" padding="space30">
+      View all invoices
+    </Box>
+  );
+}
+```
+
+The custom component owns its semantics, events and keyboard behavior. Box turns the style props
+into class names, then passes those and the other props to the component. If the component needs a
+prop with the same name as a style prop, such as a numeric `size`,
+[write an adapter](../../../README.md#style-a-component).
+
+## Move from Paste
+
+- Box keeps the `div` default. Use `dateTime` on `as="time"` in place of Paste Box's `datetime`.
+- You can also pass a React component to `as`. Its props determine the accepted attributes,
+  events and ref.
+- Panda CSS generates styles at build time. Use `htmlWidth` and `htmlHeight` for HTML attributes.
+  The `size` style sets both dimensions.
+- Box has no `css` prop. Use style props.
+- Insert replaces Paste's customization registry. Box has no `element` or `variant` prop for that
+  registry. Use composition and style props for one instance. Use
+  [themes](../../../README.md#themes) for shared token values.
+
+## Find more detail
+
+- [Box source and prop types](./box.tsx)
+- [Style prop types](../../styling/style-props.ts) and
+  [token categories](../../styling/contract.ts)
+- [Light tokens](../../../tokens/light.json) and [dark tokens](../../../tokens/dark.json)
+- [Box stories](./box.stories.tsx)
+
+## Attribution
+
+Paste credits Rebass for the Box design and Chakra UI for state props. Paste used Styled System.
+
+This guide is adapted from the Twilio Paste [Box guidelines](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/box/index.mdx) and [Box API page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/box/api.mdx) at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
