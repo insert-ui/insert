@@ -5,12 +5,16 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { devDependencies } from "../package.json";
 
-const tarball = process.argv[2];
+const input = process.argv[2];
 
 assert(
-  tarball && tarball.endsWith(".tgz"),
-  "Usage: bun packages/react/scripts/check-package.ts <package.tgz>",
+  input && (input === "--pack" || input.endsWith(".tgz")),
+  "Usage: bun packages/react/scripts/check-package.ts <package.tgz> | --pack",
 );
+
+const consumer = await mkdtemp(join(tmpdir(), "insert-package-"));
+
+const tarball = input === "--pack" ? join(consumer, "insert-ui-react.tgz") : resolve(input);
 
 const files = {
   "imports.mjs": `
@@ -21,7 +25,7 @@ const files = {
   "index.html": '<link rel="stylesheet" href="/index.css">',
   "package.json": JSON.stringify({
     dependencies: {
-      "@insert-ui/react": `file:${resolve(tarball)}`,
+      "@insert-ui/react": `file:${tarball}`,
       "@pandacss/dev": devDependencies["@pandacss/dev"],
       "@types/react": devDependencies["@types/react"],
       react: devDependencies.react,
@@ -56,9 +60,11 @@ const files = {
   `,
 };
 
-const consumer = await mkdtemp(join(tmpdir(), "insert-package-"));
-
 try {
+  if (input === "--pack") {
+    await $.cwd(resolve(import.meta.dir, ".."))`bun pm pack --filename ${tarball}`;
+  }
+
   for (const [name, content] of Object.entries(files)) {
     await Bun.write(join(consumer, name), content);
   }
