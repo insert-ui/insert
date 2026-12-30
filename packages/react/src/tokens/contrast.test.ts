@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import Color from "colorjs.io";
-import requiredPairs from "./contrast-pairs.test.json";
+import lightSource from "../../tokens/light.json";
 import { darkTheme, lightTheme } from "./index.ts";
 import metadata from "./metadata.json";
 import type { Theme } from "./types.ts";
@@ -49,14 +49,6 @@ function selectPairs(rows: Array<PairingRow>, pairingClass: PairingClass): Array
       background: publicNames.get(sourceName) ?? sourceName,
       foreground: row.name,
     })),
-  );
-}
-
-function readRequiredPairs(pairingClass: PairingClass): Array<Pair> {
-  return requiredPairs[pairingClass].flatMap(({ backgrounds, foregrounds }) =>
-    foregrounds.flatMap((foreground) =>
-      backgrounds.map((background) => ({ background, foreground })),
-    ),
   );
 }
 
@@ -130,17 +122,29 @@ function contrastFailure(
   return `${theme}: ${formatPair(pair)}, needs ${floor}:1, ${result}`;
 }
 
+const sourceTokens = Object.entries(lightSource.tokens);
+
+const sourceToPublicName = new Map(
+  sourceTokens.map(([name, token]) => [token.$extensions["app.insert"].sourceName, name]),
+);
+
 for (const pairingClass of pairingClasses) {
   const pairs = selectPairs(metadata.light, pairingClass);
 
-  test(`${pairingClass} keeps every required pair`, () => {
-    const required = readRequiredPairs(pairingClass);
+  test(`${pairingClass} matches the pairs that the light source declares`, () => {
+    const declared: Array<Pair> = [];
+
+    for (const [foreground, token] of sourceTokens) {
+      for (const sourceName of token.$extensions["app.insert"][pairingClass] ?? []) {
+        declared.push({ background: sourceToPublicName.get(sourceName) ?? sourceName, foreground });
+      }
+    }
 
     expect(pairs).not.toBeEmpty();
     expect({
-      missing: listMissingPairs(required, pairs),
-      unlisted: listMissingPairs(pairs, required),
-    }).toEqual({ missing: [], unlisted: [] });
+      extra: listMissingPairs(pairs, declared),
+      missing: listMissingPairs(declared, pairs),
+    }).toEqual({ extra: [], missing: [] });
   });
 
   test(`${pairingClass} covers every pair that dark declares`, () => {
