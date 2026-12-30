@@ -61,11 +61,12 @@ Read [AGENTS.md](AGENTS.md) for contribution rules. Keep documentation and examp
 with the features they describe. Record the upstream revision and retain applicable
 copyright and license notices when importing Paste material.
 
-The repository is a private Bun workspace. Each package has its own README.
+The repository is a private Bun workspace.
 
-| Path             | Contents                                              |
-| ---------------- | ----------------------------------------------------- |
-| `packages/react` | `@insert-ui/react`, the only package published to npm |
+| Path             | Contents                                                      |
+| ---------------- | ------------------------------------------------------------- |
+| `packages/react` | `@insert-ui/react`, the only package published to npm         |
+| `apps/storybook` | Storybook, for viewing and checking components. Not published |
 
 The [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
 is the source of truth for plans, design documents, decisions, and work tracking.
@@ -85,22 +86,72 @@ bun run check:static
 
 Run these scripts from the repository root.
 
-| Script                  | What it does                                    |
-| ----------------------- | ----------------------------------------------- |
-| `bun run check:static`  | Typecheck, lint, and check formatting           |
-| `bun run typecheck`     | Typecheck with `bun check`                      |
-| `bun run lint`          | Lint with oxlint                                |
-| `bun run lint:fix`      | Lint and apply fixes                            |
-| `bun run format`        | Format with oxfmt                               |
-| `bun run format:check`  | Check formatting without changing any file      |
-| `bun run tokens:build`  | Generate light/dark values, types, and metadata |
-| `bun run build`         | Generate tokens and Panda modules               |
-| `bun run build:package` | Build everything that the package ships         |
-| `bun run test`          | Build and test the Insert contract              |
-| `bun run test:browser`  | Build and test rendered styles in Chromium      |
+| Script                    | What it does                                           |
+| ------------------------- | ------------------------------------------------------ |
+| `bun run check:static`    | Typecheck, lint, and check formatting                  |
+| `bun run typecheck`       | Typecheck with `bun check`                             |
+| `bun run lint`            | Lint with oxlint                                       |
+| `bun run lint:fix`        | Lint and apply fixes                                   |
+| `bun run format`          | Format with oxfmt                                      |
+| `bun run format:check`    | Check formatting without changing any file             |
+| `bun run tokens:build`    | Generate light/dark values, types, and metadata        |
+| `bun run build`           | Generate tokens and Panda modules                      |
+| `bun run build:package`   | Build everything that the package ships                |
+| `bun run test`            | Build and test the Insert contract                     |
+| `bun run test:browser`    | Test rendered styles and check every story in Chromium |
+| `bun run storybook`       | Open Storybook with the package source                 |
+| `bun run storybook:build` | Build the package, then build Storybook with it        |
 
 CI runs `bun run check:static`, `bun run test` and `bun run test:browser` on every
-pull request and on `main`. It also packs the package and loads it in Node.
+pull request and on `main`. It also packs the package, loads it in Node and runs
+`bun run storybook:build`.
+
+### Storybook
+
+Run `bun run storybook`, then open http://localhost:6006. An edit to a component or story
+shows without a restart. Run `bun run tokens:build` after you edit a token.
+
+Use the paintbrush button in the toolbar to change the theme. "Forest" is an example of a
+theme that an app adds. It is in `apps/storybook/themes.ts`.
+
+Put stories next to the component, such as `button.stories.tsx`. Import components from
+`@insert-ui/react`, as an app does. Use inline `style` only for values known at runtime, such
+as a list of every token.
+
+`bun run storybook:build` loads the built package and generates CSS as an app does. The output
+is in `apps/storybook/storybook-static`.
+
+#### Accessibility checks
+
+`bun run test:browser` checks every story with [axe](https://github.com/dequelabs/axe-core)
+in the light, dark and forest themes. A violation fails the command and CI. The Accessibility
+panel in Storybook shows the results for the current story and theme.
+
+If a check fails, first make sure that the story uses the tokens as their descriptions in
+`packages/react/src/tokens/metadata.json` say. If the result is still wrong for one element,
+exclude that element from that rule in its story. Give the reason in a comment.
+
+```tsx
+export const Example = meta.story({
+  parameters: {
+    a11y: {
+      config: {
+        // Reason: say why this element does not need to pass.
+        rules: [{ id: "color-contrast", selector: "*:not([data-low-contrast])" }],
+      },
+    },
+  },
+  render: () => <Text data-low-contrast>Example</Text>,
+});
+```
+
+Known gaps:
+
+- The checks run only in Chromium. They find some accessibility problems, not all. Also test
+  with a keyboard and a screen reader.
+- They check each story as it first renders, not its hover or focus styles.
+- Storybook does not load the Geist fonts, so text uses the next font in the list.
+- Nothing compares screenshots, so look at visual changes yourself.
 
 ### Build the package
 
@@ -151,6 +202,8 @@ Put each test next to the file it tests, with the same base name.
 - `src/components/*/*.browser.tsx` render a component in Chromium and read computed
   styles. Use them when the question is which style wins: overlapping props,
   overrides, breakpoints, states and themes. `browser-setup/` has the shared setup.
+- `*.stories.tsx` are also tests. Each one must render and pass the
+  [accessibility checks](#accessibility-checks) in every theme.
 - `*.types.ts(x)` check which types TypeScript accepts. The type check covers them.
 - Run `bunx playwright install chromium --only-shell` in `packages/react` once before
   the browser tests.

@@ -10,5 +10,6 @@
     "sourceMap": true,
     "types": []
   },
-  "files": ["src/index.ts", "src/theme.ts"]
+  "files": ["src/index.ts", "src/theme.ts"],
+  "include": []
 }

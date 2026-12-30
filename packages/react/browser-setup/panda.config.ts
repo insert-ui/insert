@@ -7,7 +7,7 @@ const config = insertConfig(["./src/components/**/*.{ts,tsx}"]);
 
 export default {
   ...config,
-  // A style that only a Bun test uses could hide a rule missing from the browser tests.
-  exclude: ["**/*.test.{ts,tsx}"],
+  // A style that only a Bun test or story uses could hide a rule missing from the browser tests.
+  exclude: ["**/*.{stories,test}.{ts,tsx}"],
   presets: [...config.presets, themePreset({ brand })],
 };

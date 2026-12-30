@@ -3,6 +3,7 @@
   "private": true,
   "license": "MIT",
   "workspaces": [
+    "apps/*",
     "packages/*"
   ],
   "type": "module",
@@ -16,7 +17,9 @@
     "build": "bun run --cwd packages/react build",
     "tokens:build": "bun run --cwd packages/react tokens:build",
     "test": "bun run --cwd packages/react test",
-    "test:browser": "bun run --cwd packages/react test:browser",
+    "test:browser": "bun run --cwd packages/react test:browser && bun run --cwd apps/storybook test",
+    "storybook": "bun run --cwd apps/storybook dev",
+    "storybook:build": "bun run --cwd apps/storybook build",
     "build:package": "bun run --cwd packages/react build:package",
     "version-packages": "changeset version && bun install --lockfile-only"
   },

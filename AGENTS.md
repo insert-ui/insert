@@ -88,6 +88,8 @@ and the Sitaggart (`SIT`) team for this project.
 
 - Use one file per part of a compound component, such as `dialog-title.tsx`, in the
   same folder.
+- Write stories with `preview.meta` and `meta.story`. Import components from `@insert-ui/react`.
+  Show each variant and state on a real element, with an accessible name.
 - Export the folder from `packages/react/src/index.ts`, which contains public exports
   only.
 - Put styling rules and types that components share in `packages/react/src/styling`.
@@ -133,5 +135,7 @@ deliverable. Do not promote prototype checks into regression tests by default.
 Run `bun run check:static` for type, lint, and format checks. Add focused proof for the
 behavior changed: token and theme parity for ports, accepted and rejected prop
 types for API changes, and consumer builds for generated CSS. Test accessible
-behavior when adding UI. Report the result, workflow effects, and any blocked
+behavior when adding UI. Look at each new or changed story in all three themes.
+Fix accessibility violations. Exclude a rule only for one element, with the reason in a
+comment. Report the result, workflow effects, and any blocked
 checks or remaining gaps. Do not describe planned capabilities as implemented.
