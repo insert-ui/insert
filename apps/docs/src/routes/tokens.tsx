@@ -34,9 +34,7 @@ function Tokens() {
       <Paragraph>
         See every value in the{" "}
         <TextAnchor href={`${reactPackageUrl}/tokens/light.json`}>light tokens</TextAnchor> and{" "}
-        <TextAnchor href={`${reactPackageUrl}/tokens/dark.json`}>dark tokens</TextAnchor>. They come
-        from Twilio Paste. Copyright (c) 2019 Twilio Inc. Used under the{" "}
-        <TextAnchor href={`${reactPackageUrl}/tokens/LICENSE`}>MIT License</TextAnchor>.
+        <TextAnchor href={`${reactPackageUrl}/tokens/dark.json`}>dark tokens</TextAnchor>.
       </Paragraph>
     </DocsPage>
   );
