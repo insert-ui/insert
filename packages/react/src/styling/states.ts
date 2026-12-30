@@ -1,8 +1,3 @@
-// Adapted from Twilio Paste 080ab853ecbe94008f8337c68d917d4e1f637d85. See tokens/LICENSE.
-/**
- * The selectors are based on [WAI-ARIA state properties](https://www.w3.org/WAI/PF/aria-1.1/states_and_properties) and common CSS Selectors
- * Based on the excellent work done in https://github.com/chakra-ui/chakra-ui
- */
 export const states = {
   __moz_focus_inner: "&::-moz-focus-inner",
   __webkit_calendar_picker_indicator_hover: "&::-webkit-calendar-picker-indicator:hover",
@@ -30,7 +25,14 @@ export const states = {
   _focusWithin: "&:focus-within",
   _grabbed: "&[aria-grabbed=true]",
   _groupHover: "[role=group]:hover &",
-  _hover: "&:hover, &[data-hovered]",
+  // React Aria sets data-hovered for a mouse, but not for touch or a disabled control. A tap leaves
+  // :hover on, so elements with data-rac ignore it. Panda sorts hover after active if this is one selector.
+  _hover: {
+    "&:hover, &[data-hovered]": {
+      "&:where(:not(:disabled, [aria-disabled=true], [data-rac]:not([data-hovered])))":
+        "@slot" as const,
+    },
+  },
   _invalid: "&:invalid, &[aria-invalid=true]",
   _last: "&:last-of-type",
   _mixed: "&:indeterminate, &[aria-checked=mixed]",

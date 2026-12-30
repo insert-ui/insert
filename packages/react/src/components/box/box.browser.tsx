@@ -228,3 +228,14 @@ test.fails("paddingInline applies when a later paddingX is undefined", () => {
 
   expect(computed(box, "padding-left")).toBe(resolve("padding-left", space70));
 });
+
+test("a disabled native button ignores hover styles", async () => {
+  const button = render(
+    <Box _hover={{ color: "colorTextError" }} as="button" color="colorText" disabled>
+      Save
+    </Box>,
+  );
+
+  await userEvent.hover(button, { force: true });
+  expect(computed(button, "color")).toBe(resolve("color", colorText));
+});

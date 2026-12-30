@@ -1,0 +1,155 @@
+# Button
+
+Use a button to perform an action, such as saving a draft or opening a dialog.
+Use a link to go to a URL that someone can bookmark, share, or open in another tab.
+A link must not change or delete data.
+
+```tsx
+import { Button } from "@insert-ui/react";
+
+export function PlanActions({ onEdit }: { onEdit: () => void }) {
+  return (
+    <>
+      <Button variant="link" onPress={onEdit}>
+        Edit plan
+      </Button>
+      <Button as="a" href="/plans" variant="primary">
+        Plans
+      </Button>
+    </>
+  );
+}
+```
+
+"Edit plan" is a button. Enter and Space activate it. "Plans" is a link. Enter
+follows it. Use Tab to move focus. Keep the focus indicator visible on each
+background, including when you change the styles.
+
+## Choose the action
+
+- Use one `primary` action per screen. Pick a safe action that people can undo.
+  Use `secondary` for other common actions.
+- For a change that is hard to undo, use `destructive_secondary`. Use
+  `destructive` when that change is the main action, such as in a confirmation
+  dialog. Offer undo or ask for confirmation. This also applies if Cancel
+  discards work.
+- Use `link` or `destructive_link` for a less prominent action when several
+  buttons would compete for attention. In a paragraph, reserve underlines for
+  links. Never underline static text.
+- On a dark surface such as `colorBackgroundBodyInverse`, use `inverse` or
+  `inverse_link`. Check contrast on hover, focus, and press.
+- For custom styles, use `variant="reset"`. It uses only the `reset` size.
+  It keeps button behavior. Use `type="reset"` to reset a form.
+
+Use sentence case. Start with a verb unless a familiar label such as "Done"
+works better. Omit unnecessary articles. Make the action clear without the
+surrounding text. For example, use "Delete draft" instead of "Delete" or
+"Click here". Color alone cannot communicate a destructive action.
+
+Align actions with the start of the text. In a sequence, put the next action
+in the direction of travel. For example, put Next on the right in an English
+form.
+
+## Navigate with Button styling
+
+Prefer a plain link for navigation. A voice control user who sees a button may
+ask for a button by name. That command can fail if the element is a link.
+The same problem occurs when a button looks like a link.
+
+When navigation needs the emphasis of a button, use `as="a"` with a nonempty
+`href`. Choose `primary`, `secondary`, `inverse`, or `reset`. Links cannot be
+disabled or loading.
+
+```tsx
+<Button
+  as="a"
+  href="https://example.com/help"
+  variant="secondary"
+  i18nExternalLinkLabel="(opens an external page)"
+>
+  Visit help center
+</Button>
+```
+
+For plain text, Button adds a forward arrow for internal links or an external
+link icon for URLs that start with `http:` or `https:` and contain no spaces.
+Supply the external link label in the reader's language, in parentheses.
+External URLs default to `target="_blank"` and `rel="noreferrer noopener"`.
+
+With custom children or the reset variant, supply the navigation cue yourself.
+Put it after the text. Include an accessible description for an external link.
+The same external URL defaults apply.
+
+## Choose a size and label icons
+
+Use the default size when space permits. Use `small` in a dense layout and
+`rounded_small` when a dense layout also needs a distinct shape. Use
+`fullWidth` to fill the container.
+
+Text usually suffices. If an icon clarifies the action, place it before the
+label. Use a trailing chevron for the next step in a sequence. Reserve the
+arrow for navigation. Use at most one icon on each side. Hide decorative
+icons from assistive technology. Avoid product and brand icons.
+
+Use an icon alone only when its meaning is clear. Give the button an accessible
+name in the app's language. Distinguish repeated actions by name.
+
+```tsx
+<Button variant="secondary_icon" size="icon_small" aria-label="Close preview">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+    <path d="M3 3l10 10M3 13L13 3" stroke="currentColor" />
+  </svg>
+</Button>
+```
+
+Use `primary_icon`, `secondary_icon`, or `destructive_icon` for an icon without
+a background. Use `size="reset"` to remove padding. For a button with a
+background, choose `icon`, `icon_small`, `circle`, or `circle_small`. Do not use
+text or `fullWidth` with those four sizes. Set the icon's own dimensions to
+change the size of the image.
+
+An explicit size takes precedence. Otherwise, `link`, `destructive_link`, and
+`reset` use `reset`. All other variants, including `inverse_link`, use `icon`
+for one child whose component display name contains `Icon`. They use
+`default` for other content. Set the size explicitly for an inline SVG.
+
+## Submit a form
+
+Button defaults to `type="button"`. Give a form a submit button. Set
+`loading` while the app must wait before it can show the result.
+
+```tsx
+<Button type="submit" loading={saving}>
+  Save draft
+</Button>
+```
+
+Keep the label stable. The spinner appears immediately. Button reserves space for
+the label and prevents repeat activation while the action is pending. Give
+progress or error details nearby when a spinner alone cannot explain the wait.
+Skip the spinner for actions that finish immediately.
+
+Use `disabled` sparingly. Explain why the action is unavailable. If the reason
+is unclear, keep the button available and show a useful validation message
+when the user tries it. If both props are true, `disabled` takes precedence
+and the spinner stays hidden.
+
+## Migrate from Paste
+
+- Import `Button` and `ButtonProps` from `@insert-ui/react`. Keep `disabled`,
+  `loading`, and `as="a"` with `href`. Supply translated text, including
+  `i18nExternalLinkLabel`. There is no built-in English label.
+- Put the action on Button with `onPress` or `onClick`. React Aria stops
+  activation clicks and activation key presses from reaching a parent React
+  handler. A parent that listens for clicks can miss actions. Move that logic
+  to the button. Use the form's `onSubmit` for form submission.
+- A loading button stays focusable. It reports `aria-busy` and `aria-disabled`
+  and blocks activation. A disabled button uses the native `disabled` attribute
+  and leaves the tab order. If your app checks `:disabled` for a pending action,
+  check `loading` instead.
+- Replace `element` customization with style props on any variant. Use theme
+  tokens for shared changes. For the default, small, and rounded small sizes,
+  use `paddingX` and `paddingY` to override the two axes. Use `tabIndex` of 0 or -1 only.
+- Keep existing toggles on Paste until ToggleButton is available. Insert Button
+  gives feedback during a press. It has no persistent `pressed` prop. For
+  binary controls, keep the label stable when the selection changes.

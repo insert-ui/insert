@@ -195,7 +195,4 @@ explains how to build and test the package.
 
 [MIT](LICENSE)
 
-Token data and interaction selectors are derived from Twilio Paste at revision
-`080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
-The applicable MIT notice is retained in [tokens/LICENSE](tokens/LICENSE).
-This is attribution for imported source, not a runtime or build dependency.
+See the [third-party license](tokens/LICENSE) included in this package.
