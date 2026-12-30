@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, JSX, MouseEvent } from "react";
+import { type ComponentPropsWithRef, type JSX, type MouseEvent, useRef } from "react";
 import { mergeProps } from "react-aria/mergeProps";
 import {
   Button as AriaButton,
@@ -23,7 +23,6 @@ const activationHandlers = {
   onMouseUp: undefined,
   onPointerDown: undefined,
   onPointerUp: undefined,
-  onPress: undefined,
   onTouchEnd: undefined,
   onTouchStart: undefined,
 } satisfies Partial<ActionElementProps>;
@@ -58,18 +57,21 @@ export function ActionElement({ isPending, ...props }: ActionElementProps): JSX.
     ...native
   } = isPending ? { ...props, ...activationHandlers, onClickCapture: blockClick } : props;
 
-  // React Aria cancels the keyboard click on type="button". A native popover needs
-  // a real click. Submit and reset already get one, which the app can cancel.
-  const opensPopover = type === "button" && Boolean(native.popoverTarget);
-  const useAriaClick = type === "button" && !opensPopover;
+  // React Aria cancels the keyboard click on type="button". Popovers and commands
+  // need a real click. Submit and reset already get one, which the app can cancel.
+  const needsNativeClick =
+    type === "button" &&
+    Boolean(native.popoverTarget || ("command" in native && "commandfor" in native));
+
+  const useAriaClick = type === "button" && !needsNativeClick;
 
   // The keyboard click runs inside onPress, where React Aria skips its usual stopPropagation.
-  function clickPopover(event: MouseEvent<HTMLButtonElement>): void {
+  function clickTarget(event: MouseEvent<HTMLButtonElement>): void {
     event.stopPropagation();
     onClick?.(event);
   }
 
-  function pressPopover(event: PressEvent): void {
+  function pressTarget(event: PressEvent): void {
     if (event.pointerType === "keyboard") {
       // SAFETY: The render prop below always uses a native button as the press target.
       (event.target as HTMLButtonElement).click();
@@ -78,7 +80,38 @@ export function ActionElement({ isPending, ...props }: ActionElementProps): JSX.
     onPress?.(event);
   }
 
-  const nativeClick = opensPopover ? clickPopover : onClick;
+  // Enter clicks on keydown. React Aria finishes the press on keyup, even if the
+  // form started loading. Space does the reverse. Wait for its native click so
+  // loading in onPress cannot cancel the first submit or reset.
+  const spacePress = useRef<PressEvent | null>(null);
+
+  function pressFormButton(event: PressEvent): void {
+    if (event.key !== " ") {
+      onPress?.(event);
+
+      return;
+    }
+
+    spacePress.current = event;
+    // A cancelled keyup has no click.
+    setTimeout(() => {
+      spacePress.current = null;
+    }, 0);
+  }
+
+  function clickFormButton(event: MouseEvent<HTMLButtonElement>): void {
+    const press = spacePress.current;
+    spacePress.current = null;
+
+    if (press) {
+      onPress?.(press);
+    }
+
+    onClick?.(event);
+  }
+
+  const nativeClick = needsNativeClick ? clickTarget : onPress ? clickFormButton : onClick;
+  const press = type !== "button" && onPress ? pressFormButton : onPress;
 
   return (
     <AriaButton
@@ -88,7 +121,7 @@ export function ActionElement({ isPending, ...props }: ActionElementProps): JSX.
       isPending={isPending}
       // SAFETY: The render prop always uses a button. React Aria accepts any element.
       onClick={useAriaClick ? (onClick as AriaButtonProps["onClick"]) : undefined}
-      onPress={opensPopover ? pressPopover : onPress}
+      onPress={needsNativeClick ? pressTarget : press}
       onPressChange={onPressChange}
       onPressEnd={onPressEnd}
       onPressStart={onPressStart}

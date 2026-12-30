@@ -586,6 +586,61 @@ test("Button does not submit a form by default", async () => {
   expect(onSubmit).not.toHaveBeenCalled();
 });
 
+test.each([
+  ["submit", "[Space]", "press"],
+  ["reset", "[Space]", "press"],
+  ["submit", "{Enter}", "form"],
+] as const)(
+  "a %s with %s completes once when the %s handler starts loading",
+  async (type, key, start) => {
+    const press = vi.fn<() => void>();
+    const click = vi.fn<() => void>();
+    const action = vi.fn<() => void>();
+
+    function Form() {
+      const [loading, setLoading] = useState(false);
+
+      function handleAction(event: React.SyntheticEvent) {
+        event.preventDefault();
+        action();
+
+        if (start === "form") {
+          setLoading(true);
+        }
+      }
+
+      return (
+        <form onReset={handleAction} onSubmit={handleAction}>
+          <Button
+            data-target
+            loading={loading}
+            onClick={click}
+            onPress={() => {
+              press();
+
+              if (start === "press") {
+                setLoading(true);
+              }
+            }}
+            type={type}
+          >
+            Save
+          </Button>
+        </form>
+      );
+    }
+
+    const button = render(<Form />);
+    await userEvent.tab();
+    await userEvent.keyboard(key);
+    expect(button.getAttribute("aria-busy")).toBe("true");
+    await userEvent.keyboard("{Enter}[Space]");
+    expect(action).toHaveBeenCalledOnce();
+    expect(click).toHaveBeenCalledOnce();
+    expect(press).toHaveBeenCalledOnce();
+  },
+);
+
 test("a busy submit button blocks a second submission", async () => {
   const onClick = vi.fn<() => void>();
   const onPress = vi.fn<() => void>();
@@ -798,4 +853,63 @@ test("a native popover target works with the mouse, Enter and Space", async () =
   expect(onClick).toHaveBeenCalledTimes(3);
   expect(onPress).toHaveBeenCalledTimes(3);
   expect(onParentClick).not.toHaveBeenCalled();
+});
+
+async function activate(control: HTMLButtonElement, key: string) {
+  control.focus();
+
+  if (key === "mouse") {
+    await userEvent.click(control, { force: true });
+  } else {
+    await userEvent.keyboard(key);
+  }
+}
+
+test("a native dialog command runs once per activation and respects cancellation", async () => {
+  // React's types do not include the native command attributes yet.
+  const command = { command: "show-modal", commandfor: "details" };
+  const onCommand = vi.fn<() => void>();
+  const onPress = vi.fn<() => void>();
+  const onClick = vi.fn<(event: MouseEvent) => void>();
+
+  const target = render(
+    <div data-target>
+      <Button {...command} onClick={onClick} onPress={onPress}>
+        Details
+      </Button>
+      <Button {...command} loading>
+        Loading
+      </Button>
+      <Button {...command} disabled>
+        Disabled
+      </Button>
+      <dialog id="details">More information</dialog>
+    </div>,
+  );
+
+  const [button, loading, disabled] = target.querySelectorAll("button");
+  const dialog = target.querySelector("dialog")!;
+  dialog.addEventListener("command", onCommand);
+
+  for (const key of ["mouse", "{Enter}", "[Space]"]) {
+    await activate(button!, key);
+    expect(dialog.matches(":modal")).toBe(true);
+    dialog.close();
+  }
+
+  expect(onCommand).toHaveBeenCalledTimes(3);
+  expect(onPress).toHaveBeenCalledTimes(3);
+  expect(onClick).toHaveBeenCalledTimes(3);
+
+  onClick.mockImplementation((event) => event.preventDefault());
+
+  for (const key of ["mouse", "{Enter}", "[Space]"]) {
+    await activate(button!, key);
+    await activate(loading!, key);
+    expect(dialog.open).toBe(false);
+  }
+
+  await userEvent.click(disabled!, { force: true });
+  expect(onCommand).toHaveBeenCalledTimes(3);
+  expect(onClick).toHaveBeenCalledTimes(6);
 });
