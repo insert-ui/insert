@@ -44,7 +44,7 @@ function PlusIcon() {
 
 PlusIcon.displayName = "PlusIcon";
 
-const primary = {
+const sharedStates = {
   active: {
     background: "colorBackgroundPrimaryWeakest",
     color: "colorTextPrimaryStrong",
@@ -69,8 +69,34 @@ const inverseWeakest = {
   shadow: "shadowBorderInverseWeakest",
 } as const;
 
-const looks = {
-  destructive: {
+const primaryButton = {
+  variant: "primary",
+  ...sharedStates,
+  disabled: {
+    background: "colorBackgroundStrong",
+    color: "colorTextWeakest",
+    shadow: "shadowBorderWeaker",
+  },
+  focusShadow: "shadowFocus",
+  loading: { ...weaker, color: "colorTextIcon" },
+  rest: {
+    background: "colorBackgroundPrimary",
+    color: "colorTextInverse",
+    shadow: "shadowBorderPrimary",
+  },
+} as const;
+
+const secondaryButton = {
+  variant: "secondary",
+  ...sharedStates,
+  disabled: weaker,
+  focusShadow: "shadowFocusShadowBorder",
+  loading: { ...weaker, color: "colorTextIcon" },
+  rest: { background: "colorBackgroundWeakest", color: "colorText", shadow: "shadowBorderWeak" },
+} as const;
+
+const variants = [
+  {
     active: {
       background: "colorBackgroundDestructiveWeakest",
       color: "colorTextDestructive",
@@ -93,24 +119,27 @@ const looks = {
       color: "colorTextInverse",
       shadow: "shadowBorderDestructive",
     },
+    variant: "destructive",
   },
-  destructive_icon: {
+  {
     active: { color: "colorTextDestructiveStrongest" },
     disabled: { color: "colorTextWeaker" },
     focusShadow: "shadowFocus",
     hover: { color: "colorTextDestructiveStrongest" },
     loading: { color: "colorTextIcon" },
     rest: { color: "colorTextDestructive" },
+    variant: "destructive_icon",
   },
-  destructive_link: {
+  {
     active: { color: "colorTextLinkDestructiveStrongest", underline: true },
     disabled: { color: "colorTextWeaker" },
     focusShadow: "shadowFocus",
     hover: { color: "colorTextLinkDestructiveStrongest", underline: true },
     loading: { color: "colorTextIcon" },
     rest: { color: "colorTextLinkDestructive" },
+    variant: "destructive_link",
   },
-  destructive_secondary: {
+  {
     active: {
       background: "colorBackgroundDestructiveWeakest",
       color: "colorTextDestructive",
@@ -129,8 +158,9 @@ const looks = {
       color: "colorTextDestructive",
       shadow: "shadowBorderWeak",
     },
+    variant: "destructive_secondary",
   },
-  inverse: {
+  {
     active: {
       background: "colorBackgroundInverseStrong",
       color: "colorTextInverse",
@@ -149,73 +179,50 @@ const looks = {
       color: "colorTextInverse",
       shadow: "shadowBorderInverseWeaker",
     },
+    variant: "inverse",
   },
-  inverse_link: {
+  {
     active: { color: "colorTextInverseWeaker", underline: true },
     disabled: { color: "colorTextInverseWeakest" },
     focusShadow: "shadowFocusInverse",
     hover: { color: "colorTextInverseWeaker", underline: true },
     loading: { color: "colorTextInverseWeaker" },
     rest: { color: "colorTextInverse" },
+    variant: "inverse_link",
   },
-  link: {
+  {
     active: { color: "colorTextPrimaryStrongest", underline: true },
     disabled: { color: "colorTextWeaker" },
     focusShadow: "shadowFocus",
     hover: { color: "colorTextPrimaryStrongest", underline: true },
     loading: { color: "colorTextIcon" },
     rest: { color: "colorTextPrimary" },
+    variant: "link",
   },
-  primary: {
-    ...primary,
-    disabled: {
-      background: "colorBackgroundStrong",
-      color: "colorTextWeakest",
-      shadow: "shadowBorderWeaker",
-    },
-    focusShadow: "shadowFocus",
-    loading: { ...weaker, color: "colorTextIcon" },
-    rest: {
-      background: "colorBackgroundPrimary",
-      color: "colorTextInverse",
-      shadow: "shadowBorderPrimary",
-    },
-  },
-  primary_icon: {
+  primaryButton,
+  {
     active: { color: "colorTextPrimaryStrongest" },
     disabled: { color: "colorTextWeaker" },
     focusShadow: "shadowFocus",
     hover: { color: "colorTextPrimaryStrongest" },
     loading: { color: "colorTextIcon" },
     rest: { color: "colorTextPrimary" },
+    variant: "primary_icon",
   },
-  secondary: {
-    ...primary,
-    disabled: weaker,
-    focusShadow: "shadowFocusShadowBorder",
-    loading: { ...weaker, color: "colorTextIcon" },
-    rest: { background: "colorBackgroundWeakest", color: "colorText", shadow: "shadowBorderWeak" },
-  },
-  secondary_icon: {
+  secondaryButton,
+  {
     active: { color: "colorTextPrimaryStrongest" },
     disabled: { color: "colorTextWeaker" },
     focusShadow: "shadowFocus",
     hover: { color: "colorTextPrimaryStrongest" },
     loading: { color: "colorTextIcon" },
     rest: { color: "colorTextIcon" },
+    variant: "secondary_icon",
   },
-} as const satisfies Record<
-  string,
-  Record<"active" | "disabled" | "hover" | "loading" | "rest", Look> & {
-    focusShadow: keyof typeof boxShadows;
-  }
->;
+] as const;
 
-// SAFETY: The keys come from the object above.
-const variants = Object.keys(looks) as Array<keyof typeof looks>;
-
-describe.each(variants)("%s", (variant) => {
-  const { active, disabled, focusShadow, hover, loading, rest } = looks[variant];
+describe.each(variants)("$variant", (example) => {
+  const { active, disabled, focusShadow, hover, loading, rest, variant } = example;
 
   test("changes on hover, then focus, then press", async () => {
     const button = render(<Button variant={variant}>Save</Button>);
@@ -377,7 +384,7 @@ test("style props replace Button's styles only for the same property and state",
 
   await userEvent.unhover(button);
 
-  expect(await getLook(button)).toEqual(expected(looks.primary.rest));
+  expect(await getLook(button)).toEqual(expected(primaryButton.rest));
   expect(computed(button, "padding-left")).toBe(resolve("padding-left", spacings.space100));
   expect(computed(button, "padding-top")).toBe(resolve("padding-top", spacings.space30));
   expect(computed(button, "border-radius")).toBe("1px");
@@ -386,7 +393,7 @@ test("style props replace Button's styles only for the same property and state",
   await userEvent.hover(button);
 
   expect(await getLook(button)).toEqual(
-    expected({ ...looks.primary.hover, color: "colorTextError" }),
+    expected({ ...primaryButton.hover, color: "colorTextError" }),
   );
 });
 
@@ -405,13 +412,13 @@ test("a link takes the same styles and style props as a button", async () => {
 
   await userEvent.unhover(link);
 
-  expect(await getLook(link)).toEqual(expected(looks.secondary.rest));
+  expect(await getLook(link)).toEqual(expected(secondaryButton.rest));
   expect(computed(link, "padding-left")).toBe(resolve("padding-left", spacings.space100));
 
   await userEvent.hover(link);
 
   expect(await getLook(link)).toEqual(
-    expected({ ...looks.secondary.hover, color: "colorTextError" }),
+    expected({ ...secondaryButton.hover, color: "colorTextError" }),
   );
 });
 
@@ -421,7 +428,7 @@ test("a tap leaves no hover styles, although the browser keeps :hover on", async
   await userEvent.unhover(button);
 
   // resolve() changes the page, and Chromium then clears a tap's :hover. Call it before the tap.
-  const focused = expected({ ...looks.primary.rest, shadow: "shadowFocus" });
+  const focused = expected({ ...primaryButton.rest, shadow: "shadowFocus" });
   const { height, left, top, width } = button.getBoundingClientRect();
   const touchPoints = [{ x: left + width / 2, y: top + height / 2 }];
 
@@ -687,7 +694,6 @@ test("native props and events reach the element unchanged", async () => {
   const onFocus = vi.fn<() => void>();
 
   const button = render(
-    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- The parent only listens.
     <div onKeyDown={onParentKeyDown}>
       <Button
         aria-describedby="hint"
@@ -830,7 +836,6 @@ test("a native popover target works with the mouse, Enter and Space", async () =
   const onClick = vi.fn<() => void>();
 
   const target = render(
-    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- The parent only listens.
     <div data-target onClick={onParentClick}>
       <Button onClick={onClick} onPress={onPress} popoverTarget="info">
         Details
@@ -866,7 +871,6 @@ async function activate(control: HTMLButtonElement, key: string) {
 }
 
 test("a native dialog command runs once per activation and respects cancellation", async () => {
-  // React's types do not include the native command attributes yet.
   const command = { command: "show-modal", commandfor: "details" };
   const onCommand = vi.fn<() => void>();
   const onPress = vi.fn<() => void>();

@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, type FC, type JSX, type ReactNode } from "react";
+import { Children, isValidElement, type JSX, type ReactNode } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { ActionElement, AnchorElement, type PressEvents } from "./button-element.tsx";
@@ -63,17 +63,9 @@ export type ButtonProps = ActionProps | AnchorProps;
 
 type Variant = ActionVariant | "reset";
 
-// SAFETY: Box accepts these props. The casts fix the element, because styled() cannot infer it.
-const StyledAction = /* @__PURE__ */ styled(
-  Box as FC<BoxProps<typeof ActionElement>>,
-  buttonStyles,
-);
+const StyledAction = /* @__PURE__ */ styled(Box<typeof ActionElement>, buttonStyles);
 
-// SAFETY: As for StyledAction.
-const StyledAnchor = /* @__PURE__ */ styled(
-  Box as FC<BoxProps<typeof AnchorElement>>,
-  buttonStyles,
-);
+const StyledAnchor = /* @__PURE__ */ styled(Box<typeof AnchorElement>, buttonStyles);
 
 function isString(value: ReactNode): value is string {
   return typeof value === "string";
