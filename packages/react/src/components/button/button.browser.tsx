@@ -1,9 +1,11 @@
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import { createRef, type MouseEvent, useState } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import { Box } from "../box/index.ts";
+import { Icon } from "../icon/index.ts";
 import { Button } from "./index.ts";
 
 const { backgroundColors, boxShadows, fontSizes, lineHeights, radii, spacings, textColors } =
@@ -323,7 +325,7 @@ test("the size follows the variant and content until the app sets it", () => {
     <div data-target>
       <Button>Save</Button>
       <Button aria-label="Add">
-        <PlusIcon />
+        <Icon decorative icon={IconPlus} />
       </Button>
       <Button>
         <PlusIcon /> Add

@@ -18,8 +18,9 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 ## Status
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
-tokens, category-specific types, and independent consumer overrides. Box, Text
-and the themes are in one package, `@insert-ui/react`. The API can change before 1.0.
+tokens, category-specific types, and independent consumer overrides. Box, Button,
+Icon, Text and the themes are in one package, `@insert-ui/react`. The API can
+change before 1.0.
 
 ## Install and use
 
@@ -345,5 +346,7 @@ The React package includes [Tabler's MIT license](packages/react/LICENSE.tabler)
 
 The interaction selectors draw on [Chakra UI](https://github.com/chakra-ui/chakra-ui)
 and [WAI-ARIA states and properties](https://www.w3.org/WAI/PF/aria-1.1/states_and_properties).
+For Icon, see Paste's [IconWrapper](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-icons/src/helpers/IconWrapper.tsx)
+and [icon guidance](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/icon/usage-guidelines/index.mdx).
 For Button, see Paste's [usage and accessibility guidance](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/button/index.mdx)
 and [Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx).

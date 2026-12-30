@@ -1,19 +1,9 @@
-import { Box, Button, Text } from "@insert-ui/react";
+import { Box, Button, Icon, Text } from "@insert-ui/react";
 import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import type { ReactNode } from "react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Button" });
-
-function PlusIcon() {
-  return (
-    <Box as="span" display="block" flexShrink={0} lineHeight="lineHeight0" size="sizeIcon20">
-      <IconPlus aria-hidden size="100%" />
-    </Box>
-  );
-}
-
-PlusIcon.displayName = "PlusIcon";
 
 function Row({ children }: { children: ReactNode }) {
   return (
@@ -65,13 +55,13 @@ function AllVariants({ disabled, loading }: { disabled?: boolean; loading?: bool
       </Row>
       <Row>
         <Button {...state} aria-label="Primary icon" variant="primary_icon">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button {...state} aria-label="Secondary icon" variant="secondary_icon">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button {...state} aria-label="Destructive icon" variant="destructive_icon">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
       </Row>
       <Row>
@@ -116,16 +106,16 @@ export const Sizes = meta.story({
       </Row>
       <Row>
         <Button aria-label="Icon" size="icon" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button aria-label="Small icon" size="icon_small" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button aria-label="Circle" size="circle" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button aria-label="Small circle" size="circle_small" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
       </Row>
     </Column>
@@ -151,16 +141,16 @@ export const LoadingSizes = meta.story({
       </Row>
       <Row>
         <Button aria-label="Icon" loading size="icon" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button aria-label="Small icon" loading size="icon_small" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button aria-label="Circle" loading size="circle" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
         <Button aria-label="Small circle" loading size="circle_small" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
       </Row>
     </Column>
@@ -185,13 +175,13 @@ export const WithIcons = meta.story({
   render: () => (
     <Row>
       <Button>
-        <PlusIcon /> Add person
+        <Icon decorative icon={IconPlus} /> Add person
       </Button>
       <Button size="small" variant="secondary">
-        Add person <PlusIcon />
+        Add person <Icon decorative icon={IconPlus} />
       </Button>
       <Button variant="link">
-        <PlusIcon /> Add person
+        <Icon decorative icon={IconPlus} /> Add person
       </Button>
     </Row>
   ),
@@ -225,7 +215,7 @@ export const Links = meta.story({
           Community
         </Button>
         <Button aria-label="Add a plan" as="a" href="#add" variant="secondary">
-          <PlusIcon />
+          <Icon decorative icon={IconPlus} />
         </Button>
       </Row>
       <InverseRow>

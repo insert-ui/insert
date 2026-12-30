@@ -1,6 +1,7 @@
 ---
-"@insert-ui/react": patch
+"@insert-ui/react": minor
 ---
 
-Button uses Tabler icons for text links. Set `i18nExternalLinkLabel` to tell
-screen reader users when a link opens in a new tab.
+Use `Icon` with a Tabler icon to inherit text color and get a default size of
+`sizeIcon30`. Pass `decorative` or a translated `title`. Button links use Tabler
+icons, and an icon-only Button recognizes a single Icon and sets its padding.

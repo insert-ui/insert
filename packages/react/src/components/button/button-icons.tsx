@@ -1,7 +1,9 @@
+import type { IconProps as TablerIconProps } from "@tabler/icons-react";
 import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import IconExternalLink from "@tabler/icons-react/icons/IconExternalLink";
-import { useId, type JSX, type ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import { Box } from "../box/index.ts";
+import { Icon } from "../icon/index.ts";
 
 function IconFrame({ children }: { children: ReactNode }): JSX.Element {
   return (
@@ -11,31 +13,27 @@ function IconFrame({ children }: { children: ReactNode }): JSX.Element {
   );
 }
 
+function ThinArrow(props: TablerIconProps): JSX.Element {
+  return <IconArrowRight {...props} stroke={1.5} />;
+}
+
+function ThinExternalLink(props: TablerIconProps): JSX.Element {
+  return <IconExternalLink {...props} stroke={1.5} />;
+}
+
 export function ArrowIcon({ isMoved }: { isMoved: boolean }): JSX.Element {
   return (
-    <Box
-      as="span"
-      display="block"
+    <Icon
+      decorative
+      icon={ThinArrow}
       transform={isMoved ? "translateX(4px)" : "translateX(0)"}
       transition="transform 150ms ease-out"
-    >
-      <IconFrame>
-        <IconArrowRight aria-hidden size="100%" stroke={1.5} />
-      </IconFrame>
-    </Box>
+    />
   );
 }
 
 export function ExternalLinkIcon({ label }: { label: string | undefined }): JSX.Element {
-  const titleId = useId();
-
-  return (
-    <IconFrame>
-      <IconExternalLink aria-labelledby={titleId} role="img" size="100%" stroke={1.5}>
-        <title id={titleId}>{label}</title>
-      </IconExternalLink>
-    </IconFrame>
-  );
+  return <Icon icon={ThinExternalLink} title={label ?? ""} />;
 }
 
 const circumference = 2 * Math.PI * 45;

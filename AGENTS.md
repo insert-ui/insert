@@ -70,12 +70,11 @@ and the Sitaggart (`SIT`) team for this project.
 - Import each Tabler icon from its own path, such as
   `import IconPlus from "@tabler/icons-react/icons/IconPlus"`. This keeps Node
   from loading the full catalog.
-- Size a Box with an icon token and set the icon to `size="100%"`. Use
-  `lineHeight="lineHeight0"` and `flexShrink={0}` on the Box. Center it beside
-  the text and let the SVG inherit the text color.
-- Hide decorative icons with `aria-hidden`. Name an icon-only control on the
-  control. If the icon adds meaning, use `role="img"` and a translated title
-  from the app.
+- Use `<Icon decorative icon={IconPlus} />` when text gives the meaning.
+  For an icon-only control, put the accessible name on the control. When the
+  drawing adds information, give Icon a translated `title` instead of `decorative`.
+- Icon inherits text color and defaults to `sizeIcon30`. Use a `sizeIcon`
+  token to match a different line height. Center the icon beside the text.
 
 ## Component folders
 
