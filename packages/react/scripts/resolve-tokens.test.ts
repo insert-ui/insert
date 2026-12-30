@@ -78,6 +78,22 @@ test.each(invalidCSS)(
   },
 );
 
+test.each([
+  ["spaceNegative40", "Duplicate derived token: spaceNegative40"],
+  ["fontSizeBase", "Duplicate or invalid public name: fontSizeBase"],
+])("semantic token %s cannot reuse a companion name", async (name, message) => {
+  const source = await readTokenSources();
+  const token = source.light.tokens.space40;
+
+  if (!token) {
+    throw new Error("Missing semantic spacing source");
+  }
+
+  source.light.tokens[name] = token;
+
+  await expect(resolveTokens(source, "light")).rejects.toThrow(message);
+});
+
 test("negative spacing follows private aliases and keeps its description in both themes", async () => {
   const source = await readTokenSources();
   const entry = source.companion.light.negative.spaceNegative40;
