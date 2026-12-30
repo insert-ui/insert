@@ -102,6 +102,25 @@ test("negative spacing follows private aliases and keeps its description in both
 });
 
 test.each([
+  ["spaceNegative40", "sizing"],
+  ["spaceNegativeSmall", "spacing"],
+])("negative spacing rejects %s in %s", async (name, category) => {
+  const source = await readTokenSources();
+  const entry = source.companion.light.negative.spaceNegative40;
+
+  if (!entry) {
+    throw new Error("Missing negative spacing source");
+  }
+
+  source.companion.dark.negative[name] = {
+    ...entry,
+    metadata: { ...entry.metadata, category },
+  };
+
+  await expect(resolveTokens(source, "dark")).rejects.toThrow(`Invalid negative spacing: ${name}`);
+});
+
+test.each([
   ["{tokens.space40}", "Negative spacing must use a private dimension: tokens.space40"],
   ["{private.missing}", "private.missing: expected a dimension"],
   ["{private.palette-purple-30-color}", "private.palette-purple-30-color: expected a dimension"],
