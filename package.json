@@ -21,6 +21,9 @@
     "test:browser": "bun run --cwd packages/react test:browser && bun run --cwd apps/storybook test",
     "storybook": "bun run --cwd apps/storybook dev",
     "storybook:build": "bun run --cwd apps/storybook build",
+    "docs": "bun run --cwd apps/docs dev",
+    "docs:build": "bun run --cwd apps/docs build",
+    "docs:preview": "bun run --cwd apps/docs preview",
     "build:package": "bun run --cwd packages/react build:package",
     "version-packages": "changeset version && bun install --lockfile-only"
   },

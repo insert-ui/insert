@@ -14,3 +14,5 @@ coverage/
 .DS_Store
 styled-system/
 storybook-static/
+.tanstack/
+.wrangler/
