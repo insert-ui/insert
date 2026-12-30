@@ -78,16 +78,18 @@ is the source of truth for plans, design documents, decisions, and work tracking
 
 ## Develop
 
+From the repository root, install dependencies and Chromium once.
+
 ```bash
 bun install
-bun run test
-bun run check:static
+bun run --cwd packages/react playwright install chromium --only-shell
 ```
 
-Run these scripts from the repository root.
+Run `bun run verify` before you open a pull request.
 
 | Script                    | What it does                                           |
 | ------------------------- | ------------------------------------------------------ |
+| `bun run verify`          | Run the static, Bun, package and browser checks        |
 | `bun run check:static`    | Typecheck, lint, and check formatting                  |
 | `bun run typecheck`       | Typecheck with `bun check`                             |
 | `bun run lint`            | Lint with oxlint                                       |
@@ -102,9 +104,12 @@ Run these scripts from the repository root.
 | `bun run storybook`       | Open Storybook with the package source                 |
 | `bun run storybook:build` | Build the package, then build Storybook with it        |
 
-CI runs `bun run check:static`, `bun run test` and `bun run test:browser` on every
-pull request and on `main`. It also packs the package, loads it in Node and runs
-`bun run storybook:build`.
+The package check installs a fresh archive of `@insert-ui/react` in a temporary app
+and checks its imports, types and generated CSS.
+
+CI runs the same checks on every pull request and on `main`. It also runs
+`bun run storybook:build`, checks that the build does not change `packages/react/package.json`,
+and imports the built package in Node from the workspace.
 
 ### Storybook
 
@@ -206,8 +211,6 @@ Put each test next to the file it tests, with the same base name.
 - `*.stories.tsx` are also tests. Each one must render and pass the
   [accessibility checks](#accessibility-checks) in every theme.
 - `*.types.ts(x)` check which types TypeScript accepts. The type check covers them.
-- Run `bunx playwright install chromium --only-shell` in `packages/react` once before
-  the browser tests.
 - Browser tests share one stylesheet, as an app does. Write style values in the
   test's JSX so Panda can find them.
 

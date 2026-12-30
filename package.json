@@ -8,6 +8,7 @@
   ],
   "type": "module",
   "scripts": {
+    "verify": "bun run check:static && bun run test && bun packages/react/scripts/check-package.ts --pack && bun run test:browser",
     "check:static": "bun run typecheck && bun run lint && bun run format:check",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
