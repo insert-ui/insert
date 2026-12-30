@@ -65,6 +65,18 @@ and the Sitaggart (`SIT`) team for this project.
   component and style names, source maps to original TSX, and useful diagnostics
   in development. Exclude development checks from production bundles.
 
+### Icons
+
+- Import each Tabler icon from its own path, such as
+  `import IconPlus from "@tabler/icons-react/icons/IconPlus"`. This keeps Node
+  from loading the full catalog.
+- Size a Box with an icon token and set the icon to `size="100%"`. Use
+  `lineHeight="lineHeight0"` and `flexShrink={0}` on the Box. Center it beside
+  the text and let the SVG inherit the text color.
+- Hide decorative icons with `aria-hidden`. Name an icon-only control on the
+  control. If the icon adds meaning, use `role="img"` and a translated title
+  from the app.
+
 ## Component folders
 
 - Give each component one kebab-case folder in `packages/react/src/components`. Do not

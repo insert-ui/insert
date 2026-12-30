@@ -763,8 +763,8 @@ test("a link navigates by mouse and keyboard, and a handler can stop it", async 
 test("an external link opens a new tab and says so, unless the app sets its own target", async () => {
   const target = render(
     <div data-target>
-      <Button as="a" href="https://example.com" i18nExternalLinkLabel="(new tab)">
-        Example
+      <Button as="a" href="https://example.com" i18nExternalLinkLabel="(nouvel onglet)">
+        Exemple
       </Button>
       <Button
         as="a"
@@ -799,8 +799,16 @@ test("an external link opens a new tab and says so, unless the app sets its own 
 
   await expect
     .element(page.elementLocator(target.children[0]!))
-    .toHaveAccessibleName("Example (new tab)");
+    .toHaveAccessibleName("Exemple (nouvel onglet)");
   await expect.element(page.elementLocator(target.children[3]!)).toHaveAccessibleName("Details");
+
+  const size = resolve("width", lightTheme.sizings.sizeIcon30);
+
+  for (const icon of target.querySelectorAll("svg")) {
+    expect(computed(icon, "width")).toBe(size);
+    expect(computed(icon, "height")).toBe(size);
+    expect(computed(icon, "stroke")).toBe(computed(icon.closest("a")!, "color"));
+  }
 });
 
 test("a link has no added icon when its content is not only text", () => {

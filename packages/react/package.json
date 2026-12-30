@@ -10,6 +10,7 @@
   },
   "files": [
     "dist",
+    "LICENSE.tabler",
     "styled-system",
     "tokens/LICENSE"
   ],
@@ -67,6 +68,7 @@
     "prepack": "bun run build:package"
   },
   "dependencies": {
+    "@tabler/icons-react": "3.64.0",
     "csstype": "3.2.4",
     "react-aria": "3.54.0",
     "react-aria-components": "1.23.0"

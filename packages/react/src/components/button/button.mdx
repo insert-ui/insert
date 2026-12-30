@@ -94,12 +94,19 @@ icons from assistive technology. Avoid product and brand icons.
 Use an icon alone only when its meaning is clear. Give the button an accessible
 name in the app's language. Distinguish repeated actions by name.
 
+If you use Tabler icons in your app, install `@tabler/icons-react` directly.
+Set the Button size explicitly. Tabler's display name for `IconX` is `X`,
+so Button cannot infer an icon size.
+
 ```tsx
+import { Box, Button } from "@insert-ui/react";
+import IconX from "@tabler/icons-react/icons/IconX";
+
 <Button variant="secondary_icon" size="icon_small" aria-label="Close preview">
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
-    <path d="M3 3l10 10M3 13L13 3" stroke="currentColor" />
-  </svg>
-</Button>
+  <Box as="span" display="block" flexShrink={0} lineHeight="lineHeight0" size="sizeIcon10">
+    <IconX aria-hidden size="100%" />
+  </Box>
+</Button>;
 ```
 
 Use `primary_icon`, `secondary_icon`, or `destructive_icon` for an icon without

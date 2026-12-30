@@ -1,4 +1,5 @@
 import { Box, Button, Text } from "@insert-ui/react";
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import type { ReactNode } from "react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
@@ -6,10 +7,8 @@ const meta = preview.meta({ title: "Button" });
 
 function PlusIcon() {
   return (
-    <Box as="span" display="block" size="sizeIcon20">
-      <svg aria-hidden height="100%" viewBox="0 0 20 20" width="100%">
-        <path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" strokeWidth={2} />
-      </svg>
+    <Box as="span" display="block" flexShrink={0} lineHeight="lineHeight0" size="sizeIcon20">
+      <IconPlus aria-hidden size="100%" />
     </Box>
   );
 }

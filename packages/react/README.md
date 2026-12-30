@@ -195,4 +195,5 @@ explains how to build and test the package.
 
 [MIT](LICENSE)
 
-See the [third-party license](tokens/LICENSE) included in this package.
+This package includes the MIT licenses for [Paste](tokens/LICENSE) and
+[Tabler Icons](LICENSE.tabler).
