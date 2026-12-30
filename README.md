@@ -196,11 +196,9 @@ Before 1.0, choose "minor" for a breaking change and start the note with `**Brea
 collects the notes, changes the version and updates
 [CHANGELOG.md](packages/react/CHANGELOG.md). GitHub stores no npm token.
 
-1. Open the "Version Packages" pull request and select "Approve workflows to run". GitHub
-   holds the checks on pull requests that a workflow opens.
-2. Merge it. When the checks pass on `main`, the "Stage release on npm" job uploads the
-   package that CI tested.
-3. Run `bunx npm@11 stage list @insert-ui/react`, then `bunx npm@11 stage approve <stage-id>`.
+1. Merge the "Version Packages" pull request. When the checks pass on `main`, the "Stage
+   release on npm" job uploads the package that CI tested.
+2. Run `bunx npm@11 stage list @insert-ui/react`, then `bunx npm@11 stage approve <stage-id>`.
    You can also approve it in "Staged Packages" on npmjs.com. Both ask for two-factor
    authentication. People can install the version after you approve it.
 
@@ -210,13 +208,29 @@ request.
 
 ### Set up releases
 
-Do both steps once.
+Do these steps once.
 
-In the repository settings, under Actions > General, select "Allow GitHub Actions to create
-and approve pull requests". Changesets needs it to open its pull request.
+#### Let Changesets open pull requests
 
-Connect npm to this repository on the day of the first automated release. npm removes the connection if
-nothing is published within two days.
+GitHub holds CI on a pull request that a workflow opens with its built-in token. A GitHub App
+avoids that. It trusts `version.yml` on `main`, so it needs no private key.
+
+1. Create a [GitHub App](https://github.com/organizations/insert-ui/settings/apps/new) in the
+   `insert-ui` organization. Turn off its webhook. Give it write access to "Contents" and
+   "Pull requests". Allow installation only on this account.
+2. Install it on the `insert` repository only.
+3. In the app settings, open Credentials > Workload federation and add a policy for the
+   `insert-ui/insert` repository, the `.github/workflows/version.yml` workflow, the `main`
+   branch and the `push` event.
+4. Save the app's client ID as a repository variable named `RELEASE_APP_CLIENT_ID`.
+
+Install the [Changesets bot](https://github.com/apps/changeset-bot) too. It comments on each
+pull request to say whether it has a changeset.
+
+#### Connect npm to this repository
+
+Do this on the day of the first automated release. npm removes the connection if nothing is
+published within two days.
 
 ```bash
 bunx npm@11 trust github @insert-ui/react --file ci.yml --repo insert-ui/insert --allow-stage-publish
