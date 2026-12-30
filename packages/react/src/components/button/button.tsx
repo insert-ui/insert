@@ -1,6 +1,5 @@
 "use client";
 
-// Adapted from Twilio Paste 080ab853ecbe94008f8337c68d917d4e1f637d85. See tokens/LICENSE.
 import { Children, isValidElement, type FC, type JSX, type ReactNode } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";

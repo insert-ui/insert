@@ -1,4 +1,3 @@
-// Adapted from Twilio Paste 080ab853ecbe94008f8337c68d917d4e1f637d85. See tokens/LICENSE.
 import { cva } from "../../../styled-system/css/index.js";
 
 export const buttonStyles = /* @__PURE__ */ cva({

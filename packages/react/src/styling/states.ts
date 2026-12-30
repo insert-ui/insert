@@ -1,8 +1,3 @@
-// Adapted from Twilio Paste 080ab853ecbe94008f8337c68d917d4e1f637d85. See tokens/LICENSE.
-/**
- * The selectors are based on [WAI-ARIA state properties](https://www.w3.org/WAI/PF/aria-1.1/states_and_properties) and common CSS Selectors
- * Based on the excellent work done in https://github.com/chakra-ui/chakra-ui
- */
 export const states = {
   __moz_focus_inner: "&::-moz-focus-inner",
   __webkit_calendar_picker_indicator_hover: "&::-webkit-calendar-picker-indicator:hover",

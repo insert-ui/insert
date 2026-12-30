@@ -117,8 +117,8 @@ Every component:
   override them.
 - **Installed package:** Run `bun run storybook:build`, open the result and check the component's
   stories. Then render the component from the built package with `renderToString` in Node.
-- **Guidance:** Port Paste's usage and accessibility guidance to the component's `.mdx` file, with
-  attribution. Use only plain Markdown until SIT-141 decides the docs format.
+- **Guidance:** Port Paste's usage and accessibility guidance to the component's `.mdx` file.
+  Use only plain Markdown until SIT-141 decides the docs format.
 - **Gaps:** List what you did not test in the pull request. Screen reader testing is not required.
 
 Interactive components also:
@@ -134,8 +134,9 @@ Interactive components also:
 
 ## Working rules
 
-- Verify behavior in source. Record the upstream revision and retain applicable
-  copyright and license notices for imported material.
+- Verify behavior in source. Record upstream credits and revisions in the root
+  [README](README.md#license). Do not add attribution comments or footers to individual
+  files. Keep required copyright and license notices in the distributed package.
 - Keep changes within the agreed scope. Resolve routine choices from
   evidence; ask when a decision materially changes the public API or scope.
 - Preserve accessibility guidance.

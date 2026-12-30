@@ -58,8 +58,8 @@ practical and add wrappers when they provide a useful component contract.
 ## Contributing
 
 Read [AGENTS.md](AGENTS.md) for contribution rules. Keep documentation and examples
-with the features they describe. Record the upstream revision and retain applicable
-copyright and license notices when importing Paste material.
+with the features they describe. Record upstream credits and revisions in the
+[License section](#license).
 
 The repository is a private Bun workspace.
 
@@ -297,8 +297,12 @@ authentication and disallow tokens".
 
 [MIT](LICENSE)
 
-Token data and interaction selectors are derived from Twilio Paste at revision
-`080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
-The applicable MIT notice is retained in
-[packages/react/tokens/LICENSE](packages/react/tokens/LICENSE).
-This is attribution for imported source, not a runtime or build dependency.
+Insert adapts tokens, interaction selectors, components, icons and guidance from
+[Twilio Paste](https://github.com/twilio-labs/paste/tree/080ab853ecbe94008f8337c68d917d4e1f637d85)
+at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
+The React package includes [Paste's MIT license](packages/react/tokens/LICENSE).
+
+The interaction selectors draw on [Chakra UI](https://github.com/chakra-ui/chakra-ui)
+and [WAI-ARIA states and properties](https://www.w3.org/WAI/PF/aria-1.1/states_and_properties).
+For Button, see Paste's [usage and accessibility guidance](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/button/index.mdx)
+and [Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx).
