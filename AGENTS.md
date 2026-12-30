@@ -20,8 +20,6 @@ and the Sitaggart (`SIT`) team for this project.
   content; make intentional API and behavior changes explicit.
 - Keep semantic tokens public and palette values internal. Preserve token
   categories, aliases, descriptions, and theme relationships when porting.
-- Use behavior libraries directly where practical. Add wrappers only when they
-  provide behavior or a stable component contract beyond forwarding props.
 - Prefer coordinated releases. Do not recreate independent component versioning
   without an agreed need.
 
@@ -89,7 +87,6 @@ and the Sitaggart (`SIT`) team for this project.
 - Use one file per part of a compound component, such as `dialog-title.tsx`, in the
   same folder.
 - Write stories with `preview.meta` and `meta.story`. Import components from `@insert-ui/react`.
-  Show each variant and state on a real element, with an accessible name.
 - Export the folder from `packages/react/src/index.ts`, which contains public exports
   only.
 - Put styling rules and types that components share in `packages/react/src/styling`.
@@ -97,14 +94,51 @@ and the Sitaggart (`SIT`) team for this project.
 - Keep the `.stories`, `.browser`, `.test` and `.types` suffixes. Panda uses them to exclude
   these files from the published styles.
 
+## Component definition of done
+
+A component is done when it meets this list, the [working rules](#working-rules) and the
+[verification rules](#verification).
+
+Every component:
+
+- **Paste coverage:** Before you build, list each Paste variant, size, prop and rule as kept,
+  changed or dropped. Get the maintainer's agreement to every change and drop. Put the final
+  list in the pull request.
+- **Props:** Make refs, events, ARIA attributes and consumer style props work on the element
+  that they belong to.
+- **Types:** Make invalid prop combinations fail the type check where practical. Prove it with
+  type tests.
+- **Layout:** Do not set an outer margin by default. Do not style children from the parent.
+- **Text:** Do not write English text into a component. Take all text from the app, through props
+  or children, including text for screen readers.
+- **Stories:** Show every variant, size and state that props can set. Use a real element with an
+  accessible name.
+- **Browser tests:** Test the styles for each variant and state, and that consumer style props
+  override them.
+- **Installed package:** Run `bun run storybook:build`, open the result and check the component's
+  stories. Then render the component from the built package with `renderToString` in Node.
+- **Guidance:** Port Paste's usage and accessibility guidance to the component's `.mdx` file, with
+  attribution. Use only plain Markdown until SIT-141 decides the docs format.
+- **Gaps:** List what you did not test in the pull request. Screen reader testing is not required.
+
+Interactive components also:
+
+- **Behavior:** Use React Aria Components for behavior, directly where practical. Add a wrapper
+  only when it provides behavior or a stable component contract beyond forwarding props. Check
+  props that share a name with a style prop, such as `offset`, because Box can consume them
+  before React Aria receives them.
+- **Keyboard and focus:** Check semantics, keyboard use and focus in a browser. Add browser tests
+  for the parts that Insert's code affects. Do not retest React Aria.
+- **Contrast:** Check hover, focus and pressed styles against WCAG AA in all three themes. The
+  automatic checks cover only the first render of each story.
+
 ## Working rules
 
 - Verify behavior in source. Record the upstream revision and retain applicable
   copyright and license notices for imported material.
 - Keep changes within the agreed scope. Resolve routine choices from
   evidence; ask when a decision materially changes the public API or scope.
-- Preserve accessibility guidance. Check semantics, keyboard use, focus behavior,
-  and relevant assistive technology behavior when implementing components.
+- Preserve accessibility guidance.
 - Use plain English in documentation. Explain why in comments.
 - Add a changeset to each pull request that changes what people install. Write the release
   note for people who use Insert. [README.md](README.md#release) has the steps.
