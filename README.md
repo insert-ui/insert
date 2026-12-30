@@ -67,6 +67,7 @@ The repository is a private Bun workspace.
 | ---------------- | ------------------------------------------------------------- |
 | `packages/react` | `@insert-ui/react`, the only package published to npm         |
 | `apps/storybook` | Storybook, for viewing and checking components. Not published |
+| `apps/docs`      | The docs site. Not published                                  |
 
 The [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
 is the source of truth for plans, design documents, decisions, and work tracking.
@@ -74,7 +75,8 @@ is the source of truth for plans, design documents, decisions, and work tracking
 ## Requirements
 
 - Bun 1.5.0, from `packageManager`
-- Node.js 22.18 or later, which oxlint and oxfmt use to load their TypeScript configs
+- Node.js 22.18 or later for oxlint and oxfmt
+- Node.js 22.19 or later for Wrangler when you work on the docs site
 
 ## Develop
 
@@ -103,6 +105,9 @@ Run `bun run verify` before you open a pull request.
 | `bun run test:browser`    | Test rendered styles and check every story in Chromium |
 | `bun run storybook`       | Open Storybook with the package source                 |
 | `bun run storybook:build` | Build the package, then build Storybook with it        |
+| `bun run docs`            | Open the docs site with the package source             |
+| `bun run docs:build`      | Build the package, then build the docs site with it    |
+| `bun run docs:preview`    | Serve the built docs site in the Workers runtime       |
 
 The package check installs a fresh archive of `@insert-ui/react` in a temporary app
 and checks its imports, types and generated CSS.
@@ -158,6 +163,35 @@ Known gaps:
 - They check each story as it first renders, not its hover or focus styles.
 - Storybook does not load the Geist fonts, so text uses the next font in the list.
 - Nothing compares screenshots, so look at visual changes yourself.
+
+### Docs site
+
+The [TanStack Start](https://tanstack.com/start) app has pages for Tokens, Box and Text.
+It uses version 1 of the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/)
+to load the Worker settings from `apps/docs/wrangler.jsonc`.
+
+Run `bun run docs`, then open http://localhost:3000. An edit to a component, guide or page shows
+without a restart. Run `bun run tokens:build` after you edit a token.
+
+To check the production build locally, stop the development server first.
+
+1. Run `bun run docs:build`. This builds the package and uses it to render the three pages as
+   HTML in `apps/docs/dist/client`. Readers can open each page before JavaScript runs.
+2. Run `bun run docs:preview`. Open http://localhost:3000 to check the Worker and static files.
+3. In `apps/docs`, run `bunx wrangler deploy --dry-run` to check the build without publishing it.
+
+The Box and Text pages render the `.mdx` file beside each component as plain Markdown. Edit that
+file to change the guidance. Links between guides stay on the site. Other relative links open the
+file on GitHub.
+
+To add a page for a component:
+
+1. Add a route in `apps/docs/src/routes`, named after the component's folder. Give `GuidePage`
+   the route path and the guide.
+2. Add the page to `apps/docs/src/pages.ts`.
+
+TanStack Router writes `src/routeTree.gen.ts`. Commit it, because the type check needs it. Do not
+edit it.
 
 ### Build the package
 
