@@ -148,7 +148,8 @@ export const Example = meta.story({
 Known gaps:
 
 - The checks run only in Chromium. They find some accessibility problems, not all. Also test
-  with a keyboard and a screen reader.
+  with a keyboard. A screen reader can find more, but the
+  [definition of done](AGENTS.md#component-definition-of-done) does not require one.
 - They check each story as it first renders, not its hover or focus styles.
 - Storybook does not load the Geist fonts, so text uses the next font in the list.
 - Nothing compares screenshots, so look at visual changes yourself.
