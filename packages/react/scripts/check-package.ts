@@ -1,0 +1,79 @@
+import { $ } from "bun";
+import assert from "node:assert/strict";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { devDependencies } from "../package.json";
+
+const tarball = process.argv[2];
+
+assert(
+  tarball && tarball.endsWith(".tgz"),
+  "Usage: bun packages/react/scripts/check-package.ts <package.tgz>",
+);
+
+const files = {
+  "imports.mjs": `
+    import { Box, Text } from "@insert-ui/react";
+    import { createTheme, darkTheme, lightTheme, themePreset } from "@insert-ui/react/theme";
+  `,
+  "index.css": "@layer reset, base, tokens, recipes, utilities;",
+  "index.html": '<link rel="stylesheet" href="/index.css">',
+  "package.json": JSON.stringify({
+    dependencies: {
+      "@insert-ui/react": `file:${resolve(tarball)}`,
+      "@pandacss/dev": devDependencies["@pandacss/dev"],
+      "@types/react": devDependencies["@types/react"],
+      react: devDependencies.react,
+      typescript: devDependencies.typescript,
+      vite: devDependencies.vite,
+    },
+    private: true,
+    type: "module",
+  }),
+  "panda.config.ts": `
+    import { defineConfig } from "@pandacss/dev";
+    import { createTheme, lightTheme, themePreset } from "@insert-ui/react/theme";
+
+    const brand = createTheme(lightTheme, {
+      backgroundColors: { colorBackgroundBrand10: "#243b53" },
+    });
+
+    export default defineConfig({
+      designSystem: "@insert-ui/react",
+      include: ["./src/**/*.{ts,tsx}"],
+      presets: [themePreset({ brand })],
+    });
+  `,
+  "postcss.config.mjs": `export default { plugins: { "@pandacss/dev/postcss": {} } };`,
+  "src/example.tsx": `
+    import { Box, Text } from "@insert-ui/react";
+
+    <Box backgroundColor="colorBackgroundBrand10" padding="space70"><Text>Installed</Text></Box>;
+
+    // @ts-expect-error Text colors are not background colors.
+    <Box backgroundColor="colorText" />;
+  `,
+};
+
+const consumer = await mkdtemp(join(tmpdir(), "insert-package-"));
+
+try {
+  for (const [name, content] of Object.entries(files)) {
+    await Bun.write(join(consumer, name), content);
+  }
+
+  const run = $.cwd(consumer);
+
+  await run`bun install --ignore-scripts --prefer-offline`;
+  await run`node imports.mjs`;
+  await run`node_modules/.bin/tsc --strict --noEmit --skipLibCheck --jsx react-jsx --module preserve panda.config.ts src/example.tsx`;
+  await run`node_modules/.bin/vite build`;
+
+  const css = (await run`cat dist/assets/*.css`.text()).replaceAll(/\s/g, "");
+
+  assert(css.includes("font-size:var(--font-sizes-font-size30)"), "Missing Text default font size");
+  assert(css.includes("padding:var(--spacings-space70)"), "Missing consumer Box padding");
+} finally {
+  await rm(consumer, { force: true, recursive: true });
+}
