@@ -4,7 +4,8 @@ import { Children, isValidElement, type JSX, type ReactNode } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { ActionElement, AnchorElement, type PressEvents } from "./button-element.tsx";
-import { ArrowIcon, ExternalLinkIcon, Spinner } from "./button-icons.tsx";
+import { Spinner } from "../spinner/index.ts";
+import { ArrowIcon, ExternalLinkIcon } from "./button-icons.tsx";
 import { buttonStyles } from "./button.styles.ts";
 
 declare const process: { env: { NODE_ENV?: string } };
@@ -184,7 +185,7 @@ function ActionButton({
           lineHeight="lineHeight30"
           position="absolute"
         >
-          <Spinner />
+          <Spinner decorative delay={0} />
         </Box>
       )}
     </StyledAction>

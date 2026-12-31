@@ -6,6 +6,8 @@ export * from "./components/screen-reader-only/index.ts";
 
 export * from "./components/icon/index.ts";
 
+export * from "./components/spinner/index.ts";
+
 export * from "./components/text/index.ts";
 
 export * from "./components/stack/index.ts";
