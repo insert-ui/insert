@@ -1,17 +1,24 @@
 # Text
 
-Use Text for headings, paragraphs, labels and inline text. Use [Box](../box/box.mdx)
-for layout. Both accept the same style props.
+Text can render any HTML element and apply any text style in the design system.
+Together with [Box](../box/box.mdx), it forms the basis of most components.
+Both accept the same style props. Use Box for layout and Text for typography.
 
-Prefer a dedicated component when one fits. Insert does not yet export Heading,
-Paragraph or InputLabel. For now, use Text with the matching HTML element.
-Plain HTML alone does not get Insert's typography.
+## About Text
 
-When you and a designer need a new text style, build it with tokens. Avoid
-recreating an existing component for a small visual change.
+Start with a component that already has the text style you need. Use Text
+when none fits. Paste asked teams to bring these cases to Twilio's Design
+System Office Hours. Review a new style with your design partner before
+you add it to your product.
 
-[Set up Insert and Panda CSS](../../../README.md#install) first. Include the files
-that use Text in Panda's scan.
+The first example renders "Hello" as a paragraph. You can combine font family,
+color, line height and other properties to create a new style. Each design
+property takes tokens from its own category. This keeps the style consistent
+with the rest of the product, even when you use a new combination.
+
+Use a single value for a style that stays the same on every screen. Use
+an array when the text needs to change at the breakpoints in your design.
+In both cases, choose the HTML element separately with `as`.
 
 ## Choose the element
 
@@ -32,6 +39,13 @@ then jump to the title by heading, even if the two versions look identical.
 The `as` value determines the attributes, events and ref that TypeScript accepts. For example,
 `href` works with `as="a"` and fails with `as="p"`.
 
+## Basic text
+
+Compare this "Hello" with the [plain paragraph](#about-text). Both use
+`fontSize30`. The second uses `fontWeightMedium` and `colorTextSuccess`.
+The space below the paragraph separates it from what follows. Put that
+`space40` on the surrounding layout so you can reuse the paragraph elsewhere.
+
 ## Style basic text
 
 Text applies these defaults to every element.
@@ -51,6 +65,70 @@ responsive arrays. Other props, such as `textAlign`, accept CSS values.
 
 Don't use color alone to give meaning. Say it in the words too, as this example does.
 
+## Responsive text
+
+Resize the window. Each position in a style array corresponds to a breakpoint,
+in order. You can use an array on any style prop. Supply up to one value per
+size, including the base size. If the array ends early, the last value
+continues to apply.
+
+Watch "Hello" grow from `fontSize20` to `fontSize40` at 400px and
+`fontSize60` at 1024px. The line height changes with the font size.
+The color changes from the default text color to success and then error.
+
+Paste pairs these sizes with
+`color={["colorTextBrandHighlight", "colorTextSuccess", "colorTextError"]}`.
+The highlight token needs large text for contrast. Use `colorText` for
+the smallest size here. The changing colors show how the array works.
+For a real status message, choose the color by meaning and keep it
+consistent across screen sizes.
+
+## Change text at breakpoints
+
+Pass an array to set a value for each breakpoint. The values apply from the base size, then from
+400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
+
+Compare the invoice with "Hello". A `null` in the invoice's color array
+lets the type grow at 400px without a change in color. At 1024px both change.
+
+## Tokens as pseudo-class props
+
+Move the pointer over "Hover over me!" to see `_hover` apply `colorTextLink`
+and a pointer cursor. Press Tab to find the same link with the keyboard.
+Press Enter to go to [Style states](#style-states).
+
+State props take the same tokens as the base style. See the [full list of state selectors](../../styling/states.ts)
+and the [prop reference](#props).
+
+## Style states
+
+Give a link a descriptive name and an underline so people can find it without relying on color.
+Use state props for hover and keyboard focus.
+
+State props change appearance only. Use `as="a"` with `href` for navigation and
+`as="button"` for actions. Keep the focus indicator visible. Check contrast in
+each state and theme. Avoid making static text look interactive.
+
+See the [state selectors](../../styling/states.ts) for the full list.
+
+## When to use Text
+
+Paste provides text components with styles already set, such as Heading,
+Paragraph and InputLabel. Insert does not yet export these components.
+Use Text with the matching HTML element until a dedicated component fits.
+
+- **Check the available components first.** For a page title, look for a
+  heading component before you choose a font size and weight yourself.
+- **Use Text for a new experience.** When you and a designer need a style
+  the system does not have, combine tokens to match the design. Avoid a
+  slightly different copy of an existing component. You would have to
+  keep both versions up to date.
+- **Use Text for other styled content.** A plain `p` gives you a paragraph,
+  but Insert does not apply global typography to every HTML element.
+  Use `Text as="p"` to get the paragraph semantics and the system's text styles.
+- **Always choose `as`.** If you omit it, the default `div` cannot tell a
+  screen reader that the text is a heading, paragraph or label.
+
 ## Set typography
 
 Set `fontSize` and `lineHeight` together. Text keeps `lineHeight30` when you change only the size,
@@ -68,28 +146,6 @@ the outer Text. To match the outer Text, repeat any overrides on the nested Text
 The text and display stacks start with Geist. The code stack starts with Geist Mono. Load the font
 files in your app.
 
-## Change text at breakpoints
-
-Pass an array to set a value for each breakpoint. The values apply from the base size, then from
-400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
-
-At 400px the type grows and the color stays the same. At 1024px both change.
-
-Paste demonstrates breakpoints with `colorTextBrandHighlight`, `colorTextSuccess`
-and `colorTextError`. Reserve the highlight token for large text. Choose success
-and error colors based on the message, regardless of screen size.
-
-## Style states
-
-Give a link a descriptive name and an underline so people can find it without relying on color.
-Use state props for hover and keyboard focus.
-
-State props change appearance only. Use `as="a"` with `href` for navigation and
-`as="button"` for actions. Keep the focus indicator visible. Check contrast in
-each state and theme. Avoid making static text look interactive.
-
-See the [state selectors](../../styling/states.ts) for the full list.
-
 ## Style a custom component
 
 Pass a component to `as` to style it with Text props. The component must forward `className`,
@@ -99,6 +155,54 @@ props forwards it.
 The custom component owns its semantics, events and keyboard behavior. Text passes the generated
 class names and the other props to it. If the component needs a prop with the same name as a style
 prop, [write an adapter](../../../README.md#style-a-component).
+
+## Installation
+
+Install React 19, then add Insert and Panda CSS 2 to your app.
+
+```bash
+npm install @insert-ui/react
+npm install --save-dev @pandacss/dev
+```
+
+[Set up Panda and the theme](../../../README.md#install). Include the files
+that use Text in Panda's scan. Insert includes both Box and Text in one package.
+
+## Usage
+
+Import `Text` from `@insert-ui/react`. Render "Foo" as a paragraph with
+`fontSize70` and `fontWeightMedium`. Set `lineHeight70` to leave room for
+the larger letters if the paragraph wraps. Open **View TSX** to see the import and props.
+
+## Props
+
+[TextProps](./text.tsx) takes the element type as a parameter. For example,
+`TextProps<"label">` accepts `htmlFor` as a string. All style props are optional.
+
+- `color` takes a text color token. The default is `colorText`.
+- `fontSize` and `lineHeight` take font size and line height tokens.
+  The defaults are `fontSize30` and `lineHeight30`.
+- `fontFamily` and `fontWeight` take font family and weight tokens.
+  Text sets neither by default.
+- `margin` and `padding` take spacing tokens. Both default to `space0`.
+- `fontStyle`, `fontVariantNumeric`, `letterSpacing`, `textAlign`,
+  `textDecoration`, `textOverflow`, `textShadow`, `textTransform`,
+  `verticalAlign`, `whiteSpace`, `wordBreak` and `overflowWrap` take CSS values.
+
+See [Box props](../box/box.mdx#props) for the shared layout and state props.
+
+## Element and style props
+
+- `as` selects an HTML element or React component. The default is `div`.
+  Pass its content as `children`. Its props determine which attributes,
+  ARIA properties, event handlers and `ref` you can use.
+- Use [style props](../../styling/style-props.ts) for single values,
+  responsive values and state styles. Check the [token categories and shorthand names](../../styling/contract.ts)
+  for the values each prop accepts.
+- Use the [full list of state selectors](../../styling/states.ts) to find
+  a prop such as `_focusVisible` and see which CSS selectors activate it.
+- Pass a string to `className` or a React `CSSProperties` object to `style`.
+  Inline styles take precedence.
 
 ## Move from Paste
 
@@ -122,7 +226,5 @@ prop, [write an adapter](../../../README.md#style-a-component).
 - [Text stories](./text.stories.tsx)
 
 ## Attribution
-
-Paste directed teams to Twilio's Design System Office Hours for help with new text styles.
 
 This guide is adapted from the Twilio Paste [Text guidelines](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/text/index.mdx) and [Text API page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/text/api.mdx) at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
