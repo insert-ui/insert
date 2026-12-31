@@ -56,6 +56,10 @@ function fieldState({
   return hasError ? "error" : "default";
 }
 
+function hasAffix(content: ReactNode): content is NonNullable<ReactNode> {
+  return content != null && typeof content !== "boolean" && content !== "";
+}
+
 export function InputBox(props: InputBoxProps): JSX.Element {
   const {
     children,
@@ -72,13 +76,13 @@ export function InputBox(props: InputBoxProps): JSX.Element {
   return (
     <InputBoxContext value={chevronAppearance(variant, disabled, readOnly)}>
       <Field {...rest} state={fieldState({ disabled, hasError, readOnly, type })} variant={variant}>
-        {insertBefore && (
+        {hasAffix(insertBefore) && (
           <Prefix disabled={disabled} variant={variant}>
             {insertBefore}
           </Prefix>
         )}
         {children}
-        {insertAfter && (
+        {hasAffix(insertAfter) && (
           <Suffix disabled={disabled} variant={variant}>
             {insertAfter}
           </Suffix>

@@ -203,3 +203,26 @@ test("native controls own focus, accessible names and submitted values", async (
     rate: "25",
   });
 });
+
+test("zero keeps the same padding as other numeric affixes", () => {
+  const frame = render(
+    <InputBox insertAfter={0} insertBefore={0}>
+      <input aria-label="Score" />
+    </InputBox>,
+  );
+
+  for (const part of [frame.firstElementChild, frame.lastElementChild]) {
+    expect(part?.textContent).toBe("0");
+    expect(computed(part!, "padding")).toBe(resolve("padding", lightTheme.spacings.space30));
+  }
+});
+
+test("conditional affixes leave no space when empty", () => {
+  const frame = render(
+    <InputBox insertAfter="" insertBefore={false}>
+      <input aria-label="Score" />
+    </InputBox>,
+  );
+
+  expect(frame.childNodes).toHaveLength(1);
+});
