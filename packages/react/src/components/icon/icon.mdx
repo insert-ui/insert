@@ -52,3 +52,21 @@ For example, pair `sizeIcon40` with `lineHeight40`.
 The frame is an inline flex span. Use `as` to change its HTML element. The
 ref, Box style props, `className` and `style` apply to the frame. Responsive
 values work on `size` and other style props.
+
+## Change the stroke
+
+The frame's `strokeWidth` does not override the SVG's stroke width. To change
+the weight of an outline, set Tabler's `stroke` on the drawing. Forward the
+props so Icon can still set its size and accessible name.
+
+```tsx
+import { Icon } from "@insert-ui/react";
+import type { IconProps as TablerIconProps } from "@tabler/icons-react";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
+
+function ThinArrow(props: TablerIconProps) {
+  return <IconArrowRight {...props} stroke={1.5} />;
+}
+
+<Icon decorative icon={ThinArrow} />;
+```

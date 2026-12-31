@@ -29,14 +29,14 @@ export type IconProps = Meaning &
 
 const Frame = /* @__PURE__ */ styled("span", {
   base: {
-    alignItems: "center",
-    boxSizing: "border-box",
-    display: "inline-flex",
-    flexShrink: 0,
-    justifyContent: "center",
-    lineHeight: "lineHeight0",
+    alignItems: { base: "center" },
+    boxSizing: { base: "border-box" },
+    display: { base: "inline-flex" },
+    flexShrink: { base: 0 },
+    justifyContent: { base: "center" },
+    lineHeight: { base: "lineHeight0" },
     size: { base: "sizeIcon30" },
-    verticalAlign: "middle",
+    verticalAlign: { base: "middle" },
   },
 });
 
