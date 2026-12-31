@@ -1,9 +1,15 @@
-import { Box, Palette, Type } from "lucide-react";
+import { useLoaderData } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
+import { guides } from "./pages.server.ts";
 
-export const pages = [
-  { Icon: Palette, label: "Tokens", to: "/tokens" },
-  { Icon: Box, label: "Box", to: "/box" },
-  { Icon: Type, label: "Text", to: "/text" },
-] as const;
+export const listGuides = createServerFn().handler(() =>
+  guides.map(({ slug, title }) => ({ slug, title })),
+);
 
-export type PagePath = (typeof pages)[number]["to"];
+export const getGuide = createServerFn()
+  .validator((slug: string) => slug)
+  .handler(({ data }) => guides.find(({ slug }) => slug === data));
+
+export function useGuides() {
+  return useLoaderData({ from: "__root__" });
+}

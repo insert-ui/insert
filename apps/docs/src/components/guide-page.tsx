@@ -1,6 +1,6 @@
 import { astToJSX, parser, RuleType, type MarkdownToJSX } from "markdown-to-jsx/react";
 import type { ReactNode } from "react";
-import { pages, type PagePath } from "../pages.ts";
+import { useGuides } from "../pages.ts";
 import { reactPackageUrl } from "../repository.ts";
 import { CodeBlock } from "./code-block.tsx";
 import { DocsPage } from "./docs-page.tsx";
@@ -17,26 +17,20 @@ import {
   UnorderedList,
 } from "./prose.tsx";
 
-function createGuideUrl(path: PagePath) {
-  const name = path.slice(1);
-
-  return `${reactPackageUrl}/src/components/${name}/${name}.mdx`;
+function createGuideUrl(slug: string) {
+  return `${reactPackageUrl}/src/components/${slug}/${slug}.mdx`;
 }
 
-function GuideLink({
-  children,
-  href,
-  path,
-}: {
-  children: ReactNode;
-  href: string;
-  path: PagePath;
-}) {
-  const url = new URL(href, createGuideUrl(path));
-  const page = pages.find(({ to }) => createGuideUrl(to) === `${url.origin}${url.pathname}`);
+function GuideLink({ children, href, slug }: { children: ReactNode; href: string; slug: string }) {
+  const guides = useGuides();
+  const url = new URL(href, createGuideUrl(slug));
+
+  const page = guides.find(
+    (guide) => createGuideUrl(guide.slug) === `${url.origin}${url.pathname}`,
+  );
 
   return page ? (
-    <TextLink hash={url.hash.slice(1)} to={page.to}>
+    <TextLink hash={url.hash.slice(1)} params={{ slug: page.slug }} to="/$slug">
       {children}
     </TextLink>
   ) : (
@@ -44,10 +38,10 @@ function GuideLink({
   );
 }
 
-function createOptions(path: PagePath) {
+function createOptions(slug: string) {
   return {
     overrides: {
-      a: { component: GuideLink, props: { path } },
+      a: { component: GuideLink, props: { slug } },
       code: InlineCode,
       h1: PageTitle,
       h2: SectionHeading,
@@ -72,27 +66,31 @@ function readSections(nodes: Array<MarkdownToJSX.ASTNode>) {
 
 export function GuidePage({
   children,
-  path,
+  slug,
   source,
 }: {
   children: ReactNode;
-  path: PagePath;
+  slug: string;
   source: string;
 }) {
   const nodes = parser(source);
   const title = nodes.slice(0, 1);
   const lead = nodes.slice(1, 2);
   const body = nodes.slice(2);
-  const options = createOptions(path);
+  const options = createOptions(slug);
 
   return (
     <DocsPage
-      path={path}
-      sections={[...readSections(title), liveExampleSection, ...readSections(body)]}
+      sections={[
+        ...readSections(title),
+        ...(children ? [liveExampleSection] : []),
+        ...readSections(body),
+      ]}
+      slug={slug}
     >
       {astToJSX(title, options)}
       {astToJSX(lead, { ...options, overrides: { ...options.overrides, p: Lead } })}
-      <LiveExample />
+      {children && <LiveExample />}
       {children}
       {astToJSX(body, options)}
     </DocsPage>
