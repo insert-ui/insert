@@ -217,6 +217,8 @@ site and keep section links. Other relative links open the file on GitHub.
    inventory, link each section and lesson to its destination and each example
    to its demo. Check each passage for the full explanation and teaching detail.
    Explain each difference, including omissions.
+   If review reveals an unapproved change covered by step 2, restore the
+   original material or get maintainer approval before completing the review.
 
 For ScreenReaderOnly, mark a standalone About explanation reduced to an
 introductory sentence as changed. A delivery address in place of the Flex card
