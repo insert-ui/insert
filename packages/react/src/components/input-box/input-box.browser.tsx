@@ -226,3 +226,23 @@ test("conditional affixes leave no space when empty", () => {
 
   expect(frame.childNodes).toHaveLength(1);
 });
+
+test("inverse errors stay red on hover until the control receives focus", async () => {
+  const frame = render(
+    <InputBox hasError variant="inverse">
+      <input aria-invalid="true" aria-label="Amount" />
+    </InputBox>,
+  );
+
+  await userEvent.hover(page.getByRole("textbox", { name: "Amount" }));
+  await Promise.all(frame.getAnimations().map(({ finished }) => finished));
+  expect(computed(frame, "box-shadow")).toBe(
+    resolve("box-shadow", boxShadows.shadowBorderErrorWeak),
+  );
+
+  await userEvent.keyboard("{Tab}");
+  await expect.element(page.getByRole("textbox", { name: "Amount" })).toHaveFocus();
+  await expect
+    .poll(() => computed(frame, "box-shadow"))
+    .toBe(resolve("box-shadow", boxShadows.shadowFocusInverse));
+});

@@ -70,7 +70,7 @@ export const inputBoxStyles = /* @__PURE__ */ cva({
       variant: "inverse",
     },
     {
-      css: { boxShadow: "shadowBorderErrorWeak" },
+      css: { _hover: { boxShadow: "shadowBorderErrorWeak" }, boxShadow: "shadowBorderErrorWeak" },
       state: "error",
       variant: "inverse",
     },
