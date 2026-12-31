@@ -1,29 +1,64 @@
-import { Box, Button, ScreenReaderOnly } from "@insert-ui/react";
+import { Box, Button, ScreenReaderOnly, Text } from "@insert-ui/react";
 import { useState } from "react";
 
-const numbers = ["+1 (415) 555-0101", "+1 (415) 555-0102", "+1 (415) 555-0103"];
+const numbers = [
+  { location: "Mabank, TX", number: "+1 (903) 555-0101" },
+  { location: "Adairsville, GA", number: "+1 (470) 555-0102" },
+  { location: "Hamburg, PA", number: "+1 (484) 555-0103" },
+];
 
 export default function PhoneNumbers() {
   const [selected, setSelected] = useState<string>();
 
   return (
-    <Box display="grid">
-      <Box as="table" textAlign="start">
+    <Box display="grid" overflowX="auto">
+      <Box
+        as="table"
+        backgroundColor="colorBackgroundBodyElevation"
+        borderCollapse="collapse"
+        fontSize={["fontSize20", "fontSize30"]}
+      >
         <caption>Local numbers</caption>
         <thead>
           <tr>
-            <th scope="col">Number</th>
-            <th scope="col">Monthly fee</th>
+            <Box as="th" padding={["space10", "space30"]} scope="col" textAlign="start">
+              Number
+            </Box>
+            <Box as="th" padding={["space10", "space30"]} scope="col" textAlign="start">
+              Type
+            </Box>
+            <Box as="th" padding={["space10", "space30"]} scope="col" textAlign="start">
+              Monthly fee
+            </Box>
             <th scope="col">
               <ScreenReaderOnly>Actions</ScreenReaderOnly>
             </th>
           </tr>
         </thead>
         <tbody>
-          {numbers.map((number) => (
-            <tr key={number}>
-              <th scope="row">{number}</th>
-              <td>$1.00</td>
+          {numbers.map(({ location, number }) => (
+            <Box
+              _focusWithin={{ backgroundColor: "colorBackgroundPrimaryWeakest" }}
+              _hover={{ backgroundColor: "colorBackgroundPrimaryWeakest" }}
+              as="tr"
+              key={number}
+            >
+              <Box as="th" padding={["space10", "space30"]} scope="row" textAlign="start">
+                <strong>{number}</strong>
+                <Text
+                  color="colorTextWeak"
+                  fontSize={["fontSize20", "fontSize30"]}
+                  fontWeight="fontWeightNormal"
+                >
+                  {location}
+                </Text>
+              </Box>
+              <Box as="td" padding={["space10", "space30"]}>
+                local
+              </Box>
+              <Box as="td" padding={["space10", "space30"]}>
+                $1.00
+              </Box>
               <Box as="td" padding="space30">
                 <Button
                   _focusVisible={{ outline: "2px solid currentColor", outlineOffset: "4px" }}
@@ -34,7 +69,7 @@ export default function PhoneNumbers() {
                   Buy <ScreenReaderOnly>{number}</ScreenReaderOnly>
                 </Button>
               </Box>
-            </tr>
+            </Box>
           ))}
         </tbody>
       </Box>
