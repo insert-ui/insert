@@ -11,24 +11,25 @@ editing, keyboard input and form submission.
 In the hourly rate field, `insertBefore` puts `$` before the input and
 `insertAfter` puts `/hr` after it. The user can replace `45` without deleting
 the unit. When you submit a form, it sends `rate=45` if the value stays unchanged.
-Omit either prop when you need a unit on only one side.
+Compare the price and weight fields. Price uses only `insertBefore` for
+`$`. Weight uses only `insertAfter` for `kg`.
+
 The grid uses `minmax(0, 1fr)` so the field can shrink on narrow screens
-without pushing the unit outside the frame.
+without pushing the unit outside the frame. Set `minWidth="size0"` on the
+input so it can shrink between the units.
 
 Keep the unit out of the placeholder. A placeholder disappears as you type.
 Include the unit in the label so screen reader users hear it.
+InputBox applies its variant and disabled state to both units automatically.
 Use `Prefix` and `Suffix` as children when you need to style the parts
 directly. Give them the same variant and disabled state as the frame.
 
-Put the label, name, value and form attributes on the native control. Set
-`type` on the input itself. For a hidden value, also set `type="hidden"` on
-InputBox to remove its background and shadow. Set `display="none"` on the frame
-to keep it out of the layout. Otherwise it can add a gap in a grid or flex container.
-
 ## Show field states
 
-Use `readOnly` for a value people can copy but cannot edit, such as an account ID.
-Use `disabled` when a field does not apply, such as delivery notes for a pickup.
+Compare the same fields on the default and inverse backgrounds. Press Tab
+to focus the read-only account ID. You can copy the ID but cannot edit it.
+Press Tab again. Focus skips the disabled pickup location and moves to
+delivery notes.
 
 Set `disabled` or `readOnly` on both the frame and the control. Setting only
 the frame changes how the field looks but leaves the control editable. Disabled fields
@@ -44,15 +45,33 @@ and the error style together.
 The disabled style takes priority over read-only and error styles. The
 read-only style takes priority over the error style.
 
+Connect the label to the native control. Put the name, value and form
+attributes on that control. Set `type` on the input itself.
+
+The example also includes a hidden order reference. A form can submit the
+reference without showing a field. Set `type="hidden"` on the input to hide it
+and on InputBox to remove the background and shadow. Set `display="none"`
+on the frame so it leaves no gap in a grid or flex container.
+
 ## Add a dropdown arrow
 
-Use `variant="inverse"` on an inverse surface. Place the select and
-`InputChevronWrapper` in a relatively positioned Box inside InputBox.
+Compare delivery time with the daily limit. Both selects use
+`variant="inverse"` on the frame to match the inverse background.
+The daily limit keeps the arrow between the amount and `/day`.
+To keep the arrow clear of the unit, put the select and
+`InputChevronWrapper` in the same Box with `position="relative"` inside InputBox.
+
 The example removes the browser arrow with `appearance="none"` to avoid
 two arrows. Right padding keeps long option labels clear of the icon.
-The wrapper lets pointer events reach the select.
+Give the select a solid background so the options stay readable on Windows.
+Click the arrow to open the menu. The wrapper lets pointer events reach the select.
+
+The wrapper gets its background from the variant and state of InputBox.
 Use `getInputChevronIconColor(variant, disabled, readOnly)` for the decorative icon.
+Pass the same values as the frame so the icon matches its background.
 
 Each part forwards its ref, events, style props, `className` and `style` to
-its own div. Use a separate ref on the control to focus it. Keep a visible
+its own div. In a combobox, use the InputBox ref to measure the whole
+field, including the units. That lets you align the list of options with
+the frame. Use a separate ref on the input to focus it. Keep a visible
 focus indicator when you change the styles.
