@@ -15,6 +15,12 @@ and the Sitaggart (`SIT`) team for this project.
 
 ## Design rules
 
+- Use the system to build the system. Build the docs site, stories and examples
+  with public `@insert-ui/react` components and semantic tokens. Keep supported
+  theme overrides. Prefer an existing component when it fits. For example, use
+  `Button` for Copy instead of `Box` as a button. If a component is missing, use
+  accessible HTML with Insert primitives. Track the replacement in Linear and
+  link it to the component issue when available.
 - Track coverage against the full Paste system. Keep guidance and examples with
   the features they describe. Get agreement before omitting upstream features or
   content; make intentional API and behavior changes explicit.
