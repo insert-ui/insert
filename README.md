@@ -209,8 +209,8 @@ without seeing the image.
 
 For each lesson in the PR, ask what readers can now decide and why. For example,
 compare the voice control advice in Paste's
-[Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx#L135)
-with [Navigate with Button styling](packages/react/src/components/button/button.mdx#navigate-with-button-styling).
+[Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx?plain=1#L135)
+with [Navigate with Button styling](https://insert-ui.dev/button#navigate-with-button-styling).
 Even if every demo renders, can readers explain why a voice command to click a
 button can fail when a link looks like a button?
 
