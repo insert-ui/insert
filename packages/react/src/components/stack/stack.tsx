@@ -1,0 +1,89 @@
+import type { JSX } from "react";
+import { cva } from "../../../styled-system/css/index.js";
+import { styled } from "../../../styled-system/jsx/index.js";
+import type { Target } from "../../styling/primitive.ts";
+import { Box, type BoxProps } from "../box/index.ts";
+
+type Direction = "horizontal" | "vertical";
+
+export type StackOrientation = Direction | ReadonlyArray<Direction | null>;
+
+type LayoutProps = {
+  gap: NonNullable<BoxProps["gap"]>;
+  orientation: StackOrientation;
+};
+
+export type StackProps<C extends Target = "div"> = Exclude<BoxProps<C>, { orientation: unknown }> &
+  LayoutProps;
+
+const stackStyles = /* @__PURE__ */ cva({
+  base: { display: { base: "flex" } },
+  variants: {
+    orientationBase: {
+      horizontal: {
+        alignItems: { base: "center" },
+        flexDirection: { base: "row" },
+        flexWrap: { base: "wrap" },
+      },
+      vertical: {
+        alignItems: { base: "stretch" },
+        flexDirection: { base: "column" },
+        flexWrap: { base: "nowrap" },
+      },
+    },
+    orientationLg: {
+      horizontal: {
+        alignItems: { lg: "center" },
+        flexDirection: { lg: "row" },
+        flexWrap: { lg: "wrap" },
+      },
+      vertical: {
+        alignItems: { lg: "stretch" },
+        flexDirection: { lg: "column" },
+        flexWrap: { lg: "nowrap" },
+      },
+    },
+    orientationMd: {
+      horizontal: {
+        alignItems: { md: "center" },
+        flexDirection: { md: "row" },
+        flexWrap: { md: "wrap" },
+      },
+      vertical: {
+        alignItems: { md: "stretch" },
+        flexDirection: { md: "column" },
+        flexWrap: { md: "nowrap" },
+      },
+    },
+    orientationSm: {
+      horizontal: {
+        alignItems: { sm: "center" },
+        flexDirection: { sm: "row" },
+        flexWrap: { sm: "wrap" },
+      },
+      vertical: {
+        alignItems: { sm: "stretch" },
+        flexDirection: { sm: "column" },
+        flexWrap: { sm: "nowrap" },
+      },
+    },
+  },
+});
+
+const StackRoot = /* @__PURE__ */ styled(Box<"div">, stackStyles);
+
+export function Stack<C extends Target = "div">(props: StackProps<C>): JSX.Element;
+export function Stack({ orientation, ...props }: LayoutProps): JSX.Element {
+  const [base, sm, md, lg] =
+    orientation === "horizontal" || orientation === "vertical" ? [orientation] : orientation;
+
+  return (
+    <StackRoot
+      {...props}
+      orientationBase={base ?? undefined}
+      orientationLg={lg ?? undefined}
+      orientationMd={md ?? undefined}
+      orientationSm={sm ?? undefined}
+    />
+  );
+}
