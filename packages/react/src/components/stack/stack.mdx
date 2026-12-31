@@ -1,20 +1,40 @@
 # Stack
 
-Use Stack to put space between items in a row or a column. Use [Box](../box/box.mdx)
-when you need to control the layout of each item separately.
+Stack puts space between items in a row or a column.
 
-[Set up Insert and Panda CSS](../../../README.md#install). Import Stack from
-`@insert-ui/react`. Include the files that use Stack in Panda's scan.
+## About Stack
+
+Choose a direction for the group and a spacing token for the distance
+between items. The same cards can sit side by side on a wide screen and
+one above the other on a phone. Each card keeps its own internal spacing.
+Use [Box](../box/box.mdx) when you need to position each item separately.
+
+## Accessibility
+
+Stack only changes layout. You decide which items belong together and
+which one people should read first. Use headings to show how the groups
+relate. Keep the most important action easy to find when a row wraps.
+
+Keep items in reading order at every width. Check the keyboard order when
+a row becomes a column.
+
+Press Tab through the bot setup at both widths. Focus should move from
+Unique name to Messaging URL. If you use CSS `order` to put the URL first,
+the visual sequence can disagree with the order people hear or tab through.
 
 ## Space between items
 
-Set both `orientation` and `gap`. Choose a nonnegative spacing token.
-Use `space0` for no gap. Stack adds no space before the first item or after
-the last. Set padding on Stack if you need space around the group.
+Set both `orientation` and `gap`. Choose a nonnegative
+[spacing token](../box/box.mdx#set-styles-with-tokens). In the row of
+squares, `space60` sets the distance between each pair. Use `space0` for
+no gap. A single item has no gap. Set padding on Stack if you need space
+before the first item or after the last.
 
-When you move from Paste, rename `spacing` to `gap`. For overlap, wrap the
-item in a Box and set a negative margin on that Box. This keeps the spacing
-with the layout so you can move the same card to another layout unchanged.
+Paste put a bottom margin on each item in a column or a right margin on
+each item in a row, except the last. In Insert, replace `spacing` with
+`gap`. The browser puts the space between items without a wrapper around
+each child. If you need overlap, wrap the item in a Box and set a negative
+margin on that Box. This keeps the spacing with the layout.
 
 ## Vertical stack
 
@@ -38,6 +58,12 @@ change only the space between rows.
 
 ## Responsive stack
 
+Give each step room for its label and field. On a narrow screen, enter
+a unique bot name first. Then copy the messaging URL below it. The bot
+needs this URL to receive messages. The field is read-only so you can
+copy the address without changing it. On a wider screen the second step
+moves to the right. The steps stay in the same order.
+
 Use `"horizontal"` or `"vertical"` for a single direction. For a responsive
 layout, start the array with a direction for the smallest screens. Add up to
 three overrides for `sm` (400 pixels), `md` (1024 pixels) and `lg` (1232 pixels).
@@ -48,6 +74,9 @@ If you build the array in code, import `type StackOrientation` from
 `const direction: StackOrientation = ["vertical", null, "horizontal"]`
 switches to a row at 1024 pixels. TypeScript can then check the starting
 direction and the number of overrides.
+
+The array `["vertical", "vertical", "horizontal"]` sets the same directions
+explicitly. The breakpoints refer to the viewport width.
 
 Set `gap` independently to change spacing at different breakpoints.
 The bot setup example increases the gap when the steps move side by side.
@@ -65,15 +94,19 @@ Use style props in place of Paste's `element` and child customization. Set
 sibling alignment on Stack and keep content styles on the children.
 To keep several elements together, put them in one Box.
 
-## Accessibility
-
-Keep items in reading order at every width. Check that the heading levels
-and keyboard order still make sense when a row wraps or becomes a column.
-
-Press Tab through the bot setup at both widths. Focus should move from
-Unique name to Messaging URL. If you use CSS `order` to put the URL first,
-the visual sequence can disagree with the order people hear or tab through.
-
 Stack renders a `div` by default. Choose `as="ul"` with `li` children for a list.
 The ref, events and ARIA attributes apply to the element you choose. Stack uses
 `orientation` itself. Choose a component that does not require that prop.
+
+## Installation and usage
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use Stack in Panda's scan.
+
+```tsx
+import { Stack } from "@insert-ui/react";
+
+<Stack orientation="vertical" gap="space40">
+  Foo
+</Stack>;
+```

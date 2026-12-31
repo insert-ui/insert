@@ -8,7 +8,7 @@ export default function Resources() {
           What&apos;s new at Twilio
         </Text>
         <Text as="p" marginY="space40">
-          Check the changelog for new releases.
+          See the latest product releases in the Twilio Changelog.
         </Text>
         <Button
           as="a"
@@ -24,15 +24,16 @@ export default function Resources() {
           Twilio Docs
         </Text>
         <Text as="p" marginY="space40">
-          Find API references, SDKs and quickstarts.
+          Explore the API reference and quickstarts. Find an SDK for your language or try a sample
+          app for the web, iOS or Android.
         </Text>
         <Button
           as="a"
           href="https://www.twilio.com/docs"
           i18nExternalLinkLabel="Opens in a new tab"
-          variant="primary"
+          variant="secondary"
         >
-          Read the docs
+          Explore the docs
         </Button>
       </Box>
     </Stack>
