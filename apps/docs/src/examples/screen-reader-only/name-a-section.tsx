@@ -3,7 +3,7 @@ import { Box, ScreenReaderOnly, Text } from "@insert-ui/react";
 export default function Delivery() {
   return (
     <Box aria-labelledby="delivery-address" as="section">
-      <ScreenReaderOnly as="h3" id="delivery-address">
+      <ScreenReaderOnly as="h4" id="delivery-address">
         Delivery address
       </ScreenReaderOnly>
       <Text as="p">

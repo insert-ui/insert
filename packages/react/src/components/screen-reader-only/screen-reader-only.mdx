@@ -14,7 +14,26 @@ particular item. A screen reader user who jumps straight to the button can miss
 that relationship. Add the item name to the button with ScreenReaderOnly so
 you do not have to repeat it on the screen.
 
-## Give a card a heading
+## Accessibility
+
+Tab to each **Buy** button in the phone table. Check that you can see which
+button has focus. With a screen reader, check that each button’s name
+includes the number in its row.
+
+### Keep controls visible
+
+Keep buttons, links and other focusable elements outside ScreenReaderOnly.
+It stays visually hidden even when it or a child has focus. A keyboard user
+cannot see where focus went. Put only the extra text inside ScreenReaderOnly
+and keep the focus indicator on the visible control. Use a separate skip link
+that becomes visible on focus.
+
+## Examples
+
+Compare what you see on the page with the names in a screen reader’s lists
+of headings and controls.
+
+### Give a card a heading
 
 Give each section, including a card, a heading. Headings show how sections
 fit together and let screen reader users move between them.
@@ -22,10 +41,12 @@ fit together and let screen reader users move between them.
 Here, the description and **Launch Flex** button already identify the product.
 A visible heading would repeat that information. Without a heading, though,
 someone who navigates by heading could skip the card entirely.
-Use `as="h3"` to put "Flex" under this section’s `h2` in the heading list.
-The card still starts with the description on screen.
+Use `as="h4"` to put "Flex" under this section’s `h3` in the heading list.
+The card still starts with the description on screen. Use a screen reader’s
+heading list to find "Flex". Tab to **Launch Flex** and **View all projects**
+to check that both controls stay visible.
 
-## Add context to repeated actions
+### Add context to repeated actions
 
 Give every column a header. The **Buy** buttons make the purpose of the last
 column clear on screen. Keep the `th` and its `scope="col"` so a screen reader
@@ -42,24 +63,7 @@ in each button. In a list of controls, the first button has the name
 "Buy +1 (903) 555-0101". The next name ends in "555-0102". Each button
 now identifies what it buys without repeating the number on screen.
 
-## When to use Screen Reader Only
-
-Use semantic HTML first. If it cannot convey a relationship that people can
-see in the layout, use ScreenReaderOnly to supply the missing context.
-Keep information that everyone needs visible.
-
-- **Do** add text that people who use assistive technology need to understand the content.
-- **Don't** hide interactive content such as buttons or links.
-
-## Keep controls visible
-
-Keep buttons, links and other focusable elements outside ScreenReaderOnly.
-It stays visually hidden even when it or a child has focus. A keyboard user
-cannot see where focus went. Put only the extra text inside ScreenReaderOnly
-and keep the focus indicator on the visible control. Use a separate skip link
-that becomes visible on focus.
-
-## Name a section
+### Name a section
 
 A heading helps screen reader users find a section when they navigate by
 heading. If the visible content already identifies the section, use `as` to
@@ -67,14 +71,14 @@ give the hidden heading the correct level.
 
 Here the address is easy to recognize on the page. A reader who scans a
 list of headings would miss it without "Delivery address". The hidden
-`h3` places it under this section’s `h2`. The section also uses
+`h4` places it under this section’s `h3`. The section also uses
 `aria-labelledby` to refer to the heading by its `id`, so readers who
 navigate by region hear the same name.
 
 If the page also shows a billing address, make both headings visible so
 everyone can tell which address to change.
 
-## Label an icon button
+### Label an icon button
 
 Put the action name inside the [Button](../button/button.mdx). Mark the
 [Icon](../icon/icon.mdx) as decorative so the button has one name.
@@ -83,7 +87,27 @@ Set `size="icon"` to keep the button square. Button counts ScreenReaderOnly
 as a second child, so automatic sizing adds extra horizontal padding.
 Activate the button to switch between "Show balance" and "Hide balance".
 
-## Installation
+## Usage guidelines
+
+Keep information that everyone needs visible.
+
+### When to use Screen Reader Only
+
+Use semantic HTML first. If it cannot convey a relationship that people can
+see in the layout, use ScreenReaderOnly to supply the missing context.
+
+## Do and don't
+
+For a **Buy** button, hide only the number that completes its name.
+
+- **Do** add text that people who use assistive technology need to understand the content.
+- **Don't** hide interactive content such as buttons or links.
+
+## API
+
+Import `ScreenReaderOnly` and `ScreenReaderOnlyProps` from `@insert-ui/react`.
+
+### Installation
 
 Install the package that includes ScreenReaderOnly.
 
@@ -94,7 +118,7 @@ npm install @insert-ui/react
 Follow the [Panda CSS setup instructions](../../../README.md#install) so
 your build includes the styles that hide the text.
 
-## Usage
+### Usage
 
 ```tsx
 import { Button, ScreenReaderOnly } from "@insert-ui/react";
@@ -108,9 +132,8 @@ export function BuyNumber() {
 }
 ```
 
-## Props
+### Props
 
-Import `ScreenReaderOnly` and `ScreenReaderOnlyProps` from `@insert-ui/react`.
 Supply translated content as `children`. The default element is a `span`.
 Use `as` to change it. The element receives the ref, HTML attributes, events
 and [Box](../box/box.mdx) style props, including `className` and `style`.

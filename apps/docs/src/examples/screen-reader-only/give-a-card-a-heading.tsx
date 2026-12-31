@@ -15,7 +15,7 @@ export default function FlexCard() {
       borderWidth="borderWidth10"
       padding="space60"
     >
-      <ScreenReaderOnly as="h3" id="flex">
+      <ScreenReaderOnly as="h4" id="flex">
         Flex
       </ScreenReaderOnly>
       <Text as="p">
