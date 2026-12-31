@@ -1,15 +1,14 @@
-import { Text } from "@insert-ui/react";
+import { Box, Text } from "@insert-ui/react";
 
 export default function ArticleIntro() {
   return (
-    <>
+    <Box display="grid" gap="space50">
       <Text
-        as="h3"
+        as="h4"
         fontFamily="fontFamilyDisplay"
         fontSize="fontSize70"
         fontWeight="fontWeightMedium"
         lineHeight="lineHeight70"
-        marginBottom="space50"
       >
         Install the package
       </Text>
@@ -20,6 +19,6 @@ export default function ArticleIntro() {
         </Text>{" "}
         before you start the app.
       </Text>
-    </>
+    </Box>
   );
 }

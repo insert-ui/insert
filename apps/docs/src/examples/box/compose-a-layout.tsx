@@ -12,12 +12,14 @@ export default function InvoiceSummary() {
       overflow="hidden"
     >
       <Box as="header" backgroundColor="colorBackgroundPrimaryWeak" padding="space40">
-        <Text as="h3">Invoice summary</Text>
+        <Text as="h4">Invoice summary</Text>
       </Box>
       <Box backgroundColor="colorBackgroundPrimaryWeakest" padding="space40">
         Amount due
-        <Box marginY="space30" maxWidth="size20" padding="space30">
-          $120.00
+        <Box marginY="space30">
+          <Box maxWidth="size20" padding="space30">
+            $120.00
+          </Box>
         </Box>
       </Box>
       <Box as="footer" backgroundColor="colorBackgroundPrimaryWeak" padding="space40">
