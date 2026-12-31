@@ -5,7 +5,7 @@ export default function HourlyRate() {
   const id = useId();
 
   return (
-    <Box display="grid" gap="space20">
+    <Box display="grid" gap="space20" gridTemplateColumns="minmax(0, 1fr)">
       <label htmlFor={id}>Hourly rate in US dollars</label>
       <InputBox insertAfter="/hr" insertBefore="$">
         <Box

@@ -1,20 +1,31 @@
 # Spinner
 
 Use Spinner to show that work is in progress when you cannot say how much is left.
-Import it from `@insert-ui/react`.
+If you know how many files have uploaded, show the count or a progress bar.
+A spinning arc gives no estimate of how much work remains.
+
+Import Spinner from `@insert-ui/react`.
 
 ## Name the task
 
 Give a standalone Spinner a translated `title` that describes what is loading.
-Screen readers use it as the image name. The track appears immediately.
-The arc appears after 250 ms, so quick tasks finish before it starts to move.
-People who prefer reduced motion see a stationary arc.
+Screen readers use it as the image name. "Loading messages" identifies the
+part of the page that is busy. "Spinner" only describes the image.
+
+The track appears immediately. The default `delay` of 250 milliseconds keeps
+the arc from flashing during a quick request. To hide the whole indicator
+for short requests, wait to render Spinner until the request has taken that long.
+
+Spinner respects the system setting for reduced motion. The arc stays still,
+so keep the task clear without movement. Replace the loading message with
+the result or an error when the request ends.
 
 ## Show a loading message
 
 Use `decorative` when nearby text gives the same information. Screen readers
-skip the image. Center the Spinner beside the text. Set `delay={0}` to show
-the arc immediately. For a [Button](../button/button.mdx), use its `loading`
+skip the image. A second "Saving changes" in a `title` would repeat the message.
+Center the Spinner beside the text. Here, `delay={0}` shows the arc as soon as
+the message appears. For a [Button](../button/button.mdx), use its `loading`
 prop to keep the label and prevent repeat actions.
 
 ## Compare sizes
@@ -26,7 +37,10 @@ line height of the adjacent text. For example, pair `sizeIcon40` with
 ## Change the color
 
 Spinner inherits the text color. Use a text color token to change it.
-Aim for at least 3.5:1 contrast between the arc and its background.
+For example, on an inverse background, let Spinner inherit `colorTextInverse`
+from the surrounding text. If you override the color as in the balance example,
+check the arc against the actual background in each theme. Aim for at least
+3.5:1 contrast.
 
 The frame is a block-level span. Use `as` to change the element and `display`
 to change the layout. The ref, Box style props, `className` and `style` apply

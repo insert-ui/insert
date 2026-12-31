@@ -5,7 +5,9 @@ Use [Text](../text/text.mdx) for typography.
 
 First check whether an existing component meets your needs. A small visual change rarely
 justifies building a second version. You would have to maintain its keyboard
-behavior and accessibility too.
+behavior and accessibility too. For example, use [Button](../button/button.mdx)
+for a save action. If the button needs more space around it, put the padding
+on the surrounding Box. The button keeps the same focus and loading behavior.
 
 [Set up Insert and Panda CSS](../../../README.md#install) first. Include the files
 that use Box in Panda's scan.
@@ -33,8 +35,10 @@ The CSS box model puts padding between the content and the border. The margin
 sits outside the border. Box sets `box-sizing: border-box`, so its width includes
 padding and borders. The browser can still supply defaults such as list margins.
 
-Use `as` to style an HTML element directly with Box props. The article above gives each status
-its own background and padding. The theme supplies the token values.
+Use `as` to style an HTML element directly with Box props. In the import results,
+each status has its own padding. The success background follows the theme.
+A fixed shade of green could make the text hard to read in another theme.
+The words "imported" and "pending" distinguish the states even without color.
 
 Choose tokens by purpose.
 
@@ -87,7 +91,13 @@ See the [state selectors](../../styling/states.ts) for the full list, including
 
 ## Compose a layout
 
-Use a Box for each part that needs its own spacing or background.
+The invoice uses one Box for the article border and rounded corners. The header,
+body and footer each have their own Box so their backgrounds reach the border.
+If you move the padding to the article, you leave a strip around all three parts.
+
+The header groups the title with any other header content. The nested
+`Text as="h3"` makes the title a heading that screen reader users can find.
+A `header` alone does not add a heading to the page.
 
 You can reuse this layout in a modal dialog. Insert does not yet export one.
 Give the dialog an accessible name and a close button.

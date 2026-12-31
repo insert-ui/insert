@@ -20,11 +20,26 @@ reader can tell the actions apart in a list of controls. Keep the visible word
 "Buy" first. Give every column a header, even when the layout makes its
 purpose clear. The last header is "Actions".
 
+A reader who jumps directly to a button can miss the row header. In the
+first row, the button name starts with "Buy" and ends with "555-0101".
+The next button ends with "555-0102". Hide only the extra text inside each
+button. In the header, keep the `th` and its `scope="col"` so the table
+still identifies the column when a reader moves between cells.
+
 ## Name a section
 
 A heading helps screen reader users find a section when they navigate by
 heading. If the visible content already identifies the section, use `as` to
 give the hidden heading the correct level.
+
+Here the address is easy to recognize on the page. A reader who scans a
+list of headings would miss it without "Delivery address". The hidden
+`h3` places it under this section’s `h2`. The section also uses
+`aria-labelledby` to refer to the heading by its `id`, so readers who
+navigate by region hear the same name.
+
+If the page also shows a billing address, make both headings visible so
+everyone can tell which address to change.
 
 ## Keep controls visible
 
