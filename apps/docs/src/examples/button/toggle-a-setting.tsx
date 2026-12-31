@@ -57,19 +57,23 @@ export default function ToggleExamples() {
       >
         <Icon decorative icon={paused ? IconPlayerPlay : IconPlayerPause} />
       </Box>
-      <Box
-        aria-label="Destructive"
-        aria-pressed={destructive}
-        as="button"
-        backgroundColor={destructive ? "colorBackgroundDestructiveWeakest" : "colorBackgroundBody"}
-        borderStyle={destructive ? "double" : "solid"}
-        borderWidth="borderWidth30"
-        color="colorTextError"
-        onClick={() => setDestructive(!destructive)}
-        padding="space30"
-        type="button"
-      >
-        <Icon decorative icon={IconBold} />
+      <Box alignItems="center" as="label" display="flex" gap="space20">
+        <Box
+          aria-pressed={destructive}
+          as="button"
+          backgroundColor={
+            destructive ? "colorBackgroundDestructiveWeakest" : "colorBackgroundBody"
+          }
+          borderStyle={destructive ? "double" : "solid"}
+          borderWidth="borderWidth30"
+          color="colorTextError"
+          onClick={() => setDestructive(!destructive)}
+          padding="space30"
+          type="button"
+        >
+          <Icon decorative icon={IconBold} />
+        </Box>
+        Destructive
       </Box>
     </Box>
   );
