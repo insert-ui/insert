@@ -63,3 +63,25 @@ test("a breakpoint override keeps the default icon size below the breakpoint", a
   await page.viewport(1080, 600);
   expect(computed(frame, "width")).toBe(resolve("width", sizings.sizeIcon50));
 });
+
+test("hiding an icon on wide screens keeps its frame on small screens", async () => {
+  const frame = render(
+    <Icon
+      decorative
+      display={{ md: "none" }}
+      icon={IconCalendar}
+      lineHeight={{ md: "lineHeight40" }}
+      verticalAlign={{ md: "top" }}
+    />,
+  );
+
+  await page.viewport(640, 600);
+
+  const drawing = frame.querySelector("svg")!;
+
+  expect(computed(drawing, "width")).toBe(resolve("width", sizings.sizeIcon30));
+  expect(computed(frame, "line-height")).toBe("0px");
+  expect(computed(frame, "vertical-align")).toBe("middle");
+  await page.viewport(1080, 600);
+  expect(computed(frame, "display")).toBe("none");
+});
