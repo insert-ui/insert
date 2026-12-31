@@ -3,4 +3,5 @@
   "name": "insert-docs",
   "compatibility_date": "2026-12-17",
   "main": "@tanstack/react-start/server-entry",
+  "previews": {},
 }
