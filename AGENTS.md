@@ -88,11 +88,15 @@ labels, decorative icons, size and color. Center icons beside their text.
   `.stories`, `.browser` and `.test` suffixes so Panda excludes those files
   from published styles.
 
+## Documentation
+
+When writing, updating or reviewing docs, follow
+[write-docs](.agents/skills/write-docs/SKILL.md).
+
 ## Component definition of done
 
-1. **Start with Paste’s original sections, prose and examples.** Before a port
-   or when adding, updating or reviewing a guide, follow the
-   [guide workflow](README.md#preserve-paste-lessons).
+1. **Start with Paste’s original sections, prose and examples.** Before a port,
+   use [write-docs](.agents/skills/write-docs/SKILL.md) to prepare the component inventory.
 2. **Check the API.** Refs, events, ARIA attributes and style props reach their
    intended elements. Check that props such as `offset` reach React Aria when
    Box recognizes the same name. Apps supply all text through props or children,
