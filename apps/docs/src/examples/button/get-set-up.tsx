@@ -8,7 +8,7 @@ export default function GetSetUp() {
   return (
     <Box display="grid" gap="space40">
       <Box alignItems="center" display="flex" flexWrap="wrap" gap="space30">
-        <Text as="h3" flexGrow={1} fontSize="fontSize60" fontWeight="fontWeightBold">
+        <Text as="h4" flexGrow={1} fontSize="fontSize60" fontWeight="fontWeightBold">
           Get set up
         </Text>
         <Button
@@ -37,7 +37,7 @@ export default function GetSetUp() {
         gap="space40"
         padding="space40"
       >
-        <Text as="h4" fontWeight="fontWeightBold" id="account-information" tabIndex={-1}>
+        <Text as="h5" fontWeight="fontWeightBold" id="account-information" tabIndex={-1}>
           Account information
         </Text>
         <Box as="dl" display="flex" flexWrap="wrap" gap="space60" margin="space0">

@@ -5,7 +5,7 @@ export default function ButtonStates() {
     <Box display="grid" gap="space60">
       {(["loading", "disabled"] as const).map((state) => (
         <Box display="grid" gap="space40" key={state}>
-          <Text as="h3" fontWeight="fontWeightBold">
+          <Text as="h4" fontWeight="fontWeightBold">
             {state === "loading" ? "Loading" : "Disabled"}
           </Text>
           {(["default", "small"] as const).map((size) => (

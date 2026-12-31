@@ -21,7 +21,7 @@ const resources = [
 export default function TrySms() {
   return (
     <Box display="grid" gap="space40">
-      <Text as="h3" fontSize="fontSize60" fontWeight="fontWeightBold">
+      <Text as="h4" fontSize="fontSize60" fontWeight="fontWeightBold">
         Try SMS
       </Text>
       <Box aria-label="Try SMS" as="nav" display="flex" flexWrap="wrap" gap="space40">
@@ -57,7 +57,7 @@ export default function TrySms() {
       >
         {resources.map(({ description, heading, href, label, title }) => (
           <Box display="grid" gap="space30" gridTemplateRows="auto 1fr" key={href}>
-            <Text as="h4" fontSize="fontSize50" fontWeight="fontWeightBold">
+            <Text as="h5" fontSize="fontSize50" fontWeight="fontWeightBold">
               {heading}
             </Text>
             <Box
@@ -71,7 +71,7 @@ export default function TrySms() {
               gridTemplateRows="auto 1fr auto"
               padding="space40"
             >
-              <Text as="h5" fontWeight="fontWeightBold">
+              <Text as="h6" fontWeight="fontWeightBold">
                 {title}
               </Text>
               <Text as="p">{description}</Text>

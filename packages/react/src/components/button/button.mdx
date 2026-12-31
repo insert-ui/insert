@@ -14,7 +14,7 @@ A button can contain text, an icon, or both. Start with text. Add an icon
 if it helps people recognize the action. In a compact toolbar, follow the
 [icon button guidance](#label-an-icon-button) before you omit the text.
 
-## Actions and links
+### Actions and links
 
 Choose the HTML element by what happens when someone activates it.
 A button acts on the current page. An anchor, also called a link, takes
@@ -57,14 +57,65 @@ A person who says "Click the Read more button" may get no response if
 **Read more** is a link. Try a larger link or a link with an icon before
 you [style a link as a button](#navigate-with-button-styling).
 
-## Compare button styles
+## Examples
+
+### Services
+
+Place **Create new service** beside the Services heading, above the table
+where the result will appear. The plus makes the main action easier to spot.
+Each service name links to its details. Repeating a primary button in every
+row would obscure the page's main action.
+
+Keep the same placement if creation starts on a separate page. Use a link
+in that case. If the table is in a tab, keep the action inside that tab.
+In an empty list, place the action where the first item will go. For cards,
+use an empty card at the start. If people can create several types of
+service, offer one **Create** button with a menu of choices.
+
+### Projects
+
+Use **Create new project** for a new object and **Add existing project**
+to choose one that already exists. The first is primary. The second sits
+beside it and has less emphasis. **Remove** and **Resend** apply to one
+invitation, so place them in that row. Their link styles reduce the number
+of borders in the table. Their button roles tell people they act in place.
+
+### Get set up
+
+**View account info** is the primary destination. Its trailing arrow shows
+that it leads somewhere else in the app. **Manage all services** is secondary.
+The external link icon warns people that they will leave the app. Both
+controls remain links. Keep the same one-primary rule even when the most
+important task is navigation.
+
+Inside the account card, **View auth token** is a text link. The two
+**Try** buttons start tasks. Their position in the card relates those
+tasks to the account information.
+
+### Try SMS
+
+In **Code Resources**, compare the external **See Quickstart Guide** link
+with the internal **Get SMS sample code** link. For a plain anchor, the
+external link icon is usually the only icon you need. A larger text link
+or a linked card heading can draw attention without suggesting a button.
+
+Use links in paragraphs to point to related information. Underline only
+links. Readers may try to activate underlined instructions. Name the
+destination in the sentence, as in **contact our new business development
+team**. A destructive action follows the same rule. A link can take someone
+to deletion instructions or a confirmation page. Only a button can perform
+the deletion. Insert does not supply a destructive anchor variant.
+
+## Variants and states
+
+### Compare button styles
 
 Compare the same **Action** label across styles. The filled button attracts
 attention first. Borders, text color, and spacing distinguish the other
 choices. The raised fist in the first example adds emphasis. In an app, use
 a specific action name and an icon that explains it.
 
-## Choose the action
+### Choose the action
 
 On a projects page, give **Create project** the most emphasis if that is
 what people came to do. Link each project name to its details. If every row
@@ -74,13 +125,13 @@ Decide what people need to do first. Give less important tasks and tasks
 that take little effort less emphasis. Keep that order consistent across
 pages so people can find the controls they expect.
 
-### Primary button
+#### Primary button
 
 Use one `primary` action per screen, including links styled as primary
 buttons. Several prominent buttons compete for attention. Choose a safe
 action such as **Save** that people can reverse at little cost.
 
-### Secondary button
+#### Secondary button
 
 Most actions are secondary. Use `secondary` for a safe action such as
 **Cancel** that should be easy to find without competing with **Save**.
@@ -88,12 +139,12 @@ Check what cancellation costs. If it discards a long form, ask people to
 confirm before they have to repeat the work. Offer **Keep editing** and
 **Discard changes**. Test the choice with people who use the form.
 
-### Destructive secondary button
+#### Destructive secondary button
 
 Use `destructive_secondary` for **Delete** or **Remove** when the change
 is hard to reverse. Offer a way to undo the change or ask for confirmation.
 
-### Destructive button
+#### Destructive button
 
 Reserve `destructive` for the screen where deletion
 is the main decision, such as the final confirmation dialog. Never rely
@@ -107,7 +158,7 @@ what will be lost and give people a way back. For severe losses, ask the person 
 Examples include data that would take days to recreate, a large permanent
 deletion, or a change that disrupts other people's work.
 
-### Link-style buttons
+#### Link-style buttons
 
 Use `link` for a low-priority action such as **Edit** and `destructive_link`
 for its destructive counterpart, **Delete**. Try primary and secondary
@@ -118,7 +169,7 @@ activate these controls, especially with voice commands.
 On a dark surface such as `colorBackgroundBodyInverse`, use `inverse` or
 `inverse_link`. Check contrast on hover, focus, and press.
 
-### Reset button styles
+#### Reset button styles
 
 Use `variant="reset"` as a starting point for custom styles. It removes
 the default appearance so that it does not interfere with the children.
@@ -133,28 +184,71 @@ For example, keep the **Edit** action and supply your own presentation.
 </Button>
 ```
 
-## Services
+### Choose a size and label icons
 
-Place **Create new service** beside the Services heading, above the table
-where the result will appear. The plus makes the main action easier to spot.
-Each service name links to its details. Repeating a primary button in every
-row would obscure the page's main action.
+Keep the same hierarchy at every size. Use the default size when space permits. Use `small` only when vertical space is tight and
+`rounded_small` when a dense layout also needs a distinct shape. Use
+`fullWidth` to fill the container.
 
-Keep the same placement if creation starts on a separate page. Use a link
-in that case. If the table is in a tab, keep the action inside that tab.
-In an empty list, place the action where the first item will go. For cards,
-use an empty card at the start. If people can create several types of
-service, offer one **Create** button with a menu of choices.
+### Compare icon and circle buttons
 
-## Projects
+Compare the plus, close, and minus drawings at three sizes without padding.
+Then compare the same actions with square and circular backgrounds. Select
+**Small buttons** to shrink both shapes. The plus adds to the cart, the X
+clears it, and the minus removes an item. Change the Icon size separately
+when the drawing needs to be larger or smaller inside the button.
 
-Use **Create new project** for a new object and **Add existing project**
-to choose one that already exists. The first is primary. The second sits
-beside it and has less emphasis. **Remove** and **Resend** apply to one
-invitation, so place them in that row. Their link styles reduce the number
-of borders in the table. Their button roles tell people they act in place.
+### Toggle a setting
 
-## Name the action
+The example uses native HTML buttons. Insert's ToggleButton is still planned.
+
+A toggle controls a binary state that persists after you release the button.
+Paste accepted `pressed` on `secondary`, `secondary_icon`, and
+`destructive_secondary`. Insert Button has no persistent `pressed` prop.
+
+Set `aria-pressed` to `true` or `false` and give a visible indication of
+the state as well as a change of color. Keep the label stable. **Follow**
+can switch from a plus to a check mark while its name stays **Follow**.
+Changing it to **Unfollow** would make the meaning of "pressed" unclear.
+Compare the **Bold** icon, the circular **Pause** control that alternates
+play and pause drawings, and the destructive toggle. Each keeps its name
+when the icon or appearance changes.
+
+### Submit a form
+
+Choose a variant and size. Submit the form to see the loading indicator, or select
+**Disable submission** to see the disabled state.
+
+Button defaults to `type="button"`. Give a form a submit button. Set
+`loading` while the app must wait before it can show the result.
+
+Keep the label stable. The spinner appears immediately. Button reserves space for
+the label and prevents repeat activation while the action is pending. Give
+progress or error details nearby when a spinner alone cannot explain the wait.
+For example, show upload progress for a large file. If you can show the next
+step immediately, skip the spinner. A brief flash can make a fast action
+feel slower.
+
+### Compare loading and disabled states
+
+Compare **Submit** while it waits with **Action** when it is unavailable.
+Each group shows the four standard variants at default and small sizes,
+then the two link styles and the reset style. Tab through the groups.
+Pending buttons keep focus and block repeat presses. Disabled buttons
+do not receive focus.
+
+### Disable an action
+
+A disabled button leaves the tab order. Someone using a keyboard can miss
+both the action and any explanation that appears only on hover. If **Send**
+requires a single email address, put that requirement beside the empty field.
+On a long form, keep **Submit** available so people can try it and find out
+which fields need attention. If both `loading` and `disabled` are true, `disabled` takes precedence
+and the spinner stays hidden.
+
+## Composition
+
+### Name the action
 
 Keep the label short enough to scan and specific enough to act with confidence.
 Use sentence case, as in **Sign up now**. Avoid **Sign Up Now**.
@@ -174,70 +268,7 @@ Align actions with the start of the text so readers can scan them together. In a
 in the direction of travel. For example, put Next on the right in an English
 form.
 
-## Navigate with Button styling
-
-Prefer a plain link for navigation. For example, someone may say
-"Click the Show more button." Dictation software looks for a button
-named **Show more**. It cannot tell that you styled an anchor as a button.
-The same problem occurs when a button looks like a link. Try a larger
-text link first. In a help card, link the guide title and mark an external
-destination with an icon so readers know when they will leave the site.
-
-If testing shows people miss the link, use `as="a"` with a nonempty
-`href`. Choose `primary`, `secondary`, `inverse`, or `reset`. Links cannot be
-disabled or loading.
-
-For plain text, Button adds a forward arrow for internal links or an external
-link icon for URLs that start with `http:` or `https:` and contain no spaces.
-Supply the external link label in the reader's language, in parentheses.
-External URLs default to `target="_blank"` and `rel="noreferrer noopener"`.
-
-With custom children or the reset variant, supply the navigation cue yourself.
-Put it after the text. Include an accessible description for an external link.
-The same external URL defaults apply. Paste's `showExternal` belongs to its
-Anchor component. Insert Button chooses the cue from the URL for text links.
-
-## Get set up
-
-**View account info** is the primary destination. Its trailing arrow shows
-that it leads somewhere else in the app. **Manage all services** is secondary.
-The external link icon warns people that they will leave the app. Both
-controls remain links. Keep the same one-primary rule even when the most
-important task is navigation.
-
-Inside the account card, **View auth token** is a text link. The two
-**Try** buttons start tasks. Their position in the card relates those
-tasks to the account information.
-
-## Try SMS
-
-In **Code Resources**, compare the external **See Quickstart Guide** link
-with the internal **Get SMS sample code** link. For a plain anchor, the
-external link icon is usually the only icon you need. A larger text link
-or a linked card heading can draw attention without suggesting a button.
-
-Use links in paragraphs to point to related information. Underline only
-links. Readers may try to activate underlined instructions. Name the
-destination in the sentence, as in **contact our new business development
-team**. A destructive action follows the same rule. A link can take someone
-to deletion instructions or a confirmation page. Only a button can perform
-the deletion. Insert does not supply a destructive anchor variant.
-
-## Translate a button
-
-Pass the translated visible label as children. Translate the accessible
-name of an icon-only control too. For an external text link, translate
-"link takes you to an external page" and put the parentheses inside
-`i18nExternalLinkLabel`. A screen reader then announces the warning with
-the link. Set `lang` when the example's language differs from the page.
-
-## Choose a size and label icons
-
-Keep the same hierarchy at every size. Use the default size when space permits. Use `small` only when vertical space is tight and
-`rounded_small` when a dense layout also needs a distinct shape. Use
-`fullWidth` to fill the container.
-
-## Place icons with text
+### Place icons with text
 
 These are alternatives for one primary action. Compare a text label, a leading plus for **Create new**, and a trailing chevron for **Next**.
 
@@ -250,7 +281,7 @@ icons from assistive technology. A plus sign before **Create project** can help 
 the action. Avoid product and brand icons. They say little about
 what the button does.
 
-## Label an icon button
+### Label an icon button
 
 In a compact toolbar, use an icon alone only when it suggests one action.
 An X can mean close, clear, or remove. Keep the text if a mistake could
@@ -274,61 +305,38 @@ for one child whose component display name contains `Icon`. They use
 Use these icon variants and sizes sparingly. Switch to a text size and a
 regular variant as soon as you add a visible label.
 
-## Compare icon and circle buttons
+## Usage guidelines
 
-Compare the plus, close, and minus drawings at three sizes without padding.
-Then compare the same actions with square and circular backgrounds. Select
-**Small buttons** to shrink both shapes. The plus adds to the cart, the X
-clears it, and the minus removes an item. Change the Icon size separately
-when the drawing needs to be larger or smaller inside the button.
+### Navigate with Button styling
 
-## Toggle a setting
+Prefer a plain link for navigation. For example, someone may say
+"Click the Show more button." Dictation software looks for a button
+named **Show more**. It cannot tell that you styled an anchor as a button.
+The same problem occurs when a button looks like a link. Try a larger
+text link first. In a help card, link the guide title and mark an external
+destination with an icon so readers know when they will leave the site.
 
-The example uses native HTML buttons. Insert's ToggleButton is still planned.
+If testing shows people miss the link, use `as="a"` with a nonempty
+`href`. Choose `primary`, `secondary`, `inverse`, or `reset`. Links cannot be
+disabled or loading.
 
-A toggle controls a binary state that persists after you release the button.
-Paste accepted `pressed` on `secondary`, `secondary_icon`, and
-`destructive_secondary`. Insert Button has no persistent `pressed` prop.
+For plain text, Button adds a forward arrow for internal links or an external
+link icon for URLs that start with `http:` or `https:` and contain no spaces.
+Supply the external link label in the reader's language, in parentheses.
+External URLs default to `target="_blank"` and `rel="noreferrer noopener"`.
 
-Set `aria-pressed` to `true` or `false` and give a visible indication of
-the state as well as a change of color. Keep the label stable. **Follow**
-can switch from a plus to a check mark while its name stays **Follow**.
-Changing it to **Unfollow** would make the meaning of "pressed" unclear.
-Compare the **Bold** icon, the circular **Pause** control that alternates
-play and pause drawings, and the destructive toggle. Each keeps its name
-when the icon or appearance changes.
+With custom children or the reset variant, supply the navigation cue yourself.
+Put it after the text. Include an accessible description for an external link.
+The same external URL defaults apply. Paste's `showExternal` belongs to its
+Anchor component. Insert Button chooses the cue from the URL for text links.
 
-## Submit a form
+### Translate a button
 
-Choose a variant and size. Submit the form to see the loading indicator, or select
-**Disable submission** to see the disabled state.
-
-Button defaults to `type="button"`. Give a form a submit button. Set
-`loading` while the app must wait before it can show the result.
-
-Keep the label stable. The spinner appears immediately. Button reserves space for
-the label and prevents repeat activation while the action is pending. Give
-progress or error details nearby when a spinner alone cannot explain the wait.
-For example, show upload progress for a large file. If you can show the next
-step immediately, skip the spinner. A brief flash can make a fast action
-feel slower.
-
-## Compare loading and disabled states
-
-Compare **Submit** while it waits with **Action** when it is unavailable.
-Each group shows the four standard variants at default and small sizes,
-then the two link styles and the reset style. Tab through the groups.
-Pending buttons keep focus and block repeat presses. Disabled buttons
-do not receive focus.
-
-## Disable an action
-
-A disabled button leaves the tab order. Someone using a keyboard can miss
-both the action and any explanation that appears only on hover. If **Send**
-requires a single email address, put that requirement beside the empty field.
-On a long form, keep **Submit** available so people can try it and find out
-which fields need attention. If both `loading` and `disabled` are true, `disabled` takes precedence
-and the spinner stays hidden.
+Pass the translated visible label as children. Translate the accessible
+name of an icon-only control too. For an external text link, translate
+"link takes you to an external page" and put the parentheses inside
+`i18nExternalLinkLabel`. A screen reader then announces the warning with
+the link. Set `lang` when the example's language differs from the page.
 
 ## Do and don't
 
@@ -342,7 +350,9 @@ and the spinner stays hidden.
   recognition. Avoid product and brand icons. They identify a product
   without telling people what the button will do.
 
-## Install and use Button
+## API
+
+### Install and use Button
 
 Follow the [Insert installation instructions](../../../README.md#install)
 to configure React and Panda CSS. Install the package once for all components.
@@ -362,7 +372,7 @@ import { Button } from "@insert-ui/react";
 </Button>;
 ```
 
-## Button props
+### Button props
 
 - `children` supplies the content. `as` defaults to `"button"`. Use
   `as="a"` with `href` for a link. Use `target` and `rel` to override the
@@ -379,7 +389,7 @@ import { Button } from "@insert-ui/react";
 - Use [Box](../box/box.mdx) style props, `className`, or `style` to customize
   the control. Preserve a visible keyboard focus indicator.
 
-## Migrate from Paste
+### Migrate from Paste
 
 - Import `Button` and `ButtonProps` from `@insert-ui/react`. Keep `disabled`,
   `loading`, and `as="a"` with `href`. Supply translated text, including

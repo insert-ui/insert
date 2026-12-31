@@ -22,7 +22,7 @@ export default function Projects() {
   return (
     <Box display="grid" gap="space40">
       <Box alignItems="center" display="flex" flexWrap="wrap" gap="space30">
-        <Text as="h3" flexGrow={1} fontSize="fontSize60" fontWeight="fontWeightBold">
+        <Text as="h4" flexGrow={1} fontSize="fontSize60" fontWeight="fontWeightBold">
           Projects
         </Text>
         <Button onPress={() => addProject("Admin")} variant="secondary">

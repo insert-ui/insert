@@ -1,13 +1,13 @@
 # Icon
 
 An icon is a small picture of a program, a feature, or an action.
+
+## About Icons
+
 Icons can break up a page of text and draw attention to a control.
 Use an icon when it helps people recognize an action or notice information.
-Try removing the drawing. If the message loses meaning, give the icon a
-name. If the text still says everything, mark the icon as decorative or
-leave it out.
 
-## Find a drawing
+### Find a drawing
 
 Paste's icon catalog groups drawings by purpose. UI icons represent actions
 and features. Product icons identify Twilio products. Logos identify brands.
@@ -31,21 +31,13 @@ explains how to propose a missing UI icon from [Streamline](https://streamlineic
 In [Paste Discussions](https://github.com/twilio-labs/paste/discussions),
 include a link or screenshot and explain where you need the icon.
 
-## Add an icon
+## Accessibility
 
-Follow the [Insert installation instructions](../../../README.md#install)
-to set up React and Panda CSS. Install the drawings in your app.
+Try removing the drawing. If the message loses meaning, give the icon a
+name. If the text still says everything, mark the icon as decorative or
+leave it out.
 
-```bash
-npm install @tabler/icons-react
-```
-
-Import each drawing from its own
-path so Node can load it without evaluating the whole icon set. Pass the
-React component to `icon`. Insert applies the same size, color, and accessibility
-rules to each drawing.
-
-## Decorative and informative icons
+### Decorative and informative icons
 
 Decide what a screen reader should announce for each use of an icon.
 A [decorative image](https://www.w3.org/WAI/tutorials/images/decorative/)
@@ -62,7 +54,7 @@ Use `decorative` when the label already gives the meaning. Screen readers skip
 the drawing. In **Add event**, the text already names the action.
 Naming the icon “Add event” would make people hear the action twice.
 
-## Give an icon a name
+### Give an icon a name
 
 The lock beside **Team calendar** marks the calendar as private.
 Pass a translated `title` of **Private** so a screen reader conveys that
@@ -70,26 +62,26 @@ information. **Padlock** leaves readers to guess whether the calendar is
 private or editing is locked. If you add **Private** to the visible text,
 make the lock decorative.
 
-## Compare icon labels
+### Compare icon labels
 
 A plus sign can add an item to a cart, create an event, or zoom in on a map.
 The drawing stays the same. The name depends on what happens here.
 
-### Give informative icons a title
+#### Give informative icons a title
 
 Compare **Add to cart** with **Plus**. The first title gives a screen reader
 user the same information that a sighted shopper gets from the cart context.
 The second only names the shape. A browser may show the SVG title when you
 hover over the icon. Keep important instructions visible without a pointer.
 
-### Pair icons with text
+#### Pair icons with text
 
 Even familiar symbols can mean different things across cultures. A thumbs-up
 can signal approval or cause offense. Pair the icon with visible text when
 people may read it differently. A screen reader name alone cannot help a
 sighted reader who does not recognize the symbol.
 
-### Make the control interactive
+#### Make the control interactive
 
 Put the interaction on a [Button](../button/button.mdx) for an action or a
 link for navigation. A click handler on a drawing alone gives people no
@@ -98,13 +90,29 @@ hover, and presses across the whole target. For an
 [icon-only button](../button/button.mdx#label-an-icon-button), give the button
 a translated name and mark its icon as decorative.
 
-## Add to cart
+## Examples
+
+### Add an icon
+
+Follow the [Insert installation instructions](../../../README.md#install)
+to set up React and Panda CSS. Install the drawings in your app.
+
+```bash
+npm install @tabler/icons-react
+```
+
+Import each drawing from its own
+path so Node can load it without evaluating the whole icon set. Pass the
+React component to `icon`. Insert applies the same size, color, and accessibility
+rules to each drawing.
+
+### Add to cart
 
 The small secondary button pairs a decorative plus with a visible label.
 Press Enter or Space to add an item. Check that the count changes once per press.
 Keep the name on the button when you use the icon without visible text.
 
-## Size and color
+### Size and color
 
 Set `color="colorTextError"` on the loading icon to draw attention to a retry.
 The text explains the state even if the reader cannot distinguish the color.
@@ -116,6 +124,49 @@ fills a square that defaults to `sizeIcon30` (20px at the default root size).
 Choose a `sizeIcon` token that matches the line height of the adjacent text.
 For example, pair `sizeIcon40` with `lineHeight40`.
 
+### Compare icon sizes
+
+The same drawing uses `sizeIcon10`, `sizeIcon20`, `sizeIcon30` and `sizeIcon40`.
+
+## Usage guidelines
+
+### Why SVG?
+
+Paste distributed both SVG files and React components. Insert renders a
+Tabler drawing as an inline SVG. A PNG or JPEG stores a grid of colored
+pixels. Enlarge the grid and the edges can blur. SVG describes points,
+lines, and shapes. The browser draws those shapes at the requested size,
+so the edges stay sharp even when someone zooms in.
+
+Code can change SVG attributes while the app runs. One drawing can follow
+the text color as the theme changes or fit a smaller button. With raster
+images you would need separate files for different colors and resolutions.
+
+### Why React components?
+
+Use the same imports, props, and composition as for other controls. Icon
+handles the screen reader name or hides the drawing. It also applies the
+same size and color tokens as the surrounding interface. You do not need
+to edit SVG markup each time you use the drawing.
+
+A catalog can contain hundreds of icons. If a page needs only a plus and
+a lock, importing those drawings individually keeps unrelated icons out of
+the page bundle. Read [Paste's rationale for React icons](https://github.com/twilio-labs/svg-to-react/blob/master/RATIONALE.md)
+for the original design choices.
+
+## API
+
+### Icon props
+
+Pass a Tabler drawing to `icon`. Choose one of two ways to describe it.
+
+- If nearby text gives the same information, set `decorative` and omit `title`.
+- If the drawing adds meaning, supply a translated `title`. Omit `decorative` or set it to false.
+
+`size` defaults to `sizeIcon30`. The drawing inherits the current text color
+unless you set `color`. [Compare icon sizes](#compare-icon-sizes) before
+you change the size to match nearby text.
+
 The frame defaults to a `span` with `display="inline-flex"`. Use `as` to change its HTML element. The
 ref, Box style props, `className` and `style` apply to the frame. Responsive
 values work on `size`, `display`, and other style props.
@@ -123,11 +174,7 @@ Use these props in place of Paste's `element` and Customization Provider.
 Paste's Icon wrapper used the same default size. Set `display="block"` if
 your layout depends on Paste's block display.
 
-## Compare icon sizes
-
-The same drawing uses `sizeIcon10`, `sizeIcon20`, `sizeIcon30` and `sizeIcon40`.
-
-## Change the stroke
+### Change the stroke
 
 The frame's `strokeWidth` does not override the SVG's stroke width. To change
 the weight of an outline, set Tabler's `stroke` on the drawing. Forward the
@@ -144,27 +191,3 @@ function ThinArrow(props: TablerIconProps) {
 
 <Icon decorative icon={ThinArrow} />;
 ```
-
-## Why SVG?
-
-Paste distributed both SVG files and React components. Insert renders a
-Tabler drawing as an inline SVG. A PNG or JPEG stores a grid of colored
-pixels. Enlarge the grid and the edges can blur. SVG describes points,
-lines, and shapes. The browser draws those shapes at the requested size,
-so the edges stay sharp even when someone zooms in.
-
-Code can change SVG attributes while the app runs. One drawing can follow
-the text color as the theme changes or fit a smaller button. With raster
-images you would need separate files for different colors and resolutions.
-
-## Why React components?
-
-Use the same imports, props, and composition as for other controls. Icon
-handles the screen reader name or hides the drawing. It also applies the
-same size and color tokens as the surrounding interface. You do not need
-to edit SVG markup each time you use the drawing.
-
-A catalog can contain hundreds of icons. If a page needs only a plus and
-a lock, importing those drawings individually keeps unrelated icons out of
-the page bundle. Read [Paste's rationale for React icons](https://github.com/twilio-labs/svg-to-react/blob/master/RATIONALE.md)
-for the original design choices.

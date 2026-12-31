@@ -22,7 +22,7 @@ export default function Services() {
         gap="space30"
         justifyContent="space-between"
       >
-        <Text as="h3" fontSize="fontSize60" fontWeight="fontWeightBold">
+        <Text as="h4" fontSize="fontSize60" fontWeight="fontWeightBold">
           Services
         </Text>
         <Button
