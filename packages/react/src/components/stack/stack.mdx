@@ -1,0 +1,64 @@
+# Stack
+
+Use Stack to put space between items in a row or a column. Use [Box](../box/box.mdx)
+when you need to control the layout of each item separately.
+
+[Set up Insert and Panda CSS](../../../README.md#install). Import Stack from
+`@insert-ui/react`. Include the files that use Stack in Panda's scan.
+
+## Space between items
+
+Set both `orientation` and `gap`. Choose a nonnegative spacing token.
+Use `space0` for no gap. Stack adds no space before the first item or after
+the last. Set padding on Stack if you need space around the group.
+
+When you move from Paste, rename `spacing` to `gap`. For overlap, wrap the
+item in a Box and set a negative margin on that Box. This keeps the spacing
+with the layout so you can move the same card to another layout unchanged.
+
+## Vertical stack
+
+Use `orientation="vertical"` for a column. Items stretch across the available
+width unless they have their own width or alignment. Set `alignItems="start"`
+to keep items at their natural width.
+
+## Horizontal stack
+
+Use `orientation="horizontal"` for a row. Stack centers the items vertically.
+When items wrap, the same gap separates rows and items. Set `rowGap` to
+change only the space between rows.
+
+## Responsive stack
+
+Use `"horizontal"` or `"vertical"` for a single direction. For a responsive
+layout, start the array with a direction for the smallest screens. Add up to
+three overrides for `sm` (400 pixels), `md` (1024 pixels) and `lg` (1232 pixels).
+Use `null` in an override to keep the previous direction.
+
+If you build the array in code, import `type StackOrientation` from
+`@insert-ui/react` and give the variable that type. For example,
+`const direction: StackOrientation = ["vertical", null, "horizontal"]`
+switches to a row at 1024 pixels. TypeScript can then check the starting
+direction and the number of overrides.
+
+Set `gap` independently to change spacing at different breakpoints.
+
+## Children and customization
+
+Stack uses flexbox. Each visible child element is a separate item, including
+elements inside a fragment. An omitted child or one with `display="none"`
+takes no space. Adjacent text can form one item. Wrap each piece in
+[Text](../text/text.mdx) if it needs its own gap.
+
+Use style props in place of Paste's `element` and child customization. Set
+sibling alignment on Stack and keep content styles on the children.
+To keep several elements together, put them in one Box.
+
+## Accessibility
+
+Keep items in reading order at every width. Check that the heading levels
+and keyboard order still make sense when a row wraps or becomes a column.
+
+Stack renders a `div` by default. Choose `as="ul"` with `li` children for a list.
+The ref, events and ARIA attributes apply to the element you choose. Stack uses
+`orientation` itself. Choose a component that does not require that prop.
