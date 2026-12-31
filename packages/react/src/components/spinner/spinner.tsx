@@ -58,10 +58,11 @@ export function Spinner({
             {delay > 0 && <set attributeName="opacity" begin={`${delay}ms`} to="1" />}
             <circle
               className={css({
-                "@media (prefers-reduced-motion: no-preference)": { display: "none" },
+                "@media (prefers-reduced-motion: reduce)": { display: "inline" },
               })}
               cx={50}
               cy={50}
+              display="none"
               r={45}
               strokeDasharray={circumference}
               strokeDashoffset={visible}

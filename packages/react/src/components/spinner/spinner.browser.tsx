@@ -109,3 +109,16 @@ test("a decorative spinner keeps a stationary arc with reduced motion", async ()
     await cdp().send("Emulation.setEmulatedMedia", { features: [] });
   }
 });
+
+test("only one arc appears before the motion styles load", () => {
+  const frame = render(<Spinner decorative delay={0} />);
+  const host = document.createElement("div");
+  const root = host.attachShadow({ mode: "open" });
+
+  document.body.append(host);
+  root.append(frame.cloneNode(true));
+
+  const arcs = [...root.querySelectorAll("circle[stroke-dasharray]")];
+
+  expect(arcs.filter((arc) => arc.getBoundingClientRect().width > 0)).toHaveLength(1);
+});
