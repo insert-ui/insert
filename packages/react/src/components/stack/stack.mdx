@@ -30,10 +30,18 @@ change only the space between rows.
 
 ## Responsive stack
 
-Pass an array to change direction or spacing as the viewport grows.
-Start with a direction for the smallest screens. It applies until the next value takes effect.
-The next three entries start at 400, 1024 and 1232 pixels. Use `null` to
-keep the previous value at a breakpoint.
+Use `"horizontal"` or `"vertical"` for a single direction. For a responsive
+layout, start the array with a direction for the smallest screens. Add up to
+three overrides for `sm` (400 pixels), `md` (1024 pixels) and `lg` (1232 pixels).
+Use `null` in an override to keep the previous direction.
+
+If you build the array in code, import `type StackOrientation` from
+`@insert-ui/react` and give the variable that type. For example,
+`const direction: StackOrientation = ["vertical", null, "horizontal"]`
+switches to a row at 1024 pixels. TypeScript can then check the starting
+direction and the number of overrides.
+
+Set `gap` independently to change spacing at different breakpoints.
 
 ## Children and customization
 

@@ -6,7 +6,9 @@ import { Box, type BoxProps } from "../box/index.ts";
 
 type Direction = "horizontal" | "vertical";
 
-export type StackOrientation = Direction | ReadonlyArray<Direction | null>;
+export type StackOrientation =
+  | Direction
+  | readonly [base: Direction, sm?: Direction | null, md?: Direction | null, lg?: Direction | null];
 
 type LayoutProps = {
   gap: NonNullable<BoxProps["gap"]>;
@@ -85,7 +87,7 @@ export function Stack({ orientation, ...props }: LayoutProps): JSX.Element {
   return (
     <StackRoot
       {...props}
-      orientationBase={base ?? undefined}
+      orientationBase={base}
       orientationLg={lg ?? undefined}
       orientationMd={md ?? undefined}
       orientationSm={sm ?? undefined}
