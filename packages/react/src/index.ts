@@ -2,6 +2,8 @@ export * from "./components/box/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/screen-reader-only/index.ts";
+
 export * from "./components/icon/index.ts";
 
 export * from "./components/text/index.ts";

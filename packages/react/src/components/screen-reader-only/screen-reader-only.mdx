@@ -1,0 +1,43 @@
+# Screen reader only
+
+Use ScreenReaderOnly to give screen reader users context that other readers get
+from the layout. Use semantic HTML first. Keep information that everyone needs
+visible.
+
+## Label an icon button
+
+Put the action name inside the [Button](../button/button.mdx). Mark the
+[Icon](../icon/icon.mdx) as decorative so the button has one name. Activate
+the button to switch between "Show balance" and "Hide balance".
+
+## Add context to repeated actions
+
+Each row has a visible Buy button. Include the number in the button name so a
+reader can tell the actions apart in a list of controls. Keep the visible word
+"Buy" first. Give every column a header, even when the layout makes its
+purpose clear. The last header is "Actions".
+
+## Name a section
+
+A heading helps screen reader users find a section when they navigate by
+heading. If the visible content already identifies the section, use `as` to
+give the hidden heading the correct level.
+
+## Keep controls visible
+
+Keep buttons, links and other focusable elements outside ScreenReaderOnly.
+It stays visually hidden even when it or a child has focus. A keyboard user
+cannot see where focus went. Put only the extra text inside ScreenReaderOnly
+and keep the focus indicator on the visible control. Use a separate skip link
+that becomes visible on focus.
+
+## Props
+
+Import `ScreenReaderOnly` and `ScreenReaderOnlyProps` from `@insert-ui/react`.
+Supply translated content as `children`. The default element is a `span`.
+Use `as` to change it. The element receives the ref, HTML attributes, events
+and [Box](../box/box.mdx) style props, including `className` and `style`.
+
+Use `id` with `aria-describedby` to connect extra instructions to a control.
+Avoid `aria-hidden`, `hidden` and `display: none` on text that readers need
+to find in the page.
