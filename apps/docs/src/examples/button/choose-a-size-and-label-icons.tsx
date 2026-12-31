@@ -3,6 +3,7 @@ import IconArrowDown from "@tabler/icons-react/icons/IconArrowDown";
 import { useState } from "react";
 
 export default function CompactActions() {
+  const [unread, setUnread] = useState(5);
   const [message, setMessage] = useState("Choose an action to try it.");
 
   return (
@@ -35,11 +36,14 @@ export default function CompactActions() {
           <Icon decorative icon={IconArrowDown} size="sizeIcon10" />
         </Button>
         <Button
-          onPress={() => setMessage("All messages read")}
+          onPress={() => {
+            setUnread(0);
+            setMessage("All messages read");
+          }}
           size="rounded_small"
           variant="secondary"
         >
-          Mark as read
+          {unread} unread messages
         </Button>
         <Button onPress={() => setMessage("Chat ended")} size="rounded_small" variant="destructive">
           End chat
@@ -49,7 +53,7 @@ export default function CompactActions() {
           size="rounded_small"
           variant="destructive_secondary"
         >
-          Remove participant
+          Remove chat participant
         </Button>
       </Box>
       <output>{message}</output>
