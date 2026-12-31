@@ -2,34 +2,65 @@
 
 Use a button to perform an action, such as saving a draft or opening a dialog.
 Use a link to go to a URL that someone can bookmark, share, or open in another tab.
-A link must not change or delete data.
+A link must not add, change, or delete data.
 
 ## Actions and links
 
-"Edit plan" is a button. Enter and Space activate it. "Plans" is a link. Enter
-follows it. Use Tab to move focus. Keep the focus indicator visible on each
-background, including when you change the styles.
+Would the destination make sense in a new tab? Link to it. For example,
+**Create project** can link to a page with a blank form. If it opens a dialog
+on the current page, use a button. Submitting the form creates data, so use
+a button even if the app takes people to the new project afterward.
+
+Use Tab to move focus. Keep the focus indicator visible on each background,
+including when you change the styles. Try both controls in the example.
+
+- **Edit plan** opens an editor here. Press Enter or Space to activate the button.
+- **Plans** links to a place on this page. Press Enter to follow the link.
+  Space normally scrolls the page. You can copy the address from the link
+  menu or open it in a new tab with Ctrl-click or Command-click on a Mac.
+
+A screen reader announces the role so people can predict what will happen
+and which keys will work. Even though **Edit plan** looks like a link and
+**Plans** looks like a button, their roles and keyboard behavior stay the same.
 
 ## Choose the action
 
-- Use one `primary` action per screen. Pick a safe action that people can undo.
-  Use `secondary` for other common actions.
-- For a change that is hard to undo, use `destructive_secondary`. Use
-  `destructive` when that change is the main action, such as in a confirmation
-  dialog. Offer undo or ask for confirmation. This also applies if Cancel
-  discards work.
-- Use `link` or `destructive_link` for a less prominent action when several
-  buttons would compete for attention. In a paragraph, reserve underlines for
-  links. Never underline static text.
+On a projects page, give **Create project** the most emphasis if that is
+what people came to do. Link each project name to its details. If every row
+has a prominent **Edit** button, the main action becomes hard to find.
+
+- Use one `primary` action per screen, including links styled as primary
+  buttons. Choose a safe action that people can undo. Use `secondary` for
+  other common actions, such as adding an existing project.
+- Use `destructive_secondary` for a hard-to-reverse change such as deleting
+  a project. Reserve `destructive` for the point where deletion is the main
+  decision, such as a confirmation dialog.
+- Use `link` or `destructive_link` sparingly. They reduce clutter in a row
+  of actions, but people may mistake them for navigation. Check that people
+  can still find the action. In paragraphs, underline only links.
 - On a dark surface such as `colorBackgroundBodyInverse`, use `inverse` or
   `inverse_link`. Check contrast on hover, focus, and press.
 - For custom styles, use `variant="reset"`. It uses only the `reset` size.
   It keeps button behavior. Use `type="reset"` to reset a form.
 
-Use sentence case. Start with a verb unless a familiar label such as "Done"
-works better. Omit unnecessary articles. Make the action clear without the
-surrounding text. For example, use "Delete draft" instead of "Delete" or
-"Click here". Color alone cannot communicate a destructive action.
+Offer **Undo** when people can recover a deleted draft. Asking for confirmation
+on every small change makes warnings easy to ignore. For a bulk deletion or
+work that is hard to recreate, say what will be lost and give people a way
+back. Even **Cancel** needs confirmation if it discards a long form. Offer
+**Keep editing** and **Discard changes**.
+
+## Name the action
+
+Use sentence case and start with a verb. A familiar label such as **Done**
+can stand alone. Omit articles when the meaning stays clear. In a confirmation
+dialog, name the consequence so people can decide without relying on color.
+
+A screen reader can list controls without the surrounding text. A list of
+**Edit** buttons leaves people guessing which address they will change.
+Use **Edit home address** and **Edit work address**. If only **Edit** fits,
+keep it at the start of each accessible name, as in `aria-label="Edit home address"`.
+The visible words help people use voice commands. Give links the same care.
+**View pricing** tells people where they will go. **Click here** gives no clue.
 
 Align actions with the start of the text. In a sequence, put the next action
 in the direction of travel. For example, put Next on the right in an English
@@ -39,7 +70,9 @@ form.
 
 Prefer a plain link for navigation. A voice control user who sees a button may
 ask for a button by name. That command can fail if the element is a link.
-The same problem occurs when a button looks like a link.
+The same problem occurs when a button looks like a link. Try a larger
+text link first. In a help card, link the guide title and mark an external
+destination with an icon so readers know when they will leave the site.
 
 When navigation needs the emphasis of a button, use `as="a"` with a nonempty
 `href`. Choose `primary`, `secondary`, `inverse`, or `reset`. Links cannot be
@@ -56,18 +89,22 @@ The same external URL defaults apply.
 
 ## Choose a size and label icons
 
-Use the default size when space permits. Use `small` in a dense layout and
+Keep the same hierarchy at every size. Use the default size when space permits. Use `small` in a dense layout and
 `rounded_small` when a dense layout also needs a distinct shape. Use
 `fullWidth` to fill the container.
 
 Text usually suffices. If an icon clarifies the action, place it before the
 label. Use a trailing chevron for the next step in a sequence. Reserve the
 arrow for navigation. Use at most one icon on each side. Hide decorative
-icons from assistive technology. Avoid product and brand icons.
+icons from assistive technology. A plus sign before **Create project** can help people spot
+the action. Avoid product and brand icons. They say little about
+what the button does.
 
 ## Label an icon button
 
-Use an icon alone only when its meaning is clear. Give the button an accessible
+In a compact toolbar, use an icon alone only when it suggests one action.
+An X can mean close, clear, or remove. Keep the text if a mistake could
+cost someone their work. Give the button an accessible
 name in the app's language. Distinguish repeated actions by name.
 
 Install `@tabler/icons-react` in your app and pass the drawing to [Icon](../icon/icon.mdx).
@@ -100,13 +137,17 @@ Button defaults to `type="button"`. Give a form a submit button. Set
 Keep the label stable. The spinner appears immediately. Button reserves space for
 the label and prevents repeat activation while the action is pending. Give
 progress or error details nearby when a spinner alone cannot explain the wait.
-Skip the spinner for actions that finish immediately.
+For example, show upload progress for a large file. If you can show the next
+step immediately, skip the spinner. A brief flash can make a fast action
+feel slower.
 
 ## Disable an action
 
-Use `disabled` sparingly. Explain why the action is unavailable. If the reason
-is unclear, keep the button available and show a useful validation message
-when the user tries it. If both props are true, `disabled` takes precedence
+A disabled button leaves the tab order. Someone using a keyboard can miss
+both the action and any explanation that appears only on hover. If **Send**
+requires a single email address, put that requirement beside the empty field.
+On a long form, keep **Submit** available so people can try it and find out
+which fields need attention. If both `loading` and `disabled` are true, `disabled` takes precedence
 and the spinner stays hidden.
 
 ## Migrate from Paste
