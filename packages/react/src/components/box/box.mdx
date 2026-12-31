@@ -1,16 +1,25 @@
 # Box
 
-Use Box to lay out a page, add space around a component or build a new component.
-Use [Text](../text/text.mdx) for typography.
+Box can render any HTML element and style it with design tokens. Together with
+[Text](../text/text.mdx), it forms the basis of most components in the system.
+Use Box to lay out a page, add space around a component or build a new one.
 
-First check whether an existing component meets your needs. A small visual change rarely
-justifies building a second version. You would have to maintain its keyboard
-behavior and accessibility too. For example, use [Button](../button/button.mdx)
-for a save action. If the button needs more space around it, put the padding
-on the surrounding Box. The button keeps the same focus and loading behavior.
+## About Box
 
-[Set up Insert and Panda CSS](../../../README.md#install) first. Include the files
-that use Box in Panda's scan.
+Think of each element on a page as a box. In the CSS box model, padding surrounds
+the content. A border surrounds the padding. The margin sits outside the border.
+Box uses `box-sizing: border-box`, so its width includes padding and borders.
+The browser can still supply defaults such as list margins.
+
+In the hillside example, the article has a background and padding. The box inside
+it has its own background and less padding. Change the example theme. Both boxes
+keep their spacing while the colors follow the theme.
+
+Box gives you a limited set of values for each design choice. For example, a
+background token selects a color for a surface. You can use the same token
+throughout a product. When the design changes, update the theme once.
+These limits help prevent inconsistent spacing and inaccessible color choices.
+You still need to check the contrast of the colors you put together.
 
 ## Choose the element
 
@@ -29,11 +38,15 @@ increases at 400px. The status has its own background and padding.
 - Give each control an accessible name and a visible focus indicator.
 - Avoid adding `onClick` to a plain `div`. Keyboard users cannot activate it.
 
-## Set styles with tokens
+## Tokens as props
 
-The CSS box model puts padding between the content and the border. The margin
-sits outside the border. Box sets `box-sizing: border-box`, so its width includes
-padding and borders. The browser can still supply defaults such as list margins.
+Add a second box to the hillside. Give both children `display="inline-block"`
+and `padding="space40"`. They sit side by side when there is room and wrap
+when space runs out. Compare their backgrounds. The first uses
+`colorBackgroundSuccessWeakest` and the second uses `colorBackgroundPrimaryWeak`.
+Only the background token changes between the two styles.
+
+## Set styles with tokens
 
 Use `as` to style an HTML element directly with Box props. In the import results,
 each status has its own padding. The success background follows the theme.
@@ -65,14 +78,16 @@ Prefer style props to class names or inline CSS for styles Box supports.
 For values you know only at runtime, use a CSS variable or `style`.
 Inline styles take precedence over Insert styles.
 
-## Change styles at breakpoints
+## Tokens as pseudo-class props
 
-Pass an array to set a value for each breakpoint. The values apply from the base size, then from
-400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
+Move the pointer over the link. The `_hover` prop groups the styles for the
+CSS `:hover` state. The padding shrinks from `space60` to `space30`, the
+background changes to `colorBackgroundPrimaryWeakest` and the cursor becomes
+a pointer. Only the padding changes over 200 milliseconds. The colors switch
+together so the text stays readable when you change themes.
 
-Use an ordered list for steps. The numbers show the order even when the steps
-span two rows. Removing the markers can also
-[hide the list from assistive technology in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
+Press Tab to focus the link. Press Enter to go to [Style states](#style-states).
+See the [full list of state selectors](../../styling/states.ts) and the [prop reference](#props).
 
 ## Style states
 
@@ -89,17 +104,23 @@ Keep the focus outline visible. Check contrast in each state and theme.
 See the [state selectors](../../styling/states.ts) for the full list, including
 `_active` for a press and `_pressed` for `aria-pressed="true"`.
 
-## Compose a layout
+## Composition notes
 
-The invoice uses one Box for the article border and rounded corners. The header,
-body and footer each have their own Box so their backgrounds reach the border.
-If you move the padding to the article, you leave a strip around all three parts.
+Imagine that you need a modal with a header, body and footer. Start with one
+Box for the outline. Give it a solid border and rounded corners. Set
+`overflow="hidden"` so the backgrounds inside follow the curve of the corners.
 
-The header groups the title with any other header content. The nested
-`Text as="h3"` makes the title a heading that screen reader users can find.
-A `header` alone does not add a heading to the page.
+Stack three boxes inside it. Give the header and footer the same background.
+Use a different background for the body. Put `space40` of padding inside
+each part so the text lines up and the color reaches the border.
 
-You can reuse this layout in a modal dialog. Insert does not yet export one.
+Look at the inner box in the body. The space above and below separates it
+from the rest of the content. The padding keeps the text away from its edges.
+Let the surrounding layout set the outer spacing. The inner box can then
+keep its padding when you move it to another layout.
+
+This example shows the parts of a modal. It does not open a dialog.
+Insert does not yet export a modal dialog.
 Give the dialog an accessible name and a close button.
 
 Open a [native `dialog`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
@@ -109,6 +130,42 @@ alone shows a non-modal dialog.
 If you use `role="dialog"` with `aria-modal="true"`, your component must provide the
 behavior. Move focus inside, keep it there and block interaction outside. Support
 Escape and return focus to the opener on close.
+
+## When to use Box
+
+Start with the components that cover common product needs. If none fits the
+experience you need to build, use Box. A component that looks restrictive
+may have those limits to protect keyboard or screen reader users.
+
+- **Build a new component when the design needs one.** For a small difference,
+  see if you can adapt the design to an existing component. A second version
+  leaves you responsible for its accessibility and maintenance.
+- **Use Box for page layout and spacing.** For example, put a [Button](../button/button.mdx)
+  for a save action inside a Box. Give the Box padding. The button keeps its
+  focus and loading behavior. Avoid inline CSS, class names and rules that
+  depend on the CSS cascade for styles Box already provides.
+- **Style the element you need with `as`.** Use `Box as="article"` for a
+  padded article. A plain `article` would need separate CSS for the same
+  styles. An extra wrapper would add another element just for the padding.
+
+## Change styles at breakpoints
+
+Pass an array to set a value for each breakpoint. The values apply from the base size, then from
+400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
+
+Use an ordered list for steps. The numbers show the order even when the steps
+span two rows. Removing the markers can also
+[hide the list from assistive technology in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
+
+## Compose a layout
+
+The invoice uses one Box for the article border and rounded corners. The header,
+body and footer each have their own Box so their backgrounds reach the border.
+If you move the padding to the article, you leave a strip around all three parts.
+
+The header groups the title with any other header content. The nested
+`Text as="h3"` makes the title a heading that screen reader users can find.
+A `header` alone does not add a heading to the page.
 
 ## Style a custom component
 
@@ -120,6 +177,67 @@ The custom component owns its semantics, events and keyboard behavior. Box turns
 into class names, then passes those and the other props to the component. If the component needs a
 prop with the same name as a style prop, such as a numeric `size`,
 [write an adapter](../../../README.md#style-a-component).
+
+## Installation
+
+Install React 19, then add Insert and Panda CSS 2 to your app.
+
+```bash
+npm install @insert-ui/react
+npm install --save-dev @pandacss/dev
+```
+
+[Set up Panda and the theme](../../../README.md#install). Include the files
+that use Box in Panda's scan. Insert includes both Box and Text in one package.
+
+## Usage
+
+Import `Box` from `@insert-ui/react`. Set `as="article"` and give the article
+a body background and `space60` of padding. Hover over "Foo". The background
+changes to `colorBackgroundPrimary` and the padding grows to `space70`.
+Open **View TSX** to compare the base props with the values inside `_hover`.
+
+## Props
+
+[BoxProps](./box.tsx) takes the element type as a parameter. For example,
+`BoxProps<"button">` accepts `disabled` as a boolean. Box sets
+`boxSizing` to `border-box`. The following style props are optional
+and have no Box default.
+
+- `backgroundColor`, `borderColor` and `color` take background, border
+  and text color tokens respectively.
+- `margin`, `marginX`, `marginY`, `padding`, `paddingX`, `paddingY`,
+  `gap`, `columnGap` and `rowGap` take spacing tokens.
+- `width`, `minWidth`, `maxWidth`, `height`, `minHeight`, `maxHeight`
+  and `size` take sizing tokens.
+- `borderWidth`, `borderRadius`, `boxShadow` and `zIndex` take border width,
+  radius, shadow and stacking order tokens respectively.
+- `display`, `flexDirection`, `flexWrap`, `alignItems`, `justifyContent`,
+  `gridTemplateColumns`, `gridTemplateRows`, `position`, `overflow`,
+  `cursor` and `transition` take CSS values.
+
+See [Text props](../text/text.mdx#props) for the shared typography props.
+State props take a style object. They have no default styles.
+
+- Use `_hover`, `_active`, `_focus`, `_focusVisible`, `_focusWithin` and
+  `_visited` for pointer, keyboard and link states.
+- Use `_checked`, `_disabled`, `_expanded`, `_invalid`, `_mixed`, `_pressed`,
+  `_readOnly` and `_selected` for control states.
+- Use `_first`, `_last`, `_even` and `_odd` for position among siblings of the same type.
+- Use `_before`, `_after` and `_placeholder` for pseudo-elements.
+
+## Element and style props
+
+- `as` selects an HTML element or React component. The default is `div`.
+  Pass its content as `children`. Its props determine which attributes,
+  ARIA properties, event handlers and `ref` you can use.
+- Use [style props](../../styling/style-props.ts) for single values,
+  responsive values and state styles. Check the [token categories and shorthand names](../../styling/contract.ts)
+  for the values each prop accepts.
+- Use the [full list of state selectors](../../styling/states.ts) to find
+  a prop such as `_focusVisible` and see which CSS selectors activate it.
+- Pass a string to `className` or a React `CSSProperties` object to `style`.
+  Inline styles take precedence.
 
 ## Move from Paste
 
@@ -143,6 +261,7 @@ prop with the same name as a style prop, such as a numeric `size`,
 
 ## Attribution
 
-Paste credits Rebass for the Box design and Chakra UI for state props. Paste used Styled System.
+Paste based Box on [Rebass](https://rebassjs.org/) and used [Styled System](https://styled-system.com/).
+[Chakra UI](https://chakra-ui.com/) inspired the state props.
 
 This guide is adapted from the Twilio Paste [Box guidelines](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/box/index.mdx) and [Box API page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/box/api.mdx) at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
