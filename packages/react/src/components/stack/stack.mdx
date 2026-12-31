@@ -18,11 +18,19 @@ with the layout so you can move the same card to another layout unchanged.
 
 ## Vertical stack
 
+Use a column when each item needs room for a description and an action.
+In the resource cards, the gap separates the cards. The padding inside each
+Box keeps the heading, description and link together.
+
 Use `orientation="vertical"` for a column. Items stretch across the available
 width unless they have their own width or alignment. Set `alignItems="start"`
 to keep items at their natural width.
 
 ## Horizontal stack
+
+Use a row for short, related actions. Save comes first and uses the primary
+button style. Cancel and Close project stay secondary to Save even if the
+last action wraps to another line.
 
 Use `orientation="horizontal"` for a row. Stack centers the items vertically.
 When items wrap, the same gap separates rows and items. Set `rowGap` to
@@ -42,6 +50,9 @@ switches to a row at 1024 pixels. TypeScript can then check the starting
 direction and the number of overrides.
 
 Set `gap` independently to change spacing at different breakpoints.
+The bot setup example increases the gap when the steps move side by side.
+Each Box keeps a step heading with its field. Both headings are at the same
+level because the steps belong to the same task.
 
 ## Children and customization
 
@@ -58,6 +69,10 @@ To keep several elements together, put them in one Box.
 
 Keep items in reading order at every width. Check that the heading levels
 and keyboard order still make sense when a row wraps or becomes a column.
+
+Press Tab through the bot setup at both widths. Focus should move from
+Unique name to Messaging URL. If you use CSS `order` to put the URL first,
+the visual sequence can disagree with the order people hear or tab through.
 
 Stack renders a `div` by default. Choose `as="ul"` with `li` children for a list.
 The ref, events and ARIA attributes apply to the element you choose. Stack uses

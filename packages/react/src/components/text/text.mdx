@@ -18,6 +18,10 @@ that use Text in Panda's scan.
 Set `as` each time you use Text. The default `div` gives assistive technology
 no specific role. A large font alone cannot identify a heading.
 
+"Welcome to your workspace" introduces the page here, so it uses `as="p"`.
+If the same words title the page, use `as="h1"`. A screen reader user can
+then jump to the title by heading, even if the two versions look identical.
+
 - Use `h1` to `h6` for headings. Choose the level from the page structure, then set the size with
   style props.
 - Use `p` for a paragraph and `li` for a list item.
@@ -53,7 +57,10 @@ Set `fontSize` and `lineHeight` together. Text keeps `lineHeight30` when you cha
 which can make large text overlap. Start with matching numbers, such as `fontSize70` with
 `lineHeight70`.
 
-The title is an `h3` because it sits under this section’s `h2`.
+The title is an `h3` because it sits under this section’s `h2`. The paragraph
+uses `fontFamilyText` for the instructions. Nest `Text as="code"` around just
+`npm install` to identify the command and give it a monospace font. Without
+`as`, the nested `div` would be invalid inside a paragraph.
 
 A nested Text applies its own default color, size and line height. It does not inherit them from
 the outer Text. To match the outer Text, repeat any overrides on the nested Text.

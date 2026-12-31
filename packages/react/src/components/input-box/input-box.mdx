@@ -1,12 +1,22 @@
 # InputBox
 
 Use InputBox to draw a shared frame around a native input, select or textarea.
-The frame shows focus when a control inside it has focus.
+The frame shows focus when a control inside it has focus. Choose the control
+first. Use an input for one value, a textarea for notes that can span several
+lines or a select for a fixed set of choices. The native control handles
+editing, keyboard input and form submission.
 
 ## Add a unit
 
-Use `insertBefore` and `insertAfter` for a currency symbol, unit or other
-content. Include the unit in the label so screen reader users hear it.
+In the hourly rate field, `insertBefore` puts `$` before the input and
+`insertAfter` puts `/hr` after it. The user can replace `45` without deleting
+the unit. When you submit a form, it sends `rate=45` if the value stays unchanged.
+Omit either prop when you need a unit on only one side.
+The grid uses `minmax(0, 1fr)` so the field can shrink on narrow screens
+without pushing the unit outside the frame.
+
+Keep the unit out of the placeholder. A placeholder disappears as you type.
+Include the unit in the label so screen reader users hear it.
 Use `Prefix` and `Suffix` as children when you need to style the parts
 directly. Give them the same variant and disabled state as the frame.
 
@@ -17,12 +27,20 @@ to keep it out of the layout. Otherwise it can add a gap in a grid or flex conta
 
 ## Show field states
 
-Set `disabled` or `readOnly` on both the frame and the control. Disabled fields
+Use `readOnly` for a value people can copy but cannot edit, such as an account ID.
+Use `disabled` when a field does not apply, such as delivery notes for a pickup.
+
+Set `disabled` or `readOnly` on both the frame and the control. Setting only
+the frame changes how the field looks but leaves the control editable. Disabled fields
 skip keyboard focus and form submission. Read-only fields keep both. A native
 select does not support `readOnly`.
 
 Set `hasError` on InputBox and `aria-invalid` on the control. Explain how to
 fix the error. Use `aria-describedby` to connect the message to the control.
+In the delivery notes example, spaces alone leave the error in place. Enter
+"Leave at reception" to clear the message, its association with the textarea
+and the error style together.
+
 The disabled style takes priority over read-only and error styles. The
 read-only style takes priority over the error style.
 
@@ -30,7 +48,9 @@ read-only style takes priority over the error style.
 
 Use `variant="inverse"` on an inverse surface. Place the select and
 `InputChevronWrapper` in a relatively positioned Box inside InputBox.
-Leave space for the arrow. The wrapper lets pointer events reach the select.
+The example removes the browser arrow with `appearance="none"` to avoid
+two arrows. Right padding keeps long option labels clear of the icon.
+The wrapper lets pointer events reach the select.
 Use `getInputChevronIconColor(variant, disabled, readOnly)` for the decorative icon.
 
 Each part forwards its ref, events, style props, `className` and `style` to
