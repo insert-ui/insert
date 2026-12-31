@@ -183,6 +183,8 @@ To check the production build locally, stop the development server first.
 2. Run `bun run docs:preview`. Open http://localhost:3000 to check the Worker and static files.
 3. In `apps/docs`, run `bunx wrangler deploy --dry-run` to check the build without publishing it.
 
+Before you add, update or review a guide, [start with Paste](#preserve-paste-lessons).
+
 To publish a guide, add `packages/react/src/components/<slug>/<slug>.mdx`. Use the same
 kebab-case name for the folder and file. For example, `date-picker/date-picker.mdx` publishes
 `/date-picker`. Start with a plain Markdown heading such as `# Date picker`, then a short
@@ -194,21 +196,33 @@ site and keep section links. Other relative links open the file on GitHub.
 
 #### Preserve Paste lessons
 
-Read the guide at the [pinned Paste revision](#license) under
-`packages/paste-website/src/pages`. Follow links to explanations and supporting examples.
-If there is no guide, use Paste stories and code that calls the component.
+1. **Open the original page** under `packages/paste-website/src/pages` at the
+   [pinned Paste revision](#license). Use its sections, prose and examples as
+   your starting draft. Follow links to supporting material. If Paste has no page,
+   start with its stories or the code that uses the component.
+2. **Work through the source in order.** Read each section and paragraph with its
+   illustrations, comparisons and examples. In the component inventory, link each
+   section, lesson and example to its source. Note what each passage teaches, including
+   content guidance and common mistakes. Mark each lesson, example, rule, variant,
+   size, prop and API behavior as kept, changed or dropped.
+   Get maintainer approval for substantive changes, omissions and example
+   substitutions before you start the work.
+3. **Adapt the original for Insert.** Use ISO 24495-1 and ASD-STE100 to clarify the
+   wording. Keep each passage’s purpose, reasoning, instructions, qualifications,
+   exceptions and accessibility advice. Explain what to choose and what can go
+   wrong. Keep useful illustrations and comparisons. Describe the differences
+   in text. Use Insert’s approved API and behavior to make the original examples
+   work. Keep their scenarios. Then add useful Insert guidance.
+4. **Compare the full source and rendered guide side by side.** In the same
+   inventory, link each section and lesson to its destination and each example
+   to its demo. Check each passage for the full explanation and teaching detail.
+   Explain each difference, including omissions.
 
-In the [component inventory](AGENTS.md#component-definition-of-done), link each lesson
-to its source. Include what visual comparisons, accessibility advice, content guidance
-and common mistakes teach.
+For ScreenReaderOnly, mark a standalone About explanation reduced to an
+introductory sentence as changed. A delivery address in place of the Flex card
+also counts as a change, even when both demos teach hidden headings.
 
-In the guide, explain what to choose, why it matters and what can go wrong.
-Show the choice with a working example that uses Insert's approved API. Keep useful visual
-comparisons. Explain the difference in text so readers can compare both options
-without seeing the image.
-
-For each lesson in the PR, ask what readers can now decide and why. For example,
-compare the voice control advice in Paste's
+Compare the voice control advice in Paste's
 [Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx?plain=1#L135)
 with [Navigate with Button styling](https://insert-ui.dev/button#navigate-with-button-styling).
 Even if every demo renders, can readers explain why a voice command to click a

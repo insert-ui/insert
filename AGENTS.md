@@ -90,10 +90,9 @@ labels, decorative icons, size and color. Center icons beside their text.
 
 ## Component definition of done
 
-1. **Before a port**, use the [docs workflow](README.md#preserve-paste-lessons)
-   to include each lesson in the component inventory. Mark every lesson, example,
-   rule, variant, size, prop and API behavior as kept, changed or dropped.
-   Get maintainer approval for each change or omission before building.
+1. **Start with Paste’s original sections, prose and examples.** Before a port
+   or when adding, updating or reviewing a guide, follow the
+   [guide workflow](README.md#preserve-paste-lessons).
 2. **Check the API.** Refs, events, ARIA attributes and style props reach their
    intended elements. Check that props such as `offset` reach React Aria when
    Box recognizes the same name. Apps supply all text through props or children,
@@ -105,12 +104,10 @@ labels, decorative icons, size and color. Center icons beside their text.
    each variant and state in browser tests.
    Run `bun run storybook:build`, inspect the built
    stories and render the built component with `renderToString` in Node.
-4. **Write the guide.** Follow the [docs workflow](README.md#docs-site) to teach
-   the approved lessons and check the guide and its live examples.
-5. **Report coverage in the PR.** Use the final inventory to link each Paste
-   lesson to its guide section or demo and each example to its demo. Explain
-   approved changes and omissions. Include the [verification results](#verification)
-   and any gaps.
+4. **Write and review the guide.** Complete the source comparison in the
+   component inventory. [Check the live examples](README.md#add-and-check-live-examples).
+5. **Report coverage in the PR.** Include the final inventory,
+   [verification results](#verification) and any gaps.
 
 ## Working rules
 
