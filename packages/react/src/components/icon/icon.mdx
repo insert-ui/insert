@@ -1,23 +1,49 @@
 # Icon
 
 Use an icon when it helps people recognize an action or notice information.
-Pair it with text when possible. The same symbol can mean different things to
-different people.
+Try removing the drawing. If the message loses meaning, give the icon a
+name. If the text still says everything, mark the icon as decorative or
+leave it out.
 
 ## Add an icon
 
 Install `@tabler/icons-react` in your app. Import each drawing from its own
-path so Node loads only the icons you need. Pass the component to `icon`.
+path so Node can load it without evaluating the whole icon set. Pass the
+React component to `icon`. Insert applies the same size, color, and accessibility
+rules to each drawing.
+
+SVG describes lines and shapes. The edges stay sharp when people zoom in.
+You can change the size and color in code without keeping a separate image
+file for each combination.
 
 Use `decorative` when the label already gives the meaning. Screen readers skip
-the drawing. Put actions and focus on a button or link. For an
-[icon-only button](../button/button.mdx#choose-a-size-and-label-icons), give the button
-an accessible name in the reader's language.
+the drawing. In **Add event**, the text already names the action.
+Naming the icon “Add event” would make people hear the action twice.
 
 ## Give an icon a name
 
-If the icon adds information, pass a translated `title`. Describe the meaning.
-For example, use “Private” for a lock that marks a private calendar.
+The lock beside **Team calendar** marks the calendar as private.
+Pass a translated `title` of **Private** so a screen reader conveys that
+information. **Padlock** leaves readers to guess whether the calendar is
+private or editing is locked. If you add **Private** to the visible text,
+make the lock decorative.
+
+## Compare icon labels
+
+A plus sign can add an item to a cart, create an event, or zoom in on a map.
+The drawing stays the same. The name depends on what happens here.
+
+Even familiar symbols can mean different things across cultures. A thumbs-up
+can signal approval or cause offense. Pair the icon with visible text when
+people may read it differently. A screen reader name alone cannot help a
+sighted reader who does not recognize the symbol.
+
+Put the interaction on a [Button](../button/button.mdx) for an action or a
+link for navigation. A click handler on a drawing alone gives people no
+keyboard focus or standard way to activate it. Let the control handle focus,
+hover, and presses across the whole target. For an
+[icon-only button](../button/button.mdx#label-an-icon-button), give the button
+a translated name and mark its icon as decorative.
 
 ## Size and color
 
