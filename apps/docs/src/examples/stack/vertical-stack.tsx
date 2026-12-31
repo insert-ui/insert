@@ -4,7 +4,7 @@ export default function Resources() {
   return (
     <Stack gap="space60" orientation="vertical">
       <Box backgroundColor="colorBackground" padding="space50">
-        <Text as="h3" fontWeight="fontWeightBold">
+        <Text as="h4" fontWeight="fontWeightBold">
           What&apos;s new at Twilio
         </Text>
         <Text as="p" marginY="space40">
@@ -20,7 +20,7 @@ export default function Resources() {
         </Button>
       </Box>
       <Box backgroundColor="colorBackground" padding="space50">
-        <Text as="h3" fontWeight="fontWeightBold">
+        <Text as="h4" fontWeight="fontWeightBold">
           Twilio Docs
         </Text>
         <Text as="p" marginY="space40">

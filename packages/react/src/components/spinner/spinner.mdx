@@ -11,18 +11,7 @@ how many files have uploaded, show the count or a progress bar.
 Spinner uses the same size, color and naming conventions as
 [Icon](../icon/icon.mdx). The large example uses `sizeIcon80`.
 
-## Accessible animation
-
-Spinner respects the reduced motion setting in the operating system.
-With reduced motion on, the arc stays still. Make sure people can tell
-what is loading without movement. Replace the loading message with the
-result or an error when the request ends.
-
-## Default
-
-Omit `size` and `color` to pair Spinner with the default text. It uses
-`sizeIcon30` and inherits the surrounding text color, usually `colorText`.
-Compare this example with the larger Spinner above.
+## Accessibility
 
 Decide [whether the icon adds information](../icon/icon.mdx#give-an-icon-a-name).
 Paste required an explicit `decorative` value. In Insert, a `title` alone
@@ -30,7 +19,22 @@ makes Spinner informative. You can also set `decorative={false}` with a
 title. If nearby text already names the task, use `decorative` and omit
 the title.
 
-## Name the task
+### Accessible animation
+
+Spinner respects the reduced motion setting in the operating system.
+With reduced motion on, the arc stays still. Make sure people can tell
+what is loading without movement. Replace the loading message with the
+result or an error when the request ends.
+
+## Examples
+
+### Default
+
+Omit `size` and `color` to pair Spinner with the default text. It uses
+`sizeIcon30` and inherits the surrounding text color, usually `colorText`.
+Compare this example with the larger Spinner above.
+
+### Name the task
 
 Give a standalone Spinner a translated `title` that describes what is loading.
 Screen readers use it as the image name. "Loading" can be enough for a whole
@@ -41,7 +45,7 @@ The track appears immediately. The default `delay` of 250 milliseconds keeps
 the arc from flashing during a quick request. To hide the whole indicator
 for short requests, wait to render Spinner until the request has taken that long.
 
-## Show a loading message
+### Show a loading message
 
 Pair Spinner with visible text when the task might be unclear. Here,
 screen readers skip the decorative image and read "Saving changes" once.
@@ -51,7 +55,7 @@ the message appears.
 Keep interaction on the control. For a [Button](../button/button.mdx),
 use its `loading` prop to keep the label and prevent repeat actions.
 
-## Compare sizes
+### Compare sizes
 
 Set `size` to an [icon size token](../icon/icon.mdx#size-and-color).
 The sizes run from `sizeIcon05` to `sizeIcon110` in the example. Match the
@@ -59,7 +63,7 @@ number to the adjacent type. For example, pair `fontSize40` and
 `lineHeight40` with `sizeIcon40`. The square fits the height of one line
 of text. Use responsive values to change the size at a breakpoint.
 
-## Change the color
+### Change the color
 
 Set `color` to a text color token, just as you would for an Icon.
 The balance example uses `colorTextSuccess`. Keep the task in the title
@@ -68,13 +72,15 @@ so that people do not have to interpret the color.
 Check the arc against the actual background in each theme. Aim for at
 least 3.5:1 contrast.
 
-## Inherit the text color
+### Inherit the text color
 
 On an inverse background, set `colorTextInverse` on the surrounding text.
 Leave `color` off Spinner. The arc then matches "Now loading" even when
 the theme changes.
 
-## Installation and usage
+## API
+
+### Installation and usage
 
 [Set up Insert and Panda CSS](../../../README.md#install). Include the files
 that use Spinner in Panda's scan.

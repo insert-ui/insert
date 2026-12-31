@@ -22,7 +22,9 @@ Press Tab through the bot setup at both widths. Focus should move from
 Unique name to Messaging URL. If you use CSS `order` to put the URL first,
 the visual sequence can disagree with the order people hear or tab through.
 
-## Space between items
+## Examples
+
+### Space between items
 
 Set both `orientation` and `gap`. Choose a nonnegative
 [spacing token](../box/box.mdx#set-styles-with-tokens). In the row of
@@ -36,7 +38,7 @@ each item in a row, except the last. In Insert, replace `spacing` with
 each child. If you need overlap, wrap the item in a Box and set a negative
 margin on that Box. This keeps the spacing with the layout.
 
-## Vertical stack
+### Vertical stack
 
 Use a column when each item needs room for a description and an action.
 In the resource cards, the gap separates the cards. The padding inside each
@@ -46,7 +48,7 @@ Use `orientation="vertical"` for a column. Items stretch across the available
 width unless they have their own width or alignment. Set `alignItems="start"`
 to keep items at their natural width.
 
-## Horizontal stack
+### Horizontal stack
 
 Use a row for short, related actions. Save comes first and uses the primary
 button style. Cancel and Close project stay secondary to Save even if the
@@ -56,7 +58,7 @@ Use `orientation="horizontal"` for a row. Stack centers the items vertically.
 When items wrap, the same gap separates rows and items. Set `rowGap` to
 change only the space between rows.
 
-## Responsive stack
+### Responsive stack
 
 Give each step room for its label and field. On a narrow screen, enter
 a unique bot name first. Then copy the messaging URL below it. The bot
@@ -83,7 +85,9 @@ The bot setup example increases the gap when the steps move side by side.
 Each Box keeps a step heading with its field. Both headings are at the same
 level because the steps belong to the same task.
 
-## Children and customization
+## Composition
+
+### Children and customization
 
 Stack uses flexbox. Each visible child element is a separate item, including
 elements inside a fragment. An omitted child or one with `display="none"`
@@ -98,7 +102,9 @@ Stack renders a `div` by default. Choose `as="ul"` with `li` children for a list
 The ref, events and ARIA attributes apply to the element you choose. Stack uses
 `orientation` itself. Choose a component that does not require that prop.
 
-## Installation and usage
+## API
+
+### Installation and usage
 
 [Set up Insert and Panda CSS](../../../README.md#install). Include the files
 that use Stack in Panda's scan.
