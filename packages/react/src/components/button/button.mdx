@@ -94,19 +94,23 @@ icons from assistive technology. Avoid product and brand icons.
 Use an icon alone only when its meaning is clear. Give the button an accessible
 name in the app's language. Distinguish repeated actions by name.
 
+Install `@tabler/icons-react` in your app and pass the drawing to `Icon`.
+Button recognizes a single Icon and sets its padding. Use `size` on Button to
+change the padding and `size` on Icon to change the drawing.
+
 ```tsx
+import { Button, Icon } from "@insert-ui/react";
+import IconX from "@tabler/icons-react/icons/IconX";
+
 <Button variant="secondary_icon" size="icon_small" aria-label="Close preview">
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
-    <path d="M3 3l10 10M3 13L13 3" stroke="currentColor" />
-  </svg>
-</Button>
+  <Icon decorative icon={IconX} size="sizeIcon10" />
+</Button>;
 ```
 
 Use `primary_icon`, `secondary_icon`, or `destructive_icon` for an icon without
 a background. Use `size="reset"` to remove padding. For a button with a
 background, choose `icon`, `icon_small`, `circle`, or `circle_small`. Do not use
-text or `fullWidth` with those four sizes. Set the icon's own dimensions to
-change the size of the image.
+text or `fullWidth` with those four sizes.
 
 An explicit size takes precedence. Otherwise, `link`, `destructive_link`, and
 `reset` use `reset`. All other variants, including `inverse_link`, use `icon`

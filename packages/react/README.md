@@ -18,8 +18,9 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 ## Status
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
-tokens, category-specific types, and independent consumer overrides. Box, Text
-and the themes are in one package, `@insert-ui/react`. The API can change before 1.0.
+tokens, category-specific types, and independent consumer overrides. Box, Button,
+Icon, Text and the themes are in one package, `@insert-ui/react`. The API can
+change before 1.0.
 
 ## Install
 
@@ -63,11 +64,26 @@ Panda generates one shared stylesheet. Repeated styles share rules. Lazy routes 
 unused files in the scan can add rules to the initial CSS. Keep test fixtures and
 unrelated apps outside the scan.
 
+### Icons
+
+Install `@tabler/icons-react` in the app when you use its drawings directly.
+Icon uses the text color and the `sizeIcon30` token by default. Use `decorative`
+when the text gives the same information. Otherwise, supply a translated `title`.
+
+```tsx
+import { Button, Icon } from "@insert-ui/react";
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
+
+<Button aria-label="Add event">
+  <Icon decorative icon={IconPlus} />
+</Button>;
+```
+
 ### Package entries
 
 | Entry                          | Use                                                        |
 | ------------------------------ | ---------------------------------------------------------- |
-| `@insert-ui/react`             | Box, Text and their types                                  |
+| `@insert-ui/react`             | Box, Button, Icon, Text and their types                    |
 | `@insert-ui/react/theme`       | `createTheme`, `lightTheme`, `darkTheme` and `themePreset` |
 | `/css`, `/jsx`, and the others | Panda needs these to build. Do not import them in an app.  |
 
@@ -195,4 +211,5 @@ explains how to build and test the package.
 
 [MIT](LICENSE)
 
-See the [third-party license](tokens/LICENSE) included in this package.
+This package includes the MIT licenses for [Paste](tokens/LICENSE) and
+[Tabler Icons](LICENSE.tabler).

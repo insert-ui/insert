@@ -65,6 +65,17 @@ and the Sitaggart (`SIT`) team for this project.
   component and style names, source maps to original TSX, and useful diagnostics
   in development. Exclude development checks from production bundles.
 
+### Icons
+
+- Import each Tabler icon from its own path, such as
+  `import IconPlus from "@tabler/icons-react/icons/IconPlus"`. This keeps Node
+  from loading the full catalog.
+- Use `<Icon decorative icon={IconPlus} />` when text gives the meaning.
+  For an icon-only control, put the accessible name on the control. When the
+  drawing adds information, give Icon a translated `title` instead of `decorative`.
+- Icon inherits text color and defaults to `sizeIcon30`. Use a `sizeIcon`
+  token to match a different line height. Center the icon beside the text.
+
 ## Component folders
 
 - Give each component one kebab-case folder in `packages/react/src/components`. Do not
@@ -81,7 +92,6 @@ and the Sitaggart (`SIT`) team for this project.
     button.mdx            usage and accessibility guidance
     button.styles.ts      styles, when button.tsx is too large
     button.test.tsx       Bun tests for logic, not rendered UI
-    button.types.tsx      type tests
   ```
 
 - Use one file per part of a compound component, such as `dialog-title.tsx`, in the
@@ -91,7 +101,7 @@ and the Sitaggart (`SIT`) team for this project.
   only.
 - Put styling rules and types that components share in `packages/react/src/styling`.
   Panda scans only `src/components`, so keep component styles there.
-- Keep the `.stories`, `.browser`, `.test` and `.types` suffixes. Panda uses them to exclude
+- Keep the `.stories`, `.browser` and `.test` suffixes. Panda uses them to exclude
   these files from the published styles.
 
 ## Component definition of done
@@ -106,8 +116,9 @@ Every component:
   list in the pull request.
 - **Props:** Make refs, events, ARIA attributes and consumer style props work on the element
   that they belong to.
-- **Types:** Make invalid prop combinations fail the type check where practical. Prove it with
-  type tests.
+- **Types:** Make invalid prop combinations fail the type check where practical.
+  Check component usage in stories and consumer examples. Do not add separate
+  component type tests.
 - **Layout:** Do not set an outer margin by default. Do not style children from the parent.
 - **Text:** Do not write English text into a component. Take all text from the app, through props
   or children, including text for screen readers.
@@ -167,9 +178,8 @@ Keep prototype and migration proof code under `.ai/`. Record useful findings in
 Linear, then remove the proof harnesses, scripts and dependencies from the
 deliverable. Do not promote prototype checks into regression tests by default.
 
-Run `bun run check:static` for type, lint, and format checks. Add focused proof for the
-behavior changed: token and theme parity for ports, accepted and rejected prop
-types for API changes, and consumer builds for generated CSS. Test accessible
+Run `bun run check:static` for type, lint, and format checks. Check token and
+theme parity for ports. Use consumer builds to verify generated CSS. Test accessible
 behavior when adding UI. Look at each new or changed story in all three themes.
 Fix accessibility violations. Exclude a rule only for one element, with the reason in a
 comment. Report the result, workflow effects, and any blocked

@@ -1,0 +1,72 @@
+# Icon
+
+Use an icon when it helps people recognize an action or notice information.
+Pair it with text when possible. The same symbol can mean different things to
+different people.
+
+## Add an icon
+
+Install `@tabler/icons-react` in your app. Import each drawing from its own
+path so Node loads only the icons you need. Pass the component to `icon`.
+
+```tsx
+import { Button, Icon } from "@insert-ui/react";
+import IconPlus from "@tabler/icons-react/icons/IconPlus";
+
+<Button>
+  <Icon decorative icon={IconPlus} />
+  Add event
+</Button>;
+```
+
+Use `decorative` when the label already gives the meaning. Screen readers skip
+the drawing. Put actions and focus on a button or link. For an icon-only
+button, give the button an accessible name in the reader's language.
+
+## Give an icon a name
+
+If the icon adds information, pass a translated `title`. Describe the meaning.
+For example, use “Private” for a lock that marks a private calendar.
+
+```tsx
+import { Icon, Text } from "@insert-ui/react";
+import IconLock from "@tabler/icons-react/icons/IconLock";
+
+<Text alignItems="center" display="flex" gap="space20">
+  <Icon icon={IconLock} title="Private" />
+  Team calendar
+</Text>;
+```
+
+## Size and color
+
+Icon inherits the text color. Use a text color token to change it. The SVG
+fills a square that defaults to `sizeIcon30` (20px at the default root size).
+Choose a `sizeIcon` token that matches the line height of the adjacent text.
+For example, pair `sizeIcon40` with `lineHeight40`.
+
+```tsx
+<Icon color="colorTextLink" decorative icon={IconPlus} size="sizeIcon40" />
+```
+
+The frame is an inline flex span. Use `as` to change its HTML element. The
+ref, Box style props, `className` and `style` apply to the frame. Responsive
+values work on `size` and other style props.
+
+## Change the stroke
+
+The frame's `strokeWidth` does not override the SVG's stroke width. To change
+the weight of an outline, set Tabler's `stroke` on the drawing. Forward the
+props so Icon can still set its size and accessible name.
+
+```tsx
+import { Icon } from "@insert-ui/react";
+import type { IconProps as TablerIconProps } from "@tabler/icons-react";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
+
+function ThinArrow(props: TablerIconProps) {
+  return <IconArrowRight {...props} stroke={1.5} />;
+}
+
+<Icon decorative icon={ThinArrow} />;
+```

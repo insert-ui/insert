@@ -18,8 +18,9 @@ decision. Paste's Box and Text APIs are the reference for that experience.
 ## Status
 
 Light and dark design tokens are implemented. Each theme has 461 public semantic
-tokens, category-specific types, and independent consumer overrides. Box, Text
-and the themes are in one package, `@insert-ui/react`. The API can change before 1.0.
+tokens, category-specific types, and independent consumer overrides. Box, Button,
+Icon, Text and the themes are in one package, `@insert-ui/react`. The API can
+change before 1.0.
 
 ## Install and use
 
@@ -217,8 +218,8 @@ checkout.
 If Panda cannot read the styles stored in the package, it scans the files passed to
 `panda lib --files`. That option covers every built file in `dist/components/`.
 
-Panda scans every TypeScript file in `src/components/` except stories, tests and
-type tests. Those files and guidance are not published.
+Panda excludes stories and tests from the component styles. The package also
+excludes these files and the component guidance.
 
 ### Load the source in a workspace app
 
@@ -244,7 +245,7 @@ Put each test next to the file it tests, with the same base name.
   overrides, breakpoints, states and themes. `browser-setup/` has the shared setup.
 - `*.stories.tsx` are also tests. Each one must render and pass the
   [accessibility checks](#accessibility-checks) in every theme.
-- `*.types.ts(x)` check which types TypeScript accepts. The type check covers them.
+- The type check covers component usage in stories and browser tests.
 - Browser tests share one stylesheet, as an app does. Write style values in the
   test's JSX so Panda can find them.
 
@@ -339,7 +340,13 @@ Insert adapts tokens, interaction selectors, components, icons and guidance from
 at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
 The React package includes [Paste's MIT license](packages/react/tokens/LICENSE).
 
+Insert uses [Tabler Icons for React 3.64.0](https://github.com/tabler/tabler-icons/tree/e5a9efbccc476fb83f452c45afd5e40da2a77fdc)
+for interface icons. Copyright (c) 2020-2026 Paweł Kuna.
+The React package includes [Tabler's MIT license](packages/react/LICENSE.tabler).
+
 The interaction selectors draw on [Chakra UI](https://github.com/chakra-ui/chakra-ui)
 and [WAI-ARIA states and properties](https://www.w3.org/WAI/PF/aria-1.1/states_and_properties).
+For Icon, see Paste's [IconWrapper](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-icons/src/helpers/IconWrapper.tsx)
+and [icon guidance](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/icon/usage-guidelines/index.mdx).
 For Button, see Paste's [usage and accessibility guidance](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/button/index.mdx)
 and [Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx).
