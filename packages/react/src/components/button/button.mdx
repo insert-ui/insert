@@ -4,22 +4,7 @@ Use a button to perform an action, such as saving a draft or opening a dialog.
 Use a link to go to a URL that someone can bookmark, share, or open in another tab.
 A link must not change or delete data.
 
-```tsx
-import { Button } from "@insert-ui/react";
-
-export function PlanActions({ onEdit }: { onEdit: () => void }) {
-  return (
-    <>
-      <Button variant="link" onPress={onEdit}>
-        Edit plan
-      </Button>
-      <Button as="a" href="/plans" variant="primary">
-        Plans
-      </Button>
-    </>
-  );
-}
-```
+## Actions and links
 
 "Edit plan" is a button. Enter and Space activate it. "Plans" is a link. Enter
 follows it. Use Tab to move focus. Keep the focus indicator visible on each
@@ -60,17 +45,6 @@ When navigation needs the emphasis of a button, use `as="a"` with a nonempty
 `href`. Choose `primary`, `secondary`, `inverse`, or `reset`. Links cannot be
 disabled or loading.
 
-```tsx
-<Button
-  as="a"
-  href="https://example.com/help"
-  variant="secondary"
-  i18nExternalLinkLabel="(opens an external page)"
->
-  Visit help center
-</Button>
-```
-
 For plain text, Button adds a forward arrow for internal links or an external
 link icon for URLs that start with `http:` or `https:` and contain no spaces.
 Supply the external link label in the reader's language, in parentheses.
@@ -91,21 +65,14 @@ label. Use a trailing chevron for the next step in a sequence. Reserve the
 arrow for navigation. Use at most one icon on each side. Hide decorative
 icons from assistive technology. Avoid product and brand icons.
 
+## Label an icon button
+
 Use an icon alone only when its meaning is clear. Give the button an accessible
 name in the app's language. Distinguish repeated actions by name.
 
 Install `@tabler/icons-react` in your app and pass the drawing to [Icon](../icon/icon.mdx).
 Button recognizes a single Icon and sets its padding. Use `size` on Button to
 change the padding and `size` on Icon to change the drawing.
-
-```tsx
-import { Button, Icon } from "@insert-ui/react";
-import IconX from "@tabler/icons-react/icons/IconX";
-
-<Button variant="secondary_icon" size="icon_small" aria-label="Close preview">
-  <Icon decorative icon={IconX} size="sizeIcon10" />
-</Button>;
-```
 
 Use `primary_icon`, `secondary_icon`, or `destructive_icon` for an icon without
 a background. Use `size="reset"` to remove padding. For a button with a
@@ -117,21 +84,25 @@ An explicit size takes precedence. Otherwise, `link`, `destructive_link`, and
 for one child whose component display name contains `Icon`. They use
 `default` for other content. Set the size explicitly for an inline SVG.
 
+## Compare icon and circle buttons
+
+Use the same drawing in each shape to compare the space around it. Each group changes
+the number of items in a sample cart.
+
 ## Submit a form
+
+Choose a variant and size. Submit the form to see the loading indicator, or select
+**Disable submission** to see the disabled state.
 
 Button defaults to `type="button"`. Give a form a submit button. Set
 `loading` while the app must wait before it can show the result.
-
-```tsx
-<Button type="submit" loading={saving}>
-  Save draft
-</Button>
-```
 
 Keep the label stable. The spinner appears immediately. Button reserves space for
 the label and prevents repeat activation while the action is pending. Give
 progress or error details nearby when a spinner alone cannot explain the wait.
 Skip the spinner for actions that finish immediately.
+
+## Disable an action
 
 Use `disabled` sparingly. Explain why the action is unavailable. If the reason
 is unclear, keep the button available and show a useful validation message

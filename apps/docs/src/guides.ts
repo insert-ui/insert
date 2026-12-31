@@ -12,3 +12,7 @@ export function collectGuides(files: Record<string, string>) {
     })
     .toSorted((a, b) => a.title.localeCompare(b.title, "en"));
 }
+
+export function examplePath(slug: string, section: string) {
+  return `./examples/${slug}/${section}.tsx`;
+}
