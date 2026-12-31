@@ -14,3 +14,11 @@
   src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
     format("woff2");
 }
+
+.example-source > summary::-webkit-details-marker {
+  display: none;
+}
+
+.example-source[open] > summary > .example-chevron {
+  transform: rotate(90deg);
+}

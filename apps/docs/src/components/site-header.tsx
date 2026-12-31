@@ -35,13 +35,13 @@ export function SiteHeader({ iconUrl }: { iconUrl: string }) {
           borderLeftStyle="solid"
           borderLeftWidth="borderWidth10"
           color="colorTextWeak"
-          display={["none", "block"]}
+          display={["none", null, "block"]}
           paddingLeft="space50"
         >
           Docs
         </Box>
       </Box>
-      <Box alignItems="center" display="flex" gap={["space40", "space60"]}>
+      <Box alignItems="center" display="flex" gap={["space40", null, "space60"]}>
         <PlainAnchor href={`${reactPackageUrl}/README.md#install`}>
           Install
           <Icon decorative icon={IconArrowUpRight} size="sizeIcon10" />

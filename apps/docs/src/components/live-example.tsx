@@ -109,10 +109,6 @@ export function LiveExample() {
       >
         <AccountPanel />
       </Box>
-      <style>{`
-        .example-source > summary::-webkit-details-marker { display: none; }
-        .example-source[open] > summary > .example-chevron { transform: rotate(90deg); }
-      `}</style>
       <Box as="details" className="example-source" padding="space50">
         <Box
           _focusVisible={{ boxShadow: "shadowFocus" }}
