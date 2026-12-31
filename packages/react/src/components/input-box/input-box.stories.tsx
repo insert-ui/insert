@@ -55,7 +55,7 @@ function Fields({ disabled, hasError, readOnly, variant = "default" }: State) {
           rows={2}
         />
       </InputBox>
-      <InputBox {...state} type="hidden">
+      <InputBox {...state} display="none" type="hidden">
         <input name="reference" type="hidden" value="123" />
       </InputBox>
       <label htmlFor={id + "price"}>Price in dollars</label>

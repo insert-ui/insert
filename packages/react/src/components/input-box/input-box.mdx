@@ -12,7 +12,8 @@ directly. Give them the same variant and disabled state as the frame.
 
 Put the label, name, value and form attributes on the native control. Set
 `type` on the input itself. For a hidden value, also set `type="hidden"` on
-InputBox to remove its background and shadow. The frame does not hide its children.
+InputBox to remove its background and shadow. Set `display="none"` on the frame
+to keep it out of the layout. Otherwise it can add a gap in a grid or flex container.
 
 ## Show field states
 
