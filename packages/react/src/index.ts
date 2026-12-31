@@ -1,5 +1,7 @@
 export * from "./components/box/index.ts";
 
+export * from "./components/input-box/index.ts";
+
 export * from "./components/button/index.ts";
 
 export * from "./components/icon/index.ts";

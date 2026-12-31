@@ -1,0 +1,37 @@
+# InputBox
+
+Use InputBox to draw a shared frame around a native input, select or textarea.
+The frame shows focus when a control inside it has focus.
+
+## Add a unit
+
+Use `insertBefore` and `insertAfter` for a currency symbol, unit or other
+content. Include the unit in the label so screen reader users hear it.
+Use `Prefix` and `Suffix` as children when you need to style the parts
+directly. Give them the same variant and disabled state as the frame.
+
+Put the label, name, value and form attributes on the native control. Set
+`type` on the input itself. For a hidden value, also set `type="hidden"` on
+InputBox to remove its background and shadow. The frame does not hide its children.
+
+## Show field states
+
+Set `disabled` or `readOnly` on both the frame and the control. Disabled fields
+skip keyboard focus and form submission. Read-only fields keep both. A native
+select does not support `readOnly`.
+
+Set `hasError` on InputBox and `aria-invalid` on the control. Explain how to
+fix the error. Use `aria-describedby` to connect the message to the control.
+The disabled style takes priority over read-only and error styles. The
+read-only style takes priority over the error style.
+
+## Add a dropdown arrow
+
+Use `variant="inverse"` on an inverse surface. Place the select and
+`InputChevronWrapper` in a relatively positioned Box inside InputBox.
+Leave space for the arrow. The wrapper lets pointer events reach the select.
+Use `getInputChevronIconColor(variant, disabled, readOnly)` for the decorative icon.
+
+Each part forwards its ref, events, style props, `className` and `style` to
+its own div. Use a separate ref on the control to focus it. Keep a visible
+focus indicator when you change the styles.
