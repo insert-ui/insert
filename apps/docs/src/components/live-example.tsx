@@ -109,11 +109,12 @@ export function LiveExample() {
       >
         <AccountPanel />
       </Box>
-      <Box as="details" className="example-source" padding="space50">
+      <Box as="details" padding="space50">
         <Box
           _focusVisible={{ boxShadow: "shadowFocus" }}
           alignItems="center"
           as="summary"
+          {...{ "&::-webkit-details-marker": { display: "none" } }}
           borderRadius="borderRadius10"
           cursor="pointer"
           display="flex"
@@ -121,7 +122,11 @@ export function LiveExample() {
           gap="space30"
           outline="2px solid transparent"
         >
-          <Icon className="example-chevron" decorative icon={IconChevronRight} />
+          <Icon
+            decorative
+            icon={IconChevronRight}
+            {...{ "details[open] > summary > &": { transform: "rotate(90deg)" } }}
+          />
           <Icon decorative icon={IconCode} />
           View TSX
         </Box>
