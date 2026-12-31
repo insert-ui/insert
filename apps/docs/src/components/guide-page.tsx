@@ -7,7 +7,7 @@ import { CodeBlock } from "./code-block.tsx";
 import { DocsPage } from "./docs-page.tsx";
 import { TextAnchor, TextLink } from "./links.tsx";
 import { examples } from "../examples.tsx";
-import { ExampleThemePicker, liveExampleSection } from "./example-frame.tsx";
+import { ExampleThemePicker } from "./example-frame.tsx";
 import {
   InlineCode,
   Lead,
@@ -16,6 +16,8 @@ import {
   PageTitle,
   Paragraph,
   SectionHeading,
+  SubtopicHeading,
+  TopicHeading,
   UnorderedList,
 } from "./prose.tsx";
 
@@ -40,7 +42,15 @@ function GuideLink({ children, href, slug }: { children: ReactNode; href: string
   );
 }
 
-function createOptions(slug: string) {
+function createOptions(slug: string, body: Array<MarkdownToJSX.ASTNode>) {
+  function exampleFor(node: MarkdownToJSX.ASTNode) {
+    if (node.type === RuleType.heading && (node.level === 2 || node.level === 3)) {
+      return examples.get(examplePath(slug, node.id));
+    }
+  }
+
+  const firstExample = body.find(exampleFor);
+
   return {
     disableParsingRawHTML: true,
     overrides: {
@@ -48,6 +58,8 @@ function createOptions(slug: string) {
       code: InlineCode,
       h1: PageTitle,
       h2: SectionHeading,
+      h3: TopicHeading,
+      h4: SubtopicHeading,
       li: ListItem,
       ol: OrderedList,
       p: Paragraph,
@@ -58,13 +70,14 @@ function createOptions(slug: string) {
         return <CodeBlock code={node.text} key={state.key} language={node.lang} />;
       }
 
-      if (node.type === RuleType.heading && node.level === 2) {
-        const Example = examples.get(examplePath(slug, node.id));
+      if (node.type === RuleType.heading) {
+        const Example = exampleFor(node);
 
         if (Example) {
           return (
             <Fragment key={state.key}>
               {next()}
+              {node === firstExample && <ExampleThemePicker as="p" label="Example theme" />}
               <Example section={node.id} />
             </Fragment>
           );
@@ -90,14 +103,12 @@ export function GuidePage({ slug, source }: { slug: string; source: string }) {
   const title = nodes.slice(0, 1);
   const lead = nodes.slice(1, 2);
   const body = nodes.slice(2);
-  const options = createOptions(slug);
-  const themeSection = { id: liveExampleSection.id, label: "Example theme" };
+  const options = createOptions(slug, body);
 
   return (
-    <DocsPage sections={[...readSections(title), themeSection, ...readSections(body)]} slug={slug}>
+    <DocsPage sections={readSections(nodes)} slug={slug}>
       {astToJSX(title, options)}
       {astToJSX(lead, { ...options, overrides: { ...options.overrides, p: Lead } })}
-      <ExampleThemePicker label={themeSection.label} />
       {astToJSX(body, options)}
     </DocsPage>
   );
