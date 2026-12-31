@@ -37,8 +37,12 @@ Link each record to its issues.
 ## Component architecture
 
 - Compose public primitives. Expose visual parts that consumers can style or
-  replace. Keep internal layout private. Each part styles itself. The surrounding
-  layout controls outer spacing.
+  replace. Keep internal layout private. Each part styles itself.
+- The surrounding layout owns placement, outer spacing and alignment among
+  siblings. A reusable component owns its content, appearance and internal
+  layout. Support consumer customization through standard style props.
+  Show this separation by default in code examples. A Card should use the
+  same props in a grid and a stack.
 - Components provide accessible semantics, keyboard behavior, focus and state
   coordination by default. Assess native HTML and CSS alongside React Aria
   Components for each task. Prefer React Aria's interaction defaults when Paste
