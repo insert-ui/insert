@@ -1,6 +1,9 @@
-import { Box, Text } from "@insert-ui/react";
+import { Box, Icon, Text } from "@insert-ui/react";
 import { createLink } from "@tanstack/react-router";
-import { Box as BoxIcon, Component, Palette, Type } from "lucide-react";
+import IconBox from "@tabler/icons-react/icons/IconBox";
+import IconComponents from "@tabler/icons-react/icons/IconComponents";
+import IconPalette from "@tabler/icons-react/icons/IconPalette";
+import IconTypography from "@tabler/icons-react/icons/IconTypography";
 import { useGuides } from "../pages.ts";
 import type { AnchorProps } from "./links.tsx";
 
@@ -70,17 +73,18 @@ export function SiteNav() {
         >
           <li>
             <NavLink to="/tokens">
-              <Palette aria-hidden size={20} />
+              <Icon decorative icon={IconPalette} />
               Tokens
             </NavLink>
           </li>
           {guides.map(({ slug, title }) => {
-            const Icon = slug === "box" ? BoxIcon : slug === "text" ? Type : Component;
+            const icon =
+              slug === "box" ? IconBox : slug === "text" ? IconTypography : IconComponents;
 
             return (
               <li key={slug}>
                 <NavLink params={{ slug }} to="/$slug">
-                  <Icon aria-hidden size={20} />
+                  <Icon decorative icon={icon} />
                   {title}
                 </NavLink>
               </li>

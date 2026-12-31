@@ -11,9 +11,9 @@
     "@fontsource-variable/geist": "6.0.1",
     "@fontsource-variable/geist-mono": "6.0.1",
     "@insert-ui/react": "workspace:*",
+    "@tabler/icons-react": "3.64.0",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-start": "1.170.3",
-    "lucide-react": "1.96.0",
     "markdown-to-jsx": "9.12.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -1,15 +1,19 @@
-import { Box, Text } from "@insert-ui/react";
+import { Box, Icon, Text } from "@insert-ui/react";
 import { useHydrated } from "@tanstack/react-router";
-import { CodeXml, Leaf, Moon, Sun } from "lucide-react";
+import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
+import IconCode from "@tabler/icons-react/icons/IconCode";
+import IconLeaf from "@tabler/icons-react/icons/IconLeaf";
+import IconMoon from "@tabler/icons-react/icons/IconMoon";
+import IconSun from "@tabler/icons-react/icons/IconSun";
 import { useExampleTheme } from "../example-theme.ts";
 import { AccountPanel } from "./account-panel.tsx";
 import source from "./account-panel.tsx?raw";
 import { CodeBlock } from "./code-block.tsx";
 
 const themes = [
-  { Icon: Sun, label: "Light", name: "light" },
-  { Icon: Moon, label: "Dark", name: "dark" },
-  { Icon: Leaf, label: "Forest", name: "forest" },
+  { icon: IconSun, label: "Light", name: "light" },
+  { icon: IconMoon, label: "Dark", name: "dark" },
+  { icon: IconLeaf, label: "Forest", name: "forest" },
 ] as const;
 
 export const liveExampleSection = { id: "live-example", label: "Live example" };
@@ -57,7 +61,7 @@ export function LiveExample() {
           padding="space0"
           rowGap="space30"
         >
-          {themes.map(({ Icon, label, name }) => (
+          {themes.map(({ icon, label, name }) => (
             <Box
               alignItems="center"
               as="label"
@@ -84,9 +88,7 @@ export function LiveExample() {
                 type="radio"
                 value={name}
               />
-              <Box as="span" display={["none", "flex"]}>
-                <Icon aria-hidden size={18} />
-              </Box>
+              <Icon decorative display={["none", "inline-flex"]} icon={icon} />
               {label}
             </Box>
           ))}
@@ -107,25 +109,25 @@ export function LiveExample() {
       >
         <AccountPanel />
       </Box>
-      <Box as="details" padding="space50">
+      <style>{`
+        .example-source > summary::-webkit-details-marker { display: none; }
+        .example-source[open] > summary > .example-chevron { transform: rotate(90deg); }
+      `}</style>
+      <Box as="details" className="example-source" padding="space50">
         <Box
           _focusVisible={{ boxShadow: "shadowFocus" }}
+          alignItems="center"
           as="summary"
           borderRadius="borderRadius10"
           cursor="pointer"
+          display="flex"
           fontWeight="fontWeightMedium"
+          gap="space30"
           outline="2px solid transparent"
         >
-          <Box
-            alignItems="center"
-            as="span"
-            display="inline-flex"
-            gap="space30"
-            marginLeft="space20"
-          >
-            <CodeXml aria-hidden size={18} />
-            View TSX
-          </Box>
+          <Icon className="example-chevron" decorative icon={IconChevronRight} />
+          <Icon decorative icon={IconCode} />
+          View TSX
         </Box>
         <Box marginTop="space50">
           <CodeBlock code={source} />

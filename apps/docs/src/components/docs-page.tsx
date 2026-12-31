@@ -1,5 +1,5 @@
-import { Box, Text } from "@insert-ui/react";
-import { ArrowRight } from "lucide-react";
+import { Box, Icon, Text } from "@insert-ui/react";
+import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import type { ReactNode } from "react";
 import { useGuides } from "../pages.ts";
 import { PlainAnchor, TextLink } from "./links.tsx";
@@ -42,7 +42,7 @@ export function DocsPage({
         {nextPage && (
           <Box marginTop="space70">
             <TextLink params={{ slug: nextPage.slug }} to="/$slug">
-              Next: {nextPage.title} <ArrowRight aria-hidden size={16} />
+              Next: {nextPage.title} <Icon decorative icon={IconArrowRight} size="sizeIcon10" />
             </TextLink>
           </Box>
         )}
