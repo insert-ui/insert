@@ -1,47 +1,96 @@
 # Spinner
 
 Use Spinner to show that work is in progress when you cannot say how much is left.
-If you know how many files have uploaded, show the count or a progress bar.
-A spinning arc gives no estimate of how much work remains.
 
-Import Spinner from `@insert-ui/react`.
+## About Spinner
 
-## Name the task
+Spinner is a loading icon. It tells people that the page is still working,
+but the moving arc gives no estimate of how much work remains. If you know
+how many files have uploaded, show the count or a progress bar.
+
+Spinner uses the same size, color and naming conventions as
+[Icon](../icon/icon.mdx). The large example uses `sizeIcon80`.
+
+## Accessibility
+
+Decide [whether the icon adds information](../icon/icon.mdx#give-an-icon-a-name).
+Paste required an explicit `decorative` value. In Insert, a `title` alone
+makes Spinner informative. You can also set `decorative={false}` with a
+title. If nearby text already names the task, use `decorative` and omit
+the title.
+
+### Accessible animation
+
+Spinner respects the reduced motion setting in the operating system.
+With reduced motion on, the arc stays still. Make sure people can tell
+what is loading without movement. Replace the loading message with the
+result or an error when the request ends.
+
+## Examples
+
+### Default
+
+Omit `size` and `color` to pair Spinner with the default text. It uses
+`sizeIcon30` and inherits the surrounding text color, usually `colorText`.
+Compare this example with the larger Spinner above.
+
+### Name the task
 
 Give a standalone Spinner a translated `title` that describes what is loading.
-Screen readers use it as the image name. "Loading messages" identifies the
-part of the page that is busy. "Spinner" only describes the image.
+Screen readers use it as the image name. "Loading" can be enough for a whole
+page. If only the message list is busy, use "Loading messages". "Spinner"
+only describes the image.
 
 The track appears immediately. The default `delay` of 250 milliseconds keeps
 the arc from flashing during a quick request. To hide the whole indicator
 for short requests, wait to render Spinner until the request has taken that long.
 
-Spinner respects the system setting for reduced motion. The arc stays still,
-so keep the task clear without movement. Replace the loading message with
-the result or an error when the request ends.
+### Show a loading message
 
-## Show a loading message
+Pair Spinner with visible text when the task might be unclear. Here,
+screen readers skip the decorative image and read "Saving changes" once.
+Center Spinner beside the text. Set `delay={0}` to show the arc as soon as
+the message appears.
 
-Use `decorative` when nearby text gives the same information. Screen readers
-skip the image. A second "Saving changes" in a `title` would repeat the message.
-Center the Spinner beside the text. Here, `delay={0}` shows the arc as soon as
-the message appears. For a [Button](../button/button.mdx), use its `loading`
-prop to keep the label and prevent repeat actions.
+Keep interaction on the control. For a [Button](../button/button.mdx),
+use its `loading` prop to keep the label and prevent repeat actions.
 
-## Compare sizes
+### Compare sizes
 
-The default size is `sizeIcon30`. Choose a `sizeIcon` token that matches the
-line height of the adjacent text. For example, pair `sizeIcon40` with
-`lineHeight40`. Use responsive values to change the size at a breakpoint.
+Set `size` to an [icon size token](../icon/icon.mdx#size-and-color).
+The sizes run from `sizeIcon05` to `sizeIcon110` in the example. Match the
+number to the adjacent type. For example, pair `fontSize40` and
+`lineHeight40` with `sizeIcon40`. The square fits the height of one line
+of text. Use responsive values to change the size at a breakpoint.
 
-## Change the color
+### Change the color
 
-Spinner inherits the text color. Use a text color token to change it.
-For example, on an inverse background, let Spinner inherit `colorTextInverse`
-from the surrounding text. If you override the color as in the balance example,
-check the arc against the actual background in each theme. Aim for at least
-3.5:1 contrast.
+Set `color` to a text color token, just as you would for an Icon.
+The balance example uses `colorTextSuccess`. Keep the task in the title
+so that people do not have to interpret the color.
+
+Check the arc against the actual background in each theme. Aim for at
+least 3.5:1 contrast.
+
+### Inherit the text color
+
+On an inverse background, set `colorTextInverse` on the surrounding text.
+Leave `color` off Spinner. The arc then matches "Now loading" even when
+the theme changes.
+
+## API
+
+### Installation and usage
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use Spinner in Panda's scan.
+
+```tsx
+import { Spinner } from "@insert-ui/react";
+
+<Spinner decorative={false} title="Loading" />;
+```
 
 The frame is a block-level span. Use `as` to change the element and `display`
 to change the layout. The ref, Box style props, `className` and `style` apply
-to the frame.
+to the frame. Use style props in place of Paste's `element` customization.

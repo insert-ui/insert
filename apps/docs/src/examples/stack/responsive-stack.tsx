@@ -4,7 +4,7 @@ export default function BotSetup() {
   return (
     <Stack gap={["space40", null, "space60"]} orientation={["vertical", null, "horizontal"]}>
       <Box backgroundColor="colorBackground" minWidth="size0" padding="space50">
-        <Text as="h3" fontWeight="fontWeightBold">
+        <Text as="h4" fontWeight="fontWeightBold">
           1. Create a bot
         </Text>
         <Text as="label" display="grid" gap="space20" marginTop="space40">
@@ -13,7 +13,7 @@ export default function BotSetup() {
         </Text>
       </Box>
       <Box backgroundColor="colorBackground" minWidth="size0" padding="space50">
-        <Text as="h3" fontWeight="fontWeightBold">
+        <Text as="h4" fontWeight="fontWeightBold">
           2. Copy the messaging URL
         </Text>
         <Text as="label" display="grid" gap="space20" marginTop="space40">
