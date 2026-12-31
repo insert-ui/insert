@@ -1,7 +1,7 @@
 import { Box, Text } from "@insert-ui/react";
 import type { ComponentPropsWithRef } from "react";
 
-type ElementProps<Tag extends "code" | "h1" | "h2" | "li" | "ol" | "p" | "ul"> = Omit<
+type ElementProps<Tag extends "code" | "h1" | "h2" | "h3" | "h4" | "li" | "ol" | "p" | "ul"> = Omit<
   ComponentPropsWithRef<Tag>,
   "color"
 >;
@@ -43,6 +43,32 @@ export function SectionHeading(props: ElementProps<"h2">) {
       letterSpacing="-0.02em"
       lineHeight={["lineHeight70", null, "lineHeight90"]}
       marginTop="space70"
+      {...props}
+    />
+  );
+}
+
+export function TopicHeading(props: ElementProps<"h3">) {
+  return (
+    <Text
+      as="h3"
+      fontSize="fontSize60"
+      fontWeight="fontWeightBold"
+      lineHeight="lineHeight60"
+      marginTop="space50"
+      {...props}
+    />
+  );
+}
+
+export function SubtopicHeading(props: ElementProps<"h4">) {
+  return (
+    <Text
+      as="h4"
+      fontSize="fontSize50"
+      fontWeight="fontWeightBold"
+      lineHeight="lineHeight50"
+      marginTop="space40"
       {...props}
     />
   );
