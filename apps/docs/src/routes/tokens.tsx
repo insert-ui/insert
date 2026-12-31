@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DocsPage } from "../components/docs-page.tsx";
 import { TextAnchor } from "../components/links.tsx";
 import { LiveExample, liveExampleSection } from "../components/live-example.tsx";
-import { InlineCode, Lead, PageTitle, Paragraph, SectionHeading } from "../components/prose.tsx";
-import { TokenTable } from "../components/token-table.tsx";
+import { Lead, PageTitle, Paragraph, SectionHeading } from "../components/prose.tsx";
+import { TokenExplorer } from "../components/token-explorer.tsx";
 import { reactPackageUrl } from "../repository.ts";
 
 export const Route = createFileRoute("/tokens")({
@@ -13,29 +13,23 @@ export const Route = createFileRoute("/tokens")({
 
 const title = { id: "tokens", label: "Tokens" };
 
-const colors = { id: "semantic-colors", label: "Semantic colors" };
+const explorer = { id: "token-explorer", label: "Token explorer" };
 
 function Tokens() {
   return (
-    <DocsPage sections={[title, liveExampleSection, colors]}>
+    <DocsPage sections={[title, liveExampleSection, explorer]}>
       <PageTitle id={title.id}>{title.label}</PageTitle>
       <Lead>
-        Semantic tokens name a color by its purpose. Switch themes to see how the colors change in
-        the account panel.
+        Find a token by name or value. Switch themes to compare the live example and token previews.
       </Lead>
       <LiveExample />
-      <SectionHeading id={colors.id}>{colors.label}</SectionHeading>
-      <TokenTable />
+      <SectionHeading id={explorer.id}>{explorer.label}</SectionHeading>
       <Paragraph>
-        Choose a token by its purpose instead of a fixed color. The text then changes with the
-        theme. To add a theme, override tokens with <InlineCode>createTheme</InlineCode>, as the{" "}
-        <TextAnchor href={`${reactPackageUrl}/README.md#themes`}>theme guide</TextAnchor> shows.
+        Copy a token name to use it in a style prop. Pixel equivalents assume a 16px root font size.
+        To customize values, see the{" "}
+        <TextAnchor href={`${reactPackageUrl}/README.md#themes`}>theme guide</TextAnchor>.
       </Paragraph>
-      <Paragraph>
-        See every value in the{" "}
-        <TextAnchor href={`${reactPackageUrl}/tokens/light.json`}>light tokens</TextAnchor> and{" "}
-        <TextAnchor href={`${reactPackageUrl}/tokens/dark.json`}>dark tokens</TextAnchor>.
-      </Paragraph>
+      <TokenExplorer />
     </DocsPage>
   );
 }
