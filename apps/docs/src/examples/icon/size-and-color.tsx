@@ -19,7 +19,7 @@ export default function Loading() {
         padding="space30"
       >
         <Icon decorative icon={IconLoader} />
-        Loading files
+        Now loading
       </Text>
     </Box>
   );

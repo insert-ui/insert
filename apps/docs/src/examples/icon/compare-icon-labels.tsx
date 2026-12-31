@@ -14,8 +14,8 @@ export default function CartLabels() {
         </Text>
       </Box>
       <Box as="figure" margin="space0">
-        <Icon decorative icon={IconPlus} />
-        <Text as="figcaption">The title “Plus” would only describe the shape.</Text>
+        <Icon icon={IconPlus} title="Plus" />
+        <Text as="figcaption">The title “Plus” can only describe the shape.</Text>
       </Box>
       <Box as="figure" margin="space0">
         <Text alignItems="center" display="flex" gap="space20">
