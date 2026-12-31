@@ -67,3 +67,7 @@ test("contrast pairings use public names", () => {
     { label: "Text", names: expect.arrayContaining(["colorBackgroundBody"]) },
   ]);
 });
+
+test("Forest uses Light's strong border for the default field boundary", () => {
+  expect(forestTheme.boxShadows.shadowBorder).toBe(lightTheme.boxShadows.shadowBorderStrong);
+});
