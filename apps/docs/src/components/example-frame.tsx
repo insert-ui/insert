@@ -17,7 +17,7 @@ const themes = [
 
 export const liveExampleSection = { id: "live-example", label: "Live example" };
 
-export function ExampleThemePicker({ label }: { label: string }) {
+export function ExampleThemePicker({ as = "h2", label }: { as?: "h2" | "p"; label: string }) {
   const hydrated = useHydrated();
   const { selectTheme, theme } = useExampleTheme();
 
@@ -32,7 +32,7 @@ export function ExampleThemePicker({ label }: { label: string }) {
       rowGap="space40"
     >
       <Text
-        as="h2"
+        as={as}
         fontSize="fontSize50"
         fontWeight="fontWeightBold"
         id={liveExampleSection.id}
