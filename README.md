@@ -192,6 +192,20 @@ order after Tokens. The build follows these links to render each guide.
 Write plain Markdown. Links to other guides, such as `[Text](../text/text.mdx)`, stay on the
 site and keep section links. Other relative links open the file on GitHub.
 
+Inventory the examples in the pinned Paste guide before you port a component. Record where
+each one appears in Insert. Get agreement for changes and omissions. Include the mapping and
+reasons in the pull request.
+
+Add at least one live example to every guide. For a `## Select a range` section in
+`date-picker.mdx`, create `apps/docs/src/examples/date-picker/select-a-range.tsx`. Use the
+section ID from the guide link as the filename. Export a React component as the default.
+Use public Insert imports and keep the example self-contained. The site loads the component
+under the heading and shows the same file in **View TSX**. No route edits are needed.
+
+Run `bun test ./apps/docs/src` to check guide and example discovery. Check the built page,
+keyboard use, narrow layouts and all three themes. Follow a link to another guide and
+check that the theme stays selected.
+
 TanStack Router writes `src/routeTree.gen.ts`. Commit it, because the type check needs it. Do not
 edit it.
 
@@ -336,7 +350,7 @@ authentication and disallow tokens".
 
 [MIT](LICENSE)
 
-Insert adapts tokens, interaction selectors, components, icons and guidance from
+Insert adapts tokens, interaction selectors, components, icons, examples and guidance from
 [Twilio Paste](https://github.com/twilio-labs/paste/tree/080ab853ecbe94008f8337c68d917d4e1f637d85)
 at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
 The React package includes [Paste's MIT license](packages/react/tokens/LICENSE).

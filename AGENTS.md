@@ -111,7 +111,7 @@ A component is done when it meets this list, the [working rules](#working-rules)
 
 Every component:
 
-- **Paste coverage:** Before you build, list each Paste variant, size, prop and rule as kept,
+- **Paste coverage:** Before you build, list each Paste variant, size, prop, example and rule as kept,
   changed or dropped. Get the maintainer's agreement to every change and drop. Put the final
   list in the pull request.
 - **Props:** Make refs, events, ARIA attributes and consumer style props work on the element
@@ -128,6 +128,10 @@ Every component:
   override them.
 - **Installed package:** Run `bun run storybook:build`, open the result and check the component's
   stories. Then render the component from the built package with `renderToString` in Node.
+- **Live examples:** Map each Paste example to a working demo in the pull request. Explain
+  approved changes and omissions. Add at least one demo per guide in
+  `apps/docs/src/examples/<slug>/<section-id>.tsx`. Follow the [docs workflow](README.md#docs-site).
+  Check the live result and View TSX in all three themes.
 - **Guidance:** Port Paste's usage and accessibility guidance to the component's `.mdx` file.
   Use only plain Markdown until SIT-141 decides the docs format.
 - **Gaps:** List what you did not test in the pull request. Screen reader testing is not required.
