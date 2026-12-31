@@ -2804,7 +2804,7 @@
           "offsetY": "{private.offset-0-dimension}",
           "blur": "{private.offset-0-dimension}",
           "spread": "{private.offset-05-dimension}",
-          "color": "{private.palette-red-70-color}",
+          "color": "{private.palette-red-50-color}",
           "inset": false
         }
       ],

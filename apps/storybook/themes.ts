@@ -11,7 +11,10 @@ export const forest: ThemeOverrides = {
     colorBackgroundPrimaryWeakest: "#d9eeda",
   },
   borderColors: { colorBorderPrimary: "#1d6b3f", colorBorderPrimaryStrong: "#124a2b" },
-  boxShadows: { shadowFocus: "0 0 0 4px rgb(29 107 63 / 0.7)" },
+  boxShadows: {
+    shadowBorder: "0px 0px 0px 1px rgb(37.647% 41.961% 52.157%)",
+    shadowFocus: "0 0 0 4px rgb(29 107 63 / 0.7)",
+  },
   textColors: {
     colorText: "#14301f",
     colorTextLink: "#17603a",
