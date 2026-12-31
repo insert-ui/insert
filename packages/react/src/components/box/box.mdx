@@ -21,7 +21,9 @@ throughout a product. When the design changes, update the theme once.
 These limits help prevent inconsistent spacing and inaccessible color choices.
 You still need to check the contrast of the colors you put together.
 
-## Choose the element
+## Accessibility
+
+### Choose the element
 
 Box renders a `div` by default. A `div` has no specific meaning. Set `as` to the element that
 matches the meaning, such as `article`, `nav`, `ul` or `button`.
@@ -38,7 +40,9 @@ increases at 400px. The status has its own background and padding.
 - Give each control an accessible name and a visible focus indicator.
 - Avoid adding `onClick` to a plain `div`. Keyboard users cannot activate it.
 
-## Tokens as props
+## Examples
+
+### Tokens as props
 
 Add a second box to the hillside. Give both children `display="inline-block"`
 and `padding="space40"`. They sit side by side when there is room and wrap
@@ -46,7 +50,7 @@ when space runs out. Compare their backgrounds. The first uses
 `colorBackgroundSuccessWeakest` and the second uses `colorBackgroundPrimaryWeak`.
 Only the background token changes between the two styles.
 
-## Set styles with tokens
+### Set styles with tokens
 
 Use `as` to style an HTML element directly with Box props. In the import results,
 each status has its own padding. The success background follows the theme.
@@ -78,7 +82,18 @@ Prefer style props to class names or inline CSS for styles Box supports.
 For values you know only at runtime, use a CSS variable or `style`.
 Inline styles take precedence over Insert styles.
 
-## Tokens as pseudo-class props
+### Change styles at breakpoints
+
+Pass an array to set a value for each breakpoint. The values apply from the base size, then from
+400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
+
+Use an ordered list for steps. The numbers show the order even when the steps
+span two rows. Removing the markers can also
+[hide the list from assistive technology in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
+
+## Variants and states
+
+### Tokens as pseudo-class props
 
 Move the pointer over the link. The `_hover` prop groups the styles for the
 CSS `:hover` state. The padding shrinks from `space60` to `space30`, the
@@ -89,7 +104,7 @@ together so the text stays readable when you change themes.
 Press Tab to focus the link. Press Enter to go to [Style states](#style-states).
 See the [full list of state selectors](../../styling/states.ts) and the [prop reference](#props).
 
-## Style states
+### Style states
 
 Use `_hover` for a pointer and `_focusVisible` for keyboard focus. Both take
 style props. Paste pairs `_hover={{ padding: "space30" }}` with
@@ -104,7 +119,9 @@ Keep the focus outline visible. Check contrast in each state and theme.
 See the [state selectors](../../styling/states.ts) for the full list, including
 `_active` for a press and `_pressed` for `aria-pressed="true"`.
 
-## Composition notes
+## Composition
+
+### Composition notes
 
 Imagine that you need a modal with a header, body and footer. Start with one
 Box for the outline. Give it a solid border and rounded corners. Set
@@ -131,11 +148,36 @@ If you use `role="dialog"` with `aria-modal="true"`, your component must provide
 behavior. Move focus inside, keep it there and block interaction outside. Support
 Escape and return focus to the opener on close.
 
-## When to use Box
+### Compose a layout
+
+The invoice uses one Box for the article border and rounded corners. The header,
+body and footer each have their own Box so their backgrounds reach the border.
+If you move the padding to the article, you leave a strip around all three parts.
+
+The header groups the title with any other header content. The nested
+`Text as="h4"` makes the title a heading that screen reader users can find.
+A `header` alone does not add a heading to the page.
+
+### Style a custom component
+
+Pass a component to `as` to style it with Box props. The component must forward `className`,
+`style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
+props forwards it.
+
+The custom component owns its semantics, events and keyboard behavior. Box turns the style props
+into class names, then passes those and the other props to the component. If the component needs a
+prop with the same name as a style prop, such as a numeric `size`,
+[write an adapter](../../../README.md#style-a-component).
+
+## Usage guidelines
+
+### When to use Box
 
 Start with the components that cover common product needs. If none fits the
 experience you need to build, use Box. A component that looks restrictive
 may have those limits to protect keyboard or screen reader users.
+
+## Do and don't
 
 - **Build a new component when the design needs one.** For a small difference,
   see if you can adapt the design to an existing component. A second version
@@ -148,37 +190,9 @@ may have those limits to protect keyboard or screen reader users.
   padded article. A plain `article` would need separate CSS for the same
   styles. An extra wrapper would add another element just for the padding.
 
-## Change styles at breakpoints
+## API
 
-Pass an array to set a value for each breakpoint. The values apply from the base size, then from
-400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
-
-Use an ordered list for steps. The numbers show the order even when the steps
-span two rows. Removing the markers can also
-[hide the list from assistive technology in Safari](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style#accessibility).
-
-## Compose a layout
-
-The invoice uses one Box for the article border and rounded corners. The header,
-body and footer each have their own Box so their backgrounds reach the border.
-If you move the padding to the article, you leave a strip around all three parts.
-
-The header groups the title with any other header content. The nested
-`Text as="h3"` makes the title a heading that screen reader users can find.
-A `header` alone does not add a heading to the page.
-
-## Style a custom component
-
-Pass a component to `as` to style it with Box props. The component must forward `className`,
-`style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
-props forwards it.
-
-The custom component owns its semantics, events and keyboard behavior. Box turns the style props
-into class names, then passes those and the other props to the component. If the component needs a
-prop with the same name as a style prop, such as a numeric `size`,
-[write an adapter](../../../README.md#style-a-component).
-
-## Installation
+### Installation
 
 Install React 19, then add Insert and Panda CSS 2 to your app.
 
@@ -190,14 +204,14 @@ npm install --save-dev @pandacss/dev
 [Set up Panda and the theme](../../../README.md#install). Include the files
 that use Box in Panda's scan. Insert includes both Box and Text in one package.
 
-## Usage
+### Usage
 
 Import `Box` from `@insert-ui/react`. Set `as="article"` and give the article
 a body background and `space60` of padding. Hover over "Foo". The background
 changes to `colorBackgroundPrimary` and the padding grows to `space70`.
 Open **View TSX** to compare the base props with the values inside `_hover`.
 
-## Props
+### Props
 
 [BoxProps](./box.tsx) takes the element type as a parameter. For example,
 `BoxProps<"button">` accepts `disabled` as a boolean. Box sets
@@ -226,7 +240,7 @@ State props take a style object. They have no default styles.
 - Use `_first`, `_last`, `_even` and `_odd` for position among siblings of the same type.
 - Use `_before`, `_after` and `_placeholder` for pseudo-elements.
 
-## Element and style props
+### Element and style props
 
 - `as` selects an HTML element or React component. The default is `div`.
   Pass its content as `children`. Its props determine which attributes,
@@ -239,7 +253,7 @@ State props take a style object. They have no default styles.
 - Pass a string to `className` or a React `CSSProperties` object to `style`.
   Inline styles take precedence.
 
-## Move from Paste
+### Move from Paste
 
 - Box keeps the `div` default. Use `dateTime` on `as="time"` in place of Paste Box's `datetime`.
 - You can also pass a React component to `as`. Its props determine the accepted attributes,
@@ -251,7 +265,7 @@ State props take a style object. They have no default styles.
   registry. Use composition and style props for one instance. Use
   [themes](../../../README.md#themes) for shared token values.
 
-## Find more detail
+### Find more detail
 
 - [Box source and prop types](./box.tsx)
 - [Style prop types](../../styling/style-props.ts) and
@@ -259,9 +273,16 @@ State props take a style object. They have no default styles.
 - [Light tokens](../../../tokens/light.json) and [dark tokens](../../../tokens/dark.json)
 - [Box stories](./box.stories.tsx)
 
-## Attribution
+### Attribution
 
 Paste based Box on [Rebass](https://rebassjs.org/) and used [Styled System](https://styled-system.com/).
 [Chakra UI](https://chakra-ui.com/) inspired the state props.
 
 This guide is adapted from the Twilio Paste [Box guidelines](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/box/index.mdx) and [Box API page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/box/api.mdx) at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+
+## Related components
+
+- Use [Stack](../stack/stack.mdx) for equal gaps between items in a row or column.
+  Use Box when each item needs a different position.
+- Use [Text](../text/text.mdx) for typography inside a layout.
+- Use [Button](../button/button.mdx) for an action that needs keyboard and pointer support.

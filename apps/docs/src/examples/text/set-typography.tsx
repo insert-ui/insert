@@ -4,7 +4,7 @@ export default function ArticleIntro() {
   return (
     <Box display="grid" gap="space50">
       <Text
-        as="h3"
+        as="h4"
         fontFamily="fontFamilyDisplay"
         fontSize="fontSize70"
         fontWeight="fontWeightMedium"

@@ -20,7 +20,9 @@ Use a single value for a style that stays the same on every screen. Use
 an array when the text needs to change at the breakpoints in your design.
 In both cases, choose the HTML element separately with `as`.
 
-## Choose the element
+## Accessibility
+
+### Choose the element
 
 Set `as` each time you use Text. The default `div` gives assistive technology
 no specific role. A large font alone cannot identify a heading.
@@ -39,7 +41,9 @@ then jump to the title by heading, even if the two versions look identical.
 The `as` value determines the attributes, events and ref that TypeScript accepts. For example,
 `href` works with `as="a"` and fails with `as="p"`.
 
-## Basic text
+## Examples
+
+### Basic text
 
 Compare "Hello" in the [plain paragraph](#about-text) and in [Basic text](#basic-text).
 Both use `fontSize30`. The plain paragraph uses the default text color and inherits its font weight.
@@ -47,7 +51,7 @@ Basic text sets `fontWeightMedium` and `colorTextSuccess`.
 The space below the paragraph separates it from what follows. Put that
 `space40` on the surrounding layout so you can reuse the paragraph elsewhere.
 
-## Style basic text
+### Style basic text
 
 Text applies these defaults to every element.
 
@@ -66,7 +70,7 @@ responsive arrays. Other props, such as `textAlign`, accept CSS values.
 
 Don't use color alone to give meaning. Say it in the words too, as this example does.
 
-## Responsive text
+### Responsive text
 
 Resize the window. Each position in a style array corresponds to a breakpoint,
 in order. You can use an array on any style prop. Supply up to one value per
@@ -84,7 +88,7 @@ the smallest size here. The changing colors show how the array works.
 For a real status message, choose the color by meaning and keep it
 consistent across screen sizes.
 
-## Change text at breakpoints
+### Change text at breakpoints
 
 Pass an array to set a value for each breakpoint. The values apply from the base size, then from
 400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
@@ -92,7 +96,9 @@ Pass an array to set a value for each breakpoint. The values apply from the base
 Compare the invoice with "Hello". A `null` in the invoice's color array
 lets the type grow at 400px without a change in color. At 1024px both change.
 
-## Tokens as pseudo-class props
+## Variants and states
+
+### Tokens as pseudo-class props
 
 Move the pointer over "Hover over me!" to see `_hover` apply `colorTextLink`
 and a pointer cursor. Press Tab to find the same link with the keyboard.
@@ -101,7 +107,7 @@ Press Enter to go to [Style states](#style-states).
 State props take the same tokens as the base style. See the [full list of state selectors](../../styling/states.ts)
 and the [prop reference](#props).
 
-## Style states
+### Style states
 
 Give a link a descriptive name and an underline so people can find it without relying on color.
 Use state props for hover and keyboard focus.
@@ -112,11 +118,44 @@ each state and theme. Avoid making static text look interactive.
 
 See the [state selectors](../../styling/states.ts) for the full list.
 
-## When to use Text
+## Composition
+
+### Set typography
+
+Set `fontSize` and `lineHeight` together. Text keeps `lineHeight30` when you change only the size,
+which can make large text overlap. Start with matching numbers, such as `fontSize70` with
+`lineHeight70`.
+
+The title is an `h4` because it sits under this section’s `h3`. The paragraph
+uses `fontFamilyText` for the instructions. Nest `Text as="code"` around just
+`npm install` to identify the command and give it a monospace font. Without
+`as`, the nested `div` would be invalid inside a paragraph.
+
+A nested Text applies its own default color, size and line height. It does not inherit them from
+the outer Text. To match the outer Text, repeat any overrides on the nested Text.
+
+The text and display stacks start with Geist. The code stack starts with Geist Mono. Load the font
+files in your app.
+
+### Style a custom component
+
+Pass a component to `as` to style it with Text props. The component must forward `className`,
+`style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
+props forwards it.
+
+The custom component owns its semantics, events and keyboard behavior. Text passes the generated
+class names and the other props to it. If the component needs a prop with the same name as a style
+prop, [write an adapter](../../../README.md#style-a-component).
+
+## Usage guidelines
+
+### When to use Text
 
 Paste provides text components with styles already set, such as Heading,
 Paragraph and InputLabel. Insert does not yet export these components.
 Use Text with the matching HTML element until a dedicated component fits.
+
+## Do and don't
 
 - **Check the available components first.** For a page title, look for a
   heading component before you choose a font size and weight yourself.
@@ -130,34 +169,9 @@ Use Text with the matching HTML element until a dedicated component fits.
 - **Always choose `as`.** If you omit it, the default `div` cannot tell a
   screen reader that the text is a heading, paragraph or label.
 
-## Set typography
+## API
 
-Set `fontSize` and `lineHeight` together. Text keeps `lineHeight30` when you change only the size,
-which can make large text overlap. Start with matching numbers, such as `fontSize70` with
-`lineHeight70`.
-
-The title is an `h3` because it sits under this section’s `h2`. The paragraph
-uses `fontFamilyText` for the instructions. Nest `Text as="code"` around just
-`npm install` to identify the command and give it a monospace font. Without
-`as`, the nested `div` would be invalid inside a paragraph.
-
-A nested Text applies its own default color, size and line height. It does not inherit them from
-the outer Text. To match the outer Text, repeat any overrides on the nested Text.
-
-The text and display stacks start with Geist. The code stack starts with Geist Mono. Load the font
-files in your app.
-
-## Style a custom component
-
-Pass a component to `as` to style it with Text props. The component must forward `className`,
-`style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
-props forwards it.
-
-The custom component owns its semantics, events and keyboard behavior. Text passes the generated
-class names and the other props to it. If the component needs a prop with the same name as a style
-prop, [write an adapter](../../../README.md#style-a-component).
-
-## Installation
+### Installation
 
 Install React 19, then add Insert and Panda CSS 2 to your app.
 
@@ -169,13 +183,13 @@ npm install --save-dev @pandacss/dev
 [Set up Panda and the theme](../../../README.md#install). Include the files
 that use Text in Panda's scan. Insert includes both Box and Text in one package.
 
-## Usage
+### Usage
 
 Import `Text` from `@insert-ui/react`. Render "Foo" as a paragraph with
 `fontSize70` and `fontWeightMedium`. Set `lineHeight70` to leave room for
 the larger letters if the paragraph wraps. Open **View TSX** to see the import and props.
 
-## Props
+### Props
 
 [TextProps](./text.tsx) takes the element type as a parameter. For example,
 `TextProps<"label">` accepts `htmlFor` as a string. All style props are optional.
@@ -192,7 +206,7 @@ the larger letters if the paragraph wraps. Open **View TSX** to see the import a
 
 See [Box props](../box/box.mdx#props) for the shared layout and state props.
 
-## Element and style props
+### Element and style props
 
 - `as` selects an HTML element or React component. The default is `div`.
   Pass its content as `children`. Its props determine which attributes,
@@ -205,7 +219,7 @@ See [Box props](../box/box.mdx#props) for the shared layout and state props.
 - Pass a string to `className` or a React `CSSProperties` object to `style`.
   Inline styles take precedence.
 
-## Move from Paste
+### Move from Paste
 
 - Paste's guide says that `as` is required and that Text falls back to a `span`. Paste's code
   renders a `div`. Insert also renders a `div`, and its types make `as` optional.
@@ -218,7 +232,7 @@ See [Box props](../box/box.mdx#props) for the shared layout and state props.
   registry. Use composition and style props for one instance. Use
   [themes](../../../README.md#themes) for shared token values.
 
-## Find more detail
+### Find more detail
 
 - [Text source and prop types](./text.tsx)
 - [Style prop types](../../styling/style-props.ts) and
@@ -226,6 +240,12 @@ See [Box props](../box/box.mdx#props) for the shared layout and state props.
 - [Light tokens](../../../tokens/light.json) and [dark tokens](../../../tokens/dark.json)
 - [Text stories](./text.stories.tsx)
 
-## Attribution
+### Attribution
 
 This guide is adapted from the Twilio Paste [Text guidelines](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/text/index.mdx) and [Text API page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/primitives/text/api.mdx) at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+
+## Related components
+
+- Use [Box](../box/box.mdx) to place text alongside other content.
+- Use [Stack](../stack/stack.mdx) to set the gap between a heading and a paragraph.
+- Use [Button](../button/button.mdx) when the words name an action, such as "Save draft".

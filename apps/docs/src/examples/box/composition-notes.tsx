@@ -12,7 +12,7 @@ export default function CompositionNotes() {
       overflow="hidden"
     >
       <Box as="header" backgroundColor="colorBackgroundPrimaryWeak" padding="space40">
-        <Text as="h3">Header area</Text>
+        <Text as="h4">Header area</Text>
       </Box>
       <Box backgroundColor="colorBackgroundPrimaryWeakest" padding="space40">
         Body area

@@ -12,7 +12,7 @@ export default function InvoiceSummary() {
       overflow="hidden"
     >
       <Box as="header" backgroundColor="colorBackgroundPrimaryWeak" padding="space40">
-        <Text as="h3">Invoice summary</Text>
+        <Text as="h4">Invoice summary</Text>
       </Box>
       <Box backgroundColor="colorBackgroundPrimaryWeakest" padding="space40">
         Amount due
