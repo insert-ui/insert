@@ -30,24 +30,6 @@ The `as` value determines the attributes, events and ref that TypeScript accepts
 
 ## Style basic text
 
-```tsx
-import { Text } from "@insert-ui/react";
-
-export function SuccessMessage() {
-  return (
-    <Text
-      as="p"
-      color="colorTextSuccess"
-      fontSize="fontSize30"
-      fontWeight="fontWeightMedium"
-      marginBottom="space40"
-    >
-      Your changes are saved
-    </Text>
-  );
-}
-```
-
 Text applies these defaults to every element.
 
 - `color` is `colorText`.
@@ -71,33 +53,7 @@ Set `fontSize` and `lineHeight` together. Text keeps `lineHeight30` when you cha
 which can make large text overlap. Start with matching numbers, such as `fontSize70` with
 `lineHeight70`.
 
-```tsx
-import { Text } from "@insert-ui/react";
-
-export function ArticleIntro() {
-  return (
-    <>
-      <Text
-        as="h2"
-        fontFamily="fontFamilyDisplay"
-        fontSize="fontSize70"
-        fontWeight="fontWeightMedium"
-        lineHeight="lineHeight70"
-        marginBottom="space50"
-      >
-        Install the package
-      </Text>
-      <Text as="p" fontFamily="fontFamilyText">
-        Run{" "}
-        <Text as="code" fontFamily="fontFamilyCode">
-          npm install
-        </Text>{" "}
-        before you start the app.
-      </Text>
-    </>
-  );
-}
-```
+The title is an `h3` because it sits under this section’s `h2`.
 
 A nested Text applies its own default color, size and line height. It does not inherit them from
 the outer Text. To match the outer Text, repeat any overrides on the nested Text.
@@ -110,23 +66,6 @@ files in your app.
 Pass an array to set a value for each breakpoint. The values apply from the base size, then from
 400px, 1024px and 1232px. Use `null` to skip a breakpoint and keep the previous value.
 
-```tsx
-import { Text } from "@insert-ui/react";
-
-export function ResponsiveText() {
-  return (
-    <Text
-      as="p"
-      color={["colorTextWeak", null, "colorText"]}
-      fontSize={["fontSize20", "fontSize40", "fontSize60"]}
-      lineHeight={["lineHeight20", "lineHeight40", "lineHeight60"]}
-    >
-      Invoice summary
-    </Text>
-  );
-}
-```
-
 At 400px the type grows and the color stays the same. At 1024px both change.
 
 Paste demonstrates breakpoints with `colorTextBrandHighlight`, `colorTextSuccess`
@@ -137,25 +76,6 @@ and error colors based on the message, regardless of screen size.
 
 Give a link a descriptive name and an underline so people can find it without relying on color.
 Use state props for hover and keyboard focus.
-
-```tsx
-import { Text } from "@insert-ui/react";
-
-export function SettingsLink() {
-  return (
-    <Text
-      as="a"
-      color="colorTextLink"
-      href="/settings"
-      textDecoration="underline"
-      _hover={{ color: "colorTextLinkStrong" }}
-      _focusVisible={{ boxShadow: "shadowFocus" }}
-    >
-      Edit settings
-    </Text>
-  );
-}
-```
 
 State props change appearance only. Use `as="a"` with `href` for navigation and
 `as="button"` for actions. Keep the focus indicator visible. Check contrast in
@@ -168,28 +88,6 @@ See the [state selectors](../../styling/states.ts) for the full list.
 Pass a component to `as` to style it with Text props. The component must forward `className`,
 `style`, attributes and `ref` to its element. In React 19, `ref` is a prop, so spreading the
 props forwards it.
-
-```tsx
-import { Text } from "@insert-ui/react";
-import type { ComponentPropsWithRef } from "react";
-
-function ExternalLink(props: ComponentPropsWithRef<"a">) {
-  return <a rel="noreferrer" {...props} />;
-}
-
-export function DocumentationLink() {
-  return (
-    <Text
-      as={ExternalLink}
-      color="colorTextLink"
-      href="https://github.com/insert-ui/insert"
-      textDecoration="underline"
-    >
-      Read the Insert source
-    </Text>
-  );
-}
-```
 
 The custom component owns its semantics, events and keyboard behavior. Text passes the generated
 class names and the other props to it. If the component needs a prop with the same name as a style
