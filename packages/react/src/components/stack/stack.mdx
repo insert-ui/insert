@@ -12,8 +12,9 @@ Set both `orientation` and `gap`. Choose a nonnegative spacing token.
 Use `space0` for no gap. Stack adds no space before the first item or after
 the last. Set padding on Stack if you need space around the group.
 
-When you move from Paste, rename `spacing` to `gap`. For overlap, use a negative
-margin on the item that needs to overlap its neighbor.
+When you move from Paste, rename `spacing` to `gap`. For overlap, wrap the
+item in a Box and set a negative margin on that Box. This keeps the spacing
+with the layout so you can move the same card to another layout unchanged.
 
 ## Vertical stack
 
@@ -41,8 +42,9 @@ elements inside a fragment. An omitted child or one with `display="none"`
 takes no space. Adjacent text can form one item. Wrap each piece in
 [Text](../text/text.mdx) if it needs its own gap.
 
-Use style props on Stack and its children in place of Paste's `element` and
-child customization. To keep several elements together, put them in one Box.
+Use style props in place of Paste's `element` and child customization. Set
+sibling alignment on Stack and keep content styles on the children.
+To keep several elements together, put them in one Box.
 
 ## Accessibility
 

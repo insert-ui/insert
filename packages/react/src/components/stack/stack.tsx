@@ -13,11 +13,16 @@ type LayoutProps = {
   orientation: StackOrientation;
 };
 
-export type StackProps<C extends Target = "div"> = Exclude<BoxProps<C>, { orientation: unknown }> &
-  LayoutProps;
+type RootProps<P> = P extends { orientation: unknown } ? never : Omit<P, "orientation">;
+
+export type StackProps<C extends Target = "div"> = LayoutProps &
+  ([C] extends [Exclude<Target, string>] ? RootProps<BoxProps<C>> & { as: C } : BoxProps<C>);
 
 const stackStyles = /* @__PURE__ */ cva({
-  base: { display: { base: "flex" } },
+  base: {
+    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    display: { base: "flex" },
+  },
   variants: {
     orientationBase: {
       horizontal: {

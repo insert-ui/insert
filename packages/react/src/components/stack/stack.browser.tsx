@@ -112,3 +112,37 @@ test("as, ref, events, responsive overrides and inline styles reach the root", a
   expect(click).toHaveBeenCalledOnce();
   expect(computed(stack, "gap")).toBe(resolve("gap", space60));
 });
+
+test("a hidden Stack takes no space between visible items", () => {
+  const stack = render(
+    <Stack gap="space40" orientation="vertical">
+      <span>First</span>
+      <Stack gap="space20" hidden orientation="horizontal">
+        Hidden
+      </Stack>
+      <span>Last</span>
+    </Stack>,
+  );
+
+  const first = stack.firstElementChild!.getBoundingClientRect();
+  const last = stack.lastElementChild!.getBoundingClientRect();
+
+  expect(last.top - first.bottom).toBe(12);
+});
+
+function Panel({
+  className,
+  orientation = "col",
+}: {
+  className?: string;
+  orientation?: "row" | "col";
+}) {
+  return <section className={className} data-direction={orientation} />;
+}
+
+test("a custom root keeps its own optional orientation default", () => {
+  const stack = render(<Stack as={Panel} gap="space40" orientation="horizontal" />);
+
+  expect(stack.getAttribute("data-direction")).toBe("col");
+  expect(computed(stack, "flex-direction")).toBe("row");
+});
