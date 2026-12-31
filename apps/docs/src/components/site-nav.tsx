@@ -1,6 +1,7 @@
 import { Box, Text } from "@insert-ui/react";
 import { createLink } from "@tanstack/react-router";
-import { pages } from "../pages.ts";
+import { Box as BoxIcon, Component, Palette, Type } from "lucide-react";
+import { useGuides } from "../pages.ts";
 import type { AnchorProps } from "./links.tsx";
 
 function NavAnchor(props: AnchorProps) {
@@ -30,6 +31,8 @@ function NavAnchor(props: AnchorProps) {
 const NavLink = createLink(NavAnchor);
 
 export function SiteNav() {
+  const guides = useGuides();
+
   return (
     <Box
       aria-labelledby="site-nav"
@@ -53,7 +56,7 @@ export function SiteNav() {
           marginBottom="space50"
           paddingX="space50"
         >
-          Foundations
+          Documentation
         </Text>
         <Box
           as="ul"
@@ -65,14 +68,24 @@ export function SiteNav() {
           margin="space0"
           padding="space0"
         >
-          {pages.map(({ Icon, label, to }) => (
-            <li key={to}>
-              <NavLink to={to}>
-                <Icon aria-hidden size={20} />
-                {label}
-              </NavLink>
-            </li>
-          ))}
+          <li>
+            <NavLink to="/tokens">
+              <Palette aria-hidden size={20} />
+              Tokens
+            </NavLink>
+          </li>
+          {guides.map(({ slug, title }) => {
+            const Icon = slug === "box" ? BoxIcon : slug === "text" ? Type : Component;
+
+            return (
+              <li key={slug}>
+                <NavLink params={{ slug }} to="/$slug">
+                  <Icon aria-hidden size={20} />
+                  {title}
+                </NavLink>
+              </li>
+            );
+          })}
         </Box>
       </Box>
     </Box>

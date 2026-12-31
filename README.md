@@ -102,7 +102,7 @@ Run `bun run verify` before you open a pull request.
 | `bun run tokens:build`    | Generate light/dark values, types, and metadata        |
 | `bun run build`           | Generate tokens and Panda modules                      |
 | `bun run build:package`   | Build everything that the package ships                |
-| `bun run test`            | Build and test the Insert contract                     |
+| `bun run test`            | Test the Insert contract and docs guide discovery      |
 | `bun run test:browser`    | Test rendered styles and check every story in Chromium |
 | `bun run storybook`       | Open Storybook with the package source                 |
 | `bun run storybook:build` | Build the package, then build Storybook with it        |
@@ -169,7 +169,7 @@ Known gaps:
 
 ### Docs site
 
-The [TanStack Start](https://tanstack.com/start) app has pages for Tokens, Box and Text.
+The [TanStack Start](https://tanstack.com/start) app publishes Tokens and all component guides.
 It uses version 1 of the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/)
 to load the Worker settings from `apps/docs/wrangler.jsonc`.
 
@@ -178,20 +178,19 @@ without a restart. Run `bun run tokens:build` after you edit a token.
 
 To check the production build locally, stop the development server first.
 
-1. Run `bun run docs:build`. This builds the package and uses it to render the three pages as
+1. Run `bun run docs:build`. This builds the package and uses it to render each page as
    HTML in `apps/docs/dist/client`. Readers can open each page before JavaScript runs.
 2. Run `bun run docs:preview`. Open http://localhost:3000 to check the Worker and static files.
 3. In `apps/docs`, run `bunx wrangler deploy --dry-run` to check the build without publishing it.
 
-The Box and Text pages render the `.mdx` file beside each component as plain Markdown. Edit that
-file to change the guidance. Links between guides stay on the site. Other relative links open the
-file on GitHub.
+To publish a guide, add `packages/react/src/components/<slug>/<slug>.mdx`. Use the same
+kebab-case name for the folder and file. For example, `date-picker/date-picker.mdx` publishes
+`/date-picker`. Start with a plain Markdown heading such as `# Date picker`, then a short
+introduction. The heading sets the browser title and the link text. Guides appear in alphabetical
+order after Tokens. The build follows these links to render each guide.
 
-To add a page for a component:
-
-1. Add a route in `apps/docs/src/routes`, named after the component's folder. Give `GuidePage`
-   the route path and the guide.
-2. Add the page to `apps/docs/src/pages.ts`.
+Write plain Markdown. Links to other guides, such as `[Text](../text/text.mdx)`, stay on the
+site and keep section links. Other relative links open the file on GitHub.
 
 TanStack Router writes `src/routeTree.gen.ts`. Commit it, because the type check needs it. Do not
 edit it.

@@ -1,7 +1,7 @@
 import { Box, Text } from "@insert-ui/react";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { pages, type PagePath } from "../pages.ts";
+import { useGuides } from "../pages.ts";
 import { PlainAnchor, TextLink } from "./links.tsx";
 
 export interface Section {
@@ -11,14 +11,15 @@ export interface Section {
 
 export function DocsPage({
   children,
-  path,
   sections,
+  slug,
 }: {
   children: ReactNode;
-  path: PagePath;
   sections: Array<Section>;
+  slug?: string;
 }) {
-  const nextPage = pages[pages.findIndex(({ to }) => to === path) + 1];
+  const guides = useGuides();
+  const nextPage = guides[guides.findIndex((guide) => guide.slug === slug) + 1];
 
   return (
     <Box
@@ -40,8 +41,8 @@ export function DocsPage({
         {children}
         {nextPage && (
           <Box marginTop="space70">
-            <TextLink to={nextPage.to}>
-              Next: {nextPage.label} <ArrowRight aria-hidden size={16} />
+            <TextLink params={{ slug: nextPage.slug }} to="/$slug">
+              Next: {nextPage.title} <ArrowRight aria-hidden size={16} />
             </TextLink>
           </Box>
         )}

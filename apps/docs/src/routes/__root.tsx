@@ -7,6 +7,7 @@ import { TextAnchor, TextLink } from "../components/links.tsx";
 import { SiteHeader } from "../components/site-header.tsx";
 import { SiteNav } from "../components/site-nav.tsx";
 import { ExampleThemeContext, type ThemeName } from "../example-theme.ts";
+import { listGuides } from "../pages.ts";
 import "../styles.css";
 
 export const Route = createRootRoute({
@@ -15,8 +16,10 @@ export const Route = createRootRoute({
     links: [{ href: iconUrl, rel: "icon", type: "image/svg+xml" }],
     meta: [{ title: "Insert docs" }],
   }),
+  loader: () => listGuides(),
   notFoundComponent: NotFound,
   shellComponent: Document,
+  staleTime: Infinity,
 });
 
 function Document({ children }: { children: ReactNode }) {

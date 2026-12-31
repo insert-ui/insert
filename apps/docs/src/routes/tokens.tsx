@@ -17,7 +17,7 @@ const colors = { id: "semantic-colors", label: "Semantic colors" };
 
 function Tokens() {
   return (
-    <DocsPage path="/tokens" sections={[title, liveExampleSection, colors]}>
+    <DocsPage sections={[title, liveExampleSection, colors]}>
       <PageTitle id={title.id}>{title.label}</PageTitle>
       <Lead>
         Semantic tokens name a color by its purpose. Switch themes to see how the colors change in

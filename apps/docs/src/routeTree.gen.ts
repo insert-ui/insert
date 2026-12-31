@@ -10,8 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as BoxRouteImport } from './routes/box'
-import { Route as TextRouteImport } from './routes/text'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as TokensRouteImport } from './routes/tokens'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +18,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BoxRoute = BoxRouteImport.update({
-  id: '/box',
-  path: '/box',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TextRoute = TextRouteImport.update({
-  id: '/text',
-  path: '/text',
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TokensRoute = TokensRouteImport.update({
@@ -37,35 +31,31 @@ const TokensRoute = TokensRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/box': typeof BoxRoute
-  '/text': typeof TextRoute
+  '/$slug': typeof SlugRoute
   '/tokens': typeof TokensRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/box': typeof BoxRoute
-  '/text': typeof TextRoute
+  '/$slug': typeof SlugRoute
   '/tokens': typeof TokensRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/box': typeof BoxRoute
-  '/text': typeof TextRoute
+  '/$slug': typeof SlugRoute
   '/tokens': typeof TokensRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/box' | '/text' | '/tokens'
+  fullPaths: '/' | '/$slug' | '/tokens'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/box' | '/text' | '/tokens'
-  id: '__root__' | '/' | '/box' | '/text' | '/tokens'
+  to: '/' | '/$slug' | '/tokens'
+  id: '__root__' | '/' | '/$slug' | '/tokens'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  BoxRoute: typeof BoxRoute
-  TextRoute: typeof TextRoute
+  SlugRoute: typeof SlugRoute
   TokensRoute: typeof TokensRoute
 }
 
@@ -78,18 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/box': {
-      id: '/box'
-      path: '/box'
-      fullPath: '/box'
-      preLoaderRoute: typeof BoxRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/text': {
-      id: '/text'
-      path: '/text'
-      fullPath: '/text'
-      preLoaderRoute: typeof TextRouteImport
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tokens': {
@@ -104,8 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  BoxRoute: BoxRoute,
-  TextRoute: TextRoute,
+  SlugRoute: SlugRoute,
   TokensRoute: TokensRoute,
 }
 export const routeTree = rootRouteImport
