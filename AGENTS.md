@@ -13,8 +13,9 @@ repository beside the work it describes.
 
 For planning and tracking, use the [Insert project in Linear](https://linear.app/sitaggart/project/insert-1ebfc5757563)
 with the personal connection and the Sitaggart (`SIT`) team. Read the relevant
-issues and project documents before starting. Link lasting plans and design
-documents to their issues in Linear.
+issues and project documents before starting. Publish lasting plans, design
+documents and project decisions in Linear as the single record for each.
+Link each record to its issues.
 
 ## Design rules
 
@@ -26,6 +27,7 @@ documents to their issues in Linear.
   When a component is missing, use accessible HTML with Insert primitives until
   it is ready. Track the replacement in Linear and link it to the component issue
   when available.
+- Track coverage across the full Paste system, including guidance and examples.
 - Identify and build shared dependencies first. Compose them into the components
   that use them.
 - Keep semantic tokens public and palette values internal. Preserve categories,
@@ -90,8 +92,8 @@ labels, decorative icons, size and color. Center icons beside their text.
 2. **Check the API.** Refs, events, ARIA attributes and style props reach their
    intended elements. Check that props such as `offset` reach React Aria when
    Box recognizes the same name. Apps supply all text through props or children,
-   including screen reader text. Reject invalid prop combinations where practical.
-   Use stories and consumer examples as the component type checks.
+   including screen reader text. Where practical, make invalid prop combinations
+   fail type checking. Use stories and consumer examples as the component type checks.
 3. **Exercise every variant, size and prop-controlled state.** Write
    [stories](README.md#storybook) with `preview.meta` and `meta.story` using real
    elements with accessible names. Verify styles and consumer overrides for
