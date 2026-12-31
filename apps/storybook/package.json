@@ -8,6 +8,8 @@
     "test": "bun run --cwd ../../packages/react build && vitest run"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "6.0.1",
+    "@fontsource-variable/geist-mono": "6.0.1",
     "@insert-ui/react": "workspace:*",
     "@pandacss/dev": "2.7.0",
     "@storybook/addon-a11y": "11.1.2",
