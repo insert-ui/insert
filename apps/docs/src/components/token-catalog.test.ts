@@ -68,12 +68,6 @@ test("contrast pairings use public names", () => {
   ]);
 });
 
-test("Dark uses Light's inverse error border", () => {
-  expect(darkTheme.boxShadows.shadowBorderErrorWeak).toBe(
-    lightTheme.boxShadows.shadowBorderErrorWeak,
-  );
-});
-
 test("Forest uses Light's strong border for the default field boundary", () => {
   expect(forestTheme.boxShadows.shadowBorder).toBe(lightTheme.boxShadows.shadowBorderStrong);
 });

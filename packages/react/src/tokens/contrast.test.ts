@@ -231,3 +231,13 @@ test("translucent colors match the opaque colors that a person sees", () => {
     ratio: expect.closeTo(seen, 10),
   });
 });
+
+test("Dark inverse error borders contrast with the inverse body", () => {
+  const shadow = darkTheme.boxShadows.shadowBorderErrorWeak;
+  const border = new Color(shadow.slice(shadow.indexOf("rgb(")));
+  const surface = darkTheme.backgroundColors.colorBackgroundBodyInverse;
+
+  expect(border.contrastWCAG21(surface)).toBeGreaterThanOrEqual(
+    floors.uicontrol_contrast_pairing.dark,
+  );
+});
