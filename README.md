@@ -218,8 +218,8 @@ checkout.
 If Panda cannot read the styles stored in the package, it scans the files passed to
 `panda lib --files`. That option covers every built file in `dist/components/`.
 
-Panda scans every TypeScript file in `src/components/` except stories, tests and
-type tests. Those files and guidance are not published.
+Panda excludes stories and tests from the component styles. The package also
+excludes these files and the component guidance.
 
 ### Load the source in a workspace app
 
@@ -245,7 +245,7 @@ Put each test next to the file it tests, with the same base name.
   overrides, breakpoints, states and themes. `browser-setup/` has the shared setup.
 - `*.stories.tsx` are also tests. Each one must render and pass the
   [accessibility checks](#accessibility-checks) in every theme.
-- `*.types.ts(x)` check which types TypeScript accepts. The type check covers them.
+- The type check covers component usage in stories and browser tests.
 - Browser tests share one stylesheet, as an app does. Write style values in the
   test's JSX so Panda can find them.
 
