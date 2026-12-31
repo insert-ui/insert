@@ -51,7 +51,11 @@ function createOptions(slug: string) {
       ul: UnorderedList,
     },
     renderRule: (next, node, _renderChildren, state) =>
-      node.type === RuleType.codeBlock ? <CodeBlock code={node.text} key={state.key} /> : next(),
+      node.type === RuleType.codeBlock ? (
+        <CodeBlock code={node.text} key={state.key} language={node.lang} />
+      ) : (
+        next()
+      ),
     wrapper: null,
   } satisfies MarkdownToJSX.Options;
 }
