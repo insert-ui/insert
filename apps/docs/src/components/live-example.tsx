@@ -126,7 +126,7 @@ export function LiveExample() {
           View TSX
         </Box>
         <Box marginTop="space50">
-          <CodeBlock code={source} />
+          <CodeBlock code={source} language="tsx" />
         </Box>
       </Box>
     </Box>
