@@ -192,9 +192,29 @@ order after Tokens. The build follows these links to render each guide.
 Write plain Markdown. Links to other guides, such as `[Text](../text/text.mdx)`, stay on the
 site and keep section links. Other relative links open the file on GitHub.
 
-Inventory the examples in the pinned Paste guide before you port a component. Record where
-each one appears in Insert. Get agreement for changes and omissions. Include the mapping and
-reasons in the pull request.
+#### Preserve Paste lessons
+
+Read the guide at the [pinned Paste revision](#license) under
+`packages/paste-website/src/pages`. Follow links to explanations and supporting examples.
+If there is no guide, use Paste stories and code that calls the component.
+
+In the [component inventory](AGENTS.md#component-definition-of-done), link each lesson
+to its source. Include what visual comparisons, accessibility advice, content guidance
+and common mistakes teach.
+
+In the guide, explain what to choose, why it matters and what can go wrong.
+Show the choice with a working example that uses Insert's approved API. Keep useful visual
+comparisons. Explain the difference in text so readers can compare both options
+without seeing the image.
+
+For each lesson in the PR, ask what readers can now decide and why. For example,
+compare the voice control advice in Paste's
+[Button versus Anchor](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/button-vs-anchor/index.mdx#L135)
+with [Navigate with Button styling](packages/react/src/components/button/button.mdx#navigate-with-button-styling).
+Even if every demo renders, can readers explain why a voice command to click a
+button can fail when a link looks like a button?
+
+#### Add and check live examples
 
 Add at least one live example to every guide. For a `## Select a range` section in
 `date-picker.mdx`, create `apps/docs/src/examples/date-picker/select-a-range.tsx`. Use the
@@ -202,9 +222,9 @@ section ID from the guide link as the filename. Export a React component as the 
 Use public Insert imports and keep the example self-contained. The site loads the component
 under the heading and shows the same file in **View TSX**. No route edits are needed.
 
-Run `bun test ./apps/docs/src` to check guide and example discovery. Check the built page,
-keyboard use, narrow layouts and all three themes. Follow a link to another guide and
-check that the theme stays selected.
+Run `bun test ./apps/docs/src` to check guide and example discovery. In all three themes,
+check the built page, keyboard use, narrow layouts, each demo and **View TSX**.
+Follow a link to another guide and check that the theme stays selected.
 
 TanStack Router writes `src/routeTree.gen.ts`. Commit it, because the type check needs it. Do not
 edit it.
