@@ -4,6 +4,8 @@
   "assets": {
     "directory": "./storybook-static",
   },
+  "workers_dev": false,
+  "route": { "pattern": "storybook.insert-ui.dev", "custom_domain": true },
   "preview_urls": true,
   "previews": {},
 }

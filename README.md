@@ -117,6 +117,9 @@ CI runs the same checks on every pull request and on `main`. It also runs
 `bun run storybook:build`, checks that the build does not change `packages/react/package.json`,
 and imports the built package in Node from the workspace.
 
+Manage Worker resources, including domains and routes, in the `wrangler.jsonc` file of each app.
+Manage Git integration, build commands and credentials in Workers Builds.
+
 ### Storybook
 
 Run `bun run storybook`, then open http://localhost:6006. An edit to a component or story

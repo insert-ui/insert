@@ -3,6 +3,8 @@
   "name": "insert-docs",
   "compatibility_date": "2026-12-17",
   "main": "@tanstack/react-start/server-entry",
+  "workers_dev": false,
+  "route": { "pattern": "insert-ui.dev", "custom_domain": true },
   "preview_urls": true,
   "previews": {},
 }
