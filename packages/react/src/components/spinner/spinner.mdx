@@ -1,0 +1,33 @@
+# Spinner
+
+Use Spinner to show that work is in progress when you cannot say how much is left.
+Import it from `@insert-ui/react`.
+
+## Name the task
+
+Give a standalone Spinner a translated `title` that describes what is loading.
+Screen readers use it as the image name. The track appears immediately.
+The arc appears after 250 ms, so quick tasks finish before it starts to move.
+People who prefer reduced motion see a stationary arc.
+
+## Show a loading message
+
+Use `decorative` when nearby text gives the same information. Screen readers
+skip the image. Center the Spinner beside the text. Set `delay={0}` to show
+the arc immediately. For a [Button](../button/button.mdx), use its `loading`
+prop to keep the label and prevent repeat actions.
+
+## Compare sizes
+
+The default size is `sizeIcon30`. Choose a `sizeIcon` token that matches the
+line height of the adjacent text. For example, pair `sizeIcon40` with
+`lineHeight40`. Use responsive values to change the size at a breakpoint.
+
+## Change the color
+
+Spinner inherits the text color. Use a text color token to change it.
+Aim for at least 3.5:1 contrast between the arc and its background.
+
+The frame is a block-level span. Use `as` to change the element and `display`
+to change the layout. The ref, Box style props, `className` and `style` apply
+to the frame.
