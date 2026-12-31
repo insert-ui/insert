@@ -470,6 +470,7 @@ test("loading keeps focus, the label and the layout and blocks repeat activation
   expect(button.getAttribute("aria-busy")).toBe("true");
   expect(button.getBoundingClientRect()).toMatchObject({ height, width });
   expect(button.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+  expect(computed(button.querySelector("svg g > g")!, "opacity")).toBe("1");
   await expect.element(page.elementLocator(button)).toHaveAccessibleName("Save changes");
   expect((await getLook(button)).shadow).toBe(resolve("box-shadow", boxShadows.shadowFocus));
 
