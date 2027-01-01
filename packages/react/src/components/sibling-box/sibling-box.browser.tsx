@@ -2,6 +2,7 @@ import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
+import { Box } from "../box/index.ts";
 import { SiblingBox } from "./index.ts";
 
 test("defaults to a decorative centered Box", () => {
@@ -199,4 +200,38 @@ test("hidden removes the box from layout and until-found keeps it searchable", (
   box.setAttribute("hidden", "Until-Found");
   expect(computed(box, "display")).toBe("inline-flex");
   expect(computed(box, "content-visibility")).toBe("hidden");
+});
+
+test("hovering the visible mark changes the border for a clipped checked input", async () => {
+  const indicator = render(
+    <>
+      <Box
+        as="input"
+        clipPath="inset(50%)"
+        defaultChecked
+        id="selected"
+        position="absolute"
+        size="sizeSquare60"
+        type="checkbox"
+      />
+      <Box alignItems="center" as="label" display="flex" gap="space30" htmlFor="selected">
+        <SiblingBox
+          _checkedAndHoverSibling={{ borderStyle: "dashed" }}
+          as="span"
+          border="2px solid currentColor"
+          data-target=""
+          size="sizeSquare60"
+        >
+          <span>✓</span>
+        </SiblingBox>
+        Selected
+      </Box>
+    </>,
+  );
+
+  expect(computed(indicator, "border-style")).toBe("solid");
+  await userEvent.hover(indicator);
+  expect(computed(indicator, "border-style")).toBe("dashed");
+  await userEvent.unhover(indicator);
+  expect(computed(indicator, "border-style")).toBe("solid");
 });
