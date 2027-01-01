@@ -237,3 +237,53 @@ test("changing the description repositions it when the original side no longer f
   await expect.element(tip).toHaveAttribute("data-placement", "right");
   await expect.element(tip).toHaveTextContent("This command has been copied to your clipboard.");
 });
+
+test("Tab scrolls the trigger into view and subsequent scrolling dismisses the description", async () => {
+  const container = render(
+    <div style={{ height: 120, overflow: "auto" }}>
+      <button type="button">Previous</button>
+      <div style={{ height: 300 }} />
+      <Tooltip text="Save changes.">
+        <Button>Save</Button>
+      </Tooltip>
+    </div>,
+  );
+
+  const button = page.getByRole("button", { name: "Save" });
+  await userEvent.tab();
+  expect(container.scrollTop).toBe(0);
+
+  const scrolled = new Promise<void>((resolveScroll) => {
+    container.addEventListener("scroll", () => requestAnimationFrame(() => resolveScroll()), {
+      once: true,
+    });
+  });
+
+  await userEvent.tab();
+  await scrolled;
+  expect(container.scrollTop).toBeGreaterThan(0);
+  expect(button.element()).toHaveFocus();
+  expect(button.element()).toHaveAccessibleDescription("Save changes.");
+  container.scrollTop -= 20;
+  await expect.element(tip).not.toBeInTheDocument();
+  expect(button.element()).not.toHaveAttribute("aria-describedby");
+});
+
+test("an externally opened tooltip leaves Escape available to an unrelated dialog", async () => {
+  const dialog = createRef<HTMLDialogElement>();
+  render(
+    <>
+      <ExternalControls />
+      <dialog aria-label="Confirm" ref={dialog}>
+        <button type="button">Cancel</button>
+      </dialog>
+    </>,
+  );
+  await page.getByRole("button", { name: "Show" }).click();
+  await expect.element(tip).toBeVisible();
+  dialog.current?.showModal();
+  await expect.element(page.getByRole("button", { name: "Cancel" })).toHaveFocus();
+  expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => dialog.current?.open).toBe(false);
+});

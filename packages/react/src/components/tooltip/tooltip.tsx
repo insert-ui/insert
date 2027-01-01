@@ -1,6 +1,14 @@
 "use client";
 
-import { cloneElement, type JSX, type ReactElement, type Ref, useMemo, useRef } from "react";
+import {
+  cloneElement,
+  type JSX,
+  type ReactElement,
+  type Ref,
+  useCallback,
+  useMemo,
+  useRef,
+} from "react";
 import { mergeRefs } from "react-aria/mergeRefs";
 import { mergeProps } from "react-aria/mergeProps";
 import { useTooltipTrigger } from "react-aria/useTooltipTrigger";
@@ -78,23 +86,6 @@ const Arrow = /* @__PURE__ */ styled(Box<typeof OverlayArrow>, {
   },
 });
 
-// React Aria stops propagation, but Escape can still dismiss a native popover.
-function keepParentOpen(surface: HTMLDivElement | null) {
-  if (!surface) {
-    return;
-  }
-
-  function cancelDismissal(event: KeyboardEvent) {
-    if (event.key === "Escape" && surface?.isConnected) {
-      event.preventDefault();
-    }
-  }
-
-  window.addEventListener("keydown", cancelDismissal, true);
-
-  return () => window.removeEventListener("keydown", cancelDismissal, true);
-}
-
 export function Tooltip({
   actionHeader,
   baseId,
@@ -126,6 +117,52 @@ export function Tooltip({
   const triggerRef = useRef<HTMLElement>(null);
   const { triggerProps } = useTooltipTrigger({}, tooltip.trigger, triggerRef);
 
+  const focusPosition = useRef<DOMRect | undefined>(undefined);
+
+  const onOpen = useCallback((surface: HTMLDivElement | null) => {
+    const trigger = triggerRef.current;
+
+    if (!surface) {
+      return;
+    }
+
+    // Tab moves the trigger before focus. The scroll event can arrive after mount.
+    if (trigger?.matches(":focus")) {
+      focusPosition.current = trigger.getBoundingClientRect();
+      requestAnimationFrame(() => {
+        focusPosition.current = undefined;
+      });
+    }
+
+    // React Aria stops propagation at document capture. Cancel native dismissal
+    // only when Escape came from this trigger.
+    function keepParentOpen(event: KeyboardEvent) {
+      const target = triggerRef.current;
+
+      if (event.key === "Escape" && target && event.composedPath().includes(target)) {
+        event.preventDefault();
+      }
+    }
+
+    window.addEventListener("keydown", keepParentOpen, true);
+
+    return () => window.removeEventListener("keydown", keepParentOpen, true);
+  }, []);
+
+  function closeOverlay(immediate?: boolean) {
+    const start = focusPosition.current;
+
+    if (immediate && start) {
+      const current = triggerRef.current?.getBoundingClientRect();
+
+      if (current?.x === start.x && current.y === start.y) {
+        return;
+      }
+    }
+
+    tooltip.trigger.close(immediate);
+  }
+
   const description =
     [children.props["aria-describedby"], tooltip.visible && tooltip.baseId]
       .filter(Boolean)
@@ -143,11 +180,11 @@ export function Tooltip({
         ...mergeProps(children.props, triggerProps, { "aria-describedby": description }),
         ref: mergedRef,
       })}
-      <TooltipTriggerStateContext value={tooltip.trigger}>
+      <TooltipTriggerStateContext value={{ ...tooltip.trigger, close: closeOverlay }}>
         <AriaTooltip
           offset={tooltip.gutter}
           placement={ariaPlacement(tooltip.placement)}
-          ref={tooltip.visible ? keepParentOpen : undefined}
+          ref={tooltip.visible ? onOpen : undefined}
           render={({ style: position, ...aria }) => (
             <Surface
               id={tooltip.baseId}

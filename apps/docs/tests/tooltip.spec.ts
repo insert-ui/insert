@@ -16,8 +16,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     const description = "Save a copy to your device.";
 
     await expect(page.getByRole("radio", { name: "Light" })).toBeEnabled();
-    await button.scrollIntoViewIfNeeded();
-    await page.locator("#source-migrating-from-paste").focus();
+    await page.getByRole("link", { name: "Box style props" }).focus();
     await page.evaluate(() => {
       document.addEventListener("transitionrun", (event) => {
         const target = document.querySelector('[role="tooltip"]');
@@ -30,7 +29,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       });
     });
 
-    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
     await expect(button).toBeFocused();
     await expect(button).toHaveAccessibleDescription(description);
 
