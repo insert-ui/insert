@@ -57,8 +57,8 @@ test("native validation, labels, autofill hints and form values reach the same f
 test("hidden fields and their add-ons take no space", () => {
   const root = render(
     <div>
-      <Input hidden insertBefore="prefix" />
-      <Input insertAfter="suffix" type="hidden" />
+      <Input display="block" hidden insertBefore="prefix" />
+      <Input display="block" insertAfter="suffix" type="hidden" />
       <InputElement display="block" hidden />
       <InputElement display="block" type="hidden" />
     </div>,
@@ -72,7 +72,7 @@ for (const variant of ["default", "inverse"] as const) {
   test(variant + " input styles, affixes, errors and overrides", async () => {
     const ref = createRef<HTMLInputElement>();
 
-    const frame = render(
+    render(
       <Input
         _focus={{ fontWeight: "fontWeightBold" }}
         aria-label="Amount"
@@ -87,6 +87,7 @@ for (const variant of ["default", "inverse"] as const) {
     );
 
     const field = ref.current!;
+    const frame = field.parentElement!;
     expect(frame.textContent).toBe("$USD");
     expect(field).toHaveAttribute("aria-invalid", "true");
     expect(field).toHaveClass("amount");
@@ -201,6 +202,7 @@ test("InputElement keeps native focus and supports style overrides without a fra
   render(
     <InputElement
       aria-label="Search"
+      display="block"
       padding="space0"
       ref={ref}
       style={{ fontSize: "21px" }}
@@ -209,6 +211,7 @@ test("InputElement keeps native focus and supports style overrides without a fra
   );
   await userEvent.keyboard("{Tab}");
   expect(ref.current).toHaveFocus();
+  expect(computed(ref.current!, "display")).toBe("block");
   expect(computed(ref.current!, "padding")).toBe("0px");
   expect(computed(ref.current!, "font-size")).toBe("21px");
 });
@@ -234,4 +237,53 @@ test("a controlled field keeps the buttons in sync when the app rejects a step",
   expect(change).toHaveBeenCalledOnce();
   expect(ref.current).toHaveValue(1);
   await expect.element(up).toBeVisible();
+});
+
+test("responsive display hides the whole number field and restores the controls in one row", async () => {
+  await page.viewport(375, 600);
+
+  const field = render(
+    <Input
+      {...labels}
+      aria-label="Amount"
+      data-target
+      defaultValue="1"
+      display={{ base: "none", md: "block" }}
+      insertAfter="Optional"
+      insertBefore="$"
+      type="number"
+    />,
+  );
+
+  const prefix = page.getByText("$", { exact: true });
+  const suffix = page.getByText("Optional");
+  const up = page.getByRole("button", { name: "incrementar" });
+  const down = page.getByRole("button", { name: "decrementar" });
+
+  expect(field.parentElement!.getClientRects()).toHaveLength(0);
+  await expect.element(prefix).not.toBeVisible();
+  await expect.element(suffix).not.toBeVisible();
+  await expect.element(up).not.toBeInTheDocument();
+  await expect.element(down).not.toBeInTheDocument();
+
+  await page.viewport(1100, 600);
+  await expect.element(prefix).toBeVisible();
+  await expect.element(suffix).toBeVisible();
+  await expect.element(up).toBeVisible();
+  await expect.element(down).toBeVisible();
+
+  const bounds = field.getBoundingClientRect();
+  expect(prefix.element().getBoundingClientRect().right).toBe(bounds.left);
+  expect(suffix.element().getBoundingClientRect().top).toBe(bounds.top);
+
+  for (const button of [up, down]) {
+    const rect = button.element().getBoundingClientRect();
+    expect(rect.left).toBe(bounds.right);
+    expect(rect.bottom).toBeLessThanOrEqual(bounds.bottom);
+  }
+
+  await up.click();
+  expect(field).toHaveValue(2);
+  await down.click();
+  expect(field).toHaveValue(1);
 });

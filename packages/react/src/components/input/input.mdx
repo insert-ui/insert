@@ -158,4 +158,6 @@ Number inputs step by 1 unless you supply `step`. Use `step="any"` to allow any 
 
 Use InputElement for the control alone when you supply your own frame, add-ons or number controls. Keep a visible focus indicator.
 
-Both parts forward the ref, native attributes, ARIA attributes and events to the input. Use [Box style props](../box/box.mdx), responsive values, states, `className` and `style` on the control. For example, set `padding="space0"` to remove the padding or change only `paddingRight`. Use `cursor` to match the action.
+Both parts forward the ref, native attributes, ARIA attributes and events to the input. On Input, `display` controls the whole field, including add-ons and step buttons. On InputElement, it controls the input itself. Native `hidden` takes precedence.
+
+Use [Box style props](../box/box.mdx), responsive values, states, `className` and `style` on the control. For example, set `padding="space0"` to remove the padding or change only `paddingRight`. Use `cursor` to match the action.
