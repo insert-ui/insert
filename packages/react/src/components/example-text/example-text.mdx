@@ -1,0 +1,99 @@
+# Example Text
+
+Use Example Text to show what someone could enter in a field or how they could respond to a prompt.
+
+## About Example Text
+
+A sample response can be easy to miss in a block of instructions. Example Text
+sets it apart from ordinary text and code. Introduce it with “For example” so
+readers know which words they can replace with their own.
+
+### Choose a format
+
+Choose the format that tells readers what to do with the text. For example,
+a sample email address shows the format. Help Text explains which address to use.
+Use [Inline Code](../inline-code/inline-code.mdx) for short pieces of code.
+
+## Accessibility
+
+Example Text puts a `kbd` inside a `samp` to show sample input in a system prompt.
+Keep the introduction visible. A screen reader may read the words without
+announcing the formatting.
+
+Give each field a label. Use `aria-describedby` to connect the field to its
+instructions and the complete example, including the introduction. If you hide
+the example, remove its ID from the description too. Screen readers can still
+read hidden text that a field references.
+
+## Examples
+
+Use a separate example when the response needs attention. Keep a short example
+in the sentence when it supports the main idea.
+
+### Give feedback
+
+Ask for specific details in the instructions. The response shows how to describe
+both the service and a change the customer would like.
+
+### Inline example
+
+In a [Paragraph](../paragraph/paragraph.mdx), an inline example keeps the tone
+conversational. Read past the password to see how the account instructions
+continue. The password illustrates the format only. Choose your own password.
+
+### Describe a field
+
+Focus the email field. Clear **Show an example** and return to the field.
+The label and instruction stay the same. Only the sample address and its
+introduction disappear from the description.
+
+Keep errors separate. If an address is incomplete, explain how to correct it
+and associate that message with the field. A sample alone cannot tell someone
+what went wrong.
+
+## Do and don't
+
+**Do** introduce the response with “For example” so readers can tell it apart
+from the instructions. Use ordinary punctuation or plain text when the example
+needs no special emphasis.
+
+**Don't** use Example Text to highlight important information. Use a Callout
+or bold text. For a command that readers must copy into a terminal, use a Code Block.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include files that use Example Text in Panda's scan.
+
+```tsx
+import { ExampleText } from "@insert-ui/react";
+
+<ExampleText>Example text</ExampleText>;
+```
+
+### Props
+
+All [ExampleTextProps](./example-text.tsx) are optional.
+
+- Pass text or inline content as `children`.
+- The `ref` points to the `kbd` element (`HTMLElement`). HTML attributes, ARIA
+  attributes, events, `className` and `style` apply to that element.
+- Both elements use `inline-block`. The input inherits the text color and uses
+  `colorBackground`, `fontFamilyText`, `fontWeightMedium`, `fontSize30`,
+  `lineHeight40`, `borderRadius20` and `paddingX="space30"`.
+- Use [Box style props](../box/box.mdx#api) for responsive values and states.
+  Inline styles take precedence.
+
+### Move from Paste
+
+Use style props instead of Paste's `element` and Customization Provider.
+For example, set `fontFamily="fontFamilyCode"` on Example Text. To style the
+area around the sample, wrap it in a Box with `as="span"` and `display="inline-block"`.
+Use a [theme](../../../README.md#themes) to change shared token values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Example Text guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/example-text/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/example-text/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/example-text/CHANGELOG.md).
