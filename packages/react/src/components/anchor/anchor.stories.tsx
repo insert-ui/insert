@@ -1,4 +1,4 @@
-import { Anchor, Box } from "@insert-ui/react";
+import { Anchor, Box, isExternalUrl } from "@insert-ui/react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Anchor" });
@@ -21,21 +21,23 @@ export const Inverse = meta.story({
   ),
 });
 
+const donationUrl = "https://www.nlg-npap.org/donate/";
+
 export const External = meta.story({
   render: () => (
     <Box lang="es">
       <Anchor
-        href="https://www.nlg-npap.org/donate/"
+        href={donationUrl}
         i18nExternalLinkLabel="(este enlace redirige a una página externa)"
-        showExternal
+        showExternal={isExternalUrl(donationUrl)}
       >
         Soy enlace externo
       </Anchor>
       <h2>
         <Anchor
-          href="https://www.nlg-npap.org/donate/"
+          href={donationUrl}
           i18nExternalLinkLabel="(este enlace redirige a una página externa)"
-          showExternal
+          showExternal={isExternalUrl(donationUrl)}
         >
           Donaciones
         </Anchor>

@@ -83,6 +83,17 @@ test("the external indicator adds its translation to the link name", async () =>
     .toBeVisible();
 });
 
+test("a false flag hides the external icon and its label", async () => {
+  const link = render(
+    <Anchor href="/plans" i18nExternalLinkLabel="(external)" showExternal={false}>
+      Plans
+    </Anchor>,
+  );
+
+  expect(link.querySelector("svg")).toBeNull();
+  await expect.element(page.getByRole("link", { exact: true, name: "Plans" })).toBeVisible();
+});
+
 test("Tab skips excluded links and Enter follows the native link", async () => {
   const ref = createRef<HTMLAnchorElement>();
   const click = vi.fn();

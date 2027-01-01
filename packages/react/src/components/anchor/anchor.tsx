@@ -13,7 +13,7 @@ export type AnchorTargets = "_self" | "_blank" | "_parent" | "_top";
 export type AnchorVariants = "default" | "inverse";
 
 type ExternalIndicator =
-  | { i18nExternalLinkLabel: string; showExternal: true }
+  | { i18nExternalLinkLabel: string; showExternal: boolean }
   | { i18nExternalLinkLabel?: never; showExternal?: false };
 
 export type AnchorProps = ExternalIndicator &
