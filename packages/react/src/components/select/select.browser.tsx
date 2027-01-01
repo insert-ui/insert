@@ -96,7 +96,7 @@ test("multiple selection uses native rows, groups and repeated form entries", as
 for (const variant of ["default", "inverse"] as const) {
   const inverse = variant === "inverse";
   test(variant + " error, focus and affixes", async () => {
-    const frame = render(
+    const root = render(
       <Select
         aria-label="Number"
         dir={inverse ? "rtl" : "ltr"}
@@ -110,6 +110,7 @@ for (const variant of ["default", "inverse"] as const) {
       </Select>,
     );
 
+    const frame = root.querySelector('[data-paste-element="PHONE"]')!;
     const field = page.getByRole("combobox").element();
     expect(field.getAttribute("aria-invalid")).toBe("true");
     expect(field.getAttribute("data-paste-element")).toBe("PHONE_ELEMENT");
@@ -170,22 +171,25 @@ for (const variant of ["default", "inverse"] as const) {
   });
 }
 
-test("hidden removes the frame, affixes and standalone control from layout", () => {
+test("hidden removes the frame, affixes and standalone control from layout", async () => {
   const container = render(
     <div>
-      <Select aria-label="Hidden" hidden insertBefore="+1">
+      <Select aria-label="Hidden" display={{ base: "block", md: "flex" }} hidden insertBefore="+1">
         <Option value="1">555</Option>
       </Select>
-      <SelectElement aria-label="Hidden list" hidden>
+      <SelectElement aria-label="Hidden list" display="block" hidden>
         <Option value="1">555</Option>
       </SelectElement>
     </div>,
   );
 
-  expect(container.getBoundingClientRect().height).toBe(0);
+  for (const width of [375, 1100]) {
+    await page.viewport(width, 600);
+    expect(container.getBoundingClientRect().height).toBe(0);
 
-  for (const field of container.querySelectorAll("select")) {
-    expect(computed(field, "display")).toBe("none");
+    for (const field of container.querySelectorAll("select")) {
+      expect(computed(field, "display")).toBe("none");
+    }
   }
 });
 
@@ -205,4 +209,38 @@ test("a controlled value stays in sync with the app and reports the requested ch
   await userEvent.keyboard("{Tab}{ArrowUp}");
   expect(change).toHaveBeenCalledWith("get");
   await expect.element(field).toHaveValue("post");
+});
+
+test("responsive display hides the whole field and keeps both add-ons in line", async () => {
+  const group = render(
+    <div>
+      <Select
+        aria-label="Phone"
+        display={{ base: "none", md: "block" }}
+        hidden={false}
+        insertAfter="Optional"
+        insertBefore="+1"
+      >
+        <Option value="1">555</Option>
+      </Select>
+      <SelectElement aria-label="Standalone" display={{ base: "none", md: "block" }}>
+        <Option value="1">555</Option>
+      </SelectElement>
+    </div>,
+  );
+
+  const fields = group.querySelectorAll("select");
+  await page.viewport(375, 600);
+  expect(group.getBoundingClientRect().height).toBe(0);
+  expect(computed(fields.item(1), "display")).toBe("none");
+  await page.viewport(1100, 600);
+  const control = fields.item(0).getBoundingClientRect();
+  expect(control.height).toBeGreaterThan(0);
+  expect(computed(fields.item(1), "display")).toBe("block");
+  const prefix = page.getByText("+1").element().getBoundingClientRect();
+  const suffix = page.getByText("Optional").element().getBoundingClientRect();
+  expect(prefix.top).toBe(control.top);
+  expect(suffix.top).toBe(control.top);
+  expect(prefix.right).toBeLessThanOrEqual(control.left);
+  expect(suffix.left).toBeGreaterThanOrEqual(control.right);
 });

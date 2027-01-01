@@ -249,8 +249,13 @@ inside an OptionGroup with a required string `label` to name the group.
 Set `disabled` on an option or group to prevent selection.
 
 All four parts accept [Box](../box/box.mdx) style props, responsive
-values, states, `className` and `style`. Select applies these to the native
-select. Option and OptionGroup forward refs to their native elements.
+values, states, `className` and `style`. On Select, `display` controls the whole field,
+including both add-ons. The other styles reach the native select.
+SelectElement applies all styles directly to the select. Option and
+OptionGroup forward refs to their native elements.
+
+Set `hidden` on Select to hide the whole field, including the add-ons.
+
 The browser can limit styles in its picker. Set `element` to customize
 the `data-paste-element` name. The defaults are `SELECT`, `SELECT_ELEMENT`,
 `OPTION` and `OPTION_GROUP`.
