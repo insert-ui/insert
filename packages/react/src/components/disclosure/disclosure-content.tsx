@@ -10,7 +10,7 @@ import { useDisclosureContext } from "./disclosure.tsx";
 export type DisclosureContentProps = Omit<BoxProps, "as" | "children" | "hidden" | "id"> & {
   children: NonNullable<ReactNode>;
   element?: string;
-  hidden?: boolean | string;
+  hidden?: BoxProps["hidden"] | "until-found";
 };
 
 const styles = /* @__PURE__ */ cva({

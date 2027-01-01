@@ -332,15 +332,18 @@ test("inline heading text keeps spaces around emphasis and starts a new line at 
   expect(next.left).toBe(first.left);
 });
 
-test.each(["until-found", "Until-Found", "UNTIL-FOUND"])(
+test.each(["until-found", "Until-Found", "UNTIL-FOUND"] as const)(
   "expanded content preserves hidden=%s for browser search",
   async (hidden) => {
+    // SAFETY: Exercise mixed-case values from JavaScript outside the TypeScript API.
+    const keyword = hidden as "until-found";
+
     const panel = render(
       <Disclosure animated={false} visible>
         <DisclosureHeading as="h2" variant="heading30">
           Find
         </DisclosureHeading>
-        <DisclosureContent data-target hidden={hidden} style={{ display: "grid" }}>
+        <DisclosureContent data-target hidden={keyword} style={{ display: "grid" }}>
           Search result
         </DisclosureContent>
       </Disclosure>,

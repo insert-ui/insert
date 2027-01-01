@@ -134,6 +134,12 @@ for shared values. The `element` prop sets `data-paste-element` for existing sel
   div. It keeps its children mounted. A closed panel stays hidden even
   with a custom display style. The default padding is `space50`.
 
+Use `hidden={false}` to let Disclosure control visibility. Use `hidden`
+to hide the panel even when the section is open. With `hidden="until-found"`,
+the browser can reveal a search match in an open section. React sends a
+boolean `hidden` attribute in the server HTML. Browser search can find the
+panel after hydration, when Insert restores `until-found`.
+
 ### useDisclosureState
 
 Import `useDisclosureState` from `@insert-ui/react`. It provides the state
