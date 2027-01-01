@@ -135,7 +135,13 @@ export function Flex({
 
   for (const [index, breakpoint] of ["base", "sm", "md", "lg"].entries()) {
     const column = at(vertical, index);
-    const x = horizontal[at(hAlignContent, index)];
+    const alignment = at(hAlignContent, index);
+
+    const x =
+      column && (alignment === "around" || alignment === "between")
+        ? "flex-start"
+        : horizontal[alignment];
+
     const y = verticalAlign[at(vAlignContent, index)];
     const size = sizing(at(basis, index));
 

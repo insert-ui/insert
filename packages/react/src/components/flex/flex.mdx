@@ -100,7 +100,7 @@ All props are optional. Import `FlexProps` to type a wrapper.
 
 - `display` defaults to `"flex"`. Choose `"inline-flex"` to put the group in a line of text.
 - `vertical` and `wrap` are booleans. Both default to `false`.
-- `hAlignContent` defaults to `"left"`. Use `"center"` or `"right"` to move the group. In a row, `"between"` puts spare space between items. `"around"` also leaves half a gap at each end.
+- `hAlignContent` defaults to `"left"`. Use `"center"` or `"right"` to move the group. In a row, `"between"` puts spare space between items. `"around"` also leaves half a gap at each end. In a column, both options align items at the start of the horizontal axis. Items keep their natural widths.
 - `vAlignContent` defaults to `"top"`. Choose `"center"` or `"bottom"` to move the group. In a row, `"stretch"` makes items without a fixed height fill the line.
 
 ### Items
@@ -115,6 +115,17 @@ elements in one [Box](../box/box.mdx) to keep them together.
 For `grow` and `shrink`, `true` means `1` and `false` means `0`.
 Flex sets `minWidth="size0"` so long text can shrink with the item.
 Give the text a wrapping or truncation rule if it has no spaces.
+
+In a column, `shrink` can reduce an item's height only to its minimum height.
+By default, the browser uses the content to determine that minimum. A child
+with 140 pixels of fixed-height content can stay 140 pixels tall in an
+80-pixel column, even with `basis={100}` and `shrink`.
+
+To fit the item in the column, set `minHeight="size0"` and `overflowY="auto"`
+on the shrinking Flex. The item can then use the available 80 pixels.
+Scrolling keeps the rest of the content within reach. Without scrolling,
+the content can extend over the next item. Tab to the last control and
+check that it scrolls into view.
 
 ### Responsive values and customization
 
