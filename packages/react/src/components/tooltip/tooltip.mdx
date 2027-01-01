@@ -138,3 +138,15 @@ Read `visible`, `baseId` and the requested `placement`. Call `show()`, `hide()`,
 For unstyled behavior, import `TooltipTrigger` and `Tooltip` from
 `react-aria-components/Tooltip`. Use Insert style props in place of Paste's
 `element` customization names.
+
+### Migrating from Paste
+
+Replace `auto`, `auto-start` and `auto-end` with a preferred side and alignment.
+Keep `shouldFlip` enabled so the tooltip can switch sides near an edge.
+Read `data-placement` on the tooltip to check the side React Aria chose.
+
+Use `gutter` for the gap, `shouldFlip` for `unstable_flip` and `delay` for
+`unstable_timeout`. React Aria handles overflow and updates the position when
+the content changes. Remove calls to `unstable_update()` and references to
+Popper styles, offsets and internal refs. Use CSS transitions with
+`data-entering` and `data-exiting` in place of Reakit's animation state.
