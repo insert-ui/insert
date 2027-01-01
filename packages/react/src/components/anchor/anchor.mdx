@@ -1,0 +1,147 @@
+# Anchor
+
+Use Anchor for text that takes people to another page or to a section of a page.
+
+## About anchors
+
+Link to content in your app or on another website. Follow **Go to Insert
+components** to find the component guides in the navigation.
+
+### Anchor vs. Button
+
+Use Anchor to open documentation. Use [Button](../button/button.mdx) for
+an action, such as submitting a form, closing a dialog or advancing a step
+in a flow. If a click handler does the work without a destination, use Button.
+
+A link that looks like a button can confuse people who use voice control.
+“Click the Show more button” can fail because the software finds a link.
+If a destination needs [Button styling](../button/button.mdx#navigate-with-button-styling),
+use `Button as="a"` with a navigation arrow or an external link icon.
+
+## Accessibility
+
+Anchor renders an opening and a closing `<a>` tag. Its `href` gives the
+browser a destination. The text between the tags gives the link a name.
+Press Tab to see the focus ring. Press Enter to follow the link.
+
+Read the name without the surrounding sentence. Screen reader users can
+browse a list of links without hearing the rest of the page. Put the
+destination in the link text. Many screen readers and touch devices do
+not expose the `title` attribute reliably. Leave it out and put all
+essential information in the link text.
+
+## Examples
+
+Compare the destination and the accessible name of each link.
+
+### Default Anchor
+
+This basic text link returns to the same list of component guides as the
+first example. It stays in the current tab. Use the default variant on
+the page background and `variant="inverse"` on an inverse background.
+
+### External Anchor
+
+The donation link opens the National Police Accountability Project site
+in a new tab or window. Set `showExternal` and supply `i18nExternalLinkLabel` to add an icon after the text.
+The icon tells people they will leave the site.
+
+For addresses that start with lowercase `http:` or `https:` and contain
+no spaces or other whitespace, Anchor sets `target="_blank"` and
+`rel="noreferrer noopener"`. This includes absolute URLs on your own site.
+Use a relative path for navigation within the same tab.
+
+`noopener` prevents the new page from controlling the original window.
+`noreferrer` keeps the browser from sending the address of the original
+page. You can override `target` and `rel` separately. If you replace
+`rel`, include the protections you still need. These defaults do not check
+whether the destination is safe.
+
+### Internationalization
+
+When you show the icon, supply `i18nExternalLinkLabel` in the reader's language. Translate “link
+takes you to an external page” and keep the parentheses. The Spanish
+example links to the same donation page. Its accessible name includes
+“Soy enlace externo (este enlace redirige a una página externa)”.
+
+## Composition notes
+
+Name the information people will find. “Learn more” and “Click here”
+leave the destination unclear. “Click” also assumes a pointing device.
+
+In “Read the API documentation for setup details”, link only “API
+documentation”. Keep the rest of the sentence outside the link. Reserve
+underlines for links so readers can tell which text leads somewhere.
+
+When a link ends a paragraph or block of text, omit final punctuation
+unless the link is a question. Keep the question mark.
+
+## Dos and don'ts
+
+**Do** link to API documentation, another app or a website. Follow
+**Go to API documentation** to jump to the API on this page.
+
+**Don't** use the underlined Close link in the illustration. Closing a
+dialog changes the current page. Use a Close button instead.
+
+## Using Anchor with a router
+
+[React Router](https://reactrouter.com/), [Reach Router](https://reach.tech/router/),
+[Next.js Link](https://nextjs.org/docs/app/api-reference/components/link)
+and [Gatsby Link](https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-link/)
+have different APIs. Those APIs also vary by version. Anchor renders a
+styled HTML link so your app can choose its router.
+
+Open the [original React Router example](https://codesandbox.io/s/using-anchor-with-react-router-butmi)
+and select **page 1**, **page 2** and **Home**. The heading changes with
+the route. The example passes a custom Anchor to React Router's NavLink.
+It calls the app's click handler first. If that handler cancels navigation,
+the router stops. For a primary click in the same tab without modifier
+keys, the router changes the route. It leaves other clicks to the browser.
+
+Keep a real `href` so people can copy the address or open a new tab. Pass
+the router's click handler to Anchor. Avoid nesting Anchor inside another link.
+
+## API
+
+Follow the [installation instructions](../../../README.md#install) to
+configure React and Panda CSS. Install the package with
+`npm install @insert-ui/react`.
+
+```tsx
+import { Anchor } from "@insert-ui/react";
+
+<Anchor href="/app">Open the app</Anchor>;
+```
+
+### Anchor props
+
+- `href` is a required string. Supply the destination.
+- `children` is required. Supply React content with a clear link name.
+- `variant` accepts `"default"` or `"inverse"`. It defaults to `"default"`.
+  Both inherit the surrounding font size, weight and line height. The
+  underline disappears on hover and press.
+- `showExternal` is a boolean. It defaults to false. The icon and its
+  label appear only when you set it to true.
+- `i18nExternalLinkLabel` names the icon. Supply a translated string when
+  `showExternal` is true or can change, as in `showExternal={isExternalUrl(href)}`.
+  When the flag is false, Anchor hides both the icon and its label.
+- `target` accepts `"_self"`, `"_blank"`, `"_parent"` or `"_top"`.
+  `rel` accepts a string. Both stay unset unless you supply a value or
+  the [external defaults](#external-anchor) apply.
+- `tabIndex` accepts `0` or `-1`. Leave it unset for normal keyboard
+  navigation. Use `-1` only when you manage focus yourself.
+- Anchor forwards `ref` to the `HTMLAnchorElement`. It accepts native link
+  attributes, ARIA attributes and events such as `onClick`, `onFocus` and
+  `onBlur`. Use [Box](../box/box.mdx) style props for layout, spacing,
+  responsive values and states. You can also pass `className` and `style`.
+
+### Link helpers and types
+
+Import `isExternalUrl` and `secureExternalLink` from `@insert-ui/react` for
+custom links. Both take a URL string. `isExternalUrl` returns a boolean.
+`secureExternalLink` returns the external `target` and `rel` props or
+`undefined` for other addresses.
+
+The package exports `AnchorProps`, `AnchorVariants`, `AnchorTargets` and
+`AnchorTabIndexes` for TypeScript.
