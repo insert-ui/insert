@@ -16,6 +16,8 @@ export type AvatarGroupProps = Omit<BoxProps, "as" | "children" | "size"> &
 
 export const AvatarGroupContext = createContext<Group | null>(null);
 
+const hasMembers = '&:where(:has(> :is(:not([hidden]), [hidden="until-found" i])))';
+
 const styles = /* @__PURE__ */ cva({
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
@@ -27,23 +29,23 @@ const styles = /* @__PURE__ */ cva({
     overlap: {
       large: {
         "& > *": { marginInlineEnd: "spaceNegative30" },
-        paddingInlineEnd: { base: "space30" },
+        [hasMembers]: { paddingInlineEnd: "space30" },
       },
       larger: {
         "& > *": { marginInlineEnd: "spaceNegative40" },
-        paddingInlineEnd: { base: "space40" },
+        [hasMembers]: { paddingInlineEnd: "space40" },
       },
       largest: {
         "& > *": { marginInlineEnd: "spaceNegative50" },
-        paddingInlineEnd: { base: "space50" },
+        [hasMembers]: { paddingInlineEnd: "space50" },
       },
       regular: {
         "& > *": { marginInlineEnd: "spaceNegative20" },
-        paddingInlineEnd: { base: "space20" },
+        [hasMembers]: { paddingInlineEnd: "space20" },
       },
       small: {
         "& > *": { marginInlineEnd: "spaceNegative10" },
-        paddingInlineEnd: { base: "space10" },
+        [hasMembers]: { paddingInlineEnd: "space10" },
       },
     },
   },

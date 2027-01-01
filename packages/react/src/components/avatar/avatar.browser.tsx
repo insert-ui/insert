@@ -300,3 +300,28 @@ test("responsive style overrides preserve defaults below the breakpoint", async 
   expect(computed(avatar, "border-radius")).toBe("0px");
   expect(avatar.clientWidth).toBe(40);
 });
+
+test.each(["ltr", "rtl"])("only members in layout contribute to group width in %s", (dir) => {
+  const row = render(
+    <div dir={dir} style={{ display: "flex" }}>
+      <AvatarGroup size="sizeIcon110" variant="user">
+        {[]}
+      </AvatarGroup>
+      <AvatarGroup size="sizeIcon110" variant="user">
+        <Avatar hidden name="A" />
+      </AvatarGroup>
+      <AvatarGroup size="sizeIcon110" variant="user">
+        <Avatar name="A" />
+      </AvatarGroup>
+      <AvatarGroup size="sizeIcon110" variant="user">
+        <Avatar name="A" />
+        <Avatar name="B" />
+      </AvatarGroup>
+    </div>,
+  );
+
+  const widths = () => Array.from(row.children, (group) => group.clientWidth);
+  expect(widths()).toEqual([0, 0, 64, 112]);
+  row.children[1]!.firstElementChild!.setAttribute("hidden", "Until-Found");
+  expect(widths()).toEqual([0, 64, 64, 112]);
+});

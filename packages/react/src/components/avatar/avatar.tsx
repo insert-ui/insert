@@ -26,9 +26,17 @@ export type AvatarProps = AvatarContentProps &
 
 const Frame = /* @__PURE__ */ styled(Box<"div">, avatarStyles);
 
-const graphemes = /* @__PURE__ */ new Intl.Segmenter(undefined, { granularity: "grapheme" });
+const intl: Partial<typeof Intl> = Intl;
+
+let graphemes: Intl.Segmenter | undefined;
 
 function initial(word: string) {
+  if (!intl.Segmenter) {
+    return Array.from(word)[0] ?? "";
+  }
+
+  graphemes ??= new intl.Segmenter(undefined, { granularity: "grapheme" });
+
   return graphemes.segment(word).containing(0)?.segment ?? "";
 }
 
@@ -69,7 +77,8 @@ export function Avatar({
       ) : icon ? (
         <Icon icon={icon} title={name} />
       ) : (
-        <Box as="abbr" textDecoration="none" title={name}>
+        // Keep the server text when the browser has different Unicode segmentation support.
+        <Box as="abbr" suppressHydrationWarning textDecoration="none" title={name}>
           {initials(name)}
         </Box>
       )}
