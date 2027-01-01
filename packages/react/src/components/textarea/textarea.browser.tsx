@@ -98,6 +98,9 @@ for (const variant of ["default", "inverse"] as const) {
 for (const [limits, min, max] of [
   [{}, 3, 10],
   [{ rows: 6 }, 6, 10],
+  [{ rows: 12 }, 12, 12],
+  [{ minRows: 12 }, 12, 12],
+  [{ maxRows: 16, minRows: 12 }, 12, 16],
   [{ maxRows: 5, minRows: 2, resize: "vertical", rows: 4 }, 2, 5],
 ] as const) {
   test("grows, scrolls and shrinks " + JSON.stringify(limits), async () => {
@@ -115,8 +118,8 @@ for (const [limits, min, max] of [
     expect(computed(field, "resize")).toBe("resize" in limits ? "vertical" : "none");
     await input.fill("a\n".repeat(min + 1));
     expect(change).toHaveBeenCalled();
-    expect(field.clientHeight).toBe((min + 2) * row + padding);
-    await input.fill("a\n".repeat(12));
+    expect(field.clientHeight).toBe(Math.min(min + 2, max) * row + padding);
+    await input.fill("a\n".repeat(max + 2));
     expect(field.clientHeight).toBe(max * row + padding);
     expect(field.scrollHeight).toBeGreaterThan(field.clientHeight);
     await input.fill("");

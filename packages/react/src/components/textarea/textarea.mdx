@@ -179,7 +179,8 @@ Select **foo** to focus the required field. The help stays visible after you typ
 - Supply `id` for the label and `name` for form submission. Use `defaultValue` for an initial value or `value` with `onChange` to control it.
 - `variant` defaults to `"default"`. Use `"inverse"` with an inverse label on an inverse background.
 - `minRows` sets the minimum height in rows. If you omit it, TextArea uses `rows` or defaults to 3. If you supply both, `minRows` wins.
-- `maxRows` limits automatic growth to 10 rows by default. The field fills its container. Set width on the container.
+- `maxRows` defaults to 10 or the minimum row count, whichever is larger. For a field that starts at 12 rows and grows to 16, set `minRows={12}` and `maxRows={16}`.
+- The field fills its container. Set width on the container.
 - `resize` accepts `"none"` (default) or `"vertical"`.
 - `disabled`, `readOnly`, `required` and `hasError` are off by default. `hasError` sets `aria-invalid`. Spell checking is on by default.
 - `insertBefore` and `insertAfter` place content on either side of the control inside [InputBox](../input-box/input-box.mdx).
