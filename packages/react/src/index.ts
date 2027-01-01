@@ -58,6 +58,8 @@ export * from "./components/form/index.ts";
 
 export * from "./components/flex/index.ts";
 
+export * from "./components/tabs/index.ts";
+
 export * from "./components/display-heading/index.ts";
 
 export * from "./components/heading/index.ts";
