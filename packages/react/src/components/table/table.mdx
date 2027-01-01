@@ -50,6 +50,11 @@ width of 120 pixels, use `style={{ width: 120 }}` on the header.
 
 An unbroken ID can make the page wider than the screen. Set
 `scrollHorizontally` to keep horizontal scrolling inside the table.
+Give Table an `aria-label` or `aria-labelledby` so the table and its
+focusable scroll region share a name. A caption alone names only the table.
+To use the caption for both, give it an `id` and set `aria-labelledby` on
+Table to that ID.
+
 Narrow the window, press Tab to focus the wrapper and use the arrow keys
 to reach the sender. The rest of the page stays in place.
 
@@ -98,6 +103,13 @@ Scroll down the list of agents. The headings stay visible so you can
 identify each column. Set `stickyHeader` on `THead`. Use `top` to adjust the
 offset from the nearest scrolling container. Here the header stays flush
 with the top of the panel.
+
+On a narrow screen, scroll sideways to see the task counts. Then scroll down
+and check that the headers stay visible. Use one [Box](../box/box.mdx) with
+`overflow="auto"` and a maximum height for both directions. Give the Box
+`role="region"`, an accessible name and `tabIndex={0}` for keyboard access.
+Leave `scrollHorizontally` off. It creates a second scroll container, so the
+header sticks to the inner wrapper and scrolls away with it.
 
 ## Composition
 
@@ -206,7 +218,7 @@ The table receives the ref, accessible name and style props.
 - `variant` accepts `default` (the default) or `borderless`.
 - `tableLayout` defaults to `auto`. Use `fixed` for equal widths unless a column specifies a width.
 - `striped` highlights even rows in each section.
-- `scrollHorizontally` makes the wrapper focusable and lets it scroll when the table is too wide.
+- `scrollHorizontally` makes the wrapper focusable and lets it scroll when the table is too wide. Supply `aria-label` or `aria-labelledby` to name the region.
 - `noWrap` prevents line breaks unless a cell overrides `whiteSpace`.
 - `isActionable` adds a focus shadow to the wrapper. It supplies no grid interactions.
 

@@ -42,9 +42,16 @@ export function Table({
 }: TableProps): JSX.Element {
   return (
     <Box
+      aria-label={scrollHorizontally ? props["aria-label"] : undefined}
+      aria-labelledby={scrollHorizontally ? props["aria-labelledby"] : undefined}
       boxShadow={isActionable ? "shadowFocus" : undefined}
       id={id}
       overflowX={scrollHorizontally ? "auto" : undefined}
+      role={
+        scrollHorizontally && (props["aria-label"] || props["aria-labelledby"])
+          ? "region"
+          : undefined
+      }
       tabIndex={scrollHorizontally ? 0 : undefined}
       whiteSpace={noWrap ? "nowrap" : undefined}
     >

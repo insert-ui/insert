@@ -2,7 +2,7 @@ import { Box, Stack, TBody, THead, Table, Td, Text, Th, Tr } from "@insert-ui/re
 
 export default function TableWithAvatarsExample() {
   return (
-    <Table aria-label="Agent workload" scrollHorizontally>
+    <Table aria-label="Agent workload with portraits" scrollHorizontally>
       <THead>
         <Tr>
           <Th scope="col">User</Th>

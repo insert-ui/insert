@@ -2,7 +2,7 @@ import { TBody, THead, Table, Td, Text, Th, Tr } from "@insert-ui/react";
 
 export default function DensityExample() {
   return (
-    <Table aria-label="Message log" noWrap scrollHorizontally>
+    <Table aria-label="Compact message log" noWrap scrollHorizontally>
       <THead>
         <Tr>
           <Th scope="col">Date</Th>

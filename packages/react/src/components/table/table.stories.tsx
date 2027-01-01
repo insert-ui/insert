@@ -65,11 +65,12 @@ export const StickyHeader = meta.story({
     <Box
       aria-label="Recent messages"
       maxHeight="size20"
-      overflowY="auto"
+      maxWidth="size30"
+      overflow="auto"
       role="region"
       tabIndex={0}
     >
-      <Table aria-label="Delivery log" tableLayout="fixed">
+      <Table aria-label="Delivery log" minWidth="size50" tableLayout="fixed">
         <THead stickyHeader>
           <Tr>
             <Th scope="col" width="size10">

@@ -2,7 +2,7 @@ import { TBody, THead, Table, Td, Th, Tr } from "@insert-ui/react";
 
 export default function SpecifiedColumnWidthExample() {
   return (
-    <Table aria-label="Names" scrollHorizontally>
+    <Table aria-label="Names with a fixed first column" scrollHorizontally>
       <THead>
         <Tr>
           <Th scope="col" width="size20">

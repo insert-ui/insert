@@ -7,7 +7,7 @@ export default function TableWithTooltipsOnHeadersExample() {
   const id = useId();
 
   return (
-    <Table aria-label="Message log" scrollHorizontally>
+    <Table aria-label="Message log with SID help" scrollHorizontally>
       <THead>
         <Tr>
           <Th scope="col">Date</Th>

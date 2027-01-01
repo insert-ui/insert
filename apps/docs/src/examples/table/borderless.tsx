@@ -8,7 +8,7 @@ export default function BorderlessExample() {
       borderStyle="solid"
       borderWidth="borderWidth10"
     >
-      <Table aria-label="Agent workload" scrollHorizontally variant="borderless">
+      <Table aria-label="Agent workload in a card" scrollHorizontally variant="borderless">
         <THead>
           <Tr>
             <Th scope="col">Agents</Th>

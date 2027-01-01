@@ -2,7 +2,7 @@ import { TBody, THead, Table, Td, Text, Th, Tr } from "@insert-ui/react";
 
 export default function DefaultExample() {
   return (
-    <Table aria-label="Message log" scrollHorizontally>
+    <Table aria-label="Message log with automatic widths" scrollHorizontally>
       <THead>
         <Tr>
           <Th scope="col">Date</Th>

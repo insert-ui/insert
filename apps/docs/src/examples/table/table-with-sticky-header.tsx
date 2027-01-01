@@ -2,8 +2,8 @@ import { Box, TBody, TFoot, THead, Table, Td, Th, Tr } from "@insert-ui/react";
 
 export default function TableWithStickyHeaderExample() {
   return (
-    <Box aria-label="Agent workload" maxHeight="size50" overflowY="auto" role="region" tabIndex={0}>
-      <Table aria-label="Agent workload" tableLayout="fixed">
+    <Box aria-label="Agent workload" maxHeight="size50" overflow="auto" role="region" tabIndex={0}>
+      <Table aria-label="Agent workload" minWidth="size50" tableLayout="fixed">
         <THead stickyHeader top="0">
           <Tr>
             <Th scope="col">Agents</Th>

@@ -2,7 +2,7 @@ import { TBody, THead, Table, Td, Text, Th, Tr } from "@insert-ui/react";
 
 export default function TableWithDescriptionTextExample() {
   return (
-    <Table aria-label="Agent workload" scrollHorizontally>
+    <Table aria-label="Agent workload with email addresses" scrollHorizontally>
       <THead>
         <Tr>
           <Th scope="col">User</Th>

@@ -2,7 +2,7 @@ import { TBody, TFoot, THead, Table, Td, Th, Tr } from "@insert-ui/react";
 
 export default function ZebraStripingExample() {
   return (
-    <Table aria-label="Agent workload" scrollHorizontally striped>
+    <Table aria-label="Agent workload with striped rows" scrollHorizontally striped>
       <THead>
         <Tr>
           <Th scope="col">Agents</Th>
