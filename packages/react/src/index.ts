@@ -36,4 +36,6 @@ export * from "./components/flex/index.ts";
 
 export * from "./components/heading/index.ts";
 
+export * from "./components/table/index.ts";
+
 export type { StyleProps } from "./styling/style-props.ts";

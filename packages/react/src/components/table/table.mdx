@@ -1,0 +1,236 @@
+# Table
+
+Use Table to compare text and numbers across rows that share the same columns.
+
+## About Table
+
+Each row describes one item. For example, a support team can compare agents,
+their skills and whether they are online. In this message log, read across a
+row to match a message ID to its date and sender.
+
+## Accessibility
+
+Screen readers use the relationships between header and data cells to give
+each value context. Give the table a name with a caption, `aria-label` or
+`aria-labelledby`. Put a `Th` with `scope="col"` in `THead` for each column.
+Wrap the data rows in `TBody`. If the first cell identifies the row, make it
+a [row header](#row-headers). Check that a screen reader announces the right
+headers as you move between cells.
+
+Watch [Inclusive Components demonstrate screen reader navigation](https://youtu.be/tlpQ0d2ADNo)
+to hear how the markup helps readers explore a table.
+
+Keep the data static where possible. You can put controls in cells, but four
+actions in each of 50 rows mean 200 Tab presses to get past the table.
+Choose a data grid for repeated detail links, row selection, deletion, sorting
+or editing. Table leaves keyboard navigation to the browser.
+
+## Examples
+
+Compare the same data in different layouts. Narrow the window to check which
+values wrap and which tables scroll.
+
+### Default
+
+The browser sizes each column to fit its content. The long message IDs
+take more space than the dates.
+
+### Fixed column width
+
+Set `tableLayout="fixed"` for equal columns. Long lists of skills wrap
+without pushing the task counts out of view.
+
+### Specified column widths
+
+Set `width` on a column header to reserve space for that column. Here the
+first name uses `size20`. Use a sizing token for a style prop. For an exact
+width of 120 pixels, use `style={{ width: 120 }}` on the header.
+
+### Responsive layouts
+
+An unbroken ID can make the page wider than the screen. Set
+`scrollHorizontally` to keep horizontal scrolling inside the table.
+Give Table an `aria-label` or `aria-labelledby` so the table and its
+focusable scroll region share a name. A caption alone names only the table.
+To use the caption for both, give it an `id` and set `aria-labelledby` on
+Table to that ID.
+
+Narrow the window, press Tab to focus the wrapper and use the arrow keys
+to reach the sender. The rest of the page stays in place.
+
+### Density
+
+Set `noWrap` to keep each row on one line. Set `whiteSpace="normal"` on
+an individual cell to let it wrap, as in the second date. A fixed layout
+with [truncated cells](#table-with-truncated-cells) fits more data on screen.
+Check that readers can still identify each item.
+
+### Column alignment
+
+Cells align left by default. Compare the left edge of the first names with
+the right edge of the last names. The example shows how `textAlign` changes
+a column. In a directory, keep both names left-aligned.
+
+Match each header to its data. Right-align quantities that readers compare.
+Keep IDs and phone numbers on the left. Center data only in exceptional cases.
+
+### Row alignment
+
+Compare the authors beside the longer quotations. Set `verticalAlign` on
+`Tr` to align the author with the first line, middle or last line of the
+quotation. The default is `middle`.
+
+### Borderless
+
+Table has an outer border by default. Inside a card or modal that already
+has a border, use `variant="borderless"`. The lines between rows remain.
+
+### Row headers
+
+When a username or campaign name identifies the row, make the first cell
+of each body row a `Th` with `scope="row"`. A reader can then associate a
+login time with both the username and the column title.
+
+### Table with footer
+
+Put a summary or total in `TFoot` after `TBody`. Include at least one `Tr`.
+The footer belongs at the bottom. If readers need the total first, put it
+above the table or in a regular row at the top of the body.
+
+### Table with sticky header
+
+Scroll down the list of agents. The headings stay visible so you can
+identify each column. Set `stickyHeader` on `THead`. Use `top` to adjust the
+offset from the nearest scrolling container. Here the header stays flush
+with the top of the panel.
+
+On a narrow screen, scroll sideways to see the task counts. Then scroll down
+and check that the headers stay visible. Use one [Box](../box/box.mdx) with
+`overflow="auto"` and a maximum height for both directions. Give the Box
+`role="region"`, an accessible name and `tabIndex={0}` for keyboard access.
+Leave `scrollHorizontally` off. It creates a second scroll container, so the
+header sticks to the inner wrapper and scrolls away with it.
+
+## Composition
+
+Table fills the width of its parent. Use a layout such as a grid to control
+its size and placement. Put rows (`Tr`) in the head (`THead`), body (`TBody`)
+and optional footer (`TFoot`). Each row contains header cells (`Th`),
+data cells (`Td`) or both.
+
+### Columns
+
+Start with the name, username or SID that identifies each item. Use that
+column for row headers. Test the order of the other columns with readers.
+Keep related values such as unit price, quantity and total price together.
+Put a shared unit such as % in the header. Use the same number of decimal
+places in every row.
+
+### Text alignment in cells
+
+Align headers and values on the same edge. Left-align text and identifiers.
+Right-align measurements so readers can compare their magnitude.
+
+### Zebra striping
+
+Alternating backgrounds help readers follow a row across a large table.
+Set `striped` to highlight even rows. The default leaves rows unstriped.
+
+### Table with description text
+
+Put a user's email address below their name to help readers identify them
+without adding a column. Use a second line for details that readers need
+for context. For example, put the send time under a campaign name if
+readers compare open and click rates. If they compare send times too,
+give the time its own column.
+
+### Table with avatars
+
+A portrait can help readers scan a list of people. Put the portrait and
+name in a horizontal [Stack](../stack/stack.mdx) inside one cell.
+Use an empty image alternative when the adjacent name identifies the person.
+
+### Table with status indicators
+
+Combine an [Icon](../icon/icon.mdx) and visible text in a Box. The words
+Valid, Risky and Invalid distinguish the results even without color.
+Keep the date on a separate line.
+
+### Table with tooltips on headers
+
+Use an information [Button](../button/button.mdx) in a header for a short
+explanation. Hover over the icon or focus it to show the SID tooltip.
+Press Escape to dismiss it. Use a popover for details that need controls.
+
+### Table with truncated cells
+
+Truncate text only when readers can do the task without the full value.
+Here the profile URLs are long. The fixed columns keep the skills visible
+and the ellipsis indicates that part of the address is hidden.
+
+## Usage guidelines
+
+Make it clear whether a value is missing, does not apply or failed to load.
+
+### Displaying missing data
+
+Leave a cell blank if the data is not available yet, such as in a draft.
+If a metric does not apply to the row, use
+`<abbr title="Not applicable">N/A</abbr>` so readers can get the full meaning.
+
+### Errors
+
+Use an icon and a short message in the cell or in a popover on the icon.
+Keep the full error and recovery instructions in a popover, a side modal
+or a separate page.
+
+- For several errors in one row, show the count and provide details and a fix for each error.
+- For a column error, put an indicator near its heading and offer details in a popover.
+- If none of the data loads, replace the table or grid with an error state that explains how to retry.
+
+### When to use Table
+
+Choose Table for static records such as first names, last names and email addresses.
+
+- Left-align email addresses. Avoid right or center alignment for text.
+- Right-align campaign open rates. Left or center alignment makes the values harder to compare.
+- Use the same precision, such as 4.50 and 12.75. Mixing one and two decimal places shifts the decimal point.
+- Show text with each status. Color alone can hide the difference between results.
+
+## API
+
+All seven parts accept native attributes, events, a ref, responsive
+[Box style props](../box/box.mdx), states, `className` and `style`.
+Use style props in place of Paste's `element` and Customization Provider.
+Each part exports a matching props type, such as `TableProps` or `ThProps`.
+
+### Installation and usage
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the
+files that use Table in Panda's scan. Open **View TSX** for the imports and
+a fixed, striped table with a footer.
+
+### Table props
+
+`Table` renders a `table` inside a wrapper. The wrapper receives `id`.
+The table receives the ref, accessible name and style props.
+
+- `variant` accepts `default` (the default) or `borderless`.
+- `tableLayout` defaults to `auto`. Use `fixed` for equal widths unless a column specifies a width.
+- `striped` highlights even rows in each section.
+- `scrollHorizontally` makes the wrapper focusable and lets it scroll when the table is too wide. Supply `aria-label` or `aria-labelledby` to name the region.
+- `noWrap` prevents line breaks unless a cell overrides `whiteSpace`.
+- `isActionable` adds a focus shadow to the wrapper. It supplies no grid interactions.
+
+All four boolean props default to `false`.
+
+### Section, row and cell props
+
+`Table`, `THead`, `TBody`, `TFoot` and `Tr` require children. Cells can be empty.
+
+- `THead` renders `thead`. Its `stickyHeader` defaults to `false`. When enabled, `top` defaults to `-1px`.
+- `TBody` renders `tbody`. Its last row has no bottom border.
+- `TFoot` renders `tfoot` with a line above each row and semibold cells.
+- `Tr` renders `tr`. Set `verticalAlign` to `top`, `middle` (default) or `bottom`.
+- `Th` renders `th`. Set `scope` to `col` or `row`. Use `width` for a column size.
+- `Td` renders `td`. Both cell types accept `colSpan`, `rowSpan`, `headers`, `whiteSpace` and `textAlign`. White space follows the table by default. Text aligns left unless you choose another alignment such as `center` or `right`.
