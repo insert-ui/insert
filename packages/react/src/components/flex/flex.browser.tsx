@@ -168,3 +168,67 @@ test("Box overrides win at their own breakpoint without losing later layout chan
     expect(computed(item, "flex-shrink")).toBe("1");
   }
 });
+
+test("an explicit grow value resets a Box override even when it repeats the base", async () => {
+  const item = render(<Flex flexGrow={{ sm: 3 }} grow={[1, null, 1]} />);
+
+  for (const [width, factor] of [
+    [399, "1"],
+    [400, "3"],
+    [1024, "1"],
+  ] as const) {
+    await page.viewport(width, 600);
+    expect(computed(item, "flex-grow")).toBe(factor);
+  }
+});
+
+test("false and zero reset overrides while null and missing entries keep them", async () => {
+  const item = render(
+    <Flex
+      basis={[0, null, 0]}
+      flexBasis={{ sm: "20px" }}
+      flexDirection={{ sm: "column" }}
+      flexGrow={{ sm: 2 }}
+      flexShrink={{ sm: 3 }}
+      flexWrap={{ sm: "wrap" }}
+      grow={[false, null, null, 0]}
+      shrink={[false, null, false]}
+      vertical={[false, null, false]}
+      wrap={[false, null, false]}
+    />,
+  );
+
+  await page.viewport(400, 600);
+  expect(computed(item, "flex-basis")).toBe("20px");
+  expect(computed(item, "flex-direction")).toBe("column");
+  expect(computed(item, "flex-shrink")).toBe("3");
+  expect(computed(item, "flex-wrap")).toBe("wrap");
+  await page.viewport(1024, 600);
+  expect(computed(item, "flex-basis")).toBe("0px");
+  expect(computed(item, "flex-direction")).toBe("row");
+  expect(computed(item, "flex-shrink")).toBe("0");
+  expect(computed(item, "flex-wrap")).toBe("nowrap");
+  expect(computed(item, "flex-grow")).toBe("2");
+  await page.viewport(1232, 600);
+  expect(computed(item, "flex-grow")).toBe("0");
+});
+
+test("repeated alignment resets only its axis and same-breakpoint Box props win", async () => {
+  const column = render(
+    <Flex
+      alignItems={{ sm: "end" }}
+      hAlignContent={["center", "center", "center"]}
+      justifyContent={{ sm: "start" }}
+      vAlignContent={["bottom", null, null, "bottom"]}
+      vertical
+    />,
+  );
+
+  await page.viewport(400, 600);
+  expect(computed(column, "align-items")).toBe("end");
+  await page.viewport(1024, 600);
+  expect(computed(column, "align-items")).toBe("center");
+  expect(computed(column, "justify-content")).toBe("start");
+  await page.viewport(1232, 600);
+  expect(computed(column, "justify-content")).toBe(resolve("justify-content", "flex-end"));
+});

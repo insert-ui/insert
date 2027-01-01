@@ -140,17 +140,19 @@ export function Flex({
     const size = sizing(at(basis, index));
 
     const values = {
-      alignItems: column ? x : y,
-      flexBasis: size,
-      flexDirection: column ? "column" : "row",
-      flexGrow: Number(at(grow, index)),
-      flexShrink: Number(shrink === undefined ? size === "auto" : at(shrink, index)),
-      flexWrap: at(wrap, index) ? "wrap" : "nowrap",
-      justifyContent: column ? y : x,
-    };
+      alignItems: [column ? x : y, column ? hAlignContent : vAlignContent],
+      flexBasis: [size, basis],
+      flexDirection: [column ? "column" : "row", vertical],
+      flexGrow: [Number(at(grow, index)), grow],
+      flexShrink: [Number(shrink === undefined ? size === "auto" : at(shrink, index)), shrink],
+      flexWrap: [at(wrap, index) ? "wrap" : "nowrap", wrap],
+      justifyContent: [column ? y : x, column ? vAlignContent : hAlignContent],
+    } as const;
 
-    for (const [property, value] of Object.entries(values)) {
-      if (previous.get(property) !== value) {
+    for (const [property, [value, source]] of Object.entries(values)) {
+      const explicit = Array.isArray(source) && source[index] != null;
+
+      if (explicit || previous.get(property) !== value) {
         variables[`--insert-${property}-${breakpoint}`] = value;
         variants[`${property}_${breakpoint}`] = true;
         previous.set(property, value);
