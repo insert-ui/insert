@@ -4,7 +4,6 @@ test("the email description keeps the instruction when the example is removed", 
   page,
 }) => {
   await page.goto("/example-text");
-  await expect(page.getByRole("radio", { name: "Light" })).toBeEnabled();
 
   const example = page.getByText("alex@example.com", { exact: true });
   const field = page.getByRole("textbox", { name: "Work email address (required)" });
@@ -14,6 +13,7 @@ test("the email description keeps the instruction when the example is removed", 
 
   await expect(field).toHaveAccessibleDescription(description);
   await expect(example).toBeVisible();
+  await expect(toggle).toBeEnabled();
   await field.focus();
   await page.keyboard.press("Tab");
   await expect(toggle).toBeFocused();
@@ -22,4 +22,31 @@ test("the email description keeps the instruction when the example is removed", 
   await expect(field).toHaveAccessibleDescription(instruction);
   await page.keyboard.press("Space");
   await expect(field).toHaveAccessibleDescription(description);
+});
+
+test("the email field accepts input while the example toggle loads", async ({ page }) => {
+  const chunk = "**/assets/describe-a-field-*.js";
+  const pending = page.waitForRequest(chunk);
+  const scripts = Promise.withResolvers<void>();
+
+  await page.route(chunk, async (route) => {
+    await scripts.promise;
+    await route.continue();
+  });
+  await page.goto("/example-text", { waitUntil: "domcontentloaded" });
+  await pending;
+
+  const field = page.getByRole("textbox", { name: "Work email address (required)" });
+  const toggle = page.getByRole("checkbox", { name: "Show an example" });
+
+  await expect(page.getByRole("radio", { name: "Light" })).toBeEnabled();
+  await expect(toggle).toBeDisabled();
+  await field.fill("sam@example.org");
+  scripts.resolve();
+  await expect(toggle).toBeEnabled();
+  await expect(field).toHaveValue("sam@example.org");
+  await toggle.press("Space");
+  await expect(toggle).not.toBeChecked();
+  await expect(field).toHaveAccessibleDescription("Use the address your employer gave you.");
+  await expect(field).toHaveValue("sam@example.org");
 });

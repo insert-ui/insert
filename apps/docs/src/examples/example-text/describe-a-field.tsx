@@ -1,7 +1,9 @@
 import { Box, ExampleText, InputBox } from "@insert-ui/react";
+import { useHydrated } from "@tanstack/react-router";
 import { useId, useState } from "react";
 
 export default function DescribeAField() {
+  const hydrated = useHydrated();
   const id = useId();
   const help = id + "-help";
   const example = id + "-example";
@@ -37,6 +39,7 @@ export default function DescribeAField() {
       <label>
         <input
           checked={showExample}
+          disabled={!hydrated}
           onChange={(event) => setShowExample(event.currentTarget.checked)}
           type="checkbox"
         />{" "}
