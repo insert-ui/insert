@@ -14,4 +14,6 @@ export * from "./components/text/index.ts";
 
 export * from "./components/stack/index.ts";
 
+export * from "./components/flex/index.ts";
+
 export type { StyleProps } from "./styling/style-props.ts";
