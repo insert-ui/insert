@@ -10,6 +10,7 @@ export type TruncateProps = Omit<BoxProps<"span">, "as" | "children" | "title"> 
 
 const Line = /* @__PURE__ */ styled(Box<"span">, {
   base: {
+    '&[hidden]:not([hidden="until-found"])': { display: "none" },
     display: { base: "inline-block" },
     maxWidth: { base: "[100%]" },
     overflow: { base: "hidden" },

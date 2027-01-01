@@ -8,6 +8,27 @@ import { Truncate } from "./index.ts";
 
 const name = "Internationale Kundenbetreuung und Vertragsverwaltung";
 
+test("hidden text takes no space and truncates again when shown", async () => {
+  const line = render(
+    <Truncate hidden maxWidth="size20" title={name}>
+      {name}
+    </Truncate>,
+  );
+
+  expect(line.getBoundingClientRect()).toMatchObject({ height: 0, width: 0 });
+  await expect.element(page.elementLocator(line)).not.toBeVisible();
+
+  line.removeAttribute("hidden");
+  await expect.element(page.elementLocator(line)).toBeVisible();
+  expect(computed(line, "display")).toBe("inline-block");
+  expect(computed(line, "text-overflow")).toBe("ellipsis");
+  expect(line.scrollWidth).toBeGreaterThan(line.clientWidth);
+
+  line.setAttribute("hidden", "until-found");
+  expect(computed(line, "display")).toBe("inline-block");
+  expect(computed(line, "content-visibility")).toBe("hidden");
+});
+
 test.each([1, 2])("a Flex item clips and recovers at %ix zoom", (zoom) => {
   const row = render(
     <Flex lang="de" style={{ width: 180, zoom }}>
