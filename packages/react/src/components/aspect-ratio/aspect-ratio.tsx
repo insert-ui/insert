@@ -10,7 +10,7 @@ export type AspectRatioProps = Omit<BoxProps, "as" | "children"> & {
 
 const frameStyles = /* @__PURE__ */ cva({
   base: {
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     aspectRatio: { base: "var(--insert-aspect-ratio)" },
     position: { base: "relative" },
   },

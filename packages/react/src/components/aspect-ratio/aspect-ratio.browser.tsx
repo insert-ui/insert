@@ -99,12 +99,19 @@ test("the div exposes its ref, attributes, events and responsive style overrides
   expect(click).toHaveBeenCalledOnce();
 });
 
-test("hidden frames take no space with an explicit display", () => {
+test("hidden collapses the frame and hidden until found preserves its size", () => {
   const frame = render(
-    <AspectRatio display="grid" hidden ratio="16:9">
+    <AspectRatio display="grid" hidden ratio="4:3" style={{ width: 400 }}>
       Preview
     </AspectRatio>,
   );
 
   expect(frame.getBoundingClientRect().height).toBe(0);
+
+  for (const value of ["until-found", "Until-Found", "UNTIL-FOUND"]) {
+    frame.setAttribute("hidden", value);
+    expect(computed(frame, "display")).toBe("grid");
+    expect(computed(frame, "content-visibility")).toBe("hidden");
+    expect(frame.getBoundingClientRect().height).toBe(300);
+  }
 });
