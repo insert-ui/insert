@@ -1,0 +1,256 @@
+# Select
+
+Use Select for a form field where people choose from a list. The browser
+provides the picker, including the touch controls on mobile devices.
+
+## About Select
+
+Open the author list. James Baldwin appears first. Pick another author
+and check that the closed field shows your choice. To start on a different
+option, [set a default value](#select-with-default-value).
+
+### Select or combobox
+
+Choose Select for a native picker across operating systems and browsers.
+It works well for 4 to 10 options. A longer list works if the choices
+are familiar and easy to find, such as countries in alphabetical order.
+
+The browser controls how the options look. Choose a combobox if the list
+needs custom styles or icons beside text. A combobox can filter results
+as people type, which helps with more than 10 choices. It can also load
+a long list in parts to reduce the initial page load time.
+
+## Accessibility
+
+Give every field a visible [Label](../label/label.mdx). Match its
+`htmlFor` to the Select `id`. If another visible element names the field,
+pass its ID to `aria-labelledby`. You can also supply the name directly
+with `aria-label`. Keep it consistent with the visible label.
+
+Identify required fields in their labels or at the start of the form.
+If you use a dot, explain it at the start. Set `required` on Select so the
+browser can announce and validate the requirement.
+
+Put help below the field. Set `aria-describedby` to the ID of the help
+or error text. Include an icon with an inline error so people can see
+what changed without relying on color.
+
+## Examples
+
+Use Tab to focus each picker. Try the arrow keys to change the selection.
+
+### Base Select
+
+The control fills its container. Its options supply the choices. Without
+an initial value, a single Select shows the first enabled option. The label
+is separate so you can compose the field with the help it needs.
+
+### Required product
+
+Choose a Twilio product. The short label names the field. The dot marks
+it as required. The help below it explains what to choose. Use the same
+ID on Select and on the label's `htmlFor` so a click on the label focuses
+the picker.
+
+### Phone prefix
+
+The +1 before the number explains its format. Change the number and check
+that the country code stays in place.
+
+### Phone suffix
+
+Activate the information button after the number to show details. Use an
+icon button for an action such as opening a popover.
+
+### Select with default value
+
+This picker starts on (415) 555-DOGS. Use `defaultValue="dogs"` for the
+initial selection. React sets selection on the
+[select element](https://react.dev/reference/react-dom/components/select).
+Do not set `selected` on an Option.
+
+### Select with option groups
+
+Open Product offering to compare SMS, Voice and Video. Give each
+OptionGroup a required string `label`. Find Recordings under Voice and
+Video. The two options have different values so the form can tell them apart.
+
+## Variants and states
+
+Use the default variant on a regular surface. Set `variant="inverse"`
+on Select and Label on an inverse surface.
+
+### Select with inline error
+
+Remove or disable invalid choices when you can. If a number cannot take
+emergency calls, set `hasError` and explain how to fix the problem below
+the field. Replace the help with the error. Repeat any instruction that
+the user still needs. This example shows the error state for all three numbers.
+
+### Select with disabled options
+
+Try to select Fax or Voice. Only SMS is available. Use disabled options
+sparingly. Browsers often show them with low contrast. Consider explaining
+availability in the help or leaving unavailable options out.
+
+### Disabled Select
+
+Press Tab. Focus skips Phone number capabilities. Disable the field when
+a user cannot interact with it now. For information that never changes,
+use text or a read-only input. Native selects have no read-only state.
+
+## Composition
+
+Start each field with a label and a Select.
+
+### Positioning form fields
+
+Stack HTTP method above Primary Voice callback with `space80` between
+fields. This lets people scan down the page. Use a grid if the fields
+need to share a row.
+
+### Options in a Select
+
+Keep choices short. A long option can get cut off at the edge of the
+field. Explain the choice in the help or use a radio group with help
+for each option. A native picker has no search box or filter. Sort the
+choices by name, value or another order people expect.
+
+### Labels and help text
+
+Name the value. Put instructions in the help. Replace "Choose a nickname
+for your reference only" with "Nickname". Below it, write "Nickname is for
+your reference only. Recipients won't see it."
+
+Avoid articles and punctuation. Use "SIM registration code" in place of
+"The SIM registration code". Word order varies by language. Avoid sentences
+that end with the field, such as "Remove logs after:". Use "Call log
+expiration date" or "How long should logs be stored?"
+
+Give only the instructions that prevent formatting or validation errors.
+For example, show password requirements before people enter a password.
+If you need more than two sentences, link to a guide or open a popover.
+
+### Required or optional field identifier
+
+Remove fields you do not need. If most fields are required, mark the optional
+ones. Otherwise, mark required fields, including when the counts are equal.
+
+Choose a safe, reversible default. If none exists, start with a prompt such
+as "Choose category" and an empty value. For a required field, disable the
+prompt and set `defaultValue=""`. For an optional field, keep the prompt
+enabled so users can clear the selection.
+
+### Validation
+
+Validate on submission. Keep the submit button enabled. Keyboard users
+can miss a disabled button, and assistive technology users may not find
+it. Explain what is missing or incorrect when the user submits.
+
+### Errors
+
+Prevent errors by removing invalid choices. If an error occurs, explain
+the correction beside the field. See Paste's
+[error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### Optional compositional elements
+
+Use a prefix or suffix for context and formatting. Keep the label.
+Check the locale before placing a currency symbol. It usually precedes
+the amount in US English and follows it in French.
+
+Put an action such as Clear on the right in a left-to-right layout.
+Clear saves the user from deleting the value by hand. With two actions,
+keep the one that changes the value on the right and put the other,
+such as a help popover, on the left.
+
+## Do and don't
+
+Compare each pair in the browser's picker.
+
+### Sort options
+
+Compare the ascending numbers with the random list. Sort alphabetically or by value in
+ascending or descending order. Test a recommended order with users before
+you adopt it.
+
+### Choose a safe default
+
+The Caller ID prompt prevents someone who skips the field from sending
+a real number by mistake. Avoid choices that reinforce bias, such as a
+binary gender list. First ask whether you need the information. If you do,
+offer a text field alongside the list or let people opt out.
+
+### Confirm a choice
+
+Allow time to correct a mistake. Opening another page on selection forces
+people to navigate back to change an accidental choice. Give them a separate
+action to confirm it.
+
+### Keep options short
+
+Compare GET with the long Voice URLs on a narrow screen. If the part that
+distinguishes a URL gets cut off, use short names and explain them below
+the field or beside radio buttons.
+
+### Keep help short
+
+Compare the voice webhook hint with the fallback instructions. Limit help
+and errors to two sentences. Move setup details to a guide.
+
+### Show a label
+
+Compare "HTTP method" with the HTTP prefix alone. The prefix does not tell
+people what to choose. The second picker has an accessible name but lacks
+a visible label.
+
+### Explain disabled fields
+
+Sign in again to change the HTTP method. That instruction gives a reason
+for a disabled control. Show a fixed company name as text or a read-only
+field instead.
+
+### Offer multiple choices
+
+Try selecting Apple Mail and Outlook in both examples. Prefer checkboxes
+when possible. They make each choice visible and do not require users to
+know how their device selects several items in a list.
+
+## API
+
+Install `@insert-ui/react` and [set up Insert](../../../README.md#install).
+Import `Select`, `SelectElement`, `Option` and `OptionGroup` from
+`@insert-ui/react`. In the Foo example, change the selection and check
+the value that the form will send.
+
+### Select and SelectElement
+
+Supply Option or OptionGroup children. Select adds an [InputBox](../input-box/input-box.mdx)
+frame and a decorative arrow for a single choice. Pass React content to
+`insertBefore` or `insertAfter` for a prefix or suffix. Use SelectElement
+for the styled native control alone when you supply the frame.
+
+- `variant` accepts `"default"` or `"inverse"`. The default is `"default"`.
+- `hasError` sets `aria-invalid` and shows the error frame on Select.
+  It does not block submission. Supply the error message separately.
+- `id`, `name`, `form`, `autoComplete`, `required`, `disabled`, ARIA attributes,
+  events and the ref reach the native select. Disabled fields submit no value.
+- Use a string for `value` or `defaultValue`. For a controlled field, update
+  `value` in `onChange` using `event.currentTarget.value`.
+- With `multiple`, use an array of strings and read `selectedOptions`.
+  Each selected option sends a separate entry with the same name.
+  Numeric `size` sets the visible row count. Select ignores it for a
+  single choice. SelectElement passes it through in both modes.
+
+### Option and OptionGroup
+
+Give each Option text children and a required string `value`. Put Options
+inside an OptionGroup with a required string `label` to name the group.
+Set `disabled` on an option or group to prevent selection.
+
+All four parts accept [Box](../box/box.mdx) style props, responsive
+values, states, `className` and `style`. Select applies these to the native
+select. Option and OptionGroup forward refs to their native elements.
+The browser can limit styles in its picker. Set `element` to customize
+the `data-paste-element` name. The defaults are `SELECT`, `SELECT_ELEMENT`,
+`OPTION` and `OPTION_GROUP`.
