@@ -13,6 +13,7 @@ const frameStyles = /* @__PURE__ */ cva({
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     aspectRatio: { base: "var(--insert-aspect-ratio)" },
     position: { base: "relative" },
+    width: { base: "[100%]" },
   },
 });
 
@@ -20,7 +21,7 @@ const Frame = /* @__PURE__ */ styled(Box<"div">, frameStyles);
 
 const contentStyles = /* @__PURE__ */ cva({
   base: {
-    "& :where(embed, iframe, object, video), & > img": {
+    "& > :where(embed, iframe, img, object, video)": {
       boxSizing: "border-box",
       height: "[100%]",
       left: 0,

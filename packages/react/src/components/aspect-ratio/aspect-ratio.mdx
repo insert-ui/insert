@@ -42,13 +42,19 @@ the same 4:3 shape.
 
 ## Composition
 
-Put exactly one child in the frame. Size it to fill the frame so it resizes
-with the parent. For custom content, use a [Box](../box/box.mdx) with
-`position="absolute"` and `inset={0}` to reach all four edges.
+The frame uses the full width of its parent by default. In a flex row,
+it can shrink to make room for siblings. Use `width` or `maxWidth` to
+limit its size. Set `alignItems="flex-start"` on the row to keep a taller
+sibling from stretching the frame.
 
-An iframe, embed, object, video or direct child image fills the frame
-automatically. Images and videos keep their proportions. If the ratios differ,
+Put exactly one child in the frame. An image, video, iframe, embed or object
+fills the frame automatically when it is the direct child. Images and
+videos keep their proportions. If the ratios differ,
 you see space around the media so that nothing stretches or gets cut off.
+
+For custom content, use a [Box](../box/box.mdx) with `position="absolute"`
+and `inset={0}` to fill the frame as it resizes. The Box controls the layout
+of its children. For example, it can leave space below a video for a caption.
 
 Check small screens. To start with a square and switch to widescreen at
 400px, use `ratio="1:1"` and `aspectRatio={{ sm: "16 / 9" }}`.

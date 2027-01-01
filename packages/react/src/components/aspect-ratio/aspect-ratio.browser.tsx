@@ -2,6 +2,7 @@ import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
+import { Box } from "../box/index.ts";
 import { AspectRatio } from "./index.ts";
 
 test.each(["img", "video", "iframe", "embed", "object"] as const)(
@@ -114,4 +115,43 @@ test("hidden collapses the frame and hidden until found preserves its size", () 
     expect(computed(frame, "content-visibility")).toBe("hidden");
     expect(frame.getBoundingClientRect().height).toBe(300);
   }
+});
+
+test("a flex row shares space with the frame and respects responsive widths", async () => {
+  const row = render(
+    <Box alignItems="flex-start" display="flex" style={{ width: 480 }}>
+      <AspectRatio ratio="16:9" width={{ md: "size20" }}>
+        <img alt="Preview" height={180} width={320} />
+      </AspectRatio>
+      <Box flexShrink={0} style={{ width: 96 }}>
+        Details
+      </Box>
+    </Box>,
+  );
+
+  const image = row.querySelector("img")!;
+  const details = row.lastElementChild!;
+  await page.viewport(800, 600);
+  expect(image.getBoundingClientRect()).toMatchObject({ height: 216, width: 384 });
+  expect(details.getBoundingClientRect().left).toBe(image.getBoundingClientRect().right);
+  expect(details.getBoundingClientRect().right).toBe(row.getBoundingClientRect().right);
+  await page.viewport(1100, 600);
+  expect(image.getBoundingClientRect()).toMatchObject({ height: 108, width: 192 });
+});
+
+test("a nested layout reserves space below a video for its caption", () => {
+  const frame = render(
+    <AspectRatio ratio="16:9" style={{ width: 480 }}>
+      <Box display="flex" flexDirection="column" inset={0} position="absolute">
+        <video aria-label="Preview" style={{ flex: 1, minHeight: 0 }} />
+        <Box style={{ height: 24 }}>Caption</Box>
+      </Box>
+    </AspectRatio>,
+  );
+
+  const video = frame.querySelector("video")!;
+  const caption = video.nextElementSibling!.getBoundingClientRect();
+  expect(video.getBoundingClientRect().bottom).toBe(caption.top);
+  expect(caption.height).toBe(24);
+  expect(caption.bottom).toBe(frame.getBoundingClientRect().bottom);
 });
