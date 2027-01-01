@@ -9,6 +9,7 @@ export type SiblingBoxProps<C extends Target = "div"> = BoxProps<C> & { type?: I
 
 const Indicator = /* @__PURE__ */ styled(Box<"div">, {
   base: {
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     alignItems: { base: "center" },
     display: { base: "inline-flex" },
     flexShrink: { base: 0 },
