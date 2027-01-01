@@ -1,0 +1,81 @@
+# Aspect Ratio
+
+Keep an image, video, component or HTML element in proportion as its width changes.
+
+## Embed a video
+
+Resize the window. The player keeps its 16:9 shape even when the frame is
+narrower than the width on the iframe.
+
+## About Aspect Ratio
+
+Aspect Ratio sets the height from the current width. For example, a 4:3
+frame that is 400px wide is 300px tall. The browser reserves that space
+before the media loads and updates the height as you resize the window.
+
+## Accessibility
+
+Give an iframe a title that identifies the content. Give an informative image
+alternative text. Supply captions for video with speech. If the frame contains
+a link, press Tab and check that you can see the focus indicator at narrow widths.
+
+## Examples
+
+### When to use Aspect Ratio
+
+Use Aspect Ratio when an image or video must scale across screen sizes.
+For example, a customer who previews an uploaded document needs to see
+the whole page. Match the frame to the page dimensions. In this video
+example, narrow the window and check that the player scales with it.
+
+### Align a link with an image
+
+To align a component or HTML element with an image in two equal columns,
+give the element the same ratio as the image. This link stays centered
+in a 4:3 frame as the column changes width.
+
+### Resize a color swatch
+
+On a documentation site, color swatches may need to fit different screen
+sizes. Resize this brand color swatch. Its width changes and it keeps
+the same 4:3 shape.
+
+## Composition
+
+Put exactly one child in the frame. Size it to fill the frame so it resizes
+with the parent. For custom content, use a [Box](../box/box.mdx) with
+`position="absolute"` and `inset={0}` to reach all four edges.
+
+An iframe, embed, object, video or direct child image fills the frame
+automatically. Images and videos keep their proportions. If the ratios differ,
+you see space around the media so that nothing stretches or gets cut off.
+
+Check small screens. To start with a square and switch to widescreen at
+400px, use `ratio="1:1"` and `aspectRatio={{ sm: "16 / 9" }}`.
+
+## Do and don't
+
+- Use a responsive image or embedded video. Avoid fixed CSS width and height
+  on the child because they prevent it from following the frame.
+- Wrap a component or HTML element. An empty frame reserves space but has
+  no content of its own.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Import `AspectRatio` and `AspectRatioProps` from `@insert-ui/react`.
+
+### Usage
+
+The Box fills the frame. The text stays at the top left as the frame resizes.
+
+### Props
+
+- `ratio` is a required string with no default. Separate two positive whole
+  numbers with a colon, as in `"4:3"` (width to height). A missing or
+  invalid ratio throws an error.
+- `children` is required. Supply one non-null React node.
+
+The outer `div` receives the ref, events, ARIA attributes, `className`,
+`style` and [Box style props](../box/box.mdx). The CSS `aspectRatio`
+prop overrides `ratio` at the breakpoints you specify. Inline styles take priority.
