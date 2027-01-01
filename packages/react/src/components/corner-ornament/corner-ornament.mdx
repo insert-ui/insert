@@ -1,0 +1,127 @@
+# Corner Ornament
+
+Use a corner ornament to show a count, status or relationship on an icon, avatar or icon button.
+
+## About Corner Ornament
+
+A corner ornament cuts a space out of the base and places a second element in that space.
+Compare the cart count, unread notification, incoming call and person associated with a data table.
+
+Use an ornament when the relationship is clear at a glance. In a dense layout,
+you can pair a user with a status in a list or a model with a warehouse in a table.
+If readers could misinterpret the relationship, explain it in visible text.
+
+- `CornerOrnamentContainer` groups both parts and sets their size and position.
+- `CornerOrnamentBase` holds an avatar, an [Icon](../icon/icon.mdx) or an [icon button](../button/button.mdx#label-an-icon-button).
+- `CornerOrnament` holds a counter badge, an icon or an avatar.
+
+## Accessibility
+
+Tell screen reader users what the ornament means. Use [ScreenReaderOnly](../screen-reader-only/screen-reader-only.mdx)
+to explain a count or announce an unread notification. Give an informative icon a
+translated [title](../icon/icon.mdx#accessibility). If hidden text already explains the icon, set `decorative`.
+
+Keep the ornament noninteractive. For a button, include the status in its accessible name
+or description. Check that you can activate the button with the keyboard and through the ornament.
+
+## Placement
+
+Use `position="top_end"` when the ornament takes priority. Use the default
+`bottom_end` when the base takes priority. The cutout and ornament appear on the
+right in left-to-right text and on the left in right-to-left text.
+Leave room around the base for the part of the ornament that extends past its edge.
+
+## Hiding the ornament
+
+To hide the ornament, render the original base child without the three wrappers.
+If you hide only `CornerOrnament`, the cutout remains.
+
+## Examples
+
+### Counter badges
+
+Use only counter badges for item counts, such as unread notifications or items in a cart.
+Compare the counts below and above the cart and Tri's portrait. In most cases, put the count at the top.
+
+Use a small badge with `sizeIcon50`, `sizeIcon60`, `sizeIcon70`, `sizeIcon80` or `sizeIcon90`.
+Use the default badge size with `sizeIcon100` or `sizeIcon110`.
+
+### Item count overflow
+
+Plan for two or three digits before you choose the layout.
+
+- Cap the visible count with a plus sign, as in `9+`.
+- For an exact count, place the badge beside the label. Select Notifications to clear the count of 10.
+- If the number does not matter, use a dot on the bell to indicate unread notifications.
+
+### Status icons
+
+Use an icon to show a state or status. Compare the incoming call on Tri's portrait
+and the unread dot on the bell at both corners. Give the icon at least 3:1 contrast
+against its background.
+
+### Related avatars
+
+Use an avatar to show a relationship with a person or organization.
+Compare the Twilio avatar on Tri's portrait with Tri's portrait on the table icon.
+In most cases, put the avatar at the bottom.
+
+### Match the sizes
+
+Set the container and the base child to the same size. Choose the ornament size from the same row.
+
+| Container and base | Icon         | Avatar       |
+| ------------------ | ------------ | ------------ |
+| `sizeIcon20`       | `sizeIcon05` | `sizeIcon10` |
+| `sizeIcon30`       | `sizeIcon05` | `sizeIcon10` |
+| `sizeIcon40`       | `sizeIcon10` | `sizeIcon10` |
+| `sizeIcon50`       | `sizeIcon10` | `sizeIcon10` |
+| `sizeIcon60`       | `sizeIcon10` | `sizeIcon10` |
+| `sizeIcon70`       | `sizeIcon30` | `sizeIcon10` |
+| `sizeIcon80`       | `sizeIcon40` | `sizeIcon30` |
+| `sizeIcon90`       | `sizeIcon40` | `sizeIcon30` |
+| `sizeIcon100`      | `sizeIcon50` | `sizeIcon60` |
+| `sizeIcon110`      | `sizeIcon70` | `sizeIcon70` |
+
+## API
+
+[Install Insert](../../../README.md) and import all three parts from `@insert-ui/react`.
+
+```tsx
+import {
+  CornerOrnament,
+  CornerOrnamentBase,
+  CornerOrnamentContainer,
+  ScreenReaderOnly,
+} from "@insert-ui/react";
+
+<CornerOrnamentContainer cornerOrnamentType="badge" size="sizeIcon80">
+  <CornerOrnamentBase>{cartIcon}</CornerOrnamentBase>
+  <CornerOrnament>
+    <ScreenReaderOnly>Items in cart</ScreenReaderOnly>
+    {counterBadge}
+  </CornerOrnament>
+</CornerOrnamentContainer>;
+```
+
+- `cornerOrnamentType` is required. Choose `badge`, `icon` or `avatar` to match the ornament.
+  The type sets the shape of the cutout and the offset.
+- `size` is required on the container. Use the sizes above. Unsupported combinations throw an error.
+- `position` accepts `top_end` or `bottom_end`. The default is `bottom_end`.
+- Nest both parts inside the container. Each needs the container to calculate its layout.
+  Base padding starts at zero. Use `padding` to add space inside the cutout.
+
+Each part renders a `div` and accepts children, a ref, HTML attributes, events,
+[Box style props](../box/box.mdx#api), `className` and `style`. Inline styles take precedence.
+The package exports `CornerOrnamentContainerProps`, `CornerOrnamentBaseProps` and `CornerOrnamentProps`.
+
+The `element` prop sets `data-paste-element`. The defaults are `CORNER_ORNAMENT_CONTAINER`,
+`CORNER_ORNAMENT_BASE` and `CORNER_ORNAMENT`. Use style props or a theme for customization.
+
+### Attribution
+
+Adapted from Twilio Paste's [Corner Ornament guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/corner-ornament/index.mdx),
+[examples](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/component-examples/CornerOrnamentExamples.ts)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/corner-ornament/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/corner-ornament/CHANGELOG.md).
