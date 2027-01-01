@@ -77,6 +77,13 @@ test("the default marker leaves the button target and keyboard intact", async ()
   expect(target).toHaveRole("button");
   await userEvent.tab();
   expect(target).toHaveFocus();
+  const base = root.querySelector('[data-paste-element="CORNER_ORNAMENT_BASE"]');
+
+  if (!base) {
+    throw new Error("Missing base");
+  }
+
+  expect(computed(base, "mask-image")).toBe("none");
   await userEvent.keyboard("{Enter}");
   expect(click).toHaveBeenCalledOnce();
 });
@@ -89,7 +96,7 @@ test("hidden takes precedence over display on all three parts", () => {
     </CornerOrnamentContainer>,
   );
 
-  for (const part of [root, ...root.children]) {
+  for (const part of [root, ...root.querySelectorAll("[data-paste-element]")]) {
     expect(computed(part, "display")).toBe("none");
 
     for (const value of ["Until-Found", "until-found"]) {
@@ -129,8 +136,8 @@ test("style props, attributes, refs and events reach each part", async () => {
   expect(root).toHaveClass("cart");
   expect(computed(root, "display")).toBe("grid");
   expect(root).toHaveAttribute("data-paste-element", "CART");
-  const base = root.children.item(0);
-  const marker = root.children.item(1);
+  const base = root.querySelector('[data-paste-element="BASE"]');
+  const marker = root.querySelector('[data-paste-element="COUNT"]');
 
   if (!base || !marker) {
     throw new Error("Missing ornament parts");
@@ -178,8 +185,57 @@ test("the cutout and marker follow the nearest direction as it changes", () => {
     );
   }
 
+  root.setAttribute("style", "direction:ltr");
+  expect(computed(path, "transform")).toBe("none");
   root.removeAttribute("dir");
   expect(computed(path, "transform")).toBe("none");
+  root.removeAttribute("style");
   root.parentElement.removeAttribute("dir");
+  root.parentElement.parentElement?.removeAttribute("dir");
+  root.parentElement.style.direction = "rtl";
   expect(computed(path, "transform")).toBe("matrix(-1, 0, 0, 1, 1, 0)");
 });
+
+test.each(["ltr", "rtl"] as const)(
+  "padding, gap and root font size preserve placement in %s",
+  (direction) => {
+    const marker = createRef<HTMLDivElement>();
+    const base = createRef<HTMLDivElement>();
+    const previous = document.documentElement.style.fontSize;
+
+    try {
+      document.documentElement.style.fontSize = "10px";
+      render(
+        <div style={{ direction }}>
+          <CornerOrnamentContainer cornerOrnamentType="icon" padding="space40" size="sizeIcon80">
+            <CornerOrnamentBase
+              flexDirection="column"
+              gap="space20"
+              justifyContent="center"
+              ref={base}
+            >
+              <span style={{ height: 10 }}>A</span>
+            </CornerOrnamentBase>
+            <CornerOrnament ref={marker}>10</CornerOrnament>
+          </CornerOrnamentContainer>
+        </div>,
+      );
+      const rect = base.current?.getBoundingClientRect();
+      const child = base.current?.firstElementChild?.getBoundingClientRect();
+      const ornament = marker.current?.getBoundingClientRect();
+
+      if (!rect || !child || !ornament) {
+        throw new Error("Missing ornament parts");
+      }
+
+      expect(rect.width).toBe(25);
+      expect(child.top - rect.top).toBe(7.5);
+      expect(ornament.top - rect.top).toBeCloseTo(13.75);
+      expect(
+        direction === "rtl" ? rect.right - ornament.right : ornament.left - rect.left,
+      ).toBeCloseTo(13.75);
+    } finally {
+      document.documentElement.style.fontSize = previous;
+    }
+  },
+);

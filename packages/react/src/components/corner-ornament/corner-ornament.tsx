@@ -28,7 +28,12 @@ export function CornerOrnament({
   ...props
 }: CornerOrnamentProps): JSX.Element {
   const { start, top } = useCornerOrnament();
-  const placement = { "--ornament-start": `${start}px`, "--ornament-top": `${top}px`, ...style };
+
+  const placement = {
+    "--ornament-start": `${start / 16}rem`,
+    "--ornament-top": `${top / 16}rem`,
+    ...style,
+  };
 
   return <Root data-paste-element={element} style={placement} {...props} />;
 }

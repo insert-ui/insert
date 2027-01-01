@@ -20,6 +20,7 @@ const styles = /* @__PURE__ */ cva({
 const Root = /* @__PURE__ */ styled(Box<"div">, styles);
 
 export function CornerOrnamentContainer({
+  children,
   element = "CORNER_ORNAMENT_CONTAINER",
   position = "bottom_end",
   ...props
@@ -47,7 +48,9 @@ export function CornerOrnamentContainer({
         top: position === "top_end" ? top : start,
       }}
     >
-      <Root data-paste-element={element} {...rest} />
+      <Root data-paste-element={element} {...rest}>
+        <Box position="relative">{children}</Box>
+      </Root>
     </CornerOrnamentContext.Provider>
   );
 }
