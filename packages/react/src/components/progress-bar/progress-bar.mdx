@@ -1,0 +1,153 @@
+# Progress Bar
+
+Use a Progress Bar to show how much of a task is complete.
+
+## About Progress Bar
+
+A Progress Bar shows people where they are in a task, such as a form.
+It also shows how far the system has progressed with a download or data processing.
+
+### Progress Bar or Meter
+
+Ask whether you could replace the bar with a list of steps and still convey the same idea.
+For an upload, the steps could be to select a file, transfer it and confirm receipt.
+Use a Progress Bar for that task. Use a [Meter](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/meter/index.mdx) for a measurement such as the amount
+of storage in use. Storage can rise or fall without a task ever finishing.
+
+### Progress Bar or Progress Steps
+
+Use a Progress Bar for a short, linear task that people can finish in one visit,
+such as sign-up. Use [Progress Steps](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/progress-steps/index.mdx) if people need to see each step, move between
+steps or return later. For example, a customer might need to leave Twilio to
+configure a third-party app. When they return, show which steps they completed
+and which steps remain.
+
+## Accessibility
+
+Give each bar a name. Prefer a visible `ProgressBarLabel`. Set its `htmlFor` to
+the `id` of the bar. If a visible label already exists, pass its ID to
+`aria-labelledby`. Otherwise, supply an `aria-label` on the bar.
+
+For known progress, supply a number from zero through `maxValue`. For unknown
+progress, set `isIndeterminate` so assistive technology receives no current value.
+Use `aria-describedby` to associate help or an error with the bar.
+The bar does not take keyboard focus. Put actions such as Retry outside it.
+
+### Other labels
+
+Open **View TSX** to compare the two ways to name a bar without `ProgressBarLabel`.
+The first bar uses the text above it. The second has its own accessible name.
+
+## Examples
+
+Choose a value that helps people understand how much work remains.
+
+### Default
+
+Watch the submission review. The label shows the percentage. When the review
+finishes, an approval message replaces the bar. Choose **Restart progress** to
+run the review again. For a file upload, you could replace the bar with a card
+that shows the uploaded file.
+
+Use `valueLabel` on the label to show a value. If you omit it, name the action.
+“Uploading filename.png…” tells people what is happening. “filename.png” alone
+does not. End an active label that starts with a verb with an ellipsis.
+
+### Min and max values
+
+The default range is 0 to 100. The value starts at 0 and the minimum is always 0.
+Set `maxValue` to the total amount of work. This file has 834 KB to upload.
+
+Choose one useful format. Show “50%” or “5,000 of 10,000”. To include the total,
+put the current value first and the maximum after “of”.
+
+### Custom value text
+
+The host has received 21 acceptances out of 30 invitations. Compare the visible
+text with the bar's `valueLabel`. Both report the number of friends who accepted.
+An explicit value label takes precedence over number formatting.
+
+## States
+
+### Indeterminate
+
+Use this state when work continues and you cannot calculate progress accurately.
+For example, the calculation itself could slow the work enough to distort the
+estimate. A lost connection can also prevent updates while the task continues.
+
+Name the action and use an ellipsis after a verb-led label. The upload and
+conversion below share instructions for restoring the connection.
+
+### Error
+
+Use `hasError` when the task stops and the user must act. In the
+[error help text](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/help-text/index.mdx?plain=1#L141-L154),
+say what failed and how to recover. Follow the
+[error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+Choose **Retry upload** to see the bar change while the new request waits for progress.
+
+### Disabled
+
+Use `disabled` when the system must act before the user can continue.
+Disable the label too. Omit the ellipsis. Tell people when to expect the next step.
+Here, the review team will send an email in 3 to 5 business days.
+
+## Composition notes
+
+Keep the label short enough for one line when possible. Say what the bar tracks.
+If progress is unknown or the value is hidden, include the action in the label.
+Use help text to explain the current status of a complex task or a long wait.
+
+## When to use Progress Bar
+
+- Show progress from 0 to 100% for a download or account setup when step details
+  are unnecessary. Use Progress Steps for navigation or a task that spans visits.
+- Give feedback as work finishes or while people wait. For an entire page load,
+  use a [Spinner](../spinner/spinner.mdx) or [Skeleton Loader](../skeleton-loader/skeleton-loader.mdx).
+- Show the percentage of a task that is complete. Use a Meter for capacity.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install).
+Import `ProgressBar`, `ProgressBarLabel` and the optional `ProgressBarFill`
+from `@insert-ui/react`.
+
+### Usage
+
+This simulated RAM download has no estimate. Open **View TSX** to see how
+`useId` connects the bar to its label and help text.
+
+### ProgressBar props
+
+`ProgressBarProps` accepts `id`, `aria-label`, `aria-labelledby` and
+`aria-describedby`. An explicit accessible name overrides the automatic label connection.
+
+- `value` defaults to 0. Set a positive `maxValue` (default 100). The bar limits
+  the value to this range. The fill rounds to the nearest whole percent.
+- `formatOptions` accepts `Intl.NumberFormat` options. The default is a percentage.
+  Supply a string in `valueLabel` to describe the value to screen readers.
+- `isIndeterminate`, `hasError` and `disabled` default to false.
+  Unknown progress replaces the fill with a Skeleton Loader. For known progress,
+  the error color takes precedence over the disabled fill color.
+- The track fills the available width and uses `sizeBase20` for height.
+  Reduced motion stops the fill transition and the skeleton animation.
+
+### ProgressBarLabel props
+
+`ProgressBarLabelProps` requires a string child and `htmlFor`.
+The label renders a div. Its optional `valueLabel` accepts text or an inline
+element. This visible value stays out of the accessible name. Set the bar's
+`valueLabel` separately for spoken text. Set `disabled` to mute both parts.
+
+### Customization
+
+Use [Box style props](../box/box.mdx), responsive values, states, `className`
+and `style` on the bar, label and fill. Each accepts events and a div ref.
+Use a theme for shared values. For one bar, pass a `ProgressBarFill` child
+to change its color or corners. The bar controls the fill width.
+Use `Text` as a span to style the visible value.
+
+Both downloads use square fill corners and a larger label. The second also
+uses custom `element` names. The default `data-paste-element` names are
+`PROGRESS_BAR` and `PROGRESS_BAR_LABEL`. The fill adds `_FILL` to the bar name.
+The label uses `_WRAPPER` and `_VALUE_LABEL` for its layout and value.
