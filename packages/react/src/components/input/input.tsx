@@ -43,7 +43,7 @@ export function Input({
   const { disabled, hasError, hidden, readOnly, step } = props;
 
   return (
-    <FieldDisplay display={type === "hidden" || hidden === true ? "none" : display}>
+    <FieldDisplay display={type === "hidden" || hidden ? "none" : display}>
       <InputBox
         disabled={disabled}
         hasError={hasError}

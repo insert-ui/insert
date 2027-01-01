@@ -1,6 +1,7 @@
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import IconChevronUp from "@tabler/icons-react/icons/IconChevronUp";
-import { type JSX, type RefObject, useState } from "react";
+import { type JSX, type RefObject, useRef, useState } from "react";
+import { styled } from "../../../styled-system/jsx/index.js";
 import { Box } from "../box/index.ts";
 import { Button } from "../button/index.ts";
 import { Icon } from "../icon/index.ts";
@@ -12,6 +13,17 @@ type NumberButtonsProps = Pick<InputProps, "i18nStepDownLabel" | "i18nStepUpLabe
   input: RefObject<HTMLInputElement | null>;
 };
 
+const Controls = /* @__PURE__ */ styled(Box<"div">, {
+  base: {
+    "&:has(> button:disabled)": { display: "none" },
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    marginInlineEnd: "space30",
+    rowGap: "space10",
+  },
+});
+
 export function NumberButtons({
   i18nStepDownLabel,
   i18nStepUpLabel,
@@ -20,6 +32,8 @@ export function NumberButtons({
 }: NumberButtonsProps): JSX.Element {
   const [canIncrease, setCanIncrease] = useState(true);
   const [canDecrease, setCanDecrease] = useState(true);
+
+  const refreshAfterReset = useRef<(() => void) | null>(null);
 
   function connectButtons() {
     const field = input.current;
@@ -32,16 +46,17 @@ export function NumberButtons({
       const probe = field.ownerDocument.importNode(field, false);
 
       probe.stepUp();
-      setCanIncrease(probe.value !== field.value);
+      setCanIncrease(probe.valueAsNumber !== field.valueAsNumber);
       probe.value = field.value;
       probe.stepDown();
-      setCanDecrease(probe.value !== field.value);
+      setCanDecrease(probe.valueAsNumber !== field.valueAsNumber);
     };
 
-    let pending: number;
+    refreshAfterReset.current = refresh;
 
     const reset = () => {
-      pending = requestAnimationFrame(refresh);
+      // The browser restores values after reset handlers can rerender and replace this ref.
+      requestAnimationFrame(() => refreshAfterReset.current?.());
     };
 
     const form = field.form;
@@ -50,7 +65,7 @@ export function NumberButtons({
     form?.addEventListener("reset", reset);
 
     return () => {
-      cancelAnimationFrame(pending);
+      refreshAfterReset.current = null;
       field.removeEventListener("input", refresh);
       form?.removeEventListener("reset", reset);
     };
@@ -79,14 +94,7 @@ export function NumberButtons({
   const inverse = variant === "inverse";
 
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      justifyContent="center"
-      marginInlineEnd="space30"
-      ref={connectButtons}
-      rowGap="space10"
-    >
+    <Controls ref={connectButtons}>
       {(["stepUp", "stepDown"] as const).map((direction) => {
         const up = direction === "stepUp";
 
@@ -113,6 +121,6 @@ export function NumberButtons({
           </Button>
         );
       })}
-    </Box>
+    </Controls>
   );
 }

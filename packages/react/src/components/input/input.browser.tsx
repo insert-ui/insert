@@ -58,7 +58,14 @@ test("native validation, labels, autofill hints and form values reach the same f
 test("hidden fields and their add-ons take no space", () => {
   const root = render(
     <div>
-      <Input display="block" hidden insertBefore="prefix" />
+      <Input
+        {...labels}
+        display="block"
+        hidden
+        insertAfter="units"
+        insertBefore="prefix"
+        type="number"
+      />
       <Input display="block" insertAfter="suffix" type="hidden" />
       <InputElement display="block" hidden />
       <InputElement display="block" type="hidden" />
@@ -310,4 +317,67 @@ test("a later display override keeps the default grid stretch below its breakpoi
   expect(heights()).toEqual([150, 150, 150]);
   await page.viewport(1100, 600);
   expect(heights()).toEqual([150, 0, 0]);
+});
+
+test("fieldset changes hide number buttons except inside the first legend", async () => {
+  const ref = createRef<HTMLFieldSetElement>();
+
+  render(
+    <fieldset ref={ref}>
+      <legend>
+        <Input {...labels} aria-label="Limit" defaultValue="5" type="number" />
+      </legend>
+      <Input {...labels} aria-label="Count" defaultValue="5" type="number" />
+    </fieldset>,
+  );
+
+  const fieldset = ref.current!;
+  const buttons = page.getByRole("button");
+
+  expect(buttons.elements().length).toBe(4);
+  fieldset.disabled = true;
+  expect(buttons.elements().length).toBe(2);
+  await page.getByRole("button", { name: "incrementar" }).click();
+  await expect.element(page.getByRole("spinbutton", { name: "Limit" })).toHaveValue(6);
+  fieldset.disabled = false;
+  expect(buttons.elements().length).toBe(4);
+});
+
+test("equivalent decimal values hide the step at each bound", async () => {
+  const field = render(
+    <Input {...labels} aria-label="Amount" data-target max="1000" min="0" type="number" />,
+  );
+
+  const buttons = page.getByRole("button");
+  const visible = () => buttons.elements().map((button) => button.getAttribute("aria-label"));
+
+  expect(visible()).toEqual(["incrementar", "decrementar"]);
+  await userEvent.fill(field, "1000.0");
+  expect(visible()).toEqual(["decrementar"]);
+  await userEvent.fill(field, "0.0");
+  expect(visible()).toEqual(["incrementar"]);
+  await userEvent.clear(field);
+  expect(visible()).toEqual(["incrementar", "decrementar"]);
+});
+
+function Quantity() {
+  const [reset, setReset] = useState(false);
+
+  return (
+    <form onReset={() => setReset(true)}>
+      <Input {...labels} aria-label="Count" defaultValue="0" max="1" min="0" type="number" />
+      <button type="reset">{reset ? "Reset again" : "Reset"}</button>
+    </form>
+  );
+}
+
+test("reset restores step availability when the reset handler rerenders the field", async () => {
+  render(<Quantity />);
+  const up = page.getByRole("button", { name: "incrementar" });
+
+  await up.click();
+  await expect.element(up).not.toBeInTheDocument();
+  await page.getByText("Reset").click();
+  await expect.element(page.getByRole("spinbutton")).toHaveValue(0);
+  await expect.element(up, { timeout: 1000 }).toBeVisible();
 });

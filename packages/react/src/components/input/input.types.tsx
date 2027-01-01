@@ -23,3 +23,6 @@ declare const step: string;
 
 // @ts-expect-error The field can become editable.
 <Input disabled={disabled} type="number" />;
+
+// @ts-expect-error React's input attributes only accept a boolean hidden state.
+<Input hidden="until-found" />;
