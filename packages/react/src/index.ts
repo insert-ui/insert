@@ -22,6 +22,8 @@ export * from "./components/skeleton-loader/index.ts";
 
 export * from "./components/spinner/index.ts";
 
+export * from "./components/keyboard-key/index.ts";
+
 export * from "./components/text/index.ts";
 
 export * from "./components/truncate/index.ts";

@@ -1,0 +1,187 @@
+# Keyboard Key
+
+Use Keyboard Key to distinguish a key or shortcut from the text around it.
+Group keys that people press together.
+
+## About Keyboard Key and Keyboard Key Group
+
+Most actions do not need a shortcut. Consider one for a frequent action across
+a product, such as search, or for repeated work in a canvas or productivity
+tool such as Studio or Flex. The [Nielsen Norman Group](https://www.nngroup.com/articles/ui-copy/#guidelines-for-command-shortcuts)
+recommends watching people work to find the tasks they repeat most often.
+
+A new shortcut, especially a single key, can override an operating system,
+browser, assistive technology or personal shortcut. Keyboard layouts also vary
+by region and operating system. Check the [common shortcuts](#common-keyboard-shortcuts)
+first. Ask teams that already use shortcuts to agree on the same keys for
+the same actions. Test each layout you support.
+
+This group shows the Windows and Linux shortcut for bold text.
+
+## Accessibility
+
+Write Command, Control and Option in full so readers do not have to recognize
+symbols such as ⌘. Use a short name such as Cmd only where space is limited.
+
+Keep the action available without the shortcut. Put
+[aria-keyshortcuts](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-keyshortcuts)
+on the focusable control that the shortcut activates. This tells assistive
+technology which keys activate it. For example, use `aria-keyshortcuts="Meta+K Control+K"`
+on a Search button. The attribute describes the shortcuts. Your app implements them.
+
+## Examples
+
+The keys label actions. They do not take focus or listen for input on their own.
+
+### Default Keyboard Key
+
+Use one Keyboard Key for a single command such as Enter. For a combination,
+put each key in a Keyboard Key Group. The space between Control and S shows
+that they are separate keys. Leave out the plus sign.
+
+### Disabled Keyboard Key
+
+When a menu item or button is disabled, disable its shortcut and its group.
+Open Edit with Enter. Use the arrow keys to move between Cut and Paste.
+Save is unavailable, so its keys look different. Escape closes the menu.
+
+### Pressed Keyboard Key
+
+Press Shift or S. Only the key you hold changes appearance. Release it to
+restore the raised edge. This feedback helps people learn shortcuts.
+Avoid it when it distracts people from typing in form fields.
+
+Set `enablePressStyles` on [useKeyCombination](#usekeycombination).
+Pass the returned state to the group. Give each key a `keyEvent` that matches
+its [keyboard event name](https://www.freecodecamp.org/news/javascript-keycode-list-keypress-event-key-codes/).
+
+## Keyboard Key within Tooltip
+
+Focus or hover over each Search button. The first tooltip names the Mac
+and Windows shortcuts. The second shows one shortcut. Press Escape to dismiss it.
+These examples show the labels only.
+
+In Paste, `actionHeader` sets the heading and `keyCombinationsActions` lists the
+shortcuts. With React Aria Tooltip, put the heading and one group per shortcut
+in the tooltip. Label each platform when the shortcuts differ.
+
+## Keyboard combination hooks
+
+The hooks listen to the window while the example is mounted. They do not
+cancel browser commands. Some browsers use Control K to focus the address bar.
+
+### useKeyCombination
+
+Press Shift and Q together. The hook tracks each key for pressed feedback.
+When both keys match, the callback updates the message below them.
+
+### useKeyCombinations
+
+Use one callback per combination when several menu items or tooltips share
+a page. Try Control B, Control K and Control Y. Check Disable Control Y and
+try it again. Only the other two shortcuts can update the message.
+This hook has no option for pressed styling.
+
+## Composition notes
+
+The components cannot detect the operating system. Show both shortcuts or
+have your app select the right one, such as Command on Mac and Control on Windows.
+
+- Use title case. Write Caps Lock instead of Caps lock.
+- Write Control in full. Avoid ^ and reserve Ctrl for tight spaces.
+- Use Enter instead of Return.
+
+## Common keyboard shortcuts
+
+Twilio uses these shortcuts across products. Compare the modifier keys on
+Windows and Linux with those on Mac.
+
+### Reserved shortcuts
+
+Follow the [W3C keyboard conventions](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#keyassignmentconventionsforcommonfunctions).
+Support these commands wherever their actions apply. Reserve them for the
+actions listed. For Redo, use Control Y on Windows and Linux. On Mac,
+use Command Shift Z. Shift changes the Undo shortcut to Redo.
+
+### Keyboard commands to avoid
+
+A modifier changes what another key does. Avoid the following combinations
+because operating systems and assistive technologies use them.
+
+- Any modifier with Tab, Enter, Space or Escape
+- Alt with a function key
+- Caps Lock with any other keys
+- Insert with any other keys
+- Scroll Lock with any other keys
+- Control and Option together with other keys
+
+Check the [W3C guidance on browser conflicts and international keyboards](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#keyboardshortcuts).
+
+## When to use Keyboard Key
+
+Add shortcuts for actions people already use frequently across the product
+or in a canvas tool. Avoid single keys and shortcuts intended to increase
+engagement. Show full words with spaces between keys. Keep symbols and plus
+signs out of visible groups. Put `aria-keyshortcuts` on the action itself.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use the components in Panda's scan. The menu and tooltip examples also
+use React Aria, React Aria Components and Tabler icons. The portal provider keeps each overlay inside the example theme.
+
+```tsx
+import {
+  KeyboardKey,
+  KeyboardKeyGroup,
+  useKeyCombination,
+  useKeyCombinations,
+} from "@insert-ui/react";
+
+<KeyboardKeyGroup>
+  <KeyboardKey>Control</KeyboardKey>
+  <KeyboardKey>B</KeyboardKey>
+</KeyboardKeyGroup>;
+```
+
+### KeyboardKey
+
+Supply the label as `children` (ReactNode). The optional `keyEvent` string
+matches the browser's `KeyboardEvent.key`, ignoring case. Use `Meta` for
+Command, `Alt` for Option and a single space for Space. Without a match,
+the key stays raised unless disabled.
+
+### KeyboardKeyGroup
+
+Put keys in `children` (ReactNode). The group renders an inline-flex `div`.
+Use it in a flow container such as Box. A paragraph cannot contain a div.
+
+- `variant` defaults to `"default"`. Use `"inverse"` on a dark surface.
+- `activeKeys` is an optional string array of held key names. No keys start active.
+- `enablePressStyles` defaults to false. Set it to true to show active keys as pressed.
+- `disabled` defaults to false. It overrides pressed feedback. Disable the action separately.
+
+Both components accept optional children, HTML attributes, events,
+[Box style props](../box/box.mdx), `className` and `style`. The refs point to
+the key's `kbd` (HTMLElement) and the group's div (HTMLDivElement).
+Use style props in place of Paste's `element` customization names.
+
+### Hook options and results
+
+`useKeyCombination` takes one object of type `useKeyCombinationProps`.
+Supply `keys` (string array) and `onCombinationPress` (a function with no
+arguments). The optional booleans `disabled` and `enablePressStyles` pass
+through to the group with `activeKeys`. By default the shortcut is enabled
+and pressed feedback is off. Set `disabled` to true to block the callback.
+
+`useKeyCombinations` takes an object of type `useKeyCombinationsProps`.
+Supply `combinations`, an array of the same options without `enablePressStyles`.
+It returns only `activeKeys` in an object. The first matching entry controls the action.
+
+Both hooks start with an empty array. Names are lowercase in `activeKeys`.
+Order and case do not affect matching. Pressing the exact set of keys fires
+the callback once. Extra keys and automatic repeats do not trigger it.
+While you hold Command, each new press clears the previous non-modifier key.
+For example, after Command B, pressing Shift alone does not trigger Command Shift B.
+Press B again to trigger it. Releasing Command keeps other held modifiers active.
+Leaving the window clears all keys. Unmounting removes the listeners.
