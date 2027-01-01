@@ -241,3 +241,53 @@ test("Meta release, changed symbol names and window blur clear held keys", async
   await expect.poll(() => output.textContent).toBe("");
   await userEvent.keyboard("{/Shift}");
 });
+
+function pressCommandKey(key: string, repeat = false) {
+  window.dispatchEvent(
+    new KeyboardEvent("keydown", {
+      code: "Key" + key,
+      key,
+      metaKey: true,
+      repeat,
+    }),
+  );
+}
+
+test("Command shortcuts accept successive presses without letter keyups", async () => {
+  const bold = vi.fn();
+  const italic = vi.fn();
+  const shifted = vi.fn();
+
+  function Example() {
+    const { activeKeys } = useKeyCombinations({
+      combinations: [
+        { keys: ["Meta", "B"], onCombinationPress: bold },
+        { keys: ["Meta", "I"], onCombinationPress: italic },
+        { keys: ["Meta", "Shift", "B"], onCombinationPress: shifted },
+      ],
+    });
+
+    return <output>{activeKeys.join(",")}</output>;
+  }
+
+  const output = render(<Example />);
+  await userEvent.keyboard("{Meta>}");
+
+  pressCommandKey("B");
+  pressCommandKey("B", true);
+  expect(bold).toHaveBeenCalledOnce();
+  pressCommandKey("B");
+  pressCommandKey("I");
+  expect(bold).toHaveBeenCalledTimes(2);
+  expect(italic).toHaveBeenCalledOnce();
+  await expect.poll(() => output.textContent).toBe("meta,i");
+  await userEvent.keyboard("{/Meta}");
+  expect(output.textContent).toBe("");
+
+  await userEvent.keyboard("{Shift>}{Meta>}");
+  pressCommandKey("I");
+  pressCommandKey("B");
+  expect(shifted).toHaveBeenCalledOnce();
+  expect(italic).toHaveBeenCalledOnce();
+  await userEvent.keyboard("{/Meta}{/Shift}");
+});

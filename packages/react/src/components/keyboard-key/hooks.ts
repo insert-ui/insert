@@ -14,6 +14,8 @@ export interface useKeyCombinationsProps {
   combinations: Array<Omit<useKeyCombinationProps, "enablePressStyles">>;
 }
 
+const modifiers = new Set(["alt", "altgraph", "control", "meta", "shift"]);
+
 function createKeyboard() {
   const keysByCode = new Map<string, string>();
   let activeKeys: Array<string> = [];
@@ -23,7 +25,22 @@ function createKeyboard() {
       const key = event.key.toLowerCase();
       const code = event.code || key;
 
-      if (event.repeat || keysByCode.has(code)) {
+      if (event.repeat) {
+        return;
+      }
+
+      // macOS can omit letter keyups while Command stays down.
+      if (activeKeys.includes("meta") && !modifiers.has(key)) {
+        for (const [heldCode, name] of keysByCode) {
+          if (!modifiers.has(name)) {
+            keysByCode.delete(heldCode);
+          }
+        }
+
+        activeKeys = activeKeys.filter((name) => modifiers.has(name));
+      }
+
+      if (keysByCode.has(code)) {
         return;
       }
 
@@ -58,7 +75,6 @@ function createKeyboard() {
     }
 
     function up(event: KeyboardEvent) {
-      // macOS can omit keyup events while Command is down.
       if (event.key === "Meta") {
         clear();
       } else if (keysByCode.delete(event.code || event.key.toLowerCase())) {
