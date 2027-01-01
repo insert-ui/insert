@@ -1,0 +1,157 @@
+# Disclosure
+
+Use a Disclosure to let readers show or hide the content below a heading.
+
+## About Disclosure
+
+Use [Heading](../heading/heading.mdx) levels to give the page a consistent
+structure. Readers can find a section by its heading even when the section
+is closed. Select the book title to read the passage. Select it again to
+hide the passage.
+
+## Accessibility
+
+Keep links, buttons and other focusable elements out of `DisclosureHeading`.
+The heading contains a button. Assistive technology can announce the button
+without announcing the controls inside it. Put actions in `DisclosureContent`
+or beside the Disclosure.
+
+Use Tab to reach the button. Press Enter or Space to show or hide the
+content. The button reports whether the section is expanded. If an action
+inside closes the section, focus returns to the heading button.
+
+## Examples
+
+### Default Disclosure
+
+The heading and chevron form one button. Select either to show the content
+below it. Choose `as` for the heading level in the page outline. Choose
+`variant` for its appearance. All seven headings here are level two,
+even though their sizes differ.
+
+### Contained Disclosure
+
+Use `variant="contained"` for a [Card](../card/card.mdx) appearance.
+The border surrounds the heading and the open panel. The same Disclosure
+props work in both variants. The contained variant does not expose Card props.
+
+### Controlling initial state
+
+Set `visible` to start with the section open. Omit it or set it to
+`false` to start closed. You can still toggle the section.
+
+## Using state hooks
+
+Use [useDisclosureState](#usedisclosurestate) to set the initial state and
+keep the section in sync with your app. Pass the result to `state`.
+You can combine the returned values and actions with your own.
+When you supply `state`, Disclosure ignores its own `visible`, `baseId`
+and `animated` props. Pass these options to the hook instead.
+
+### Wait for a response
+
+To wait for an API response before showing the content, replace `toggle`.
+This example simulates the response with a half-second delay. Select
+the heading and watch the label while you wait.
+
+### Toggle from another button
+
+Use the same `visible` value and `toggle` action for the heading and a
+separate button. Open the section with one and close it with the other.
+
+## States
+
+### Disabled
+
+Set `disabled` on `DisclosureHeading` to prevent changes from the heading.
+The open section stays open. Its content is still available.
+
+## Composition notes
+
+Both parts accept child components. Use noninteractive content inside
+the heading button. See [Accessibility](#accessibility).
+
+### Show a count
+
+Add secondary text beside the heading to show the number of new items.
+
+### Request timeout
+
+Write a short heading in sentence case. Put the reader's goal first and
+aim for one line. Use multiple paragraphs and subheadings in the panel
+when readers need more detail.
+
+If the heading has an error icon, explain what went wrong and how to fix
+it in the panel. Here the request timed out because the server connection
+failed. The reader can try again later. See the
+[error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+
+### Successful send
+
+Pair the success icon with a short status. Open the panel to confirm
+what happened to the message.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use Disclosure in Panda's scan.
+
+```tsx
+import { Disclosure, DisclosureContent, DisclosureHeading } from "@insert-ui/react";
+
+export function Example() {
+  return (
+    <Disclosure>
+      <DisclosureHeading as="h2" variant="heading20">
+        Disclosure Heading
+      </DisclosureHeading>
+      <DisclosureContent>Disclosure content</DisclosureContent>
+    </Disclosure>
+  );
+}
+```
+
+### Props and defaults
+
+All three parts require `children`. Each accepts [Box style props](../box/box.mdx#api),
+responsive values, states, `className` and `style`. Use a [theme](../../../README.md#themes)
+for shared values. The `element` prop sets `data-paste-element` for existing selectors.
+
+- [DisclosureProps](./disclosure.tsx) applies to the outer div. `variant`
+  accepts `default` or `contained`. The default is `default`. Content starts
+  closed and fades over 100 ms. Set `animated={false}` to skip the fade.
+  Set `baseId` to choose the panel ID. Otherwise Insert generates it.
+  When you migrate from Paste, move `id` from `DisclosureContent` to
+  `baseId` on `Disclosure` or its hook. The button uses this ID for
+  `aria-controls` and always has `type="button"`.
+- [DisclosureHeadingProps](./disclosure-heading.tsx) requires `as` and
+  `variant`. Use `h1` through `h6` for heading navigation. Use `heading10`
+  through `heading60` for size. The ref, events, attributes and styles
+  apply to the button. A disabled button leaves the tab order unless you
+  also set `focusable`. Both options default to false.
+- [DisclosureContentProps](./disclosure-content.tsx) applies to the panel
+  div. It keeps its children mounted. A closed panel stays hidden even
+  with a custom display style. The default padding is `space50`.
+
+### useDisclosureState
+
+Import `useDisclosureState` from `@insert-ui/react`. It provides the state
+controls that Paste exposed through its Reakit disclosure primitive.
+Insert uses React Aria for button interactions.
+
+Pass an optional `DisclosureInitialState` with `baseId`, `visible` and
+`animated`. The hook starts closed without animation. Set `animated` to
+`true` for the standard fade or give a duration in milliseconds.
+
+The returned `DisclosureStateReturn` includes those values, `setBaseId`,
+`setVisible` and `setAnimated`. Call `show()`, `hide()` or `toggle()`.
+During a transition, `animating` is true. The panel calls `stopAnimation()`
+at the end. Call it yourself to finish early.
+
+### Attribution
+
+Adapted from Twilio Paste's [Disclosure guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/disclosure/index.mdx),
+[examples](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/component-examples/DisclosureExamples.ts)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/disclosure/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/disclosure/CHANGELOG.md).

@@ -8,6 +8,8 @@ export * from "./components/label/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/disclosure/index.ts";
+
 export * from "./components/card/index.ts";
 
 export * from "./components/description-list/index.ts";
