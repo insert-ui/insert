@@ -1,0 +1,102 @@
+import {
+  Box,
+  ExampleText,
+  InlineCode,
+  InputBox,
+  TBody,
+  THead,
+  Table,
+  Td,
+  Th,
+  Tr,
+} from "@insert-ui/react";
+import { useId } from "react";
+
+export default function ChooseAFormat() {
+  const id = useId();
+
+  return (
+    <Table aria-label="Ways to make text stand out" scrollHorizontally>
+      <THead>
+        <Tr>
+          <Th scope="col">Component</Th>
+          <Th scope="col">When to use it</Th>
+          <Th scope="col" width="size40">
+            Example
+          </Th>
+        </Tr>
+      </THead>
+      <TBody>
+        <Tr>
+          <Th scope="row">Example Text</Th>
+          <Td>Show what someone could enter in this context.</Td>
+          <Td>
+            <ExampleText>
+              This is an Example Text that guides users on how to respond to a system
+            </ExampleText>
+          </Td>
+        </Tr>
+        <Tr>
+          <Th scope="row">Blockquote</Th>
+          <Td>Quote an outside source or share customer feedback.</Td>
+          <Td>
+            <Box as="blockquote" margin="space0">
+              This is a Blockquote pulled from an outside source.
+              <footer>Google</footer>
+            </Box>
+          </Td>
+        </Tr>
+        <Tr>
+          <Th scope="row">Code Block</Th>
+          <Td>Display a block of code or a command to copy into a terminal.</Td>
+          <Td>
+            <Box as="pre" whiteSpace="pre-wrap">
+              <code>const accountSID = process.env.TWILIO_ACCOUNT_SID</code>
+            </Box>
+          </Td>
+        </Tr>
+        <Tr>
+          <Th scope="row">Inline Code</Th>
+          <Td>Identify a variable or a function call in a sentence.</Td>
+          <Td>
+            <InlineCode>console.log(mySustainabilityGoals)</InlineCode>
+          </Td>
+        </Tr>
+        <Tr>
+          <Th scope="row">Help Text</Th>
+          <Td>Explain what a field accepts below the field to prevent errors.</Td>
+          <Td>
+            <label htmlFor={id}>Email address (required)</label>
+            <InputBox>
+              <Box
+                aria-describedby={id + "-help"}
+                as="input"
+                background="none"
+                border="none"
+                color="colorText"
+                flex="1"
+                id={id}
+                minWidth="size0"
+                name="email_address"
+                padding="space30"
+                placeholder="example@twilio.com"
+                required
+                type="email"
+              />
+            </InputBox>
+            <span id={id + "-help"}>Use your work email address.</span>
+          </Td>
+        </Tr>
+        <Tr>
+          <Th scope="row">Callout</Th>
+          <Td>Draw attention to other important information.</Td>
+          <Td>
+            <Box backgroundColor="colorBackgroundWeak" padding="space40">
+              <strong>Heads up!</strong> This is some information you need to know.
+            </Box>
+          </Td>
+        </Tr>
+      </TBody>
+    </Table>
+  );
+}
