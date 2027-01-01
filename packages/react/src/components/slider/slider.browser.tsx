@@ -160,7 +160,7 @@ test("track clicks move the thumb and focus follows it", async () => {
   await expect.element(field).toHaveFocus();
   await expect.element(field).toHaveValue("50");
   expect(computed(fill, "width")).toBe("88px");
-  expect(computed(thumb, "box-shadow")).not.toBe("none");
+  expect(getComputedStyle(thumb, "::after").boxShadow).not.toBe("none");
   await userEvent.keyboard("{ArrowLeft}");
   expect(computed(fill, "width")).toBe("44px");
 });
@@ -274,7 +274,7 @@ test("custom parts keep token categories, one input and right-to-left interactio
   await userEvent.click(bar);
   expect(document.activeElement).toBe(ref.current);
   expect(ref.current?.value).toBe("50");
-  expect(computed(handle, "box-shadow")).not.toBe("none");
+  expect(getComputedStyle(handle, "::after").boxShadow).not.toBe("none");
   await userEvent.keyboard("{ArrowLeft}");
   expect(ref.current?.value).toBe("75");
   expect(fill.getBoundingClientRect().width).toBeCloseTo(
@@ -282,4 +282,53 @@ test("custom parts keep token categories, one input and right-to-left interactio
     1,
   );
   expect(fill.getBoundingClientRect().right).toBe(bar.getBoundingClientRect().right);
+});
+
+test("Tab adds a focus ring without replacing a token or inline thumb shadow", async () => {
+  const root = render(
+    <div>
+      <Slider
+        aria-label="Volume"
+        hideRangeLabels
+        id="volume"
+        thumb={<SliderThumb boxShadow="shadowBorder" className="round" />}
+      />
+      <Slider
+        aria-label="Scale"
+        hideRangeLabels
+        id="scale"
+        thumb={
+          <SliderThumb
+            borderRadius="borderRadius0"
+            className="square"
+            height="sizeBase80"
+            style={{ boxShadow: "0 1px 2px red" }}
+            width="sizeBase80"
+          />
+        }
+      />
+      <button type="button">Next</button>
+    </div>,
+  );
+
+  const round = root.querySelector(".round")!;
+  const square = root.querySelector(".square")!;
+  const ring = resolve("box-shadow", lightTheme.boxShadows.shadowFocus);
+  const border = resolve("box-shadow", lightTheme.boxShadows.shadowBorder);
+  const inline = resolve("box-shadow", "0 1px 2px red");
+
+  expect(computed(round, "box-shadow")).toBe(border);
+  expect(computed(square, "box-shadow")).toBe(inline);
+  await userEvent.tab();
+  await expect.element(page.getByRole("slider", { name: "Volume" })).toHaveFocus();
+  expect(getComputedStyle(round, "::after").boxShadow).toBe(ring);
+  expect(computed(round, "box-shadow")).toBe(border);
+  await userEvent.tab();
+  await expect.element(page.getByRole("slider", { name: "Scale" })).toHaveFocus();
+  expect(getComputedStyle(round, "::after").boxShadow).toBe("none");
+  expect(getComputedStyle(square, "::after").boxShadow).toBe(ring);
+  expect(computed(square, "box-shadow")).toBe(inline);
+  await userEvent.tab();
+  expect(getComputedStyle(square, "::after").boxShadow).toBe("none");
+  expect(computed(square, "box-shadow")).toBe(inline);
 });

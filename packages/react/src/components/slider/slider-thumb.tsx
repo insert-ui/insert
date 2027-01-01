@@ -7,8 +7,18 @@ import { Indicator, SliderContext } from "./slider-context.ts";
 
 const Root = /* @__PURE__ */ styled(Indicator, {
   base: {
+    "&[data-focused]::after": {
+      borderRadius: "inherit",
+      boxShadow: "shadowFocus",
+      content: '""',
+      inset: "0",
+      outline: "2px solid transparent",
+      pointerEvents: "none",
+      position: "absolute",
+    },
     borderRadius: { base: "borderRadiusCircle" },
     height: { base: "sizeBase50" },
+    position: "relative",
     width: { base: "sizeBase50" },
   },
 });
@@ -20,7 +30,7 @@ export function SliderThumb(props: SliderThumbProps): JSX.Element {
 
   return (
     <Root
-      boxShadow={focused ? "shadowFocus" : undefined}
+      data-focused={focused || undefined}
       data-paste-element={element + "_THUMB"}
       sliderState={sliderState}
       {...props}

@@ -177,6 +177,7 @@ export const CustomizedSlider = meta.story({
         <SliderThumb
           backgroundColor="colorBackgroundStrongest"
           borderRadius="borderRadius0"
+          boxShadow="shadowBorder"
           height="sizeBase80"
           width="sizeBase80"
         />
