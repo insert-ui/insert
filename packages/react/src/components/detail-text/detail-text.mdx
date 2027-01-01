@@ -1,0 +1,97 @@
+# Detail Text
+
+Use Detail Text for a short caption, chart legend or footnote that helps readers
+understand the main content.
+
+## About Detail Text
+
+Detail Text is smaller and less prominent than body text. In this preview,
+the caption explains which email address recipients see in their inbox.
+Keep the main message in the body. Use [Text](../text/text.mdx) to change
+the style of a few words within it.
+
+## Accessibility
+
+Detail Text renders a `div` by default. Choose an element that expresses the
+relationship to the main content. For example, use `as="figcaption"` inside
+a [figure](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure).
+
+If the text describes another element, give Detail Text a unique `id`.
+Set `aria-describedby` on the other element to that ID. Check its accessible
+description in your browser's accessibility tree.
+
+A caption and an image's alt text serve different purposes. Use alt text to
+convey information that readers would miss without the image. If the caption
+already gives all the information, use `alt=""` to avoid repetition.
+See the [WAI alt text decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/).
+
+## Examples
+
+Keep the detail close to the content it explains. Narrow the page to check
+that longer translations wrap without hiding the main content.
+
+### Detail Text below an image
+
+Compare this caption with the opening preview. The text looks the same,
+but the `figcaption` now identifies it as the caption for the figure.
+
+### Detail Text below primary content
+
+Each email address helps you identify the user. The name comes first and
+stays more prominent when the address wraps. Both belong in the row header.
+
+### Detail Text with no top margin
+
+Detail Text adds `space30` above the text. Set `marginTop="space0"` to center
+each label beside its line. The solid line represents today and the dashed
+line represents yesterday.
+
+### Detail Text as a footnote
+
+Put the reminder below the paragraph. Check that the paragraph's accessible
+description includes the advice about storage and rotation.
+
+## When to use Detail Text
+
+- Use Detail Text for short supporting details such as graph legends and
+  image captions. Use [Paragraph](../paragraph/paragraph.mdx) for body text.
+- Choose the element for its meaning. To change the appearance of text
+  within another element, use [Text](../text/text.mdx).
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include files that use Detail Text in Panda's scan.
+
+```tsx
+import { DetailText } from "@insert-ui/react";
+
+<DetailText>This is my detail text.</DetailText>;
+```
+
+### Props
+
+All [DetailTextProps](./detail-text.tsx) are optional.
+
+- `children` accepts React content.
+- `as` defaults to `div`. The selected element receives the `ref`, HTML
+  attributes, ARIA attributes and event handlers.
+- `marginTop` defaults to `space30`. Use `space0` to remove the gap or choose
+  another spacing token.
+- The typography defaults are `colorTextWeak`, `fontSize20`,
+  `fontWeightMedium` and `lineHeight20`.
+- Use [Box style props](../box/box.mdx#api) for responsive values and states.
+  You can also pass `className` and `style`. Inline styles take precedence.
+
+### Move from Paste
+
+Replace Paste's `element` and Customization Provider with style props for
+individual instances. Use a [theme](../../../README.md#themes) for shared values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Detail Text guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/detail-text/index.mdx),
+[examples](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/component-examples/DetailTextExamples.ts)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/detail-text/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/detail-text/CHANGELOG.md).
