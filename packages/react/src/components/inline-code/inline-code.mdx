@@ -1,0 +1,59 @@
+# Inline Code
+
+Use Inline Code to distinguish a short piece of code from the text around it.
+
+## About Inline Code
+
+Use Inline Code for variable names, commands and function calls. You can also
+use it for identifiers such as SIDs, other IDs and API keys. The monospace
+font, border and background help readers see where the code starts and ends.
+
+## Accessibility
+
+Inline Code renders a `<code>` element. Explain what the code means in the
+sentence or give it a visible label. Read the example without the styling.
+Can you still tell what the value represents?
+
+## Examples
+
+### Show a function call
+
+Put the whole call inside Inline Code. In the example, the parentheses and
+the argument belong to the call.
+
+### Name resources in prose
+
+Most often, code appears inside a sentence. In this description of the Proxy
+REST API, look for the three resource names. Each stands out from the prose
+but keeps the text size, line height and color of the sentence.
+
+### Display an API key
+
+When readers need a value on its own, put a label above the SID or key.
+Use a vertical [Stack](../stack/stack.mdx) with `gap="space30"` to keep
+the label close to the value. Narrow the preview and check that you can
+still read the entire key.
+
+## API
+
+### Installation and usage
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use Inline Code in Panda's scan.
+
+```tsx
+import { InlineCode } from "@insert-ui/react";
+
+<InlineCode>console.log(mySustainabilityGoals)</InlineCode>;
+```
+
+### Props
+
+Supply the code as `children` (required, `ReactNode`). The `code` element
+receives the ref (`HTMLElement`), HTML attributes, ARIA attributes and events. Use
+[Box](../box/box.mdx) style props, `className` or `style` to change its appearance.
+
+If you use Paste, replace `element` and `CustomizationProvider` overrides
+with style props. Remove `variant`. Paste gave `default` and `minimal` the
+same appearance. Long identifiers wrap when needed. Copying a wrapped
+identifier preserves the original text.
