@@ -1,9 +1,15 @@
 import { Box, ExampleText, InputBox } from "@insert-ui/react";
-import { useHydrated } from "@tanstack/react-router";
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
+
+const subscribeToNothing = () => () => {};
 
 export default function DescribeAField() {
-  const hydrated = useHydrated();
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+
   const id = useId();
   const help = id + "-help";
   const example = id + "-example";
