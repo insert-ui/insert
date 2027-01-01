@@ -191,3 +191,32 @@ test("a display step can restart a countdown", () => {
   expect(step.value).toBe(2);
   expect(computed(step, "counter-set")).toBe("list-item 2");
 });
+
+test.each([
+  ["1", "decimal"],
+  ["a", "lower-alpha"],
+  ["A", "upper-alpha"],
+  ["i", "lower-roman"],
+  ["I", "upper-roman"],
+] as const)("ordered lists honor type %s and explicit marker styles", (type, marker) => {
+  const group = render(
+    <div>
+      <OrderedList reversed start={4} type={type}>
+        <ListItem>Fourth</ListItem>
+        <ListItem>Third</ListItem>
+      </OrderedList>
+      <OrderedList listStyleType="square" type={type}>
+        <ListItem>Custom marker</ListItem>
+      </OrderedList>
+    </div>,
+  );
+
+  const lists = group.querySelectorAll("ol");
+  const numbered = lists.item(0);
+
+  expect(numbered.type).toBe(type);
+  expect(numbered.reversed).toBe(true);
+  expect(numbered.start).toBe(4);
+  expect(computed(numbered, "list-style-type")).toBe(marker);
+  expect(computed(lists.item(1), "list-style-type")).toBe("square");
+});

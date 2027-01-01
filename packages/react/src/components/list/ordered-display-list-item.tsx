@@ -1,3 +1,5 @@
+"use client";
+
 import { type JSX, type ReactNode, useContext } from "react";
 import { cva } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";

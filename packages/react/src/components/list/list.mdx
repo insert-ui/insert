@@ -120,7 +120,10 @@ Keep the same `ListItem` children when you change from bullets to numbers.
 ### Standard lists
 
 - [UnorderedList](./unordered-list.tsx) renders a `ul` with `disc` markers.
-  [OrderedList](./ordered-list.tsx) renders an `ol` with `decimal` markers.
+  [OrderedList](./ordered-list.tsx) renders an `ol` with `decimal` markers
+  by default. Set `type` to `"1"` for numbers, `"a"` or `"A"` for letters,
+  or `"i"` or `"I"` for Roman numerals. An explicit `listStyleType` takes
+  precedence over `type`.
   Both set `marginBottom` to `space70`. Pass `marginTop` or `marginBottom`
   to change the space around the list.
 - [List](./list.tsx) requires `as="ol"` or `as="ul"`. Use this primitive

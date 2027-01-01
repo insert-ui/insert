@@ -1,3 +1,5 @@
+"use client";
+
 import { type JSX, type ReactNode, useContext } from "react";
 import { css, cx } from "../../../styled-system/css/index.js";
 import { Heading, type HeadingProps } from "../heading/index.ts";
