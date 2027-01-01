@@ -18,7 +18,7 @@
     "build": "bun run --cwd packages/react build",
     "tokens:build": "bun run --cwd packages/react tokens:build",
     "test": "bun run --cwd packages/react test && bun test ./apps/docs/src",
-    "test:browser": "bun run --cwd packages/react test:browser && bun run --cwd apps/storybook test",
+    "test:browser": "bun run --cwd packages/react test:browser && bun run --cwd apps/storybook test && bun run --cwd apps/docs test:browser",
     "storybook": "bun run --cwd apps/storybook dev",
     "storybook:build": "bun run --cwd apps/storybook build",
     "docs": "bun run --cwd apps/docs dev",
