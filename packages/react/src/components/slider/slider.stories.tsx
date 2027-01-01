@@ -179,6 +179,7 @@ export const CustomizedSlider = meta.story({
           borderRadius="borderRadius0"
           boxShadow="shadowBorder"
           height="sizeBase80"
+          overflow="hidden"
           width="sizeBase80"
         />
       }
