@@ -1,25 +1,25 @@
 import type { JSX, ReactNode } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
-import { Box, type BoxProps } from "../box/index.ts";
-import { Heading, type HeadingVariants } from "../heading/index.ts";
+import { headingStyles, type HeadingVariants } from "../heading/heading.tsx";
+import { Text, type TextProps } from "../text/index.ts";
 
-export type FormSectionHeadingProps = Omit<BoxProps<"legend">, "as" | "children"> & {
+export type FormSectionHeadingProps = Omit<TextProps<"legend">, "as" | "children"> & {
   children: ReactNode;
   variant?: HeadingVariants;
 };
 
-const Root = /* @__PURE__ */ styled(Box<"legend">, { base: { padding: { base: "space0" } } });
+const Legend = /* @__PURE__ */ styled(Text<"legend">, headingStyles);
 
 export function FormSectionHeading({
-  children,
   variant = "heading40",
   ...props
 }: FormSectionHeadingProps): JSX.Element {
   return (
-    <Root {...props} as="legend">
-      <Heading as="span" variant={variant}>
-        {children}
-      </Heading>
-    </Root>
+    <Legend
+      {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none" } }}
+      {...props}
+      as="legend"
+      variant={variant}
+    />
   );
 }

@@ -104,7 +104,11 @@ function ShippingAddress({ custom = false }: { custom?: boolean }) {
       borderStyle={custom ? "solid" : "none"}
       borderWidth={custom ? "borderWidth10" : "borderWidth0"}
     >
-      <FormSectionHeading backgroundColor={custom ? "colorBackgroundErrorWeakest" : undefined}>
+      <FormSectionHeading
+        backgroundColor={custom ? "colorBackgroundErrorWeakest" : undefined}
+        fontSize={custom ? { md: "fontSize60" } : undefined}
+        fontWeight={custom ? "fontWeightBold" : undefined}
+      >
         Shipping address
       </FormSectionHeading>
       <FormControlTwoColumn columnGap={custom ? "space20" : "space50"}>

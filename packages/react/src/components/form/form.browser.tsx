@@ -1,7 +1,8 @@
 import { createRef } from "react";
 import { test, expect, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { computed, render } from "../../../browser-setup/render.ts";
+import { computed, render, resolve } from "../../../browser-setup/render.ts";
+import { lightTheme } from "../../tokens/index.ts";
 import { Button } from "../button/index.ts";
 import { Label } from "../label/index.ts";
 import {
@@ -125,7 +126,7 @@ test("nested fieldsets keep separate descriptions and default spacing", async ()
   expect(computed(section, "margin-top")).toBe("0px");
   expect(computed(section, "margin-bottom")).toBe("4px");
   expect(computed(section.lastElementChild!, "margin-bottom")).toBe("0px");
-  expect(computed(section.querySelector("legend span")!, "font-size")).toBe("16px");
+  expect(computed(section.querySelector("legend")!, "font-size")).toBe("16px");
   expect(computed(section.children[1]!, "font-size")).toBe("14px");
   expect(computed(section.children[1]!, "line-height")).toBe("20px");
   expect(computed(actions, "column-gap")).toBe("12px");
@@ -156,7 +157,7 @@ test("style overrides reach each part", () => {
   expect(computed(root, "row-gap")).toBe("4px");
   expect(computed(root.querySelector("fieldset")!, "row-gap")).toBe("12px");
   expect(computed(root.querySelector("legend")!, "padding-top")).toBe("4px");
-  expect(computed(root.querySelector("legend span")!, "font-size")).toBe("20px");
+  expect(computed(root.querySelector("legend")!, "font-size")).toBe("20px");
   expect(computed(root.querySelector(".hint")!, "font-size")).toBe("16px");
   const columns = root.querySelector("fieldset")!.lastElementChild!;
   expect(computed(columns, "column-gap")).toBe("4px");
@@ -203,8 +204,66 @@ test("a section keeps its legend semantics at each heading size", () => {
   for (const [variant, size] of sizes) {
     const legend = page.getByRole("group", { name: variant }).element().firstElementChild!;
     expect(legend.tagName).toBe("LEGEND");
-    expect(computed(legend.firstElementChild!, "font-size")).toBe(size);
+    expect(computed(legend, "font-size")).toBe(size);
   }
 
   expect(root.querySelectorAll("fieldset")).toHaveLength(sizes.length);
+});
+
+test("the visible legend takes responsive and hover typography", async () => {
+  const ref = createRef<HTMLLegendElement>();
+  render(
+    <FormSection>
+      <FormSectionHeading
+        _hover={{ color: "colorTextWeak" }}
+        className="title"
+        fontSize={{ md: "fontSize30" }}
+        fontWeight="fontWeightNormal"
+        ref={ref}
+      >
+        <span>Delivery</span>
+      </FormSectionHeading>
+    </FormSection>,
+  );
+  const text = page.getByText("Delivery").element();
+  const legend = ref.current!;
+  expect(legend.tagName).toBe("LEGEND");
+  expect(legend.classList.contains("title")).toBe(true);
+  await page.viewport(320, 600);
+  expect(computed(text, "font-size")).toBe("16px");
+  expect(computed(text, "font-weight")).toBe("400");
+  expect(computed(legend, "margin-bottom")).toBe("8px");
+  await page.viewport(1024, 600);
+  expect(computed(text, "font-size")).toBe("14px");
+  await userEvent.hover(legend);
+  expect(computed(text, "color")).toBe(resolve("color", lightTheme.textColors.colorTextWeak));
+});
+
+test("inline styles take precedence over the legend variant and style props", () => {
+  render(
+    <FormSection>
+      <FormSectionHeading
+        color="colorTextWeak"
+        fontSize="fontSize30"
+        style={{ color: "red", fontSize: 37, fontWeight: 300 }}
+        variant="heading30"
+      >
+        <span>Personal information</span>
+      </FormSectionHeading>
+    </FormSection>,
+  );
+  const text = page.getByText("Personal information").element();
+  expect(computed(text, "color")).toBe("rgb(255, 0, 0)");
+  expect(computed(text, "font-size")).toBe("37px");
+  expect(computed(text, "font-weight")).toBe("300");
+});
+
+test("a hidden legend stays hidden", () => {
+  const section = render(
+    <FormSection>
+      <FormSectionHeading hidden>Delivery</FormSectionHeading>
+    </FormSection>,
+  );
+
+  expect(computed(section.firstElementChild!, "display")).toBe("none");
 });
