@@ -138,6 +138,7 @@ test("label and standalone marker accept overrides and preserve hidden", async (
 
 test("a native title cannot replace translated text or label a decorative dot", () => {
   const attributes = { title: "Required" };
+
   const marker = render(
     <>
       <RequiredDot {...attributes} i18nLabel="Requis" />

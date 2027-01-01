@@ -25,7 +25,12 @@ const Marker = /* @__PURE__ */ styled(Box<"span">, {
 
 export function RequiredDot({ decorative, i18nLabel, ...props }: RequiredDotProps): JSX.Element {
   return (
-    <Marker as="span" title={i18nLabel} {...props} aria-hidden={decorative || props["aria-hidden"]}>
+    <Marker
+      as="span"
+      {...props}
+      aria-hidden={decorative || props["aria-hidden"]}
+      title={decorative ? undefined : i18nLabel}
+    >
       {!decorative && <ScreenReaderOnly>{i18nLabel}</ScreenReaderOnly>}
     </Marker>
   );
