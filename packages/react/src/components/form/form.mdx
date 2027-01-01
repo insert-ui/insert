@@ -1,0 +1,250 @@
+# Form
+
+Use a Form when people need several fields to enter information or configure options.
+Start with one column so the next question is easy to find.
+
+## About Form
+
+Form renders an [HTML form](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form).
+The browser handles validation, submission and reset. Form spaces fields vertically.
+You can also pair fields in two columns or arrange short choices horizontally.
+
+Plan the questions, their order, the controls, the wording and the feedback together.
+Introduce the task with a [Heading](../heading/heading.mdx) and a
+[Paragraph](../paragraph/paragraph.mdx). Add an alert or callout near the title
+for errors or information people need before they start.
+
+Choose controls that fit the answers. Common choices include inputs, text areas,
+selects, comboboxes, checkboxes, radio groups, switches, form pill groups and
+date, time or file pickers. Give each control a visible [Label](../label/label.mdx).
+Add help where people need it.
+
+Divide complex forms into fieldsets with a legend and, if needed, a description.
+Use a [Separator](../separator/separator.mdx) between sections.
+Put the primary [Button](../button/button.mdx) before the secondary action.
+
+## Accessibility
+
+### Reading and keyboard order
+
+Use one form per page. Follow the reading direction of the person's language.
+For English, go from top to bottom and left to right within a row.
+Keep the same order in HTML and on screen. CSS reordering can make the screen
+reader sequence differ from what people see.
+
+Form adds no keyboard shortcuts. Press Tab and Shift+Tab to check the path in
+both directions. A single column helps people with limited vision follow the
+path without scanning back across the page.
+
+### Labels and groups
+
+Name the requested value in one to three words. Keep instructions visible.
+Placeholders disappear as people type. Older browsers may omit them and
+assistive technology support varies.
+
+Use a fieldset for each group. Give it a short, descriptive legend.
+Use several fieldsets or nest them when a group has distinct subgroups.
+Follow each control's accessibility guidance. Mark required controls with
+`required` and show the same state on the label.
+
+Let people reuse a shipping address for billing. Repeating information and
+keeping track of long forms adds mental effort. Split long tasks into
+sections or pages. Put validation errors beside the field and announce a
+successful submission with a toast.
+
+## Examples
+
+### Single column
+
+This sample form combines an address type, a friendly name, a choice of SMS
+features and two actions. Select “Friendly name” to focus its input. Choose
+Conversations, then Cancel to restore the initial values. The examples keep
+submissions on this page.
+
+Match the label's `htmlFor` to the input's unique `id`. Set the input's
+`aria-describedby` to the help text's `id` so screen readers can announce
+the instructions with the field. Compare the descriptions of the two SMS options.
+
+A single column gives people who rely on page structure a clear path.
+See [research on form readability](https://baymard.com/blog/avoid-multi-column-forms).
+
+### Two columns
+
+Pair fields only when the relationship makes the answer clearer and prevents
+mistakes. Examples include first and last names, city, state and ZIP code,
+or credit card details. Tab across the start and end dates, then across the
+times. Each row describes one range.
+
+### Horizontal layouts
+
+Place options side by side if their order is clear and each label has fewer
+than three words. Select several number types. Then change the payment method.
+Only one payment method stays selected.
+
+### Sections
+
+Group related questions or steps. In the alarm form, the first step identifies
+the error. The second sets the threshold and time period. Select “Alarm name”
+and check that the example stays visible as you type.
+
+Allow `space90` above and below the separator. The form gap and section margins
+supply this space between sections. Leave at least `space130` between a section
+and an independent field. A section can omit the heading or description.
+Include a legend whenever the fields need a group name.
+
+### Form actions
+
+On a page or within a page section, align actions with the start of the fields
+so people can find them as they scan. Compare the order here with the buttons
+in the address form. This row shows placement only.
+
+Keep Submit available even when the form is empty or contains errors.
+A disabled button drops out of the tab order and can be difficult to find
+with assistive technology. Explain what is missing or incorrect on submission.
+
+### Validation
+
+Validate on submission. Checking syntax when focus leaves a field can help,
+but it can also interrupt people who Tab through controls. A screen reader
+user may miss an error that appears after focus moves.
+
+The settings form shows a failed submission. Fill in the street and select
+Save. The summary now lists the remaining errors. Focus moves to the first
+invalid field. Cancel clears the errors and resets the fields.
+
+#### Errors
+
+Use inline help to explain what prevents submission and how to fix it.
+If several fields need attention, add a callout with an error summary below
+the form or section title and above the fields.
+
+Give enough help to prevent errors. When a field already has help text, switch
+it to its error style and put the correction before the original instructions.
+The required marker already shows that a value is necessary. Tell people
+what to enter. See Paste's [error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+
+For a modal or side modal, keep field errors available for correction.
+When the form passes validation and the person submits or saves, close the
+modal and use a toast to report success or a system error.
+
+### Fixed width
+
+Without a width limit, the single-column address form fills its parent.
+Compare it with the same form at `maxWidth="size30"`. A short field can
+suggest the expected answer length. Otherwise, use a consistent width with
+room for valid answers. Avoid full-page lines longer than 80 characters.
+They are hard to read.
+
+### Personal information
+
+Use a legend to name the pair of fields. Here `heading30` makes the legend
+larger. It still names the fieldset. Select either label to focus its field.
+
+## Composition notes
+
+### Form layout
+
+A gap of 50% to 75% of a typical control's height helps people see which
+label belongs to which field. Form uses `space80` between items.
+
+#### Single column vs. multiple columns
+
+With several columns, people may read down a column or across each row.
+Following a Z-shaped path breaks the downward flow and can make questions
+harder to understand or complete. Keep related information together so
+each group of questions leads naturally to the next, like a conversation.
+
+### Composing a form
+
+Keep questions short. Before you add a field, ask these questions.
+
+- Do you need the answer?
+- Can you get it automatically?
+- Is there a better time or place to ask?
+
+Ask for a name before an address. Follow the order people expect, even if
+the database stores the fields in a different order. Keep a few short topics
+on one page. Give each topic its own page if it contains many questions.
+
+#### Optional and required fields
+
+Remove unnecessary optional questions. If most answers are required, mark
+the optional ones. If most are optional, mark the required ones.
+Text makes the distinction clear. If you use the familiar required dot,
+set Label's `i18nRequiredLabel` to supply a translated name such as “Required”.
+Use `optional` with `i18nOptionalLabel` for visible optional text.
+
+### Selection methods
+
+| Answer                                              | Control                                  |
+| --------------------------------------------------- | ---------------------------------------- |
+| One of up to 6 fixed choices                        | Radio group or radio button group        |
+| One of more than 6 fixed choices                    | Select or single-select combobox         |
+| One of more than 15 choices or a database search    | Single-select combobox with autocomplete |
+| Several of up to 6 fixed choices                    | Checkbox group                           |
+| Several of more than 6 choices or a database search | Multiselect combobox                     |
+| Approximate value                                   | Slider                                   |
+| Exact number                                        | Number input                             |
+| Date or date range                                  | Date picker                              |
+| Time or time range                                  | Time picker                              |
+
+## When to use Forms
+
+For a task with several controls, check the complete form before you publish it.
+
+- Keep one form on the page. Use a single column unless a pair prevents mistakes.
+- Ask only necessary questions. Remove optional fields that serve no purpose.
+- Keep related fields together. Divide long lists of questions into fieldsets.
+  A visual heading alone cannot name a group.
+- Give each group a legend that explains the relationship. Each label must
+  make sense on its own. Avoid sentences that start in the legend and finish in a label.
+- Keep Submit enabled. Give every field a visible label, even if it has a
+  placeholder, prefix or suffix.
+- Choose field lengths for the answers. Avoid stretching every form across the page.
+- Write “Add a valid ZIP code.” Avoid blame such as “You did not add a valid
+  ZIP code” and reminders such as “Adding a valid ZIP code is required.”
+
+## API
+
+Install `@insert-ui/react` and follow the [setup guide](../../../README.md#install).
+
+```tsx
+import {
+  Form,
+  FormActions,
+  FormControl,
+  FormControlTwoColumn,
+  FormSection,
+  FormSectionDescription,
+  FormSectionHeading,
+} from "@insert-ui/react";
+```
+
+Each part requires `children` and accepts its element's attributes, events,
+ref, [Box style props](../box/box.mdx), `className` and `style`.
+Import the matching props type by adding `Props` to the component name.
+
+- **Form** renders `form`. Vertical flex layout with a `space80` gap. Set `maxWidth` to a sizing token. Native `action`, `method`, `onSubmit` and `onReset` work on the form.
+- **FormControl** renders `div`. Groups a label, control and help. Grows to fill available flex space.
+- **FormControlTwoColumn** renders `div`. Two equal grid columns with a `space50` gap. Put one FormControl in each column.
+- **FormSection** renders `fieldset`. Vertical layout with a `space80` gap. No border or padding. Adds `space20` above and below except above the first fieldset and below the last. Use `disabled` to disable the group.
+- **FormSectionHeading** renders `legend`. Put it first in FormSection. Set `variant` to one of the [Heading](../heading/heading.mdx) variants `heading10` through `heading60`. Defaults to `heading40`.
+- **FormSectionDescription** renders `div`. Use once per section. The section supplies the ID and connects it with `aria-describedby`. Defaults to `colorText`, `fontSize30` and `lineHeight20`.
+- **FormActions** renders `div`. Horizontal row with a `space40` gap and `space60` above. Set each button's `type` explicitly.
+
+Give each submitted control a `name`. Use `type="submit"` to submit and
+`type="reset"` to restore initial values. Use `type="button"` for other actions.
+
+## Related patterns
+
+- [Create](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/create/index.mdx)
+- [Notifications and Feedback](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/notifications-and-feedback/index.mdx)
+- [Object details](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/page-templates/object-details/index.mdx)
+
+## References
+
+1. Kathryn Whitenton, [Website Form Usability: Top 10 Recommendations](https://www.nngroup.com/articles/web-form-design/) (Nielsen Norman Group)
+2. Katie Sherwin, [Placeholders in Form Fields are Harmful](https://www.nngroup.com/articles/form-design-placeholders/) (Nielsen Norman Group, 2014)
+3. Andrew Coyle, [Design Better Forms](https://uxdesign.cc/design-better-forms-96fadca0f49c) (UX Collective, 2016)
+4. Adam Silver, [Form Design: From zero to hero all in one blog post](https://adamsilver.io/blog/form-design-from-zero-to-hero-all-in-one-blog-post/) (2019)
+5. Luke Wroblewski, [Web Form Design: Filling in the blanks](https://www.lukew.com/resources/web_form_design.asp) (2008)
