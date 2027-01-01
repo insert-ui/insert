@@ -24,9 +24,11 @@ test("hidden text takes no space and truncates again when shown", async () => {
   expect(computed(line, "text-overflow")).toBe("ellipsis");
   expect(line.scrollWidth).toBeGreaterThan(line.clientWidth);
 
-  line.setAttribute("hidden", "until-found");
-  expect(computed(line, "display")).toBe("inline-block");
-  expect(computed(line, "content-visibility")).toBe("hidden");
+  for (const value of ["until-found", "Until-Found", "UNTIL-FOUND"]) {
+    line.setAttribute("hidden", value);
+    expect(computed(line, "display")).toBe("inline-block");
+    expect(computed(line, "content-visibility")).toBe("hidden");
+  }
 });
 
 test.each([1, 2])("a Flex item clips and recovers at %ix zoom", (zoom) => {
