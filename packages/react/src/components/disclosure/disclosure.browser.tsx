@@ -300,3 +300,32 @@ test("the trigger follows the hook's panel ID and never submits its form", async
   await userEvent.keyboard("{Enter}[Space]");
   expect(submit).not.toHaveBeenCalled();
 });
+
+test("inline heading text keeps spaces around emphasis and starts a new line at a break", () => {
+  render(
+    <Disclosure>
+      <DisclosureHeading as="h2" variant="heading30">
+        <span>Open</span> <strong>account</strong> <span>details</span>
+        <br />
+        <span>Review settings</span>
+      </DisclosureHeading>
+      <DisclosureContent>Settings</DisclosureContent>
+    </Disclosure>,
+  );
+
+  const button = page.getByRole("button");
+
+  const bounds = (text: string) =>
+    button.getByText(text, { exact: true }).element().getBoundingClientRect();
+
+  const first = bounds("Open");
+  const emphasis = bounds("account");
+  const last = bounds("details");
+  const next = bounds("Review settings");
+
+  expect(emphasis.left).toBeGreaterThan(first.right);
+  expect(last.left).toBeGreaterThan(emphasis.right);
+  expect(last.top).toBe(first.top);
+  expect(next.top).toBeGreaterThan(first.top);
+  expect(next.left).toBe(first.left);
+});

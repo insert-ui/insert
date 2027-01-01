@@ -144,7 +144,9 @@ export function DisclosureHeading({
           transition="transform 170ms ease, translate 170ms ease"
           translate={hovered ? "2px" : "0"}
         />
-        {children}
+        <Box as="span" flexGrow={1} minWidth="size0">
+          {children}
+        </Box>
       </Trigger>
     </Heading>
   );

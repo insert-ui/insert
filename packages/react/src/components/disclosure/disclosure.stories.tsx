@@ -34,7 +34,7 @@ function Examples({ variant }: { variant: DisclosureVariants }) {
       ))}
       <Disclosure variant={variant}>
         <DisclosureHeading as="h2" variant="heading20">
-          Aenean eu leo quam. Pellentesque ornare sem lacinia quam.
+          Aenean eu <strong>leo</strong> quam. Pellentesque ornare sem lacinia quam.
           <br />
           Ut fermentum massa justo sit amet risus.
         </DisclosureHeading>
@@ -69,7 +69,7 @@ export const Disabled = meta.story({
 
 export const TruncatedHeader = meta.story({
   render: () => (
-    <Box width="size40">
+    <Box maxWidth="size40">
       <Disclosure variant="contained">
         <DisclosureHeading as="h3" variant="heading30">
           <Truncate title="This is a really long header with truncation">
@@ -86,7 +86,7 @@ export const MediaObjectHeading = meta.story({
   render: () => (
     <Disclosure variant="contained">
       <DisclosureHeading as="h2" variant="heading30">
-        <MediaObject flexGrow={1} verticalAlign="center">
+        <MediaObject verticalAlign="center">
           <MediaFigure spacing="space10">
             <Icon icon={IconPhone} size="sizeIcon40" title="Phone numbers" />
           </MediaFigure>
