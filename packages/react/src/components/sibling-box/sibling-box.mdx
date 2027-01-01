@@ -1,0 +1,91 @@
+# Sibling Box
+
+Use SiblingBox to style a mark, track or file picker inside a label when
+the associated input changes state.
+
+## About Sibling Box
+
+Put the input immediately before its label. Give the input a unique `id`
+and use the same value for the label's `htmlFor`. Put SiblingBox inside the
+label. You can nest it in another span to align the indicator with the text.
+
+The browser updates the styles when the input gains focus or changes state.
+You can let the browser manage the value or control it with React.
+Wrapping the input in the label or putting help text between them breaks
+the selector. Put help text after the label and connect it with `aria-describedby`.
+
+## Accessibility
+
+Keep the native input focusable. If you clip it, give SiblingBox a visible
+`_focusSibling` style so keyboard users can see which control has focus.
+Tab to the input and check that the focus ring surrounds its indicator.
+
+SiblingBox hides its contents from assistive technology by default. Keep
+the visible label outside a decorative indicator so a screen reader announces
+the name and input state without reading the mark. If the box contains the
+action name, set `aria-hidden={false}`.
+
+## Examples
+
+### Checkbox
+
+Select the label or press Space to turn certificate validation off.
+The controlled checkbox updates its value. Only the check mark disappears.
+
+### Radio
+
+Choose when to run the campaign. Use the arrow keys to change the selection.
+The shared name lets the browser select one option at a time. The dot moves
+to the selected option. Stack long labels vertically so they are easy to scan.
+
+### Switch
+
+Press Space to move the knob. Keep the label “Notifications” the same in
+both positions. The checkbox supplies the state and the switch role tells
+assistive technology to announce on or off.
+
+### File picker
+
+Tab to the file input. The focus ring appears around “Upload a file”.
+Choose an image to see its name. The help text explains which files the
+picker accepts. The browser announces the selected file through the input.
+
+## States
+
+Each state prop accepts [Box styles](../box/box.mdx#api). Put the state
+on the input and its visual treatment on SiblingBox.
+
+- `_focusSibling`, `_activeSibling` and `_disabledSibling` follow native
+  focus, press and disabled states. `_hoverSibling` applies when the pointer
+  is over an enabled, unchecked input.
+- `_checkedSibling` matches a checked input or `aria-checked="mixed"`.
+  The same rule applies to `_checkedAndActiveSibling`, `_checkedAndFocusSibling`,
+  `_checkedAndHoverSibling` and `_checkedAndDisabledSibling`.
+- `_boxChild` styles each direct child. Use `_checkedSiblingAndBoxChild`
+  to change those styles for checked or mixed inputs.
+- Set `aria-invalid="true"` when you show an error. Native constraint
+  validation alone does not set this attribute. Use `_invalidSibling`,
+  `_invalidAndHoverSibling` and `_invalidAndDisabledSibling` for this state.
+- `_checkedAndInvalidSibling`, `_checkedAndInvalidAndHoverSibling` and
+  `_checkedAndInvalidAndDisabledSibling` require both a checked input and
+  `aria-invalid="true"`. A mixed attribute alone does not count as checked
+  for these three props. All hover styles exclude disabled inputs.
+
+## API
+
+```tsx
+import { SiblingBox, type SiblingBoxProps } from "@insert-ui/react";
+```
+
+All props are optional. Set `type` to match the input. It defaults to
+`"checkbox"` and also accepts `"radio"` and `"file"`. A mismatch prevents
+the sibling styles from applying.
+
+SiblingBox renders a `div` by default. Use `as="span"` inside a label.
+The box uses `inline-flex`, centers its children on both axes, has
+`flexShrink={0}` and transitions all properties over 120 ms.
+The ref, HTML attributes, events, `className` and `style` apply to the box.
+
+Use responsive Box style props for local changes and themes for shared
+values in place of Paste's `element` and Customization Provider.
+Inline styles take precedence.

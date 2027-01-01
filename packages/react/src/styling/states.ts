@@ -1,3 +1,15 @@
+function sibling(state: string, child = "") {
+  return ["checkbox", "radio", "file"]
+    .map((type) => `input[type=${type}]${state} + label &[data-sibling-input=${type}]${child}`)
+    .join(", ");
+}
+
+const checked = ":is(:checked, [aria-checked=mixed])";
+
+const invalid = "[aria-invalid=true]";
+
+const hover = ":hover:not(:disabled)";
+
 export const states = {
   __moz_focus_inner: "&::-moz-focus-inner",
   __webkit_calendar_picker_indicator_hover: "&::-webkit-calendar-picker-indicator:hover",
@@ -5,14 +17,26 @@ export const states = {
   __webkit_inner_spin_button: "&::-webkit-inner-spin-button",
   __webkit_outer_spin_button: "&::-webkit-outer-spin-button",
   _active: "&:active, &[data-pressed], &[data-active=true]",
+  _activeSibling: sibling(":active"),
   _after: "&:after",
   _before: "&:before",
+  _boxChild: sibling("", " > *"),
   _checked: "&:checked, &[aria-checked=true]",
   _checked_hover: "&:checked:hover, &[aria-checked=true]:hover",
+  _checkedAndActiveSibling: sibling(`${checked}:active`),
+  _checkedAndDisabledSibling: sibling(`${checked}:disabled`),
+  _checkedAndFocusSibling: sibling(`${checked}:focus`),
+  _checkedAndHoverSibling: sibling(`${checked}${hover}`),
+  _checkedAndInvalidAndDisabledSibling: sibling(`:checked${invalid}:disabled`),
+  _checkedAndInvalidAndHoverSibling: sibling(`:checked${invalid}${hover}`),
+  _checkedAndInvalidSibling: sibling(`:checked${invalid}`),
+  _checkedSibling: sibling(checked),
+  _checkedSiblingAndBoxChild: sibling(checked, " > *"),
   _disabled:
     "&:disabled, &:disabled:focus, &:disabled:hover, &[aria-disabled=true], &[aria-disabled=true]:focus, &[aria-disabled=true]:hover",
   _disabled_focus: "&:disabled:focus,&[aria-disabled=true]:focus",
   _disabled_focus_after: "&:disabled:focus:after, &[aria-disabled=true]:focus:after",
+  _disabledSibling: sibling(":disabled"),
   _even: "&:nth-of-type(even)",
   _expanded: "&[aria-expanded=true]",
   _first: "&:first-of-type",
@@ -21,10 +45,15 @@ export const states = {
   _focus_placeholder: "&:focus::placeholder",
   _focus_selected_after: "&[aria-selected=true]:focus:after",
   _focus_selected_hover_after: "&[aria-selected=true]:focus:hover:after",
+  _focusSibling: sibling(":focus"),
   _focusVisible: "&:focus-visible, &[data-focus-visible]",
   _focusWithin: "&:focus-within",
   _grabbed: "&[aria-grabbed=true]",
   _groupHover: "[role=group]:hover &",
+  _hoverSibling: sibling(`${hover}:not(:checked)`),
+  _invalidAndDisabledSibling: sibling(`${invalid}:disabled`),
+  _invalidAndHoverSibling: sibling(`${invalid}${hover}`),
+  _invalidSibling: sibling(invalid),
   // React Aria sets data-hovered for a mouse, but not for touch or a disabled control. A tap leaves
   // :hover on, so elements with data-rac ignore it. Panda sorts hover after active if this is one selector.
   _hover: {
