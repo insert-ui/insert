@@ -4,10 +4,12 @@ import { Box, type BoxProps } from "../box/index.ts";
 
 export type DescriptionSetListProps = Omit<BoxProps<"div">, "as">;
 
+const inLayout = ':is(:not([hidden]), [hidden="until-found" i])';
+
 const spacing = {
-  ":where(&:not(:last-of-type))": { marginBottom: "space60" },
-  ":where(& > dt:last-of-type)": { marginBottom: "space20" },
-  ":where(& > dt:not(:last-of-type), & > dd:not(:last-of-type))": { marginBottom: "space10" },
+  [`:where(&:has(~ div${inLayout}))`]: { marginBottom: "space60" },
+  [`:where(& > dt:has(~ dt${inLayout}), & > dd:has(~ dd${inLayout}))`]: { marginBottom: "space10" },
+  [`:where(& > dt:not(:has(~ dt${inLayout})))`]: { marginBottom: "space20" },
 } as const;
 
 const Root = /* @__PURE__ */ styled(Box<"div">, {

@@ -11,6 +11,10 @@ import {
 
 const { spacings } = lightTheme;
 
+function margins(parts: NodeListOf<Element>) {
+  return Array.from(parts, (part) => computed(part, "margin-bottom"));
+}
+
 test("a narrow list keeps aliases and multiple values in their own groups", () => {
   const list = render(
     <DescriptionList maxWidth="size20">
@@ -53,9 +57,7 @@ test("a narrow list keeps aliases and multiple values in their own groups", () =
   const [first, second] = [groups.item(0), groups.item(1)];
   expect(computed(first, "margin-bottom")).toBe(resolve("margin-bottom", spacings.space60));
   expect(computed(second, "margin-bottom")).toBe("0px");
-  expect(
-    Array.from(list.querySelectorAll("dt, dd"), (part) => computed(part, "margin-bottom")),
-  ).toEqual(
+  expect(margins(list.querySelectorAll("dt, dd"))).toEqual(
     (["space10", "space20", "space0", "space20", "space10", "space0"] as const).map((key) =>
       resolve("margin-bottom", spacings[key]),
     ),
@@ -163,4 +165,52 @@ test("hidden parts stay hidden with a display override", () => {
     part.removeAttribute("hidden");
     expect(computed(part, "display")).not.toBe("none");
   }
+});
+
+test("spacing follows terms, details and sets that participate in layout", () => {
+  const list = render(
+    <DescriptionList>
+      <DescriptionListSet>
+        <DescriptionListTerm>Service</DescriptionListTerm>
+        <DescriptionListTerm hidden>Alias</DescriptionListTerm>
+        <DescriptionListTerm>Default service</DescriptionListTerm>
+        <DescriptionListTerm hidden>Internal name</DescriptionListTerm>
+        <DescriptionListDetails>Anne</DescriptionListDetails>
+        <DescriptionListDetails hidden>Roy</DescriptionListDetails>
+        <DescriptionListDetails>Blake</DescriptionListDetails>
+        <DescriptionListDetails hidden>Sam</DescriptionListDetails>
+      </DescriptionListSet>
+      <DescriptionListSet hidden>
+        <DescriptionListTerm>Email</DescriptionListTerm>
+        <DescriptionListDetails />
+      </DescriptionListSet>
+      <DescriptionListSet>
+        <DescriptionListTerm>Plan</DescriptionListTerm>
+        <DescriptionListDetails>Free</DescriptionListDetails>
+      </DescriptionListSet>
+      <DescriptionListSet hidden>
+        <DescriptionListTerm>Phone</DescriptionListTerm>
+        <DescriptionListDetails />
+      </DescriptionListSet>
+    </DescriptionList>,
+  );
+
+  const sets = list.querySelectorAll(":scope > div:not([hidden])");
+  const terms = sets.item(0).querySelectorAll("dt:not([hidden])");
+  const details = sets.item(0).querySelectorAll("dd:not([hidden])");
+  const setGap = resolve("margin-bottom", spacings.space60);
+  const termGap = resolve("margin-bottom", spacings.space20);
+  const repeatGap = resolve("margin-bottom", spacings.space10);
+
+  expect(margins(sets)).toEqual([setGap, "0px"]);
+  expect(margins(terms)).toEqual([repeatGap, termGap]);
+  expect(margins(details)).toEqual([repeatGap, "0px"]);
+
+  for (const entry of list.querySelectorAll("[hidden]")) {
+    entry.setAttribute("hidden", "Until-Found");
+  }
+
+  expect(margins(sets)).toEqual([setGap, setGap]);
+  expect(margins(terms)).toEqual([repeatGap, repeatGap]);
+  expect(margins(details)).toEqual([repeatGap, repeatGap]);
 });
