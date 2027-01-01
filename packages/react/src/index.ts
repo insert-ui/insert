@@ -34,6 +34,8 @@ export * from "./components/media-object/index.ts";
 
 export * from "./components/flex/index.ts";
 
+export * from "./components/display-heading/index.ts";
+
 export * from "./components/heading/index.ts";
 
 export * from "./components/table/index.ts";
