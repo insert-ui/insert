@@ -1,0 +1,146 @@
+# Heading
+
+Use a heading to introduce a page or a section of content. Choose the level
+with `as` and the visual style with `variant`.
+
+## About Heading
+
+Headings help readers scan a page and distinguish sections. Nest headings to
+show how sections relate. Each variant combines a font size, weight and line
+height to show which information stands out.
+
+Start each page with one `h1`. Use `h2` for its sections and `h3` for a
+subsection of an `h2`. Keep this order even when the design calls for a
+different size. To resize text that does not introduce a section, use
+[Text](../text/text.mdx).
+
+Use [sentence case](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/foundations/content/product-style-guide/index.mdx#sentence-case)
+for every heading. It sounds natural and makes headings easier to read.
+
+## Accessibility
+
+Screen readers can build an outline from heading levels. People can use it
+to jump between sections. If you go straight from an `h1` to an `h3`, a
+reader can wonder what happened to the missing section.
+
+Check the heading list in a screen reader. Read the headings in order.
+Can you tell which section each subsection belongs to? Check that the text
+has at least 4.5:1 contrast against its background in each theme to meet
+WCAG AA for normal text.
+
+## Examples
+
+The six headings above use the same words at each level. Compare the size
+and space below each one. The live headings also appear in this guide’s
+heading list. Treat each example as a separate page. In the next six
+examples, each heading stays at level two. Check the level as the size changes.
+
+### Heading as h2 with heading10 variant
+
+`heading10` uses `fontSize90` and `lineHeight90` with `space70` below the heading.
+
+### Heading as h2 with heading20 variant
+
+`heading20` uses `fontSize70` and `lineHeight70` with `space60` below the heading.
+
+### Heading as h2 with heading30 variant
+
+`heading30` uses `fontSize60` and `lineHeight60` with `space50` below the heading.
+
+### Heading as h2 with heading40 variant
+
+`heading40` uses `fontSize40` and `lineHeight40` with `space30` below the heading.
+
+### Heading as h2 with heading50 variant
+
+`heading50` uses `fontSize30` and `lineHeight30` with `space30` below the heading.
+
+### Heading as h2 with heading60 variant
+
+`heading60` uses `fontSize20` and `lineHeight20` with `space30` below the heading.
+
+### Heading with no bottom margin
+
+The card already has padding. Set `marginBottom="space0"` to keep the heading
+from adding more space at the bottom.
+
+## Composition notes
+
+Summarize the most important point of the content that follows. Readers
+should understand the flow of the page from the headings alone.
+
+Keep headings short. When readers need to work quickly, omit articles such
+as "a" and "the" if the meaning stays clear. For a more conversational tone,
+keep the articles. Use sentence case in both situations.
+
+### Difference between the as and variant props
+
+The visual design can give less prominence to the third section of a page
+than to the first two. All three sections still belong at the same level.
+Use `as="h2"` for each one. Give the third a smaller variant.
+
+This outline has one page heading. Each subsection goes one level deeper.
+When a section ends, you can return to a higher level.
+
+```text
+h1
+  h2
+    h3
+    h3
+  h2
+  h2
+    h3
+      h4
+    h3
+      h4
+```
+
+## Do and don't
+
+- Use sentence case. Capitalize the first word and proper names. Avoid title case.
+- Use headings for the page title and sections. Avoid headings for decoration.
+- Follow the six levels in order, from `h1` at the top to `h6` at the deepest
+  level. Don't skip a level or put a subsection before its parent.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use Heading in Panda's scan.
+
+### Usage
+
+Import `Heading` from `@insert-ui/react`. Open **View TSX** to see how to
+render a second-level heading with the `heading20` style.
+
+### Props
+
+[HeadingProps](./heading.tsx) requires both `as` and `variant`.
+
+- `as` accepts `h1` through `h6`, `div`, `header`, `label` and `span`.
+  Only the first six create native headings. Use `label` with `htmlFor`
+  to name a form field. The exported type is `asTags`.
+- `variant` accepts `heading10`, `heading20`, `heading30`, `heading40`,
+  `heading50` and `heading60`. The exported type is
+  `HeadingVariants`. If JavaScript omits the variant, Heading uses `heading20`.
+- Pass text or inline content as `children`. The `ref` points to the selected
+  element. Its HTML attributes, including `id`, ARIA attributes and event
+  handlers apply to the same element.
+- All variants use `display="block"`, `colorText`, `fontWeightSemibold`
+  and `-0.02em` letter spacing. Use `marginBottom="space0"` to remove the
+  default gap when a layout supplies its own spacing.
+
+### Move from Paste
+
+Use [Text style props](../text/text.mdx#api) for individual overrides,
+responsive values and states in place of Paste's `element` and Customization
+Provider. You can use any spacing token for `marginBottom`. For long
+translations with words wider than the container, set `overflowWrap="anywhere"`.
+You can also pass `className` and `style`. Inline styles take precedence.
+Use a [theme](../../../README.md#themes) to change shared token values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Heading guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/heading/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/heading/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/heading/CHANGELOG.md).
