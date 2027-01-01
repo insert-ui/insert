@@ -1,0 +1,141 @@
+# Flex
+
+Use Flex to arrange items in a row or column when some items must change size
+as the available space changes.
+
+## About Flex
+
+In this row, the left area takes the space its label needs. The right area
+fills the rest. Resize the window and watch which area changes width.
+
+Flex gives you short names for the CSS flexbox properties that control
+direction, wrapping, alignment and how items share space. Use them when a page
+or part of a component needs to switch direction, stretch or shrink to fit.
+
+Choose [Stack](../stack/stack.mdx) when you want a consistent gap between
+items. A horizontal Stack centers its items vertically and wraps them by
+default. Flex starts with a single row aligned at the top. You can decide
+which items grow and when to wrap.
+
+For a step-by-step introduction, see [Learn flexbox on MDN](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox).
+For diagrams of container and item properties, see the
+[CSS-Tricks guide to flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/).
+
+## Accessibility
+
+Flex renders a neutral `div`. It adds no role or keyboard behavior.
+If you change the element with `as`, supply the structure and behavior
+that element needs. For example, use `li` children with `as="ul"`.
+
+Keep children in reading order. CSS can move an item without changing
+when a screen reader announces it or when it gets focus. Press Tab through
+the controls at narrow and wide widths. Check that focus follows the
+visible sequence when a row wraps or becomes a column.
+
+## Examples
+
+Start with the same two areas. The outer Flex arranges its children.
+Each inner Flex is both an item in that row and a container for its label.
+Set `grow` on the right item to give it the extra space.
+
+### Flex properties
+
+Give both items the same starting width with `basis="1px"`. Set `grow`
+and `shrink` on both. Each takes half the row even though the labels
+have different lengths.
+
+### Vertical property
+
+Set `vertical` on the parent. The left area now appears above the right
+area. Both can grow, but they need spare height in the column to do so.
+
+### Wrap property
+
+Set `wrap` to let the right area move to the next line when it cannot
+fit beside the left area's 800-pixel starting width. Once the left area
+has its own line, `shrink` lets it fit a narrower screen.
+
+### Vertical alignment
+
+The right area has a fixed height of `size10`. Use `vAlignContent="center"`
+on the row to center the shorter left area beside it.
+
+### Horizontal alignment
+
+The right area uses `size20` below 400 pixels and `size30` on wider screens. Set `hAlignContent="center"` on
+the column. The two areas share a horizontal center even though they
+have different widths.
+
+## Composition
+
+Put the content between two sidebars. Give only the content item `grow`.
+As you widen the page, the sidebars keep their natural widths and the
+content fills the space between them.
+
+## Usage guidelines
+
+Use Flex for page layouts and for groups inside a component. Use the
+parent's `gap` for space between items and padding on the content for
+space inside it. Adding a Flex just for margin or padding also changes
+how its children flow.
+
+For responsive layouts, set the Flex props directly. This keeps the
+breakpoint changes beside the items they affect. Avoid repeating those
+rules in inline CSS or a separate class.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the
+files that use Flex in Panda's scan.
+
+```tsx
+import { Flex } from "@insert-ui/react";
+
+<Flex>Foo</Flex>;
+```
+
+All props are optional. Import `FlexProps` to type a wrapper.
+
+### Container
+
+- `display` defaults to `"flex"`. Choose `"inline-flex"` to put the group in a line of text.
+- `vertical` and `wrap` are booleans. Both default to `false`.
+- `hAlignContent` defaults to `"left"`. Use `"center"` or `"right"` to move the group. In a row, `"between"` puts spare space between items. `"around"` also leaves half a gap at each end. In a column, both options align items at the start of the horizontal axis. Items keep their natural widths.
+- `vAlignContent` defaults to `"top"`. Choose `"center"` or `"bottom"` to move the group. In a row, `"stretch"` makes items without a fixed height fill the line.
+
+### Items
+
+Each direct child element is an item. Flex adds no wrappers. Put several
+elements in one [Box](../box/box.mdx) to keep them together.
+
+- `basis` sets the starting width in a row or height in a column. It defaults to `"auto"`. Use a number for pixels or a CSS value such as `"40%"`.
+- `grow` defaults to `0`. An item with `grow={2}` gets twice as much extra space as one with `grow={1}`.
+- `shrink` defaults to `1` with an automatic basis and `0` with a fixed basis. Set it to `0` to keep the starting size. Positive values share the shortage in proportion to each item's starting size and shrink factor.
+
+For `grow` and `shrink`, `true` means `1` and `false` means `0`.
+Flex sets `minWidth="size0"` so long text can shrink with the item.
+Give the text a wrapping or truncation rule if it has no spaces.
+
+In a column, `shrink` can reduce an item's height only to its minimum height.
+By default, the browser uses the content to determine that minimum. A child
+with 140 pixels of fixed-height content can stay 140 pixels tall in an
+80-pixel column, even with `basis={100}` and `shrink`.
+
+To fit the item in the column, set `minHeight="size0"` and `overflowY="auto"`
+on the shrinking Flex. The item can then use the available 80 pixels.
+Scrolling keeps the rest of the content within reach. Without scrolling,
+the content can extend over the next item. Tab to the last control and
+check that it scrolls into view.
+
+### Responsive values and customization
+
+Use an array to change a prop at 400, 1024 and 1232 pixels. For example,
+`vertical={[true, null, false]}` starts with a column, skips the first
+breakpoint and switches to a row at 1024 pixels. Horizontal and vertical
+alignment keep their meaning when the direction changes.
+
+Flex accepts [Box style props](../box/box.mdx), including size, minimum and
+maximum dimensions, margin and padding. Specific dimensions take precedence
+over `size`. Use these props in place of Paste's `element` customization.
+The ref, events, ARIA attributes, `className` and `style` apply to the
+element selected by `as`. Inline styles take precedence.
