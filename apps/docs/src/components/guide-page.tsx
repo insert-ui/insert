@@ -1,5 +1,5 @@
 import { astToJSX, parser, RuleType, type MarkdownToJSX } from "markdown-to-jsx/react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, Suspense, type ReactNode } from "react";
 import { examplePath } from "../guides.ts";
 import { useGuides } from "../pages.ts";
 import { reactPackageUrl } from "../repository.ts";
@@ -78,7 +78,9 @@ function createOptions(slug: string, body: Array<MarkdownToJSX.ASTNode>) {
             <Fragment key={state.key}>
               {next()}
               {node === firstExample && <ExampleThemePicker as="p" label="Example theme" />}
-              <Example section={node.id} />
+              <Suspense>
+                <Example section={node.id} />
+              </Suspense>
             </Fragment>
           );
         }

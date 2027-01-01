@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "bun run --cwd ../../packages/react build && vite dev --port 3000",
     "build": "bun run --cwd ../../packages/react build:package && vite build",
-    "preview": "vite preview --port 3000"
+    "preview": "vite preview --port 3000",
+    "test:browser": "bun run build && playwright test"
   },
   "dependencies": {
     "@fontsource-variable/geist": "6.0.1",
@@ -25,6 +26,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
+    "playwright": "1.66.1",
     "vite": "8.4.6",
     "wrangler": "4.176.1"
   }
