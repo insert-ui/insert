@@ -22,6 +22,8 @@ export * from "./components/paragraph/index.ts";
 
 export * from "./components/stack/index.ts";
 
+export * from "./components/media-object/index.ts";
+
 export * from "./components/flex/index.ts";
 
 export type { StyleProps } from "./styling/style-props.ts";

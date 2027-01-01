@@ -1,0 +1,126 @@
+# Media Object
+
+Use Media Object to put an image, icon or other figure beside content.
+You can put a figure on either side of the content or on both sides.
+
+## About Media Object
+
+[Nicole Sullivan introduced the media object in 2010](https://www.stubbornella.org/content/2010/06/25/the-media-object-saves-hundreds-of-lines-of-code/).
+Once you recognize this layout, you can spot it on almost every website.
+
+> What is the internet made of? At least the UI layer is mainly composed of media blocks.
+>
+> Nicole Sullivan, Stubbornella
+
+### A site header
+
+Look at the logo and name in the top corner of the Paste site.
+The logo sits beside two lines of text. The entire text block aligns
+with the center of the logo.
+
+### Figure and body
+
+The square represents the figure. The rectangle represents the body.
+Narrow the window. The square keeps its width and the rectangle fills
+the space that remains. You can reuse this layout without calculating
+a width for each block of text.
+
+## Accessibility
+
+Media Object only arranges content. You choose its meaning, reading order
+and heading levels. Check that the content still makes sense when you
+read it in source order. Press Tab to check that links and buttons receive
+focus in the order you expect.
+
+Give an informative image a text alternative. When the name beside a logo
+already identifies it, use an empty `alt` attribute so readers hear the
+name once.
+
+## Examples
+
+Start with a single figure. Compare the gap and the position of the text
+as you change the layout.
+
+### Basic Media Object
+
+The figure and text touch. Their top edges line up.
+
+### MediaFigure spacing
+
+Set `spacing` on the figure to any spacing token. Here, `space40` adds
+a gap between the square and the text.
+
+### Vertical alignment
+
+Set `verticalAlign="center"` on MediaObject to center the text beside the
+square. Remove it to return to top alignment.
+
+### MediaFigure at the end
+
+Put MediaFigure after MediaBody in the source. Set `align="end"` on that
+figure to put the gap before it. The prop changes the gap. Source order
+determines where the figure appears.
+
+### Double figure
+
+Put a figure before the body and one after it. Set `align="end"` on the
+second figure. Change either spacing token to adjust just that gap.
+
+### The Alert component
+
+An alert uses the status icon as the figure and the description as the
+body. This example uses [Icon](../icon/icon.mdx) to identify a warning.
+The icon stays at the top when the description wraps.
+
+### A social feed item header
+
+Center the initials avatar beside the timestamp and username. The avatar
+aligns with both lines as a group.
+
+### Chat log bubble
+
+Put the avatar after the message and keep the default top alignment.
+The avatar stays beside the first line as the bubble grows. The name
+below the bubble identifies the sender.
+
+## Composition
+
+MediaObject is the row. MediaFigure holds content that usually has a
+fixed size, such as an image. Its contents determine its size. MediaBody
+fills the remaining width and lets long words wrap. You can put any
+content that fits the chosen HTML elements in either part.
+
+### Nested reply
+
+Put another MediaObject in the body to indent a reply. In this right-to-left
+conversation, the names appear on the right. Narrow the window and check
+that the email address wraps inside the reply. Change `dir` to `ltr` to move
+both figures to the left. Each gap stays next to its body.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use Media Object in Panda's scan.
+
+```tsx
+import { MediaBody, MediaFigure, MediaObject } from "@insert-ui/react";
+
+<MediaObject verticalAlign="center">
+  <MediaFigure spacing="space40">JB</MediaFigure>
+  <MediaBody>James Baldwin</MediaBody>
+</MediaObject>;
+```
+
+All three parts require non-null children. Each renders a `span` by default.
+Use `as="div"` for a part that contains paragraphs or headings. Each ref,
+event handler and ARIA attribute applies to the element you select with `as`.
+
+- MediaObject accepts `verticalAlign` of `top` (default) or `center`. Use
+  `marginTop` and `marginBottom` for space outside the row.
+- MediaFigure accepts `align` of `start` (default) or `end`.
+  `spacing` defaults to `space0`.
+- MediaBody can shrink to zero width. A long address can break across lines.
+
+Use [Box style props](../box/box.mdx) on each part in place of Paste's
+`element` customization. You can set responsive values, state styles,
+`className` and `style`. Inline styles take precedence.
