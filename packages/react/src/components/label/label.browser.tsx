@@ -135,3 +135,20 @@ test("label and standalone marker accept overrides and preserve hidden", async (
   expect(computed(label.nextElementSibling!, "display")).toBe("none");
   expect(computed(label.nextElementSibling!.nextElementSibling!, "display")).toBe("none");
 });
+
+test("a native title cannot replace translated text or label a decorative dot", () => {
+  const attributes = { title: "Required" };
+  const marker = render(
+    <>
+      <RequiredDot {...attributes} i18nLabel="Requis" />
+      <RequiredDot {...attributes} decorative />
+    </>,
+  );
+
+  expect(marker.getAttribute("title")).toBe("Requis");
+  expect(marker.textContent).toBe("Requis");
+  const decorative = marker.nextElementSibling!;
+  expect(decorative.hasAttribute("title")).toBe(false);
+  expect(decorative.getAttribute("aria-hidden")).toBe("true");
+  expect(decorative.textContent).toBe("");
+});
