@@ -10,6 +10,8 @@ export * from "./components/screen-reader-only/index.ts";
 
 export * from "./components/separator/index.ts";
 
+export * from "./components/sibling-box/index.ts";
+
 export * from "./components/icon/index.ts";
 
 export * from "./components/inline-code/index.ts";
