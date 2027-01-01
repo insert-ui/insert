@@ -63,6 +63,13 @@ Set `hideRangeLabels` to `true` to omit both endpoints and their spoken labels.
 Hide the endpoints only when the range is obvious or the numbers are unnecessary.
 Move Scale to check that the value still changes.
 
+### Style the parts
+
+Drag the square thumb or press an arrow key. The green fill follows the
+thumb. Slider sets the position and formats both endpoints. Supply only
+the parts you want to change. Keep the focus ring visible and use enough
+contrast for each state.
+
 ## When to use a Slider
 
 ### Choose a range
@@ -125,3 +132,17 @@ before its number.
 - `element` defaults to `SLIDER`. It sets the prefix for `data-paste-element`.
   Apply [Box](../box/box.mdx) style props, responsive values, states,
   `className` and `style` to the outer box.
+
+### Visual parts
+
+Pass a JSX element to each optional prop. Import the parts from `@insert-ui/react`.
+
+- Use `track` with `SliderTrack` to style the full bar.
+- Use `trackFill` with `SliderFill` to style the selected portion. Slider sets its width.
+- Use `thumb` with `SliderThumb` to style the handle.
+- Use `minLabel` and `maxLabel` with `SliderRangeLabel` to style each endpoint.
+  Slider supplies the numbers and translated prefixes.
+
+Each part accepts Box style props, responsive values, states, `className` and
+`style`. Keep the parts non-interactive. Attach the input ref and change
+handlers to Slider.

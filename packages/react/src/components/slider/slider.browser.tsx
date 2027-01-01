@@ -5,7 +5,18 @@ import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import { Label } from "../label/index.ts";
-import { Slider, type SliderProps } from "./index.ts";
+import {
+  Slider,
+  SliderFill,
+  SliderThumb,
+  SliderTrack,
+  SliderRangeLabel,
+  type SliderProps,
+  type SliderThumbProps,
+  type SliderTrackProps,
+  type SliderRangeLabelProps,
+  type SliderFillProps,
+} from "./index.ts";
 
 const colors = lightTheme.backgroundColors;
 
@@ -209,4 +220,66 @@ test("right-to-left locales put the minimum on the right and increase to the lef
   await expect.element(page.getByRole("slider")).toHaveValue("25");
   const fill = root.querySelector('[data-paste-element="SLIDER_TRACK_FILL"]')!;
   expect(fill.getBoundingClientRect().left - root.getBoundingClientRect().left).toBe(144);
+});
+
+test("custom parts keep token categories, one input and right-to-left interaction", async () => {
+  type WrongBackground = { backgroundColor: "colorText" };
+
+  expectTypeOf<WrongBackground>().not.toExtend<SliderTrackProps>();
+  expectTypeOf<WrongBackground>().not.toExtend<SliderFillProps>();
+  expectTypeOf<WrongBackground>().not.toExtend<SliderThumbProps>();
+  expectTypeOf<{ color: "colorBackgroundStrong" }>().not.toExtend<SliderRangeLabelProps>();
+
+  const ref = createRef<HTMLInputElement>();
+
+  const root = render(
+    <I18nProvider locale="ar">
+      <Slider
+        aria-label="المقياس"
+        i18nMaxRangeLabel="الأقصى"
+        i18nMinRangeLabel="الأدنى"
+        id="custom"
+        maxLabel={<SliderRangeLabel className="maximum" fontWeight="fontWeightBold" />}
+        minLabel={<SliderRangeLabel className="minimum" style={{ fontSize: "19px" }} />}
+        ref={ref}
+        step={25}
+        thumb={
+          <SliderThumb
+            borderRadius="borderRadius0"
+            className="handle"
+            height="sizeBase60"
+            width={["sizeBase60", "sizeBase80"]}
+          />
+        }
+        track={<SliderTrack className="bar" height="sizeBase20" />}
+        trackFill={<SliderFill backgroundColor="colorBackgroundSuccess" className="selected" />}
+      />
+    </I18nProvider>,
+  );
+
+  const bar = root.querySelector(".bar")!;
+  const handle = root.querySelector(".handle")!;
+  const fill = root.querySelector(".selected")!;
+  expect(root.querySelectorAll("input")).toHaveLength(1);
+  expect(computed(bar, "height")).toBe("8px");
+  expect(computed(handle, "border-radius")).toBe("0px");
+  expect(computed(handle, "width")).toBe(window.innerWidth >= 400 ? "32px" : "24px");
+  expect(computed(fill, "background-color")).toBe(
+    resolve("background-color", colors.colorBackgroundSuccess),
+  );
+  expect(computed(root.querySelector(".minimum")!, "font-size")).toBe("19px");
+  expect(computed(root.querySelector(".maximum")!, "font-weight")).toBe("700");
+  expect(root.textContent).toContain("الأدنى 0");
+  expect(root.textContent).toContain("الأقصى 100");
+  await userEvent.click(bar);
+  expect(document.activeElement).toBe(ref.current);
+  expect(ref.current?.value).toBe("50");
+  expect(computed(handle, "box-shadow")).not.toBe("none");
+  await userEvent.keyboard("{ArrowLeft}");
+  expect(ref.current?.value).toBe("75");
+  expect(fill.getBoundingClientRect().width).toBeCloseTo(
+    bar.getBoundingClientRect().width * 0.75,
+    1,
+  );
+  expect(fill.getBoundingClientRect().right).toBe(bar.getBoundingClientRect().right);
 });

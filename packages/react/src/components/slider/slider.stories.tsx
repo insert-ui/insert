@@ -1,4 +1,14 @@
-import { Box, Label, Slider, Text, type SliderProps } from "@insert-ui/react";
+import {
+  Box,
+  Label,
+  Slider,
+  SliderFill,
+  SliderThumb,
+  SliderRangeLabel,
+  SliderTrack,
+  Text,
+  type SliderProps,
+} from "@insert-ui/react";
 import { useState } from "react";
 import { I18nProvider } from "react-aria-components";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
@@ -139,33 +149,6 @@ export const Wrapped = meta.story({
 export const CustomizedSlider = meta.story({
   render: () => (
     <Field
-      {...{
-        '& [data-paste-element="PLAYERS_RANGE_LABELS_MAX"]': { fontSize: "fontSize80" },
-        '& [data-paste-element="PLAYERS_RANGE_LABELS_MIN"]': { fontSize: "fontSize70" },
-        '& [data-paste-element="PLAYERS_RANGE_LABELS"]': {
-          color: "colorTextSuccess",
-          fontSize: "fontSize50",
-          fontWeight: "fontWeightBold",
-        },
-        '& [data-paste-element="PLAYERS_THUMB"]': {
-          backgroundColor: "colorBackgroundStrongest",
-          borderRadius: "borderRadius0",
-          size: "sizeBase80",
-        },
-        '& [data-paste-element="PLAYERS_TRACK_BACKGROUND"]': {
-          backgroundColor: "colorBackgroundStrongest",
-        },
-        '& [data-paste-element="PLAYERS_TRACK_CONTAINER"]': {
-          borderColor: "colorBorder",
-          borderStyle: "solid",
-          borderWidth: "borderWidth10",
-          height: "sizeBase80",
-        },
-        '& [data-paste-element="PLAYERS_TRACK_FILL"]': {
-          backgroundColor: "colorBackgroundSuccess",
-        },
-        '& [data-paste-element="PLAYERS_TRACK"]': { height: "sizeBase20" },
-      }}
       _focusWithin={{ borderColor: "colorBorderPrimary" }}
       borderColor="colorBorder"
       borderRadius="borderRadius20"
@@ -175,8 +158,32 @@ export const CustomizedSlider = meta.story({
       i18nMaxRangeLabel="Maximum value:"
       i18nMinRangeLabel="Minimum value:"
       id="players"
+      maxLabel={
+        <SliderRangeLabel
+          color="colorTextSuccess"
+          fontSize="fontSize80"
+          fontWeight="fontWeightBold"
+        />
+      }
+      minLabel={
+        <SliderRangeLabel
+          color="colorTextSuccess"
+          fontSize="fontSize70"
+          fontWeight="fontWeightBold"
+        />
+      }
       padding="space40"
+      thumb={
+        <SliderThumb
+          backgroundColor="colorBackgroundStrongest"
+          borderRadius="borderRadius0"
+          height="sizeBase80"
+          width="sizeBase80"
+        />
+      }
       title="Player count"
+      track={<SliderTrack backgroundColor="colorBackgroundStrongest" height="sizeBase20" />}
+      trackFill={<SliderFill backgroundColor="colorBackgroundSuccess" />}
       value={32}
     />
   ),

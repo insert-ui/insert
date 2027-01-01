@@ -1,10 +1,21 @@
 "use client";
 
-import { useRef, type AriaAttributes, type ComponentPropsWithRef, type JSX } from "react";
+import {
+  useRef,
+  type AriaAttributes,
+  type ComponentPropsWithRef,
+  type JSX,
+  type ReactElement,
+} from "react";
 import { mergeProps, mergeRefs, useHover, useLocale, useSlider, useSliderThumb } from "react-aria";
 import { useSliderState } from "react-stately";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
+import { SliderContext } from "./slider-context.ts";
+import { SliderTrack } from "./slider-track.tsx";
+import { SliderFill } from "./slider-fill.tsx";
+import { SliderThumb } from "./slider-thumb.tsx";
+import { SliderRangeLabel, RangeLabelContext } from "./slider-range-label.tsx";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
 
 type RangeLabels =
@@ -47,13 +58,18 @@ export type SliderProps = RangeLabels &
     element?: string;
     hasError?: boolean;
     id: string;
+    maxLabel?: ReactElement;
     maxValue?: number;
+    minLabel?: ReactElement;
     minValue?: number;
     numberFormatter?: Intl.NumberFormat;
     onChange?: (value: number) => void;
     onChangeEnd?: (value: number) => void;
     step?: number;
     tabIndex?: 0 | -1;
+    thumb?: ReactElement;
+    track?: ReactElement;
+    trackFill?: ReactElement;
     value?: number;
   };
 
@@ -78,7 +94,9 @@ export function Slider({
   i18nMaxRangeLabel,
   i18nMinRangeLabel,
   id,
+  maxLabel = <SliderRangeLabel />,
   maxValue = 100,
+  minLabel = <SliderRangeLabel />,
   minValue = 0,
   name,
   numberFormatter = defaultFormatter,
@@ -90,6 +108,9 @@ export function Slider({
   ref,
   step,
   tabIndex,
+  thumb = <SliderThumb />,
+  track = <SliderTrack />,
+  trackFill = <SliderFill />,
   value,
   ...props
 }: SliderProps): JSX.Element {
@@ -131,81 +152,60 @@ export function Slider({
 
   const { hoverProps, isHovered } = useHover({ isDisabled: disabled });
 
-  const color = disabled
-    ? "colorBackgroundStrong"
+  const sliderState = disabled
+    ? "disabled"
     : hasError
       ? isHovered
-        ? "colorBackgroundErrorStrong"
-        : "colorBackgroundError"
+        ? "errorHover"
+        : "error"
       : isDragging || (isHovered && !isFocused)
-        ? "colorBackgroundPrimary"
-        : "colorBackgroundPrimaryStronger";
+        ? "active"
+        : "default";
 
   return (
     <Root {...props} data-paste-element={element} dir={direction}>
-      <Box
-        {...trackProps}
-        {...hoverProps}
-        alignItems="center"
-        cursor={disabled ? "not-allowed" : "pointer"}
-        data-paste-element={element + "_TRACK_CONTAINER"}
-        display="flex"
-        height="sizeBase60"
-        marginInline="space40"
-        ref={trackRef}
+      <SliderContext
+        value={{
+          element,
+          focused: isFocused || isDragging,
+          percent: state.getThumbPercent(0),
+          sliderState,
+        }}
       >
         <Box
-          data-paste-element={element + "_TRACK"}
-          flexGrow={1}
-          height="sizeBase10"
-          position="relative"
+          {...trackProps}
+          {...hoverProps}
+          alignItems="center"
+          cursor={disabled ? "not-allowed" : "pointer"}
+          data-paste-element={element + "_TRACK_CONTAINER"}
+          display="flex"
+          height="sizeBase60"
+          marginInline="space40"
+          ref={trackRef}
         >
-          <Box
-            backgroundColor="colorBackgroundStrong"
-            borderColor="colorBorderStrong"
-            borderRadius="borderRadius20"
-            borderStyle={disabled ? "none" : "solid"}
-            borderWidth="borderWidth10"
-            data-paste-element={element + "_TRACK_BACKGROUND"}
-            inset="0"
-            position="absolute"
-          />
-          <Box
-            backgroundColor={color}
-            borderRadius="borderRadius20"
-            data-paste-element={element + "_TRACK_FILL"}
-            insetBlock="0"
-            insetInlineStart="0"
-            position="absolute"
-            style={{ width: state.getThumbPercent(0) * 100 + "%" }}
-          />
-          <Box
-            {...thumbProps}
-            backgroundColor={color}
-            borderRadius="borderRadiusCircle"
-            boxShadow={isFocused || isDragging ? "shadowFocus" : undefined}
-            data-paste-element={element + "_THUMB"}
-            height="sizeBase50"
-            top="50%"
-            width="sizeBase50"
-          >
-            <ScreenReaderOnly>
-              <input
-                {...mergeProps(inputProps, { onBlur, onFocus, onKeyDown })}
-                aria-describedby={describedBy}
-                aria-details={details}
-                aria-errormessage={errorMessage}
-                aria-invalid={hasError || invalid}
-                aria-label={labelledBy ? undefined : label}
-                aria-labelledby={labelledBy}
-                id={id}
-                ref={mergeRefs(inputRef, ref)}
-                tabIndex={disabled ? undefined : (tabIndex ?? inputProps.tabIndex)}
-              />
-            </ScreenReaderOnly>
+          <Box data-paste-element={element + "_TRACK"} flexGrow={1} position="relative">
+            {track}
+            {trackFill}
+            <Box {...thumbProps} top="50%">
+              {thumb}
+              <ScreenReaderOnly>
+                <input
+                  {...mergeProps(inputProps, { onBlur, onFocus, onKeyDown })}
+                  aria-describedby={describedBy}
+                  aria-details={details}
+                  aria-errormessage={errorMessage}
+                  aria-invalid={hasError || invalid}
+                  aria-label={labelledBy ? undefined : label}
+                  aria-labelledby={labelledBy}
+                  id={id}
+                  ref={mergeRefs(inputRef, ref)}
+                  tabIndex={disabled ? undefined : (tabIndex ?? inputProps.tabIndex)}
+                />
+              </ScreenReaderOnly>
+            </Box>
           </Box>
         </Box>
-      </Box>
+      </SliderContext>
       {!hideRangeLabels && (
         <Box
           color="colorTextWeak"
@@ -218,14 +218,25 @@ export function Slider({
           lineHeight="lineHeight30"
           overflowWrap="anywhere"
         >
-          <Box data-paste-element={element + "_RANGE_LABELS_MIN"}>
-            <ScreenReaderOnly>{i18nMinRangeLabel} </ScreenReaderOnly>
-            {numberFormatter.format(minValue)}
-          </Box>
-          <Box data-paste-element={element + "_RANGE_LABELS_MAX"} textAlign="end">
-            <ScreenReaderOnly>{i18nMaxRangeLabel} </ScreenReaderOnly>
-            {numberFormatter.format(maxValue)}
-          </Box>
+          <RangeLabelContext
+            value={{
+              element: element + "_RANGE_LABELS_MIN",
+              prefix: i18nMinRangeLabel,
+              value: numberFormatter.format(minValue),
+            }}
+          >
+            {minLabel}
+          </RangeLabelContext>
+          <RangeLabelContext
+            value={{
+              element: element + "_RANGE_LABELS_MAX",
+              end: true,
+              prefix: i18nMaxRangeLabel,
+              value: numberFormatter.format(maxValue),
+            }}
+          >
+            {maxLabel}
+          </RangeLabelContext>
         </Box>
       )}
     </Root>
