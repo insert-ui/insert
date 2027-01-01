@@ -2,6 +2,7 @@
 
 import type { JSX } from "react";
 import { useObjectRef } from "react-aria/useObjectRef";
+import { styled } from "../../../styled-system/jsx/index.js";
 import { Box } from "../box/index.ts";
 import { InputBox, type InputBoxProps } from "../input-box/index.ts";
 import { InputElement, type InputElementProps } from "./input-element.tsx";
@@ -14,6 +15,10 @@ export type InputProps = InputElementProps &
     i18nStepDownLabel?: string;
     i18nStepUpLabel?: string;
   };
+
+const FieldDisplay = /* @__PURE__ */ styled(Box<"div">, {
+  base: { display: { base: "contents" } },
+});
 
 export function Input({
   display,
@@ -30,7 +35,7 @@ export function Input({
   const { disabled, hasError, hidden, readOnly, step } = props;
 
   return (
-    <Box display={type === "hidden" || hidden === true ? "none" : (display ?? "contents")}>
+    <FieldDisplay display={type === "hidden" || hidden === true ? "none" : display}>
       <InputBox
         disabled={disabled}
         hasError={hasError}
@@ -50,6 +55,6 @@ export function Input({
           />
         )}
       </InputBox>
-    </Box>
+    </FieldDisplay>
   );
 }

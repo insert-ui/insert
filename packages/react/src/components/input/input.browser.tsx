@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
+import { Box } from "../box/index.ts";
 import { Input, InputElement } from "./index.ts";
 
 const labels = { i18nStepDownLabel: "decrementar", i18nStepUpLabel: "incrementar" };
@@ -286,4 +287,23 @@ test("responsive display hides the whole number field and restores the controls 
   expect(field).toHaveValue(2);
   await down.click();
   expect(field).toHaveValue(1);
+});
+
+test("a later display override keeps the default grid stretch below its breakpoint", async () => {
+  await page.viewport(375, 600);
+
+  const grid = render(
+    <Box display="grid" gridTemplateColumns="repeat(3, minmax(0, 1fr))" gridTemplateRows="150px">
+      <Input aria-label="Default" />
+      <Input aria-label="Object" display={{ md: "none" }} insertAfter="USD" />
+      <Input aria-label="Array" display={[null, null, "none"]} insertBefore="$" />
+    </Box>,
+  );
+
+  const heights = () =>
+    [...grid.querySelectorAll("input")].map((field) => field.parentElement!.offsetHeight);
+
+  expect(heights()).toEqual([150, 150, 150]);
+  await page.viewport(1100, 600);
+  expect(heights()).toEqual([150, 0, 0]);
 });
