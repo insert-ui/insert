@@ -404,13 +404,26 @@ test.each([false, 10_000])(
   },
 );
 
-function Searchable() {
+function Searchable({
+  animated = false,
+  controlled = false,
+}: {
+  animated?: boolean | number;
+  controlled?: boolean;
+}) {
+  const [visible, setVisible] = useState(true);
+  const state = useDisclosureState({ animated, visible: true });
   const [count, setCount] = useState(0);
 
   return (
     <>
       <Button onPress={() => setCount(count + 1)}>Render {count}</Button>
-      <Disclosure animated={false} visible>
+      <Button onPress={state.stopAnimation}>Stop</Button>
+      <Disclosure
+        state={
+          controlled ? { ...state, toggle: () => setVisible((value) => !value), visible } : state
+        }
+      >
         <DisclosureHeading as="h2" variant="heading30">
           Search
         </DisclosureHeading>
@@ -480,3 +493,40 @@ test("reduced motion skips the panel fade and leaves the hook at rest", async ()
     await cdp().send("Emulation.setEmulatedMedia", { features: [] });
   }
 });
+
+test.each(["finish", "stop"])(
+  "a revealed panel remains inert and rendered until fade %s",
+  async (end) => {
+    const panel = render(<Searchable animated={10_000} controlled={end === "stop"} />);
+    const heading = page.getByRole("button", { name: "Search" });
+    panel.removeAttribute("hidden");
+    await page.getByRole("button", { name: "Render 0" }).click();
+    await heading.click();
+    const [fade] = panel.getAnimations();
+
+    if (!fade) {
+      throw new Error("Missing closing fade");
+    }
+
+    fade.pause();
+    fade.currentTime = 5000;
+    expect(computed(panel, "opacity")).toBe("0.5");
+    expect(panel).toHaveAttribute("inert");
+    expect(panel).not.toHaveAttribute("hidden");
+    expect(panel.getBoundingClientRect().height).toBeGreaterThan(0);
+
+    if (end === "finish") {
+      fade.finish();
+    } else {
+      await page.getByRole("button", { name: "Stop" }).click();
+    }
+
+    await expect.poll(() => computed(panel, "display")).toBe("none");
+    expect(panel).toHaveAttribute("hidden", "");
+    await heading.click();
+    expect(panel).toHaveAttribute("hidden", "until-found");
+    await heading.click();
+    expect(panel).toHaveAttribute("hidden");
+    expect(computed(panel, "content-visibility")).toBe("hidden");
+  },
+);

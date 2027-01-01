@@ -63,11 +63,13 @@ export function DisclosureContent({
       }
 
       const changed = previous.current.visible !== visible;
-      const resetHidden = changed || previous.current.hidden !== hidden;
+      const canAnimate = animated && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startFade = changed && canAnimate && !animating ? start : undefined;
+      const resetHidden = previous.current.hidden !== hidden || (visible && changed);
       previous.current = { hidden, visible };
 
       // React renders hidden as a boolean and drops the until-found value.
-      if (hidden && resetHidden) {
+      if (hidden && (resetHidden || (collapsed && !startFade))) {
         node.setAttribute("hidden", visible && searchable ? String(hidden) : "");
       }
 
@@ -75,7 +77,7 @@ export function DisclosureContent({
         trigger.current?.focus();
       }
 
-      if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!canAnimate) {
         if (animating) {
           stopAnimation();
         }
@@ -84,9 +86,7 @@ export function DisclosureContent({
       }
 
       if (!animating) {
-        if (changed) {
-          start?.(true);
-        }
+        startFade?.(true);
 
         return;
       }
@@ -100,7 +100,7 @@ export function DisclosureContent({
 
       return () => animation.cancel();
     },
-    [animated, animating, visible, trigger, stopAnimation, start, hidden, searchable],
+    [animated, animating, visible, trigger, stopAnimation, start, hidden, searchable, collapsed],
   );
 
   useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(ref, () => nodeRef.current, []);
