@@ -54,6 +54,10 @@ const styles = /* @__PURE__ */ cva({
   },
 });
 
+const Wrapper = /* @__PURE__ */ styled(Box<"div">, {
+  base: { display: { base: "contents" } },
+});
+
 const Control = /* @__PURE__ */ styled(Box<typeof TextareaAutosize>, styles);
 
 export function TextArea({
@@ -72,7 +76,7 @@ export function TextArea({
   ...props
 }: TextAreaProps): JSX.Element {
   return (
-    <Box display={hidden === true ? "none" : (display ?? "contents")}>
+    <Wrapper display={hidden === true ? "none" : display}>
       <InputBox
         disabled={disabled}
         hasError={hasError}
@@ -97,6 +101,6 @@ export function TextArea({
           variant={variant}
         />
       </InputBox>
-    </Box>
+    </Wrapper>
   );
 }

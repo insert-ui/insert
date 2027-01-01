@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
+import { Box } from "../box/index.ts";
 import { TextArea } from "./index.ts";
 
 for (const variant of ["default", "inverse"] as const) {
@@ -191,4 +192,24 @@ test("responsive display hides the frame and restores the add-ons beside the fie
   const bounds = field.getBoundingClientRect();
   expect(prefix.element().getBoundingClientRect().right).toBe(bounds.left);
   expect(suffix.element().getBoundingClientRect().left).toBe(bounds.right);
+});
+
+test("the frame fills its grid row until the first display override", async () => {
+  await page.viewport(375, 600);
+
+  const grid = render(
+    <Box display="grid" gridAutoRows="150px">
+      <TextArea aria-label="Default" />
+      <TextArea aria-label="Object" display={{ md: "none" }} insertAfter="Optional" />
+      <TextArea aria-label="Array" display={[null, null, "none"]} insertBefore="Bio" />
+    </Box>,
+  );
+
+  const fields = Array.from(grid.querySelectorAll("textarea"));
+  const frameHeights = () => fields.map((field) => field.parentElement!.clientHeight);
+  expect(frameHeights()).toEqual([150, 150, 150]);
+  expect(fields.map((field) => field.clientHeight)).toEqual([76, 76, 76]);
+
+  await page.viewport(1024, 600);
+  expect(frameHeights()).toEqual([150, 0, 0]);
 });
