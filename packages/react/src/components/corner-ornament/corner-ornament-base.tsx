@@ -20,11 +20,10 @@ const round = {
 
 const styles = /* @__PURE__ */ cva({
   base: {
-    '&:is([dir="rtl"], [dir="rtl"] *):not([dir="ltr"], [dir="rtl"] [dir="ltr"] *) > svg > defs > mask > path':
-      {
-        transform: "translateX(1px) scaleX(-1)",
-      },
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    '@scope ([dir="rtl"]) to ([dir="ltr"])': {
+      "& > svg > defs > mask > path": { transform: "translateX(1px) scaleX(-1)" },
+    },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     display: { base: "flex" },
     maskImage: { base: "var(--ornament-mask)" },
   },

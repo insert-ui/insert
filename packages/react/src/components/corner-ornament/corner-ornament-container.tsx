@@ -11,7 +11,7 @@ export type CornerOrnamentContainerProps = Omit<BoxProps, "as" | "position" | "s
 
 const styles = /* @__PURE__ */ cva({
   base: {
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     display: { base: "inline-block" },
     position: { base: "relative" },
   },

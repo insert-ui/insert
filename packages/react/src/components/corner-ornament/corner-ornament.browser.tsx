@@ -91,6 +91,14 @@ test("hidden takes precedence over display on all three parts", () => {
 
   for (const part of [root, ...root.children]) {
     expect(computed(part, "display")).toBe("none");
+
+    for (const value of ["Until-Found", "until-found"]) {
+      part.setAttribute("hidden", value);
+      expect(computed(part, "display")).toBe(part === root ? "flex" : "block");
+      expect(computed(part, "content-visibility")).toBe("hidden");
+    }
+
+    part.removeAttribute("hidden");
   }
 });
 
@@ -136,4 +144,42 @@ test("style props, attributes, refs and events reach each part", async () => {
   expect(computed(marker, "opacity")).toBe("0.5");
   await userEvent.click(base);
   expect(click).toHaveBeenCalledOnce();
+});
+
+test("the cutout and marker follow the nearest direction as it changes", () => {
+  const marker = createRef<HTMLDivElement>();
+
+  const root = render(
+    <div dir="rtl">
+      <div dir="ltr">
+        <CornerOrnamentContainer cornerOrnamentType="icon" data-target dir="rtl" size="sizeIcon80">
+          <CornerOrnamentBase>Calls</CornerOrnamentBase>
+          <CornerOrnament ref={marker}>10</CornerOrnament>
+        </CornerOrnamentContainer>
+      </div>
+    </div>,
+  );
+
+  const path = root.querySelector("mask path");
+
+  if (!path || !marker.current || !root.parentElement) {
+    throw new Error("Missing ornament parts");
+  }
+
+  for (const direction of ["rtl", "ltr", "rtl"]) {
+    root.setAttribute("dir", direction);
+    const rect = root.getBoundingClientRect();
+    const ornament = marker.current.getBoundingClientRect();
+    expect(
+      direction === "ltr" ? ornament.left - rect.left : rect.right - ornament.right,
+    ).toBeCloseTo(22);
+    expect(computed(path, "transform")).toBe(
+      direction === "rtl" ? "matrix(-1, 0, 0, 1, 1, 0)" : "none",
+    );
+  }
+
+  root.removeAttribute("dir");
+  expect(computed(path, "transform")).toBe("none");
+  root.parentElement.removeAttribute("dir");
+  expect(computed(path, "transform")).toBe("matrix(-1, 0, 0, 1, 1, 0)");
 });

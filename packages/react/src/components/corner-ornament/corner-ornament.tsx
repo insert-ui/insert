@@ -10,7 +10,7 @@ export type CornerOrnamentProps = Omit<BoxProps, "as"> & { element?: string };
 
 const styles = /* @__PURE__ */ cva({
   base: {
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     display: { base: "flex" },
     insetInlineStart: { base: "var(--ornament-start)" },
     pointerEvents: { base: "none" },
