@@ -13,6 +13,8 @@ export default function ChooseARange() {
       <FormControl>
         <Label htmlFor={id}>Opacity</Label>
         <Slider
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
           id={id}
           maxValue={1}
           numberFormatter={percent}
@@ -23,7 +25,14 @@ export default function ChooseARange() {
       </FormControl>
       <FormControl>
         <Label htmlFor={id + "-backups"}>Number of backups</Label>
-        <Slider id={id + "-backups"} maxValue={3} onChange={setBackups} value={backups} />
+        <Slider
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
+          id={id + "-backups"}
+          maxValue={3}
+          onChange={setBackups}
+          value={backups}
+        />
       </FormControl>
     </Form>
   );

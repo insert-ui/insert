@@ -27,6 +27,8 @@ export default function ExactAmount() {
       <FormControl>
         <Label htmlFor={id + "-amount"}>Auto-reload amount</Label>
         <Slider
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
           id={id + "-amount"}
           maxValue={10_000}
           numberFormatter={yen}

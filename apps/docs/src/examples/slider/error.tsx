@@ -17,6 +17,8 @@ export default function Error() {
         <Slider
           aria-describedby={id + "-help"}
           hasError={hasError}
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
           id={id}
           maxValue={1}
           numberFormatter={percent}

@@ -59,6 +59,7 @@ Change Player count with an arrow key. Each step adds or removes 25 players.
 
 ### Hide range labels
 
+Set `hideRangeLabels` to `true` to omit both endpoints and their spoken labels.
 Hide the endpoints only when the range is obvious or the numbers are unnecessary.
 Move Scale to check that the value still changes.
 
@@ -99,6 +100,14 @@ Pass `value` and update it in `onChange`. Change the percentage and check the
 formatted value beside the field. Use `onChangeEnd` to save after a drag ends
 or a keyboard adjustment finishes.
 
+### Migrate from Paste
+
+Paste supplied English labels for the minimum and maximum. In Insert, pass
+both `i18nMinRangeLabel` and `i18nMaxRangeLabel` in the language of your app.
+For example, pass “Minimum value:” and “Maximum value:” for English.
+People see the formatted numbers. Screen readers also read each label
+before its number.
+
 ### Slider props
 
 - Supply a unique string `id`. The ID, input ref, `name`, `form`, accessible
@@ -108,8 +117,9 @@ or a keyboard adjustment finishes.
   Both change callbacks receive a number.
 - `numberFormatter` defaults to `new Intl.NumberFormat("en-US")`. It formats
   the endpoints and the value announced by assistive technology.
-- `i18nMinRangeLabel` and `i18nMaxRangeLabel` supply the hidden prefixes
-  “Minimum value:” and “Maximum value:”. Translate them with the field.
+- `i18nMinRangeLabel` and `i18nMaxRangeLabel` are required strings unless
+  `hideRangeLabels` is always `true`. If a setting controls visibility,
+  supply both labels so they are available when the endpoints appear.
 - `disabled`, `hasError` and `hideRangeLabels` default to false.
   `hasError` also marks the input as invalid.
 - `element` defaults to `SLIDER`. It sets the prefix for `data-paste-element`.

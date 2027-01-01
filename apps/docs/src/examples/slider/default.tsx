@@ -9,7 +9,13 @@ export default function Brightness() {
     <Form>
       <FormControl>
         <Label htmlFor={id}>Brightness</Label>
-        <Slider id={id} onChange={setValue} value={value} />
+        <Slider
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
+          id={id}
+          onChange={setValue}
+          value={value}
+        />
         <Text as="output" htmlFor={id}>
           {value}
         </Text>

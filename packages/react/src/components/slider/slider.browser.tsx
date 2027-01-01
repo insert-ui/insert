@@ -1,13 +1,29 @@
 import { createRef } from "react";
 import { I18nProvider } from "react-aria-components";
-import { expect, test, vi } from "vitest";
+import { expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import { Label } from "../label/index.ts";
-import { Slider } from "./index.ts";
+import { Slider, type SliderProps } from "./index.ts";
 
 const colors = lightTheme.backgroundColors;
+
+test("visible or potentially visible endpoints require both translated labels", () => {
+  type Field = { id: string };
+
+  type Labels = { i18nMaxRangeLabel: string; i18nMinRangeLabel: string };
+
+  expectTypeOf<Field>().not.toExtend<SliderProps>();
+  expectTypeOf<
+    Field & { hideRangeLabels: false; i18nMinRangeLabel: string }
+  >().not.toExtend<SliderProps>();
+  expectTypeOf<
+    Field & { hideRangeLabels: boolean; i18nMaxRangeLabel: string }
+  >().not.toExtend<SliderProps>();
+  expectTypeOf<Field & { hideRangeLabels: boolean } & Labels>().toExtend<SliderProps>();
+  expectTypeOf<Field & { hideRangeLabels: true }>().toExtend<SliderProps>();
+});
 
 test("the label focuses one range input and keys update its form value", async () => {
   const ref = createRef<HTMLInputElement>();
@@ -19,6 +35,8 @@ test("the label focuses one range input and keys update its form value", async (
     <form>
       <Label htmlFor="gain-0">Gain</Label>
       <Slider
+        i18nMaxRangeLabel="Maximum value:"
+        i18nMinRangeLabel="Minimum value:"
         id="gain-0"
         name="gain"
         onChange={change}
@@ -77,7 +95,16 @@ test("controlled percentages describe errors and translate both limits", async (
   await expect.element(field).toHaveAttribute("aria-valuetext", "55%");
   await expect.element(field).toHaveAttribute("aria-invalid", "true");
   await userEvent.hover(page.getByText("Increase the volume"));
-  expect(root.textContent).toBe("Bas50%Haut80%");
+  expect(root.textContent).toBe("Bas 50%Haut 80%");
+
+  for (const prefix of ["Bas", "Haut"]) {
+    const label = page.getByText(prefix, { exact: true }).element();
+    expect(computed(label, "clip-path")).toBe("inset(50%)");
+    expect(label.closest('[aria-hidden="true"], [hidden]')).toBeNull();
+  }
+
+  await expect.element(page.getByText("Bas 50%", { exact: true })).toBeVisible();
+  await expect.element(page.getByText("Haut 80%", { exact: true })).toBeVisible();
   await userEvent.tab();
   await userEvent.keyboard("{ArrowDown}");
   expect(change).toHaveBeenCalledWith(0.54);
@@ -132,8 +159,23 @@ test("disabled fields skip focus and hidden overrides display", async () => {
 
   const root = render(
     <>
-      <Slider aria-label="Disabled" disabled hasError id="off" onChange={change} />
-      <Slider aria-label="Hidden" display="grid" hidden id="hidden" />
+      <Slider
+        aria-label="Disabled"
+        disabled
+        hasError
+        i18nMaxRangeLabel="Maximum value:"
+        i18nMinRangeLabel="Minimum value:"
+        id="off"
+        onChange={change}
+      />
+      <Slider
+        aria-label="Hidden"
+        display="grid"
+        hidden
+        i18nMaxRangeLabel="Maximum value:"
+        i18nMinRangeLabel="Minimum value:"
+        id="hidden"
+      />
       <button type="button">Next</button>
     </>,
   );
@@ -151,7 +193,14 @@ test("disabled fields skip focus and hidden overrides display", async () => {
 test("right-to-left locales put the minimum on the right and increase to the left", async () => {
   const root = render(
     <I18nProvider locale="ar">
-      <Slider aria-label="Scale" id="scale" step={25} style={{ width: "200px" }} />
+      <Slider
+        aria-label="المقياس"
+        i18nMaxRangeLabel="الحد الأقصى"
+        i18nMinRangeLabel="الحد الأدنى"
+        id="scale"
+        step={25}
+        style={{ width: "200px" }}
+      />
     </I18nProvider>,
   );
 

@@ -12,6 +12,8 @@ export default function CustomRange() {
       <FormControl>
         <Label htmlFor={id}>Partition size</Label>
         <Slider
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
           id={id}
           maxValue={0.8}
           minValue={0.5}

@@ -43,6 +43,8 @@ function Field({
 export const Default = meta.story({
   render: () => (
     <Field
+      i18nMaxRangeLabel="Maximum value:"
+      i18nMinRangeLabel="Minimum value:"
       id="volume"
       maxValue={1}
       numberFormatter={percent}
@@ -57,6 +59,8 @@ export const Disabled = meta.story({
   render: () => (
     <Field
       disabled
+      i18nMaxRangeLabel="Maximum value:"
+      i18nMinRangeLabel="Minimum value:"
       id="volume"
       maxValue={1}
       numberFormatter={percent}
@@ -72,6 +76,8 @@ export const Error = meta.story({
     <Field
       aria-describedby="error"
       hasError
+      i18nMaxRangeLabel="Maximum value:"
+      i18nMinRangeLabel="Minimum value:"
       id="radios"
       title="How many radios do you own?"
       value={32}
@@ -82,6 +88,8 @@ export const Error = meta.story({
 export const CustomRange = meta.story({
   render: () => (
     <Field
+      i18nMaxRangeLabel="Maximum value:"
+      i18nMinRangeLabel="Minimum value:"
       id="brightness"
       maxValue={0.8}
       minValue={0.5}
@@ -94,7 +102,16 @@ export const CustomRange = meta.story({
 });
 
 export const CustomStep = meta.story({
-  render: () => <Field id="players" step={25} title="Player count" value={25} />,
+  render: () => (
+    <Field
+      i18nMaxRangeLabel="Maximum value:"
+      i18nMinRangeLabel="Minimum value:"
+      id="players"
+      step={25}
+      title="Player count"
+      value={25}
+    />
+  ),
 });
 
 export const HiddenRangeLabels = meta.story({
@@ -105,6 +122,8 @@ export const Wrapped = meta.story({
   render: () => (
     <Box maxWidth="size20">
       <Field
+        i18nMaxRangeLabel="Maximum value:"
+        i18nMinRangeLabel="Minimum value:"
         id="volume"
         maxValue={100_000_000_000}
         minValue={10_000_000}
@@ -153,6 +172,8 @@ export const CustomizedSlider = meta.story({
       borderStyle="solid"
       borderWidth="borderWidth10"
       element="PLAYERS"
+      i18nMaxRangeLabel="Maximum value:"
+      i18nMinRangeLabel="Minimum value:"
       id="players"
       padding="space40"
       title="Player count"

@@ -13,6 +13,8 @@ export default function ControlledValue() {
         <Label htmlFor={id}>Opacity</Label>
         <Slider
           aria-describedby={id + "-help"}
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
           id={id}
           maxValue={1}
           minValue={0}

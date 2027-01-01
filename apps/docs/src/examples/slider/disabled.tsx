@@ -12,7 +12,16 @@ export default function Disabled() {
         <Label disabled htmlFor={id}>
           Volume
         </Label>
-        <Slider disabled id={id} maxValue={1} numberFormatter={percent} step={0.01} value={0.5} />
+        <Slider
+          disabled
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
+          id={id}
+          maxValue={1}
+          numberFormatter={percent}
+          step={0.01}
+          value={0.5}
+        />
       </FormControl>
     </Form>
   );

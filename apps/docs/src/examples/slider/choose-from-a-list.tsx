@@ -39,7 +39,14 @@ export default function Choices() {
       </Box>
       <FormControl>
         <Label htmlFor={id}>Auto-reload amount (50,000+)</Label>
-        <Slider id={id} maxValue={50_000} onChange={setAmount} value={amount} />
+        <Slider
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
+          id={id}
+          maxValue={50_000}
+          onChange={setAmount}
+          value={amount}
+        />
       </FormControl>
     </Form>
   );

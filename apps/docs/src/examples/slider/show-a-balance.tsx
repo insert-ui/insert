@@ -25,6 +25,8 @@ export default function Balance() {
         </Label>
         <Slider
           disabled
+          i18nMaxRangeLabel="Maximum value:"
+          i18nMinRangeLabel="Minimum value:"
           id={id + "-balance"}
           maxValue={10_000}
           numberFormatter={yen}

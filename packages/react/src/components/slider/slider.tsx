@@ -7,22 +7,27 @@ import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
 
-export type SliderProps = Omit<
-  BoxProps,
-  | keyof AriaAttributes
-  | "role"
-  | "onFocus"
-  | "onBlur"
-  | "onKeyDown"
-  | "tabIndex"
-  | "as"
-  | "children"
-  | "dangerouslySetInnerHTML"
-  | "onChange"
-  | "ref"
-  | "defaultValue"
-  | "dir"
-> &
+type RangeLabels =
+  | { hideRangeLabels: true; i18nMaxRangeLabel?: string; i18nMinRangeLabel?: string }
+  | { hideRangeLabels?: boolean; i18nMaxRangeLabel: string; i18nMinRangeLabel: string };
+
+export type SliderProps = RangeLabels &
+  Omit<
+    BoxProps,
+    | keyof AriaAttributes
+    | "role"
+    | "onFocus"
+    | "onBlur"
+    | "onKeyDown"
+    | "tabIndex"
+    | "as"
+    | "children"
+    | "dangerouslySetInnerHTML"
+    | "onChange"
+    | "ref"
+    | "defaultValue"
+    | "dir"
+  > &
   Pick<
     ComponentPropsWithRef<"input">,
     | "ref"
@@ -41,9 +46,6 @@ export type SliderProps = Omit<
     disabled?: boolean;
     element?: string;
     hasError?: boolean;
-    hideRangeLabels?: boolean;
-    i18nMaxRangeLabel?: string;
-    i18nMinRangeLabel?: string;
     id: string;
     maxValue?: number;
     minValue?: number;
@@ -73,8 +75,8 @@ export function Slider({
   form,
   hasError,
   hideRangeLabels,
-  i18nMaxRangeLabel = "Maximum value:",
-  i18nMinRangeLabel = "Minimum value:",
+  i18nMaxRangeLabel,
+  i18nMinRangeLabel,
   id,
   maxValue = 100,
   minValue = 0,
@@ -217,11 +219,11 @@ export function Slider({
           overflowWrap="anywhere"
         >
           <Box data-paste-element={element + "_RANGE_LABELS_MIN"}>
-            <ScreenReaderOnly>{i18nMinRangeLabel}</ScreenReaderOnly>
+            <ScreenReaderOnly>{i18nMinRangeLabel} </ScreenReaderOnly>
             {numberFormatter.format(minValue)}
           </Box>
           <Box data-paste-element={element + "_RANGE_LABELS_MAX"} textAlign="end">
-            <ScreenReaderOnly>{i18nMaxRangeLabel}</ScreenReaderOnly>
+            <ScreenReaderOnly>{i18nMaxRangeLabel} </ScreenReaderOnly>
             {numberFormatter.format(maxValue)}
           </Box>
         </Box>
