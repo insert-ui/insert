@@ -1,0 +1,107 @@
+# Display Heading
+
+Use Display Heading to draw attention to a short message or number. Choose
+the HTML element with `as` and the visual size with `variant`.
+
+## About Display Heading
+
+Use large, expressive text for marketing, branding or editorial content.
+For example, welcome people on a home or onboarding page, highlight a
+Twilio brand message or make a number stand out on a dashboard.
+
+Use [Heading](../heading/heading.mdx) to show how sections of a page or form
+relate to each other. Use [Text](../text/text.mdx) if you only need to
+change the size of ordinary text.
+
+The "Twilio magic" example uses a `div` because the message does not
+introduce a section. If you are unsure which component fits your page,
+[ask the Insert maintainers](https://github.com/insert-ui/insert/issues/new).
+
+## Accessibility
+
+Screen readers can build an outline from headings so people can jump between
+sections. Choose the level that fits the outline. Use only one `h1` per page.
+If you skip from `h1` to `h3`, a reader may wonder which section is missing.
+
+Check for a contrast ratio of at least 4.5:1 between the text and its
+background in each theme. This meets WCAG AA for normal text. Double the
+text size and check that every word stays visible. The examples use
+`overflowWrap="anywhere"` so a long word can wrap on a narrow screen.
+
+## Examples
+
+Compare the size and space below each "Twilio magic" message. All three
+use a `div`, so none appears in the heading list. Treat each live example
+below as a separate page. The headings also appear in this guide's outline.
+
+### Display Heading as h1 with displayHeading10 variant
+
+Use the largest size for a page title. It uses `fontSizeDisplay30`,
+`lineHeightDisplay30` and `space170` below the text.
+
+### Display Heading as h2 with displayHeading20 variant
+
+This section title uses `displayHeading20`, the middle size. It uses
+`fontSizeDisplay20`, `lineHeightDisplay20` and `space130` below the text.
+
+### Heading as h3 with displayHeading30 variant
+
+This subsection title uses the smallest size. It uses `fontSizeDisplay10`,
+`lineHeightDisplay10` and `space90` below the text.
+
+### Display Heading with no bottom margin
+
+The [Card](../card/card.mdx) already has padding. Set `marginBottom="space0"`
+to remove the extra space below the text. The heading stays at level two
+even though it uses the largest size.
+
+## Composition notes
+
+### When to use Display Heading
+
+- Use [sentence case](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/foundations/content/product-style-guide/index.mdx#sentence-case).
+  Keep the capitalization of product names. Compare the two examples to
+  see how title case adds capitals to ordinary words.
+- Use Display Heading to draw attention to a message or reinforce a brand.
+  Keep regular Heading for the structure of the page.
+- Choose `as` for the meaning of the text. If the page already has an
+  `h1`, use the appropriate lower level or a non-heading element.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use Display Heading in Panda's scan.
+
+### Usage
+
+Open **View TSX** to see how to import `DisplayHeading` from
+`@insert-ui/react` and render an `h2` with `displayHeading20`.
+
+### Props
+
+[DisplayHeadingProps](./display-heading.tsx) requires both `as` and `variant`.
+
+- `as` accepts `h1` through `h6`, `div`, `span` and `header`. Only the first
+  six create native headings.
+- `variant` accepts `displayHeading10`, `displayHeading20` and `displayHeading30`.
+  If JavaScript omits it, the component uses `displayHeading20`.
+- Pass text or inline content as `children`. The selected element receives
+  the `ref`, `id`, ARIA attributes and event handlers.
+- All sizes use `display="block"`, `colorText`, `fontFamilyDisplay` and
+  `fontWeightExtrabold`. Set `display` to change the layout. Use
+  `marginBottom="space0"` to remove the default gap.
+
+### Move from Paste
+
+Use [Text style props](../text/text.mdx#api) for individual styles,
+responsive values and states in place of Paste's `element` and Customization
+Provider. You can use any spacing token for `marginBottom`. You can also
+pass `className` and `style`. Inline styles take precedence. Use a
+[theme](../../../README.md#themes) to change shared token values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Display Heading guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/display-heading/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/display-heading/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/display-heading/CHANGELOG.md).
