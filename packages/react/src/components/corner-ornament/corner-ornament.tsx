@@ -12,7 +12,8 @@ const styles = /* @__PURE__ */ cva({
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     display: { base: "flex" },
-    insetInlineStart: { base: "var(--ornament-start)" },
+    // With both insets and a fixed width, the containing block's direction selects the start edge.
+    insetInline: { base: "var(--ornament-start)" },
     pointerEvents: { base: "none" },
     position: { base: "absolute" },
     top: { base: "var(--ornament-top)" },

@@ -41,7 +41,7 @@ for (const dir of ["ltr", "rtl"]) {
         );
         expect(ornament.top - rect.top).toBe(position === "top_end" ? top : start);
         expect(computed(base.current, "mask-image")).not.toBe("none");
-        const path = base.current.querySelector("mask path");
+        const path = root.querySelector("mask path");
 
         if (!path) {
           throw new Error("Missing cutout");
@@ -239,3 +239,48 @@ test.each(["ltr", "rtl"] as const)(
     }
   },
 );
+
+for (const direction of ["ltr", "rtl"] as const) {
+  test.each(["base", "marker"])(
+    "a different %s text direction keeps the " + direction + " corner",
+    (part) => {
+      const opposite = direction === "ltr" ? "rtl" : "ltr";
+      const base = createRef<HTMLDivElement>();
+      const marker = createRef<HTMLDivElement>();
+
+      const root = render(
+        <CornerOrnamentContainer cornerOrnamentType="icon" size="sizeIcon80" style={{ direction }}>
+          <CornerOrnamentBase
+            ref={base}
+            style={{ direction: part === "base" ? opposite : undefined }}
+          >
+            Cart
+          </CornerOrnamentBase>
+          <CornerOrnament
+            ref={marker}
+            style={{ direction: part === "marker" ? opposite : undefined }}
+          >
+            10
+          </CornerOrnament>
+        </CornerOrnamentContainer>,
+      );
+
+      const path = root.querySelector("mask path");
+
+      if (!base.current || !marker.current || !path) {
+        throw new Error("Missing ornament parts");
+      }
+
+      expect(computed(base.current, "direction")).toBe(part === "base" ? opposite : direction);
+      expect(computed(marker.current, "direction")).toBe(part === "marker" ? opposite : direction);
+      const rect = base.current.getBoundingClientRect();
+      const ornament = marker.current.getBoundingClientRect();
+      expect(
+        direction === "ltr" ? ornament.left - rect.left : rect.right - ornament.right,
+      ).toBeCloseTo(22);
+      expect(computed(path, "transform")).toBe(
+        direction === "rtl" ? "matrix(-1, 0, 0, 1, 1, 0)" : "none",
+      );
+    },
+  );
+}

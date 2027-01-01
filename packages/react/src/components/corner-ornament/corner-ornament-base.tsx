@@ -18,11 +18,24 @@ const round = {
   top_end: "M1.05.437A.35.35 0 0 1 .563-.05H-.05v1.1h1.1V.437Z",
 };
 
-const styles = /* @__PURE__ */ cva({
+// Both insets point left in RTL, so the empty mask container has zero width.
+const Mask = /* @__PURE__ */ styled(Box<"div">, {
   base: {
     "@container ornament-mask (width: 0px)": {
-      "& > div > svg > defs > mask > path": { transform: "translateX(1px) scaleX(-1)" },
+      "& > svg > defs > mask > path": { transform: "translateX(1px) scaleX(-1)" },
     },
+    containerName: "ornament-mask",
+    containerType: "inline-size",
+    display: "flex",
+    insetInlineEnd: "0",
+    left: "0",
+    pointerEvents: "none",
+    position: "absolute",
+  },
+});
+
+const styles = /* @__PURE__ */ cva({
+  base: {
     "&:has(:focus-visible)": { maskImage: "none" },
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     display: { base: "flex" },
@@ -58,18 +71,8 @@ export function CornerOrnamentBase({
   const mask = { "--ornament-mask": `url("#${id}")`, ...style };
 
   return (
-    <Root baseSize={size} data-paste-element={element} style={mask} {...props}>
-      {children}
-      {/* In RTL both insets resolve to the left edge. The empty mask container then has zero width. */}
-      <Box
-        containerName="ornament-mask"
-        containerType="inline-size"
-        display="flex"
-        insetInlineEnd="0"
-        left="0"
-        pointerEvents="none"
-        position="absolute"
-      >
+    <>
+      <Mask>
         <svg aria-hidden="true" height="0" width="0">
           <defs>
             <mask id={id} maskContentUnits="objectBoundingBox">
@@ -77,7 +80,10 @@ export function CornerOrnamentBase({
             </mask>
           </defs>
         </svg>
-      </Box>
-    </Root>
+      </Mask>
+      <Root baseSize={size} data-paste-element={element} style={mask} {...props}>
+        {children}
+      </Root>
+    </>
   );
 }
