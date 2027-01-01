@@ -1,0 +1,117 @@
+# Slider
+
+Let people drag a thumb to choose a number within a range and see the effect immediately.
+
+## About Slider
+
+Use a Slider when increasing or decreasing a setting matters more than the exact value.
+Image opacity and audio volume are good examples. Give the setting a minimum and a maximum.
+
+A Slider and a number input both accept numbers. A mouse or finger can miss a precise
+position on the track. Use a number input for an exact amount. For a short sequence of
+choices, use a radio group or radio buttons.
+
+## Accessibility
+
+Give every field a name. Prefer a visible [Label](../label/label.mdx) with
+`htmlFor` equal to the Slider `id`. To use other visible text, pass its ID to
+`aria-labelledby`. If there is no visible label, supply `aria-label`.
+
+Identify required fields in their labels or at the start of the form. Set
+`required` on fields that support native validation. A range always has a value.
+Use a required Label with `i18nRequiredLabel` to explain a required setting.
+
+Put help or an error message beside the field. Set `aria-describedby` to the
+message ID so people hear it when they focus the control. Use words to explain
+what changed and how to correct it.
+
+Tab to the Slider. Arrow keys move one step. Page Up and Page Down move by
+larger increments. Home and End select the limits. You can also tap the track
+or drag the thumb. [React Aria](https://react-aria.adobe.com/useSlider) handles
+these interactions on one range input. Use React Aria’s `I18nProvider` for
+right-to-left languages. The minimum moves to the right and Left Arrow increases the value.
+
+## Examples
+
+### Default
+
+Try changing Brightness. A medium range such as 1 to 100 works well for an
+approximate setting. The default range starts at 0.
+
+### Error
+
+Set limits that prevent errors when possible. If a value can still be invalid,
+set `hasError` and show an inline error. Increase Delivery alerts from 20% to
+30% to clear the error. Keep the threshold visible as help text.
+
+### Disabled
+
+Disable Volume when people cannot change it. Try tabbing past the field.
+
+### Custom range
+
+Set both limits when the default range does not fit. Partition size starts
+at 55%. Use Home and End to check the 50% and 80% limits.
+
+### Custom step
+
+Change Player count with an arrow key. Each step adds or removes 25 players.
+
+### Hide range labels
+
+Hide the endpoints only when the range is obvious or the numbers are unnecessary.
+Move Scale to check that the value still changes.
+
+## When to use a Slider
+
+### Choose a range
+
+Use a medium, defined range. Try setting opacity to about half.
+Avoid very large or very small ranges. For zero to three backups, show the
+four choices so people can select the exact count.
+
+### Enter an exact amount
+
+Type ¥55 into the number field. Compare that with trying to drag the thumb
+to ¥55 on a scale that goes up to ¥10,000. Use the number field for auto-reload
+because the exact charge matters.
+
+### Show a balance
+
+Use a meter to show how large a value is without letting people change it.
+Compare the current balance with the disabled Slider. Disabled fields can
+have too little contrast to show important information.
+
+### Choose from a list
+
+Use radio buttons for consecutive options that people must select precisely.
+Try the monthly message limits and protection levels. A Slider needs numerical
+values and a defined range. It cannot express a category or an open limit
+such as 50,000 or more.
+
+## API
+
+Install `@insert-ui/react` and import `Slider` and the `SliderProps` type from it.
+
+### Controlled value
+
+Pass `value` and update it in `onChange`. Change the percentage and check the
+formatted value beside the field. Use `onChangeEnd` to save after a drag ends
+or a keyboard adjustment finishes.
+
+### Slider props
+
+- Supply a unique string `id`. The ID, input ref, `name`, `form`, accessible
+  name and description reach the range input.
+- `minValue` defaults to 0, `maxValue` to 100 and `step` to 1. Use a positive
+  step. Omit `value` to start at the minimum and let Slider manage the number.
+  Both change callbacks receive a number.
+- `numberFormatter` defaults to `new Intl.NumberFormat("en-US")`. It formats
+  the endpoints and the value announced by assistive technology.
+- `i18nMinRangeLabel` and `i18nMaxRangeLabel` supply the hidden prefixes
+  “Minimum value:” and “Maximum value:”. Translate them with the field.
+- `disabled`, `hasError` and `hideRangeLabels` default to false.
+  `hasError` also marks the input as invalid.
+- `element` defaults to `SLIDER`. It sets the prefix for `data-paste-element`.
+  Apply [Box](../box/box.mdx) style props, responsive values, states,
+  `className` and `style` to the outer box.

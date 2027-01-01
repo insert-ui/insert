@@ -73,6 +73,7 @@
         "csstype": "3.2.4",
         "react-aria": "3.54.0",
         "react-aria-components": "1.23.0",
+        "react-stately": "3.52.0",
       },
       "devDependencies": {
         "@pandacss/dev": "2.7.0",
