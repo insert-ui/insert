@@ -1,0 +1,122 @@
+# Meter
+
+Show how much of a known range a value occupies. Use a progress bar for a task that has a finish point.
+
+## About Meter
+
+Think of a bucket. It can be empty, full or anywhere in between.
+A Meter can show how much data you have used or how many emails reached their recipients.
+
+### Meter vs. Progress Bar
+
+Use a progress bar only for task completion, such as uploading a file or filling in a form.
+If the amount of work left is unknown, use an indeterminate progress bar.
+A Meter needs a known range. If you do not know the reading, show a message until you have it.
+An omitted value means zero.
+
+## Accessibility
+
+Give every Meter a name. Choose one of these methods.
+
+- Prefer a visible MeterLabel. Match its `htmlFor` to the Meter's unique `id`.
+- To use other visible text, pass its ID to `aria-labelledby`.
+- If the context already makes the subject clear on screen, supply an `aria-label`.
+
+Check that the accessibility tree shows a meter with the intended name, range and current value.
+The visible value and endpoint labels are hidden from assistive technology to avoid repetition.
+Use `aria-valuetext` on Meter when a percentage alone would leave out the units.
+Connect help text with `aria-describedby`.
+
+## Examples
+
+Choose the scale and the value format that help people interpret the reading.
+
+### Default
+
+Use `valueLabel` on MeterLabel to show the current value. The June campaign delivered 89% of its emails.
+For a campaign with 5,000 deliveries in 10,000 attempts, choose “50%” or “5,000 of 10,000”.
+Avoid “5,000 of 10,000 (50%)”.
+
+### Min and max values
+
+The default value and minimum are 0. The maximum is 100.
+Set `minValue` and `maxValue` to change the scale. For a custom scale, always show both limits
+below the bar with `minLabel` and `maxLabel`.
+
+The scale here starts at $2,000. The $4,500 payment is $2,500 above that minimum,
+so the fill covers about 5% of the $48,000 range.
+
+### Style the fill
+
+Use a MeterFill child to change the fill color. Resize the window across 400 pixels,
+then move the pointer over the fill. The color changes while the reading stays at 33%.
+Use [Text](../text/text.mdx) as a span to style the number separately.
+
+## Composition
+
+Name what the Meter measures. Keep the label on one line if possible.
+Usually, include a number beside it. Pick the most useful format, such as a percentage
+or a count. Use help text to explain what the reading includes or when a balance is due.
+
+## When to use a Meter
+
+Use a Meter for a measurement within a range. The following pairs show how the subject
+and the value format affect the choice.
+
+### Data usage
+
+Use a Meter to show how much of a data allowance someone has used.
+
+### Avoid a meter for file uploads
+
+A file upload has a completion point. Replace this Meter with a progress bar.
+The same rule applies to a form with several steps.
+
+### Balance
+
+Show the balance in dollars. The endpoint labels already show the credit limit.
+
+### Avoid a repeated balance
+
+The amount, limit and percentage compete for attention.
+Keep the amount and remove the repeated limit and percentage from the value label.
+
+## API
+
+Install `@insert-ui/react` and follow the [Panda setup](../../../README.md#install).
+
+```tsx
+import { Meter, MeterFill, MeterLabel } from "@insert-ui/react";
+```
+
+### Usage
+
+Use React's `useId` to pair the label with its meter. The help text and its ID are optional.
+
+### Meter props
+
+- Supply a unique string `id`. Use `value`, `minValue` and `maxValue` for the numeric reading and limits.
+  Set the maximum above the minimum. Values outside the range stop at the nearest endpoint.
+  If a calculation returns `NaN`, Meter shows the minimum.
+- Use `minLabel` and `maxLabel` for the start and end captions. Either can appear alone on the default scale.
+- An explicit `aria-label` or `aria-labelledby` replaces the automatic MeterLabel association.
+
+### MeterLabel props
+
+Supply a string as the label's children and the Meter's ID as `htmlFor`.
+The optional `valueLabel` displays the formatted reading beside the name.
+Layout props, events and the ref apply to the whole row. For example, `gridColumn`
+places the name and value together. Use `display="none"` to hide both.
+Only the name labels the meter, even when the row is hidden.
+
+Use strings or styled Text spans for `valueLabel`, `minLabel` and `maxLabel`.
+Keep the spoken value in `aria-valuetext` as a string.
+
+### MeterFill props
+
+Meter supplies a default fill. To customize it, pass one MeterFill as the child of Meter.
+The range determines the width. Keep the fill and labels free of interactive content.
+
+All three components accept [Box](../box/box.mdx) style props, responsive values, states,
+`className` and `style`. Attributes, events and refs reach the respective divs.
+On Meter and MeterLabel, set `element` to change the `data-paste-element` prefix. The defaults are `METER` and `METER_LABEL`.
