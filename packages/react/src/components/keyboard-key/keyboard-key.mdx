@@ -100,8 +100,8 @@ Windows and Linux with those on Mac.
 
 Follow the [W3C keyboard conventions](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#keyassignmentconventionsforcommonfunctions).
 Support these commands wherever their actions apply. Reserve them for the
-actions listed. This table reproduces Paste's mappings. Check Redo in the
-target app. Many Mac apps use Command Shift Z.
+actions listed. For Redo, use Control Y on Windows and Linux. On Mac,
+use Command Shift Z. Shift changes the Undo shortcut to Redo.
 
 ### Keyboard commands to avoid
 
@@ -181,4 +181,6 @@ It returns only `activeKeys` in an object. The first matching entry controls the
 Both hooks start with an empty array. Names are lowercase in `activeKeys`.
 Order and case do not affect matching. Pressing the exact set of keys fires
 the callback once. Extra keys and automatic repeats do not trigger it.
-Releasing Command or leaving the window clears the set. Unmounting removes the listeners.
+While you hold Command, each new non-modifier key replaces the previous one.
+Releasing Command clears those keys and keeps other held modifiers active.
+Leaving the window clears all keys. Unmounting removes the listeners.

@@ -1,11 +1,11 @@
 import { Box, KeyboardKey, KeyboardKeyGroup } from "@insert-ui/react";
 
 const commands = [
-  ["Copy to clipboard", "C"],
-  ["Paste from clipboard", "V"],
-  ["Cut to clipboard", "X"],
-  ["Undo last action", "Z"],
-  ["Redo action", "Y"],
+  ["Copy to clipboard", ["Control", "C"], ["Command", "C"]],
+  ["Paste from clipboard", ["Control", "V"], ["Command", "V"]],
+  ["Cut to clipboard", ["Control", "X"], ["Command", "X"]],
+  ["Undo last action", ["Control", "Z"], ["Command", "Z"]],
+  ["Redo action", ["Control", "Y"], ["Command", "Shift", "Z"]],
 ] as const;
 
 export default function ReservedShortcuts() {
@@ -20,15 +20,15 @@ export default function ReservedShortcuts() {
           </tr>
         </thead>
         <tbody>
-          {commands.map(([action, key]) => (
-            <tr key={key}>
+          {commands.map(([action, windows, mac]) => (
+            <tr key={action}>
               <th scope="row">{action}</th>
-              {["Control", "Command"].map((modifier) => (
-                <Box as="td" key={modifier} padding="space20" textAlign="center">
+              {[windows, mac].map((keys) => (
+                <Box as="td" key={keys[0]} padding="space20" textAlign="center">
                   <KeyboardKeyGroup>
-                    <KeyboardKey>{modifier}</KeyboardKey>
-                    {modifier === "Command" && key === "Y" && <KeyboardKey>Shift</KeyboardKey>}
-                    <KeyboardKey>{key}</KeyboardKey>
+                    {keys.map((key) => (
+                      <KeyboardKey key={key}>{key}</KeyboardKey>
+                    ))}
                   </KeyboardKeyGroup>
                 </Box>
               ))}

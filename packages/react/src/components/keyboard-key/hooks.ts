@@ -20,6 +20,15 @@ function createKeyboard() {
   const keysByCode = new Map<string, string>();
   let activeKeys: Array<string> = [];
 
+  // macOS can omit letter keyups while Command stays down.
+  function keepModifiers() {
+    for (const [code, name] of keysByCode) {
+      if (!modifiers.has(name)) {
+        keysByCode.delete(code);
+      }
+    }
+  }
+
   function subscribe(notify: () => void, combinations: useKeyCombinationsProps["combinations"]) {
     function down(event: KeyboardEvent) {
       const key = event.key.toLowerCase();
@@ -29,15 +38,10 @@ function createKeyboard() {
         return;
       }
 
-      // macOS can omit letter keyups while Command stays down.
-      if (activeKeys.includes("meta") && !modifiers.has(key)) {
-        for (const [heldCode, name] of keysByCode) {
-          if (!modifiers.has(name)) {
-            keysByCode.delete(heldCode);
-          }
-        }
+      const commandKey = activeKeys.includes("meta") && !modifiers.has(key);
 
-        activeKeys = activeKeys.filter((name) => modifiers.has(name));
+      if (commandKey) {
+        keepModifiers();
       }
 
       if (keysByCode.has(code)) {
@@ -46,11 +50,11 @@ function createKeyboard() {
 
       keysByCode.set(code, key);
 
-      if (activeKeys.includes(key)) {
+      if (!commandKey && activeKeys.includes(key)) {
         return;
       }
 
-      activeKeys = [...activeKeys, key];
+      activeKeys = [...new Set(keysByCode.values())];
       notify();
 
       const match = combinations.find(({ keys }) => {
@@ -75,12 +79,18 @@ function createKeyboard() {
     }
 
     function up(event: KeyboardEvent) {
-      if (event.key === "Meta") {
-        clear();
-      } else if (keysByCode.delete(event.code || event.key.toLowerCase())) {
-        activeKeys = [...new Set(keysByCode.values())];
-        notify();
+      const key = event.key.toLowerCase();
+
+      if (!keysByCode.delete(event.code || key)) {
+        return;
       }
+
+      if (key === "meta") {
+        keepModifiers();
+      }
+
+      activeKeys = [...new Set(keysByCode.values())];
+      notify();
     }
 
     window.addEventListener("keydown", down);

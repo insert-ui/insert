@@ -291,3 +291,23 @@ test("Command shortcuts accept successive presses without letter keyups", async 
   expect(italic).toHaveBeenCalledOnce();
   await userEvent.keyboard("{/Meta}{/Shift}");
 });
+
+test("releasing Command keeps Control held for the next shortcut", async () => {
+  const press = vi.fn();
+
+  function Example() {
+    const { activeKeys } = useKeyCombination({ keys: ["Control", "K"], onCombinationPress: press });
+
+    return <output>{activeKeys.join(",")}</output>;
+  }
+
+  const output = render(<Example />);
+  await userEvent.keyboard("{Control>}{Meta}k");
+  expect(press).toHaveBeenCalledOnce();
+  expect(output.textContent).toBe("control");
+  await userEvent.keyboard("{Meta>}");
+  pressCommandKey("B");
+  await userEvent.keyboard("{/Meta}k{/Control}");
+  expect(press).toHaveBeenCalledTimes(2);
+  expect(output.textContent).toBe("");
+});
