@@ -44,6 +44,8 @@ export * from "./components/stack/index.ts";
 
 export * from "./components/media-object/index.ts";
 
+export * from "./components/form/index.ts";
+
 export * from "./components/flex/index.ts";
 
 export * from "./components/display-heading/index.ts";
