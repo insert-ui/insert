@@ -6,6 +6,8 @@ export * from "./components/aspect-ratio/index.ts";
 
 export * from "./components/input-box/index.ts";
 
+export * from "./components/input/index.ts";
+
 export * from "./components/label/index.ts";
 
 export * from "./components/list/index.ts";

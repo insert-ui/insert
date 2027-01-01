@@ -1,0 +1,109 @@
+import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
+import IconChevronUp from "@tabler/icons-react/icons/IconChevronUp";
+import { type JSX, type RefObject, useState } from "react";
+import { Box } from "../box/index.ts";
+import { Button } from "../button/index.ts";
+import { Icon } from "../icon/index.ts";
+import type { InputProps } from "./input.tsx";
+
+type NumberButtonsProps = Pick<InputProps, "i18nStepDownLabel" | "i18nStepUpLabel" | "variant"> & {
+  input: RefObject<HTMLInputElement | null>;
+};
+
+export function NumberButtons({
+  i18nStepDownLabel = "step value down",
+  i18nStepUpLabel = "step value up",
+  input,
+  variant,
+}: NumberButtonsProps): JSX.Element {
+  const [canIncrease, setCanIncrease] = useState(true);
+  const [canDecrease, setCanDecrease] = useState(true);
+
+  function connectButtons() {
+    const field = input.current;
+
+    if (!field) {
+      return;
+    }
+
+    const refresh = () => {
+      const probe = field.ownerDocument.importNode(field, false);
+
+      probe.stepUp();
+      setCanIncrease(probe.value !== field.value);
+      probe.value = field.value;
+      probe.stepDown();
+      setCanDecrease(probe.value !== field.value);
+    };
+
+    let pending: number;
+
+    const reset = () => {
+      pending = requestAnimationFrame(refresh);
+    };
+
+    const form = field.form;
+    refresh();
+    field.addEventListener("input", refresh);
+    form?.addEventListener("reset", reset);
+
+    return () => {
+      cancelAnimationFrame(pending);
+      field.removeEventListener("input", refresh);
+      form?.removeEventListener("reset", reset);
+    };
+  }
+
+  function change(direction: "stepUp" | "stepDown") {
+    const field = input.current;
+
+    if (!field) {
+      return;
+    }
+
+    field[direction]();
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+    field.focus();
+  }
+
+  const inverse = variant === "inverse";
+
+  return (
+    <Box
+      display="flex"
+      flexDirection="column"
+      justifyContent="center"
+      marginInlineEnd="space30"
+      ref={connectButtons}
+      rowGap="space10"
+    >
+      {(["stepUp", "stepDown"] as const).map((direction) => {
+        const up = direction === "stepUp";
+
+        return (
+          <Button
+            _focusVisible={{
+              boxShadow: inverse ? "shadowBorderInverseStrong" : "shadowBorderPrimary",
+            }}
+            aria-label={up ? i18nStepUpLabel : i18nStepDownLabel}
+            backgroundColor={
+              inverse ? "colorBackgroundInverseElevation" : "colorBackgroundBodyElevation"
+            }
+            borderRadius="borderRadius20"
+            color={inverse ? "colorTextIconInverse" : "colorTextIcon"}
+            key={direction}
+            onPress={() => change(direction)}
+            padding="space20"
+            size="reset"
+            type="button"
+            variant="reset"
+            visibility={(up ? canIncrease : canDecrease) ? "visible" : "hidden"}
+          >
+            <Icon decorative icon={up ? IconChevronUp : IconChevronDown} size="sizeIcon10" />
+          </Button>
+        );
+      })}
+    </Box>
+  );
+}

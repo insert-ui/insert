@@ -1,0 +1,161 @@
+# Input
+
+Use Input for a single line of text. Choose a type that helps people enter and check the value.
+
+## About Input
+
+A text field accepts letters, numbers and symbols. Use a more specific type when the browser can help with formatting or validation.
+
+Select "Email address" to focus the field. Start typing. The example address disappears, but the instruction stays below the field.
+
+## Accessibility
+
+Give every visible field a visible label. Prefer [Label](../label/label.mdx) with `htmlFor` equal to the input's unique `id`. If another visible element names the field, reference its ID with `aria-labelledby`. You can also set the name directly with `aria-label`. Keep it consistent with the visible label so people can use voice commands.
+
+Avoid placeholders for labels and instructions. They disappear as people type. Some assistive technologies skip them and older browsers may omit them.
+
+Identify required fields in the label or at the start of the form. Explain any required marker in a key before the first field. Set `required` on Input so the browser checks the value.
+
+Put help text below the field. Match `aria-describedby` on Input to the help text ID so screen readers announce the instruction with the field. If validation fails, add an error icon and a correction to the same description. The icon makes the change visible without relying on color.
+
+## Examples
+
+### Build a field
+
+Name the value in the label. If most fields are optional, mark the few required ones. Explain what makes the answer valid before people enter it. Here, the label asks for an email address and the help text specifies which one.
+
+### Add a currency symbol
+
+Use `insertBefore` or `insertAfter` to show the expected format. Enter 124.45. The dollar sign stays outside the value. The help text specifies US dollars.
+
+### Add an action
+
+Use an icon button for an action such as clearing the field. A search icon can also clarify the purpose when the label alone is ambiguous. Select the information button beside the message title to show more guidance.
+
+### Choose an input type
+
+- `text` is the default. It accepts one line.
+- `email` checks the address format. Some touch keyboards show the @ key.
+- `hidden` submits a named value without showing the field. Anyone can inspect or change it.
+- `password` masks the text. Browsers can warn users about insecure connections.
+- `search` can show a clear button and replace Enter with Search on touch keyboards.
+- `tel` can show a phone keypad. It accepts characters such as + and spaces.
+- `url` accepts an empty value or a [valid URL](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/url#value). Set `required` to reject an empty value.
+- `date` and `time` use the browser's controls. The display depends on the device and locale. A date submits as `YYYY-MM-DD`. A time submits in 24-hour format.
+- `number` lets people change a quantity in steps.
+
+Use `readOnly` with the appropriate type when people need to focus and select a value without editing it.
+
+### Enter a quantity
+
+Type a reload amount, press the Up or Down arrow key, or use the buttons. Some devices show a numeric keypad. At zero, only the increase button is available. At 1000, only the decrease button is available.
+
+Choose a default that causes no harm if someone accepts it by mistake. Explain the unit, limits and step in help text, especially when there is no default. Choose a step that divides the range evenly if both limits must be reachable.
+
+[MDN recommends number inputs for quantities](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number#using_number_inputs). Use text for postal codes and credit card numbers. Stepping changes the identifier and can remove leading zeros.
+
+### Translate the buttons
+
+Supply `i18nStepUpLabel` and `i18nStepDownLabel` in the reader's language. Increase the amount to make both buttons available. Their accessible names are "incrementar" and "decrementar". Translating these names does not change the browser's number format.
+
+## States
+
+### Show an inline error
+
+Set `hasError` when a value fails validation. Put the correction first in the error text, then keep the original instruction. Here the reader learns both how to fix the address and which address to use.
+
+### Disable a field
+
+Use `disabled` when another action can make the field available. Disable its label too. Press Tab. The browser skips this field and omits it from the form data.
+
+### Allow copying
+
+Use `readOnly` when the value must stay fixed but people need to copy it. Focus the address and select the text. The form still submits the value. Use plain text for information that needs no field.
+
+## Composition
+
+### Write labels and help
+
+Use "SIM registration code" as the label. Put "Find the registration code on the back of your SIM card" below it. Avoid instructions such as "Enter the registration code on the back of your SIM card below" in the label. Omit unnecessary punctuation and articles such as "a" and "the" in "The SIM registration code".
+
+Word order varies across languages. A field that completes "Remove logs after:" can be hard to translate. Use "Call log expiration date" or ask "How long should logs be stored?"
+
+Keep help specific to the value and format. For example, list password requirements before someone creates a password.
+
+### Position fields
+
+Stack fields vertically with `space80` between them. Scan the first and last names in one direction. If a row is necessary, use a grid to align the fields.
+
+### Mark required fields
+
+Use text or a marker to show which fields need an answer. The key explains the dot. Label displays it and Input enforces the requirement.
+
+### Validate on submit
+
+Check the form when the user submits it. A format check on blur can help, but it can also interrupt people who Tab through a page. Screen reader users can miss the message after focus moves.
+
+Keep the submit button available. Disabled buttons can be hard to find with assistive technology. Explain what is missing or incorrect beside each field. Keep any existing help after the correction. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### Place add-ons
+
+Keep the label even when a prefix or suffix gives context. A currency symbol usually comes before the amount in US English and after it in French. A suffix can also show a character count.
+
+Put an action that changes the value on the right. A clear button saves people deleting text by hand. If you also have a popover trigger, put it on the left and keep Clear on the right.
+
+## Do and don't
+
+### Short answers
+
+Use Input for a name. A life story needs a textarea so people can review several lines before submitting.
+
+### Character limits
+
+Type a job title and watch the counter. Explain the 60-character limit in the help text. Avoid asking for an abbreviated country when you cannot explain the restriction.
+
+### Persistent instructions
+
+Type in both email fields. Only the instruction below the first field stays visible. Keep validation instructions out of placeholders.
+
+### Phone keypads
+
+Compare the two phone fields on a touch device. The telephone type can open a phone keypad. The default text keyboard makes phone numbers harder to enter.
+
+### Brief help
+
+Compare the phone format with the directions for finding an email address. Keep help and errors to two sentences or fewer. Link to longer instructions or use a popover.
+
+### Visible labels
+
+Select the Name label to focus the field. The second example shows why a prefix alone cannot replace a label. That example is inactive.
+
+### Unavailable fields
+
+Disable Name while it is unavailable. To show a fixed company name such as Twilio, use read-only or plain text so people can still copy it.
+
+### Quantities and identifiers
+
+Step through the reload amount. The same controls make little sense for a phone number. Use `tel` so people can include a plus sign.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup guide](../../../README.md#install). Import `Input` and `InputElement` from `@insert-ui/react`. The package also exports `InputProps`, `InputVariants` and `InputElementProps`.
+
+### Usage
+
+Select "foo" and enter some text. The required field uses the paragraph below it as its accessible description.
+
+### Input props
+
+Input wraps InputElement in [InputBox](../input-box/input-box.mdx). Use `variant="default"` on a regular background and `variant="inverse"` on an inverse background. The default is `"default"`. Pass text, icons or buttons to `insertBefore` and `insertAfter`. Neither add-on becomes part of the value.
+
+Both parts accept the [input types](#choose-an-input-type) above. Set `id` for the label and `name` for submission. Use `defaultValue` for an initial value or update `value` in `onChange`. A `placeholder` can show an example while the field is empty.
+
+`disabled`, `readOnly`, `required` and `hasError` default to false. `hasError` sets `aria-invalid`. It does not block submission. Native constraints such as `required`, `pattern`, `min`, `max` and `step` control validity.
+
+Number inputs step by 1 unless you supply `step`. Use `step="any"` to allow any precision. Input hides the step buttons for that setting and for disabled or read-only fields. Each step returns focus to the input.
+
+### InputElement props
+
+Use InputElement for the control alone when you supply your own frame, add-ons or number controls. Keep a visible focus indicator.
+
+Both parts forward the ref, native attributes, ARIA attributes and events to the input. Use [Box style props](../box/box.mdx), responsive values, states, `className` and `style` on the control. For example, set `padding="space0"` to remove the padding or change only `paddingRight`. Use `cursor` to match the action.
