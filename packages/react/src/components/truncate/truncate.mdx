@@ -38,6 +38,18 @@ Put Truncate inside an [Anchor](../anchor/anchor.mdx) so the entire URL
 remains the link name. Tab to the link and check that you can see its
 focus ring. The title describes the destination.
 
+### Keep the external link icon visible
+
+When you use `showExternal`, the icon needs space beside the label.
+Put the Anchor in a [Flex](../flex/flex.mdx) row. Set `minWidth="size0"`
+on the Anchor so it can shrink. Use `display="inline-flex"` and
+`alignItems="center"` to keep the icon beside the text. Wrap only the
+label in Truncate. Translate `i18nExternalLinkLabel` into the same
+language as the link.
+
+Narrow the row. The label should end in an ellipsis and the icon should
+stay visible. Tab to the link and check that the focus ring surrounds both.
+
 ## Do and don't
 
 Shorten a description when space is limited. In the error below, the

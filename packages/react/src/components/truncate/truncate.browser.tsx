@@ -55,6 +55,44 @@ test("the link keeps its full name, underline and keyboard focus", async () => {
   expect(link.matches(":focus-visible")).toBe(true);
 });
 
+test("an external link reserves room for its icon as the row shrinks", async () => {
+  const row = render(
+    <Flex lang="de" style={{ width: 150 }}>
+      <Anchor
+        alignItems="center"
+        display="inline-flex"
+        href="https://example.com"
+        i18nExternalLinkLabel="(externer Link)"
+        minWidth="size0"
+        showExternal
+      >
+        <Truncate title={name}>{name}</Truncate>
+      </Anchor>
+    </Flex>,
+  );
+
+  const link = row.querySelector("a")!;
+  const line = link.firstElementChild!;
+  const icon = link.querySelector("svg")!;
+  const bounds = icon.getBoundingClientRect();
+  const text = line.getBoundingClientRect();
+
+  expect(row.scrollWidth).toBe(row.clientWidth);
+  expect(line.scrollWidth).toBeGreaterThan(line.clientWidth);
+  expect(computed(line, "text-overflow")).toBe("ellipsis");
+  expect(bounds.width).toBeGreaterThan(0);
+  expect(bounds.left).toBeGreaterThanOrEqual(text.right);
+  expect(bounds.top + bounds.height / 2).toBeCloseTo(text.top + text.height / 2);
+  await expect.element(page.elementLocator(link)).toHaveAccessibleName(`${name} (externer Link)`);
+  await userEvent.tab();
+  expect(link.matches(":focus-visible")).toBe(true);
+  expect(computed(link, "box-shadow")).not.toBe("none");
+
+  row.setAttribute("style", "width: 800px");
+  expect(line.scrollWidth).toBe(line.clientWidth);
+  expect(icon.getBoundingClientRect().width).toBe(bounds.width);
+});
+
 test("the span receives attributes, events and style overrides", async () => {
   const click = vi.fn();
 

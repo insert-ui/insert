@@ -25,6 +25,25 @@ export const TruncateInAnchor = meta.story({
   ),
 });
 
+const label = "Referencia de la propiedad text-overflow en CSS";
+
+export const ExternalLink = meta.story({
+  render: () => (
+    <Flex lang="es" maxWidth="size30">
+      <Anchor
+        alignItems="center"
+        display="inline-flex"
+        href="https://developer.mozilla.org/es/docs/Web/CSS/Reference/Properties/text-overflow"
+        i18nExternalLinkLabel="(enlace externo)"
+        minWidth="size0"
+        showExternal
+      >
+        <Truncate title={label}>{label}</Truncate>
+      </Anchor>
+    </Flex>
+  ),
+});
+
 const name = "International customer support and account management";
 
 export const InFlex = meta.story({
