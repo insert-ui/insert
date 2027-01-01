@@ -73,12 +73,22 @@ export function TabList({
         );
       };
 
+      let revealedOffset: number | undefined;
+
       const observer = new ResizeObserver(() => {
+        const browsing = revealedOffset !== undefined && node.scrollLeft !== revealedOffset;
+
         const active =
           node.querySelector<HTMLElement>('[role="tab"]:focus') ??
-          (selectedKey == null ? null : node.querySelector<HTMLElement>('[aria-selected="true"]'));
+          (!browsing && selectedKey != null
+            ? node.querySelector<HTMLElement>('[aria-selected="true"]')
+            : null);
 
-        active?.scrollIntoView(nearest);
+        if (active) {
+          active.scrollIntoView(nearest);
+          revealedOffset = node.scrollLeft;
+        }
+
         measure();
       });
 
@@ -180,7 +190,7 @@ export function TabList({
           columnGap="space20"
           data-element={element ?? orientation.toUpperCase() + "_TAB_LIST"}
           display={vertical ? "block" : "flex"}
-          {...{ '&[hidden]:not([hidden="until-found"])': { display: "none" } }}
+          {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none!" } }}
           flexBasis={vertical ? ["40%", "auto"] : undefined}
           flexGrow={vertical ? undefined : 1}
           marginInlineEnd={vertical ? ["space20", "space110"] : undefined}
@@ -206,7 +216,10 @@ export function TabList({
     row
   ) : (
     <Box
-      display={props.hidden ? "none" : "flex"}
+      display="flex"
+      {...{
+        '&:has(> [role="tablist"][hidden]:not([hidden="until-found" i]))': { display: "none" },
+      }}
       ref={observe}
       {...{ "&:dir(rtl)": { flexDirection: "row-reverse" } }}
     >

@@ -56,7 +56,7 @@ export function Tabs({
           <Box
             data-element={element ?? orientation.toUpperCase() + "_TABS"}
             display={orientation === "vertical" ? "flex" : undefined}
-            {...{ '&[hidden]:not([hidden="until-found"])': { display: "none" } }}
+            {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none!" } }}
             {...mergeProps(dom, props)}
           />
         )}

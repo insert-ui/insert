@@ -21,7 +21,7 @@ export function TabPanel({ children, element, hidden, id, ...props }: TabPanelPr
           data-element={element ?? orientation.toUpperCase() + "_TAB_PANEL"}
           paddingTop="space60"
           {...mergeProps(dom, props)}
-          {...{ '&[hidden]:not([hidden="until-found"])': { display: "none!" } }}
+          {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none!" } }}
           hidden={isInert || hidden}
         />
       )}

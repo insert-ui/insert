@@ -22,7 +22,7 @@ const styles = /* @__PURE__ */ cva({
   base: {
     _disabled: { cursor: "not-allowed" },
     _focusVisible: { outline: "none" },
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     cursor: "pointer",
     fontSize: "fontSize30",
     fontWeight: "fontWeightMedium",

@@ -81,11 +81,11 @@ test("manual vertical selection and application state share the selected key", a
   await expect.element(page.getByRole("tabpanel")).toHaveTextContent("A");
 });
 
-test("overflow reveals initial selection and keyboard focus without changing selection on scroll", async () => {
+test.each(["ltr", "rtl"])("overflow preserves browsing on resize in %s", async (dir) => {
   const names = ["JavaScript", "Ruby", "Python", "C#", "Java", "Go", "TypeScript"];
 
   const root = render(
-    <Tabs data-target defaultSelectedKey="TypeScript" style={{ width: 215 }}>
+    <Tabs data-target defaultSelectedKey="TypeScript" dir={dir} style={{ width: 215 }}>
       <TabList aria-label="Languages">
         {names.map((name) => (
           <Tab id={name} key={name}>
@@ -115,10 +115,16 @@ test("overflow reveals initial selection and keyboard focus without changing sel
   await vi.waitFor(visible);
   expect(computed(list, "scroll-padding-inline-start")).not.toBe("auto");
   await vi.waitFor(() => expect(root.querySelector("button")).toBeTruthy());
-  root.querySelector("button")!.click();
+  const back = root.querySelectorAll("button")[dir === "rtl" ? 1 : 0]!;
+  back.click();
   await vi.waitFor(() =>
-    expect(list.scrollLeft).toBeLessThan(list.scrollWidth - list.clientWidth - 10),
+    expect(Math.abs(list.scrollLeft)).toBeLessThan(list.scrollWidth - list.clientWidth - 10),
   );
+  list.scrollLeft = 0;
+  await vi.waitFor(() => expect(computed(back, "visibility")).toBe("hidden"));
+  root.setAttribute("style", "width: 200px");
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  expect(Math.abs(list.scrollLeft)).toBe(0);
   await expect.element(page.getByRole("tabpanel")).toHaveTextContent("TypeScript");
   await userEvent.keyboard("{Tab}{Home}");
   await expect.element(page.getByRole("tab", { name: "JavaScript" })).toHaveFocus();
@@ -128,25 +134,49 @@ test("overflow reveals initial selection and keyboard focus without changing sel
   await vi.waitFor(visible);
 });
 
-test("hidden parts stay hidden when their layout uses display", () => {
+test("native hidden overrides inline display and until-found can be revealed", () => {
+  const style = { display: "flex" };
+
   const root = render(
-    <Tabs data-target hidden orientation="vertical">
-      <TabList aria-label="Files" hidden>
-        <Tab hidden id="files">
+    <Tabs data-target hidden style={style}>
+      <TabList aria-label="Files" hidden style={style}>
+        <Tab hidden id="files" style={style}>
           Files
         </Tab>
       </TabList>
-      <TabPanels>
-        <TabPanel display="flex" hidden id="files">
+      <TabPanels hidden style={style}>
+        <TabPanel hidden id="files" style={style}>
           Reports
         </TabPanel>
       </TabPanels>
     </Tabs>,
   );
 
-  for (const part of [root, ...root.querySelectorAll("[hidden]")]) {
+  const parts = [root, ...root.querySelectorAll("[hidden]")];
+  expect(parts).toHaveLength(5);
+  const list = root.querySelector('[role="tablist"]')!;
+  const frame = list.parentElement!;
+  expect(computed(frame, "display")).toBe("none");
+
+  for (const part of parts) {
     expect(computed(part, "display")).toBe("none");
+    part.removeAttribute("style");
+
+    for (const value of ["until-found", "Until-Found", "UNTIL-FOUND"]) {
+      part.setAttribute("hidden", value);
+      expect(computed(part, "display")).not.toBe("none");
+
+      if (part === list) {
+        expect(computed(frame, "display")).toBe("flex");
+      }
+    }
+
+    part.removeAttribute("hidden");
+    expect(computed(part, "display")).not.toBe("none");
   }
+
+  expect(computed(frame, "display")).toBe("flex");
+  expect(root.querySelector('[role="tab"]')!.getBoundingClientRect().width).toBeGreaterThan(0);
 });
 
 test("RTL arrows loop and skip disabled tabs", async () => {

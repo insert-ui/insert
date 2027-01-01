@@ -18,7 +18,7 @@ export function TabPanels({ children, element, ...props }: TabPanelsProps): JSX.
           data-element={element ?? orientation.toUpperCase() + "_TAB_PANELS"}
           flex="1"
           minWidth="size0"
-          {...{ '&[hidden]:not([hidden="until-found"])': { display: "none" } }}
+          {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none!" } }}
           {...mergeProps(dom, props)}
         />
       )}
