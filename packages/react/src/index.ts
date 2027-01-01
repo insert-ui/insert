@@ -22,6 +22,8 @@ export * from "./components/screen-reader-only/index.ts";
 
 export * from "./components/separator/index.ts";
 
+export * from "./components/select/index.ts";
+
 export * from "./components/sibling-box/index.ts";
 
 export * from "./components/icon/index.ts";
@@ -41,6 +43,8 @@ export * from "./components/keyboard-key/index.ts";
 export * from "./components/text/index.ts";
 
 export * from "./components/detail-text/index.ts";
+
+export * from "./components/textarea/index.ts";
 
 export * from "./components/truncate/index.ts";
 
