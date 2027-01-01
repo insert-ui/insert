@@ -1,0 +1,128 @@
+# Breadcrumb
+
+Show people where they are in an app or website and give them links back
+to parent pages.
+
+## About Breadcrumb
+
+Start at the top level. List each parent in order down to the page that
+contains the current page. For example, follow **Phone Numbers** to return
+to the top level from **Active Numbers**.
+
+Leave the current page out of the trail when it has a heading. The heading
+shows people more clearly where they are. If the page has no header, you
+can include its name as the last item.
+
+### Using Breadcrumb in Console products
+
+For Twilio Console work, read the [Console Navigation guidelines](https://docs.google.com/document/d/1hQ0S4qC0N8lwpVAo4ySv3woYHjTNMEyK2bPKKPZ1eBo/edit)
+and contact the Console team in `#help-console-beta`. Paste planned to
+provide breadcrumbs through the Console navigation framework.
+
+## Accessibility
+
+The navigation landmark has `aria-label="breadcrumb"` by default. Translate
+the label for your app. Give each trail a distinct name if a page has more
+than one. Set each `href` to the corresponding parent page. Press Tab to
+move through the links in order. Press Enter to follow a link.
+
+An [unlinked item](#breadcrumb-with-unlinked-page) has `aria-current="page"`
+by default. Set `aria-current="false"` if the item is an unavailable parent.
+Only the current page should be announced as current. Screen readers skip
+the decorative slashes.
+
+## Examples
+
+These examples use links within this guide. Replace them with the addresses
+of your parent pages.
+
+### Default Breadcrumb
+
+Give each BreadcrumbItem an `href` to render an [Anchor](../anchor/anchor.mdx).
+Both parents are links, including **Active Numbers** at the end of the trail.
+
+### Breadcrumb with unlinked page
+
+Show the complete hierarchy even when people cannot open a parent page.
+Omit its `href` to show text. In this example **Updates** has no link.
+Tab moves past it. Use a page heading instead of adding an unlinked copy
+of the heading to the trail.
+
+### Breadcrumb with Truncation
+
+For a long label, put [Truncate](../truncate/truncate.mdx) inside
+BreadcrumbItem. Limit its width with Box. The second link ends in an
+ellipsis. Its accessible name still contains the full text.
+
+### Breadcrumb with Page Heading
+
+Put the [Heading](../heading/heading.mdx) after Breadcrumb. **My phone number**
+identifies the current page. The trail only needs **Phone Numbers**.
+
+### Breadcrumb with a router
+
+BreadcrumbItem uses Anchor, so follow the same steps as for
+[Anchor with a router](../anchor/anchor.mdx#using-anchor-with-a-router).
+Give the link a real destination and let the router handle ordinary clicks.
+Keep modified clicks available to the browser.
+
+In [Paste’s React Router example](https://codesandbox.io/s/using-breadcrumb-with-react-router-t24en),
+start on page 2 and follow the parent link. The route changes without a
+full page load.
+
+## Composition notes
+
+Aim for fewer than 15 characters per label. If the linked page has a
+longer title, follow the [truncation example](#breadcrumb-with-truncation).
+Keep the current page name in its header so people can find it easily.
+
+## Do and don't
+
+Compare the end of each trail.
+
+### Separate parent links
+
+Let Breadcrumb insert one slash between items. A trailing slash after
+**Buy new number** suggests that another item follows.
+
+### Use the page heading
+
+On a page below **Buy new number**, link to both parents. On the **Buy new
+number** page itself, leave that name out of the trail unless the page
+has no header.
+
+## API
+
+Import `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbProps` and
+`BreadcrumbItemProps` from `@insert-ui/react`.
+
+### Installation and usage
+
+[Install Insert and set up Panda](../../../README.md#install). Include the
+files that render the trail in Panda’s scan.
+
+### Breadcrumb props
+
+- `children` (required, `NonNullable<ReactNode>`) supplies BreadcrumbItem elements in order.
+- `aria-label` (string) defaults to `breadcrumb`. Use a translated name or reference a heading with `aria-labelledby`.
+
+The ref points to the `nav`. Its ordered list wraps onto more lines when
+space is limited. Set `dir="rtl"` on the page or the navigation to start
+on the right. Keep the items in the same source order.
+
+### BreadcrumbItem props
+
+- `children` (required, `NonNullable<ReactNode>`) supplies the label.
+- `href` (optional string) selects a link with [Anchor props](../anchor/anchor.mdx#anchor-props) and an anchor ref. Without it, the item renders a span with a span ref and defaults to `aria-current="page"`.
+- `last` (optional boolean, default `false`) suppresses the separator. The final visible item needs no flag.
+- `hidden` hides the whole list item, including its separator.
+
+Both components accept HTML attributes, events, [style props](../box/box.mdx),
+`className` and `style`. Apply them to Breadcrumb for the navigation or
+BreadcrumbItem for the link or text.
+
+## Related discussions
+
+Read the original Paste discussions about [plain text items](https://github.com/twilio-labs/paste/discussions/1234)
+and [the last separator](https://github.com/twilio-labs/paste/discussions/1135),
+or check the [Paste changelog](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/breadcrumb/CHANGELOG.md).
