@@ -1,0 +1,138 @@
+# Label
+
+Give each form field a visible name. Select the label to focus the field.
+
+## About Label
+
+Place the label above the field. Name the value you need in a few words.
+Put instructions in help text so people can scan the labels.
+
+For example, "Enter the registration code on the back of your SIM card below"
+makes the value hard to find. Use "SIM registration code" as the label.
+Add "Find the registration code on the back of your SIM card" below the field.
+Leave out unnecessary punctuation and articles such as "a" and "the".
+Shorten "The SIM registration code" to "SIM registration code".
+
+Word order changes between languages. A field that finishes the sentence
+"Remove logs after:" can be hard to place in a translation.
+Use "Call log expiration date" or ask "How long should logs be stored?"
+
+## Accessibility
+
+Keep the label visible on every field. Keep its text the same when the value,
+validation result or disabled state changes.
+
+Match the Label's `htmlFor` to the control's unique `id`. Click "Email address"
+to check that the cursor moves to the input. Press Tab to reach the next
+control. The label itself needs no tab stop.
+
+Connect instructions with `aria-describedby`. The field name stays "Email
+address" and its description is "Use your work email address." If the layout
+alone conveys an instruction, put it in [ScreenReaderOnly](../screen-reader-only/screen-reader-only.mdx)
+and reference its ID the same way. Keep instructions everyone needs visible.
+
+## Examples
+
+Use the ID of the native control, even when [InputBox](../input-box/input-box.mdx)
+draws the frame around it.
+
+### Label with Input
+
+Click the label and type an address. The placeholder disappears.
+The label and the work email instruction stay visible.
+
+### Label with Select
+
+Focus the author list with its label. Use the arrow keys to choose an author.
+The label stays "Select an author" as the selection changes.
+
+### Label with TextArea
+
+Enter a message. The label and the help text give the same minimum length.
+The browser checks the 120-character limit when the form is submitted.
+
+### Label with DatePicker
+
+Select the Juneteenth question to focus the date field. The help text
+links to the history of Juneteenth. Keep the link outside the label so
+people can follow it without activating the field.
+
+### Label with TimePicker
+
+Select the appointment question and enter a time. The browser supplies
+the time controls for your device.
+
+## States
+
+Match the label to the field. The label changes what people see.
+The native control determines whether they can edit or skip the field.
+
+### Default Label
+
+Use the field name alone when you need no status indicator.
+
+### Required Label
+
+A dot marks a field that people must complete. Set `required` on the
+control for validation and on Label for the dot. The dot adds no words
+to the field name because the control already reports its required state.
+
+### Optional Label
+
+Use `optional` and supply `i18nOptionalLabel="(optional)"` to show that
+people can skip the field. Translate the text and its punctuation together.
+
+### Disabled Label
+
+Set `disabled` on both elements. The label uses a weaker color.
+Click it or press Tab to check that the disabled field cannot receive focus.
+
+## When to use a Label
+
+Pair "Name" with its field. A label on its own, such as "Tell us your life
+story", has no field to focus. Use a heading or paragraph for a prompt
+that stands alone.
+
+Keep "Name" above the input. A prefix or suffix inside the frame cannot
+replace a visible label. Compare the two working fields with the two
+mistakes. The mistakes are inactive so they stay out of the tab order.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup guide](../../../README.md#install).
+Import `Label` and `RequiredDot` from `@insert-ui/react`.
+The package also exports `LabelProps`, `LabelVariants` and `RequiredDotProps`.
+
+### Usage
+
+Select "foo" to focus the required text field. Its description comes from
+the paragraph below it.
+
+### Label props
+
+- Supply `children` for the name. The default element is `label`.
+  Supply `htmlFor` with the field ID. For a control nested inside the label,
+  pass `htmlFor={undefined}`.
+- Use `as="legend"` for the first child of a fieldset. Use `as="div"`
+  for a group title and reference its ID with `aria-labelledby` on the group.
+  Omit `htmlFor` for both.
+- `variant` defaults to `"default"`. Use `"inverse"` on an inverse background.
+- `required`, `optional` and `disabled` default to false. Choose one of
+  required or optional. If `optional` can be true, supply `i18nOptionalLabel`.
+- Supply `i18nRequiredLabel` for a required group when the group has no
+  native required state. The string becomes the dot's title and hidden text.
+  Omit it for a native required input to avoid a repeated announcement.
+- `marginBottom` defaults to `"space20"`. Use `"space0"` when the surrounding
+  layout supplies the gap.
+
+### RequiredDot props
+
+Supply `i18nLabel="Required"` in the reader's language for the title and
+hidden text. If the field already reports the requirement, set `decorative`
+and omit `i18nLabel`. To customize the circle, put RequiredDot inside
+Label as a child and set its `_before` background color. Omit `required`
+on Label so it does not add a second dot.
+
+Both components accept [Box](../box/box.mdx) style props, responsive values,
+states, `className` and `style`. Native attributes, events and refs reach
+the selected Label element or the RequiredDot span.
