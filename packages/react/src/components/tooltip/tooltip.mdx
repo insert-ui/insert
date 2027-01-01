@@ -150,3 +150,9 @@ Use `gutter` for the gap, `shouldFlip` for `unstable_flip` and `delay` for
 the content changes. Remove calls to `unstable_update()` and references to
 Popper styles, offsets and internal refs. Use CSS transitions with
 `data-entering` and `data-exiting` in place of Reakit's animation state.
+
+Like Paste, Tooltip has no transition by default. This example adds a fade.
+Tab to Download and press Escape. The description stops applying to the button
+immediately. The tooltip stays on screen until the fade ends. Focus stays on
+Download. With reduced motion enabled, the tooltip appears and disappears
+without a fade. React Aria can also skip the fade when you switch triggers.
