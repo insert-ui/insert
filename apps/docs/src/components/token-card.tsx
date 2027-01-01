@@ -72,34 +72,22 @@ export const TokenCard = memo(function TokenCard({
               </Fragment>
             ))}
           </Text>
-          <Box
-            _focusVisible={{ boxShadow: "shadowFocus" }}
-            _hover={{ backgroundColor: "colorBackgroundPrimaryWeakest" }}
+          <Button
             aria-label={`Copy ${name}`}
-            as="button"
-            backgroundColor="colorBackgroundBody"
-            borderRadius="borderRadius20"
-            borderWidth="borderWidth0"
-            color="colorTextLink"
-            cursor="pointer"
-            display="grid"
             flexShrink={0}
-            fontFamily="fontFamilyText"
-            fontWeight="fontWeightMedium"
             minHeight="sizeSquare100"
             onBlur={() => {
               setFeedback("");
             }}
-            onClick={() => {
+            onPress={() => {
               void copyName();
             }}
-            placeItems="center"
             scrollMarginTop="12rem"
             title="Copy token name"
-            type="button"
+            variant="link"
           >
             Copy
-          </Box>
+          </Button>
         </Box>
         <Box color="colorTextWeak" display={feedback ? "block" : "contents"} role="status">
           {feedback}
