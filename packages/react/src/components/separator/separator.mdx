@@ -1,0 +1,98 @@
+# Separator
+
+Use Separator to mark a change of topic on a page or a boundary between groups of controls.
+
+## About Separator
+
+The line shows where one group ends and the next begins. It also tells
+assistive technology that there is a break. You can separate large sections
+of a page or small groups of items in a menu.
+
+[Chakra UI's divider](https://v2.chakra-ui.com/docs/components/divider) inspired Paste's Separator.
+
+## Accessibility
+
+Separator renders an [HTML horizontal rule](https://html.spec.whatwg.org/multipage/grouping-content.html#the-hr-element).
+The browser gives it the [separator role](https://www.w3.org/TR/wai-aria/#separator).
+The line and its `aria-orientation` change together. Check the accessibility
+tree for a horizontal or vertical separator. Press Tab to check that focus
+moves between controls and skips the line.
+
+For a decorative line, style the border of the element it belongs to.
+A separator would announce a break where the content continues.
+
+## Examples
+
+### Horizontal separator
+
+Use `orientation="horizontal"` to separate content above and below the line.
+The line fills the available width. The example leaves `space50` above and below it.
+
+### Vertical separator
+
+Use `orientation="vertical"` between items in a row. The line stretches
+to the height of the flex row. Each line has `space40` on both sides, reduced to `space20` on small screens.
+If you center items vertically, set `alignSelf="stretch"` on the separator
+so the line still spans the row.
+
+### Spacing
+
+Choose a [spacing token](../box/box.mdx#set-styles-with-tokens) for the
+distance between the line and its neighbors. Use `gap` on the surrounding
+[Stack](../stack/stack.mdx) or flex container for equal space on both sides.
+
+### Responsive spacing
+
+Resize the window. Watch the space between the options in each row and
+the space above and below the horizontal line. The first value in the
+array applies on narrow screens. At the `sm` [breakpoint](../box/box.mdx#change-styles-at-breakpoints) (400 pixels), the gap increases
+to `space80`. The lines keep their thickness.
+
+## When to use the Separator
+
+### Page content separation
+
+A horizontal rule marks a thematic break within a section. Use one when
+the topic changes or when two items in the same section are unrelated.
+The break helps readers see which parts of the page belong together.
+Keep headings and sections to show the page hierarchy.
+
+### Component separation
+
+In a menu, put a separator between groups of related items. For example,
+keep editing actions together and separate them from the delete action.
+
+## Do and don't
+
+**Do** use a separator between two elements when the break has meaning.
+
+**Don't** use a separator to draw the edge of a modal header or sidebar.
+Keep the header or sidebar element and style its border.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use Separator in Panda's scan.
+
+```tsx
+import { Separator } from "@insert-ui/react";
+
+<Separator orientation="horizontal" />;
+```
+
+`orientation` is required. Choose `"horizontal"` or `"vertical"`.
+The rule has no margin by default. It uses a solid `borderWidth10` line
+in `colorBorderWeaker`. Native attributes, events and the `HTMLHRElement`
+ref apply to the rule. Separator has no children.
+
+### Move from Paste
+
+Use the layout's `gap` when all items need the same space. To adjust
+only the rule, replace `verticalSpacing` with `marginY` for space above
+and below it. Replace `horizontalSpacing` with `marginX` for space on the
+left and right. Both accept responsive arrays of spacing tokens.
+Margins add to the parent gap.
+
+Use [Box style props](../box/box.mdx#element-and-style-props) in place of
+Paste's `element` and Customization Provider. For example, set `borderColor`
+to change the line color. You can also pass `id`, `className` and `style`.
