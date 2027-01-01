@@ -1,0 +1,169 @@
+# List
+
+Use bullets for related points that can appear in any order. Use numbers when
+the sequence matters.
+
+## About lists
+
+A list groups related items one after another. Start with an unordered list
+if changing the order would leave the meaning intact. Each bullet marks a new
+point. An ordered list gives each item a number. An ordered display list uses
+larger, more prominent numbers to help readers scan steps on one screen.
+
+Standard list items use the same font size, weight and line height as a
+[Paragraph](../paragraph/paragraph.mdx). You can emphasize a word or phrase
+with inline elements such as `strong` or `em`.
+
+### Choose a way to show steps
+
+Use an ordered display list for instructions that readers can follow at their
+own pace. It shows the sequence without tracking status.
+
+Use Progress Steps to outline a complex task across pages or apps when people
+need to interact with steps and see their progress. Use a Timeline for a
+history of events. Interaction is secondary when the process continues
+without action from the reader.
+
+## Accessibility
+
+Put each `ListItem` directly inside an `OrderedList` or `UnorderedList`.
+For a sublist, start a new list inside the parent item. This structure lets
+screen readers identify the items at each level. Check that the nested item
+below belongs to a separate list inside the first step.
+
+## Examples
+
+Introduce the topic with a heading, a sentence or both. Compare how bullets
+and numbers affect the way you read the same names.
+
+### Unordered list
+
+Use bullets when the names belong together and no name takes priority.
+
+### Ordered list
+
+Use numbers to refer to individual entries by position. The numbers here
+show each entry's place in the list, independent of the dates.
+
+### Ordered display list
+
+Use prominent numbers to make instructions easy to scan on one screen.
+Follow the three steps to set up unified profiles. Each link stays with
+the step it supports.
+
+Start each label with a clear action. Keep it short. Choose a label size no
+larger than the headings above it in the page hierarchy. Keep supporting text
+at or below the size of the label.
+
+**Alignment**. Use `OrderedDisplayListHeading` to align the label with its
+number. Without it, only `heading50` and `heading60` align automatically.
+
+### Nesting list items
+
+You can alternate bullets and numbers at any depth. Compare a bulleted list
+inside a step with a numbered list inside a bullet. Use `marginBottom="space0"`
+on the inner list to remove the extra space before the next item.
+
+### Ordered display list nesting
+
+Keep every detail and sublist inside its step so they share the same indent.
+Each inner list starts at one and sets its own heading size. Check that the
+outer numbers continue after the inner list.
+
+Limit display lists to two levels. For deeper structures, use
+[Headings](../heading/heading.mdx) to divide the page into sections before
+you start each list.
+
+## Composition
+
+Start each item with the same part of speech, usually a noun or a verb.
+This parallel structure helps readers compare items.
+
+End complete sentences with a period. Omit the period for fragments.
+Avoid commas and ellipses at the end of items.
+
+Split a long list into shorter groups when possible. Give each group a
+heading that explains what its items have in common.
+
+## Do and don't
+
+### How many points to list
+
+Use a list for two or more points. Write a single point as ordinary text.
+
+### What belongs in a nested list
+
+Use a nested list to clarify a topic or give more detailed instructions.
+Cats and dogs belong under mammals. A grocery list needs its own topic.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use lists in Panda's scan.
+
+```tsx
+import {
+  List,
+  ListItem,
+  OrderedDisplayList,
+  OrderedDisplayListHeading,
+  OrderedDisplayListItem,
+  OrderedList,
+  UnorderedList,
+} from "@insert-ui/react";
+```
+
+### Three points
+
+Keep the same `ListItem` children when you change from bullets to numbers.
+
+### Standard lists
+
+- [UnorderedList](./unordered-list.tsx) renders a `ul` with `disc` markers.
+  [OrderedList](./ordered-list.tsx) renders an `ol` with `decimal` markers
+  by default. Set `type` to `"1"` for numbers, `"a"` or `"A"` for letters,
+  or `"i"` or `"I"` for Roman numerals. An explicit `listStyleType` takes
+  precedence over `type`.
+  Both set `marginBottom` to `space70`. Pass `marginTop` or `marginBottom`
+  to change the space around the list.
+- [List](./list.tsx) requires `as="ol"` or `as="ul"`. Use this primitive
+  to set your own `listStyleType`, such as `"upper-roman"`. It adds no
+  vertical margin and leaves the marker style to CSS. All three lists
+  indent items with `marginLeft="space70"`.
+- [ListItem](./list-item.tsx) renders an `li` with `space30` above and below.
+  Standard lists and items use `colorText`, `fontSize30`, `fontWeightNormal`
+  and `lineHeight40`.
+
+### Display lists
+
+- [OrderedDisplayList](./ordered-display-list.tsx) renders an `ol` with
+  `marginBottom="space70"`. The optional `variant` sets the size of the
+  numbers, labels and body text. The gap between steps is `space100` for
+  `heading20`, `space90` for `heading30` (default), `space80` for `heading40`,
+  `space70` for `heading50` and `space60` for `heading60`.
+- [OrderedDisplayListItem](./ordered-display-list-item.tsx) renders an `li`.
+  Supply its content as `children`. The gap after the number is `space70`.
+- [OrderedDisplayListHeading](./ordered-display-list-heading.tsx) requires
+  `children`. It uses the nearest display list's variant and has no bottom
+  margin. It renders a `div` by default. Use the [Heading](../heading/heading.mdx#api)
+  `as` options to select a heading level that fits the page.
+
+### Shared props
+
+Pass list items as `children`. On an ordered list, use a numeric `start`
+to set the first number or `reversed` to count down. Set a numeric `value`
+on an item to change the sequence from that point.
+
+Each part forwards its ref, events, HTML and ARIA attributes to its element.
+Use [style props](../box/box.mdx#api) for responsive values and states.
+You can pass a `className` and a React `style` object. Inline styles take
+precedence. When moving from Paste, replace `element` and the Customization
+Provider with style props for individual lists and [themes](../../../README.md#themes)
+for shared values.
+
+### Attribution
+
+Adapted from Twilio Paste's [List guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/list/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/list/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/list/CHANGELOG.md).

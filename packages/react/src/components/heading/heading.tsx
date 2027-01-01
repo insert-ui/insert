@@ -3,7 +3,7 @@ import { cva, type RecipeVariant } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Text, type TextProps } from "../text/index.ts";
 
-const headingStyles = /* @__PURE__ */ cva({
+export const headingStyles = /* @__PURE__ */ cva({
   base: {
     display: { base: "block" },
     fontWeight: { base: "fontWeightSemibold" },
