@@ -17,7 +17,7 @@ for (const variant of ["default", "inverse"] as const) {
     test(variant + " " + state, async () => {
       const ref = createRef<HTMLTextAreaElement>();
 
-      const frame = render(
+      render(
         <TextArea
           {...props}
           aria-label="Notes"
@@ -29,6 +29,7 @@ for (const variant of ["default", "inverse"] as const) {
       );
 
       const field = ref.current!;
+      const frame = field.parentElement!;
       expect(frame.textContent).toBe("FromTo");
       expect(field.disabled).toBe(disabled);
       expect(field.readOnly).toBe(readOnly);
@@ -94,7 +95,11 @@ for (const variant of ["default", "inverse"] as const) {
   }
 }
 
-for (const limits of [{}, { maxRows: 5, minRows: 2, resize: "vertical" }] as const) {
+for (const [limits, min, max] of [
+  [{}, 3, 10],
+  [{ rows: 6 }, 6, 10],
+  [{ maxRows: 5, minRows: 2, resize: "vertical", rows: 4 }, 2, 5],
+] as const) {
   test("grows, scrolls and shrinks " + JSON.stringify(limits), async () => {
     const change = vi.fn();
 
@@ -105,13 +110,12 @@ for (const limits of [{}, { maxRows: 5, minRows: 2, resize: "vertical" }] as con
     const input = page.getByRole("textbox", { name: "Message" });
     const row = Number.parseFloat(computed(field, "line-height"));
     const padding = Number.parseFloat(computed(field, "padding-top")) * 2;
-    const min = limits.minRows ?? 3;
-    const max = limits.maxRows ?? 10;
+    expect(field.getAttribute("rows")).toBe(String(min));
     expect(field.clientHeight).toBe(min * row + padding);
     expect(computed(field, "resize")).toBe("resize" in limits ? "vertical" : "none");
-    await input.fill("a\nb\nc\nd");
+    await input.fill("a\n".repeat(min + 1));
     expect(change).toHaveBeenCalled();
-    expect(field.clientHeight).toBe(4 * row + padding);
+    expect(field.clientHeight).toBe((min + 2) * row + padding);
     await input.fill("a\n".repeat(12));
     expect(field.clientHeight).toBe(max * row + padding);
     expect(field.scrollHeight).toBeGreaterThan(field.clientHeight);
@@ -155,4 +159,33 @@ test("submits multiline values and resets the field and its height", async () =>
   await page.getByRole("button", { name: "Reset" }).click();
   await expect.element(message).toHaveValue("");
   await expect.poll(() => message.element().clientHeight).toBe(height);
+});
+
+test("responsive display hides the frame and restores the add-ons beside the field", async () => {
+  await page.viewport(375, 600);
+
+  const field = render(
+    <TextArea
+      aria-label="Notes"
+      data-target
+      display={{ base: "none", md: "block" }}
+      insertAfter="Optional"
+      insertBefore="Bio"
+      paddingLeft="space0"
+    />,
+  );
+
+  const prefix = page.getByText("Bio");
+  const suffix = page.getByText("Optional");
+  await expect.element(prefix).not.toBeVisible();
+  await expect.element(suffix).not.toBeVisible();
+  expect(field.parentElement!.getClientRects()).toHaveLength(0);
+
+  await page.viewport(1024, 600);
+  await expect.element(prefix).toBeVisible();
+  await expect.element(suffix).toBeVisible();
+  expect(computed(field, "padding-left")).toBe("0px");
+  const bounds = field.getBoundingClientRect();
+  expect(prefix.element().getBoundingClientRect().right).toBe(bounds.left);
+  expect(suffix.element().getBoundingClientRect().left).toBe(bounds.right);
 });

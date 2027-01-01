@@ -58,42 +58,45 @@ const Control = /* @__PURE__ */ styled(Box<typeof TextareaAutosize>, styles);
 
 export function TextArea({
   disabled,
+  display,
   hasError,
   hidden,
   insertAfter,
   insertBefore,
   maxRows = 10,
-  minRows = 3,
+  rows = 3,
+  minRows = rows,
   readOnly,
   resize = "none",
   variant = "default",
   ...props
 }: TextAreaProps): JSX.Element {
   return (
-    <InputBox
-      disabled={disabled}
-      display={hidden === true ? "none" : undefined}
-      hasError={hasError}
-      insertAfter={insertAfter}
-      insertBefore={insertBefore}
-      readOnly={readOnly}
-      variant={variant}
-    >
-      <Control
-        as={TextareaAutosize}
-        spellCheck
-        {...props}
-        aria-invalid={hasError ?? props["aria-invalid"]}
-        aria-readonly={readOnly ?? props["aria-readonly"]}
+    <Box display={hidden === true ? "none" : (display ?? "contents")}>
+      <InputBox
         disabled={disabled}
-        hidden={hidden}
-        maxRows={maxRows}
-        minRows={minRows}
+        hasError={hasError}
+        insertAfter={insertAfter}
+        insertBefore={insertBefore}
         readOnly={readOnly}
-        resize={resize === "vertical" ? "vertical" : "none"}
-        rows={minRows}
         variant={variant}
-      />
-    </InputBox>
+      >
+        <Control
+          as={TextareaAutosize}
+          spellCheck
+          {...props}
+          aria-invalid={hasError ?? props["aria-invalid"]}
+          aria-readonly={readOnly ?? props["aria-readonly"]}
+          disabled={disabled}
+          hidden={hidden}
+          maxRows={maxRows}
+          minRows={minRows}
+          readOnly={readOnly}
+          resize={resize === "vertical" ? "vertical" : "none"}
+          rows={minRows}
+          variant={variant}
+        />
+      </InputBox>
+    </Box>
   );
 }
