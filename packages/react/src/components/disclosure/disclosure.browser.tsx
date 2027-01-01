@@ -1,6 +1,6 @@
 import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { darkTheme, lightTheme } from "../../tokens/index.ts";
 import { Button } from "../button/index.ts";
@@ -51,9 +51,15 @@ test("heading navigation, keyboard, refs and hidden content with display styles"
   expect(click).toHaveBeenCalledTimes(3);
 });
 
-function Controlled({ animated = false }: { animated?: boolean | number }) {
+function Controlled({
+  animated = false,
+  open = false,
+}: {
+  animated?: boolean | number;
+  open?: boolean;
+}) {
   const state = useDisclosureState({ animated, baseId: "controlled" });
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(open);
 
   function toggle() {
     setVisible((value) => !value);
@@ -72,6 +78,8 @@ function Controlled({ animated = false }: { animated?: boolean | number }) {
       <Button aria-expanded={visible} onPress={toggle}>
         External
       </Button>
+      <Button onPress={state.stopAnimation}>Stop</Button>
+      <output>{state.animating ? "Changing" : "Ready"}</output>
     </>
   );
 }
@@ -395,3 +403,80 @@ test.each([false, 10_000])(
     }
   },
 );
+
+function Searchable() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <Button onPress={() => setCount(count + 1)}>Render {count}</Button>
+      <Disclosure animated={false} visible>
+        <DisclosureHeading as="h2" variant="heading30">
+          Search
+        </DisclosureHeading>
+        <DisclosureContent
+          data-target
+          hidden="until-found"
+          ref={(node) => {
+            if (node) {
+              node.dataset.count = String(count);
+            }
+          }}
+        >
+          Result
+        </DisclosureContent>
+      </Disclosure>
+    </>
+  );
+}
+
+test("a browser reveal survives a new callback ref until the section closes", async () => {
+  const panel = render(<Searchable />);
+  panel.removeAttribute("hidden");
+  await page.getByRole("button", { name: "Render 0" }).click();
+  expect(panel).toHaveAttribute("data-count", "1");
+  expect(panel).not.toHaveAttribute("hidden");
+  const heading = page.getByRole("button", { name: "Search" });
+  await heading.click();
+  expect(panel).not.toBeVisible();
+  await heading.click();
+  expect(panel).toHaveAttribute("hidden", "until-found");
+});
+
+test("the hook reports and stops controlled fades in both directions", async () => {
+  render(<Controlled animated={10_000} open />);
+  const panel = document.getElementById("controlled");
+
+  if (!panel) {
+    throw new Error("Missing panel");
+  }
+
+  const heading = page.getByRole("button", { name: "Options" });
+  const status = page.getByRole("status");
+  const stop = page.getByRole("button", { name: "Stop" });
+  expect(status.element()).toHaveTextContent("Ready");
+
+  for (const open of [false, true, false]) {
+    await heading.click();
+    expect(status.element()).toHaveTextContent("Changing");
+    expect(panel.getAnimations()).toHaveLength(1);
+    await stop.click();
+    expect(status.element()).toHaveTextContent("Ready");
+    expect(panel.getAnimations()).toHaveLength(0);
+    expect(panel.hidden).toBe(!open);
+  }
+});
+
+test("reduced motion skips the panel fade and leaves the hook at rest", async () => {
+  try {
+    await cdp().send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    render(<Controlled animated={10_000} open />);
+    await page.getByRole("button", { name: "Options" }).click();
+    expect(document.getElementById("controlled")).toHaveAttribute("hidden");
+    expect(page.getByRole("status").element()).toHaveTextContent("Ready");
+  } finally {
+    await cdp().send("Emulation.setEmulatedMedia", { features: [] });
+  }
+});

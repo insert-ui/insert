@@ -1,7 +1,7 @@
 "use client";
 
-import { type JSX, type ReactNode, useMemo } from "react";
-import { mergeRefs } from "react-aria/mergeRefs";
+import { type JSX, type ReactNode, useCallback, useImperativeHandle, useRef } from "react";
+import { startAnimation } from "./use-disclosure-state.ts";
 import { cva } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
@@ -46,37 +46,64 @@ export function DisclosureContent({
   const searchable = String(hidden).toLowerCase() === "until-found";
   const hide = collapsed || (Boolean(hidden) && !searchable);
 
-  const panel = useMemo(
-    () =>
-      mergeRefs(ref, (node: HTMLDivElement | null) => {
-        if (!node) {
-          return;
+  const nodeRef = useRef<HTMLDivElement | null>(null);
+
+  const previous = useRef<{ hidden?: DisclosureContentProps["hidden"]; visible: boolean }>({
+    visible,
+  });
+
+  const start = state[startAnimation];
+
+  const panel = useCallback(
+    (node: HTMLDivElement | null) => {
+      nodeRef.current = node;
+
+      if (!node) {
+        return;
+      }
+
+      const changed = previous.current.visible !== visible;
+      const resetHidden = changed || previous.current.hidden !== hidden;
+      previous.current = { hidden, visible };
+
+      // React renders hidden as a boolean and drops the until-found value.
+      if (hidden && resetHidden) {
+        node.setAttribute("hidden", visible && searchable ? String(hidden) : "");
+      }
+
+      if (!visible && node.contains(node.ownerDocument.activeElement)) {
+        trigger.current?.focus();
+      }
+
+      if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (animating) {
+          stopAnimation();
         }
 
-        // React renders hidden as a boolean and drops the until-found value.
-        if (hidden) {
-          node.setAttribute("hidden", hide ? "" : String(hidden));
+        return;
+      }
+
+      if (!animating) {
+        if (changed) {
+          start?.(true);
         }
 
-        if (!visible && node.contains(node.ownerDocument.activeElement)) {
-          trigger.current?.focus();
-        }
+        return;
+      }
 
-        if (!animating) {
-          return;
-        }
+      const animation = node.animate(
+        { opacity: visible ? [0, 1] : [1, 0] },
+        animated === true ? 100 : Number(animated),
+      );
 
-        const animation = node.animate(
-          { opacity: visible ? [0, 1] : [1, 0] },
-          animated === true ? 100 : Number(animated),
-        );
+      animation.onfinish = stopAnimation;
 
-        animation.onfinish = stopAnimation;
-
-        return () => animation.cancel();
-      }),
-    [animated, animating, visible, trigger, stopAnimation, ref, hidden, hide],
+      return () => animation.cancel();
+    },
+    [animated, animating, visible, trigger, stopAnimation, start, hidden, searchable],
   );
+
+  useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(ref, () => nodeRef.current, []);
 
   return (
     <Panel

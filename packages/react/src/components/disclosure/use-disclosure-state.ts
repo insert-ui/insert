@@ -8,27 +8,26 @@ export interface DisclosureInitialState {
   visible?: boolean;
 }
 
-export function useDisclosureState(initial: DisclosureInitialState = {}) {
+// A symbol survives object spread when an app replaces visible without adding a public setter.
+export const startAnimation = Symbol("startAnimation");
+
+export function useDisclosureState(initial: DisclosureInitialState = {}): DisclosureStateReturn {
   return useDisclosureModel(initial);
 }
 
-export function useDisclosureModel(
-  initial: DisclosureInitialState,
-  external?: DisclosureInitialState & { animating: boolean },
-) {
+function useDisclosureModel(initial: DisclosureInitialState) {
   const id = useId();
   const [baseId, setBaseId] = useState(initial.baseId ?? id);
   const [visible, setVisible] = useState(initial.visible ?? false);
   const [animated, setAnimated] = useState(initial.animated ?? false);
   const [animating, setAnimating] = useState(false);
   const unstable_idCountRef = useRef(0);
-  const resolvedVisible = external?.visible ?? visible;
-  const [previous, setPrevious] = useState(resolvedVisible);
+  const [previous, setPrevious] = useState(visible);
   const stopAnimation = useCallback(() => setAnimating(false), []);
 
-  if (previous !== resolvedVisible) {
-    setPrevious(resolvedVisible);
-    setAnimating(!external?.animating && Boolean(external?.animated ?? animated));
+  if (previous !== visible) {
+    setPrevious(visible);
+    setAnimating(Boolean(animated));
   }
 
   return {
@@ -40,6 +39,7 @@ export function useDisclosureModel(
     setBaseId,
     setVisible,
     show: () => setVisible(true),
+    [startAnimation]: setAnimating,
     stopAnimation,
     toggle: () => setVisible((value) => !value),
     unstable_idCountRef,
@@ -47,4 +47,7 @@ export function useDisclosureModel(
   };
 }
 
-export type DisclosureStateReturn = ReturnType<typeof useDisclosureState>;
+export type DisclosureStateReturn = Omit<
+  ReturnType<typeof useDisclosureModel>,
+  typeof startAnimation
+>;
