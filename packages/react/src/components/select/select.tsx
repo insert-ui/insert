@@ -2,6 +2,7 @@
 
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import type { JSX } from "react";
+import { styled } from "../../../styled-system/jsx/index.js";
 import { Box } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
 import {
@@ -13,6 +14,10 @@ import {
 import { SelectElement, type SelectElementProps } from "./select-element.tsx";
 
 export type SelectProps = SelectElementProps & Pick<InputBoxProps, "insertAfter" | "insertBefore">;
+
+const FieldLayout = /* @__PURE__ */ styled(Box<"div">, {
+  base: { display: { base: "contents" } },
+});
 
 export function Select({
   dir,
@@ -29,7 +34,7 @@ export function Select({
   ...props
 }: SelectProps): JSX.Element {
   return (
-    <Box display={hidden ? "none" : (display ?? "contents")}>
+    <FieldLayout display={hidden ? "none" : display}>
       <InputBox
         data-paste-element={element}
         dir={dir}
@@ -68,6 +73,6 @@ export function Select({
           )}
         </Box>
       </InputBox>
-    </Box>
+    </FieldLayout>
   );
 }

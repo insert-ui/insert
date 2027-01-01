@@ -244,3 +244,26 @@ test("responsive display hides the whole field and keeps both add-ons in line", 
   expect(prefix.right).toBeLessThanOrEqual(control.left);
   expect(suffix.left).toBeGreaterThanOrEqual(control.right);
 });
+
+test("a later display override preserves grid stretching below its breakpoint", async () => {
+  const grid = render(
+    <div style={{ display: "grid", gridAutoRows: 150 }}>
+      <Select aria-label="Default">
+        <Option value="1">555</Option>
+      </Select>
+      <Select aria-label="Object" display={{ md: "none" }} insertAfter="Optional">
+        <Option value="1">555</Option>
+      </Select>
+      <Select aria-label="Array" display={[null, null, "none"]} insertBefore="+1">
+        <Option value="1">555</Option>
+      </Select>
+    </div>,
+  );
+
+  const fields = grid.querySelectorAll("select");
+  await page.viewport(375, 600);
+  expect(Array.from(fields, (field) => field.offsetHeight)).toEqual([150, 150, 150]);
+  await page.viewport(1100, 600);
+  expect(Array.from(fields, (field) => field.offsetHeight)).toEqual([150, 0, 0]);
+  expect(grid.getBoundingClientRect().height).toBe(150);
+});
