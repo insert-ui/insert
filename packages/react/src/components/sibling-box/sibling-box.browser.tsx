@@ -185,3 +185,18 @@ test("a mixed checkbox styles the direct child and keeps responsive overrides", 
   await page.viewport(1024, 600);
   expect(computed(box, "padding-left")).toBe("12px");
 });
+
+test("hidden removes the box from layout and until-found keeps it searchable", () => {
+  const box = render(<SiblingBox hidden>Upload a file</SiblingBox>);
+
+  expect(computed(box, "display")).toBe("none");
+  expect(box.getClientRects()).toHaveLength(0);
+
+  box.removeAttribute("hidden");
+  expect(computed(box, "display")).toBe("inline-flex");
+  expect(box.getBoundingClientRect().width).toBeGreaterThan(0);
+
+  box.setAttribute("hidden", "Until-Found");
+  expect(computed(box, "display")).toBe("inline-flex");
+  expect(computed(box, "content-visibility")).toBe("hidden");
+});
