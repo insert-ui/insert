@@ -51,8 +51,8 @@ test("heading navigation, keyboard, refs and hidden content with display styles"
   expect(click).toHaveBeenCalledTimes(3);
 });
 
-function Controlled() {
-  const state = useDisclosureState({ baseId: "controlled" });
+function Controlled({ animated = false }: { animated?: boolean | number }) {
+  const state = useDisclosureState({ animated, baseId: "controlled" });
   const [visible, setVisible] = useState(false);
 
   function toggle() {
@@ -69,7 +69,9 @@ function Controlled() {
           <Button onPress={toggle}>Close</Button>
         </DisclosureContent>
       </Disclosure>
-      <Button onPress={toggle}>External</Button>
+      <Button aria-expanded={visible} onPress={toggle}>
+        External
+      </Button>
     </>
   );
 }
@@ -329,3 +331,64 @@ test("inline heading text keeps spaces around emphasis and starts a new line at 
   expect(next.top).toBeGreaterThan(first.top);
   expect(next.left).toBe(first.left);
 });
+
+test.each(["until-found", "Until-Found", "UNTIL-FOUND"])(
+  "expanded content preserves hidden=%s for browser search",
+  async (hidden) => {
+    const panel = render(
+      <Disclosure animated={false} visible>
+        <DisclosureHeading as="h2" variant="heading30">
+          Find
+        </DisclosureHeading>
+        <DisclosureContent data-target hidden={hidden} style={{ display: "grid" }}>
+          Search result
+        </DisclosureContent>
+      </Disclosure>,
+    );
+
+    const trigger = page.getByRole("button");
+    expect(panel).toHaveAttribute("hidden", hidden);
+    expect(computed(panel, "display")).toBe("grid");
+    expect(computed(panel, "content-visibility")).toBe("hidden");
+    await trigger.click();
+    expect(panel).toHaveAttribute("inert");
+    expect(computed(panel, "display")).toBe("none");
+    await trigger.click();
+    expect(panel).not.toHaveAttribute("inert");
+    expect(panel).toHaveAttribute("hidden", hidden);
+    expect(computed(panel, "display")).toBe("grid");
+  },
+);
+
+test.each([false, 10_000])(
+  "shared controls follow external visibility with animated=%s",
+  async (animated) => {
+    render(<Controlled animated={animated} />);
+    const heading = page.getByRole("button", { name: "Options" });
+    const external = page.getByRole("button", { name: "External" });
+    const panel = document.getElementById("controlled");
+
+    if (!panel) {
+      throw new Error("Missing controlled panel");
+    }
+
+    for (const [trigger, open] of [
+      [external, true],
+      [heading, false],
+    ] as const) {
+      await trigger.click();
+      expect(heading.element()).toHaveAttribute("aria-expanded", String(open));
+      expect(external.element()).toHaveAttribute("aria-expanded", String(open));
+      const fades = panel.getAnimations();
+      expect(fades).toHaveLength(animated ? 1 : 0);
+
+      for (const fade of fades) {
+        expect(panel.hidden).toBe(false);
+        expect(fade.effect?.getTiming().duration).toBe(animated);
+        fade.finish();
+      }
+
+      await expect.poll(() => panel.hidden).toBe(!open);
+    }
+  },
+);

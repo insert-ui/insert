@@ -6,23 +6,13 @@ import {
   Stack,
   useDisclosureState,
 } from "@insert-ui/react";
-import { useState } from "react";
 
 export default function ToggleFromAnotherButton() {
-  const disclosure = useDisclosureState();
-  const [visible, setVisible] = useState(false);
-
-  function toggle() {
-    setVisible((current) => !current);
-  }
+  const disclosure = useDisclosureState({ animated: true });
 
   return (
     <Stack alignItems="flex-start" gap="space60" orientation="vertical">
-      <Disclosure
-        alignSelf="stretch"
-        state={{ ...disclosure, toggle, visible }}
-        variant="contained"
-      >
+      <Disclosure alignSelf="stretch" state={disclosure} variant="contained">
         <DisclosureHeading as="h2" variant="heading20">
           Disclosure Heading
         </DisclosureHeading>
@@ -30,8 +20,8 @@ export default function ToggleFromAnotherButton() {
       </Disclosure>
       <Button
         aria-controls={disclosure.baseId}
-        aria-expanded={visible}
-        onPress={toggle}
+        aria-expanded={disclosure.visible}
+        onPress={disclosure.toggle}
         variant="primary"
       >
         Toggle Disclosure

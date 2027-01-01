@@ -7,9 +7,10 @@ import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { useDisclosureContext } from "./disclosure.tsx";
 
-export type DisclosureContentProps = Omit<BoxProps, "as" | "children" | "id"> & {
+export type DisclosureContentProps = Omit<BoxProps, "as" | "children" | "hidden" | "id"> & {
   children: NonNullable<ReactNode>;
   element?: string;
+  hidden?: boolean | string;
 };
 
 const styles = /* @__PURE__ */ cva({
@@ -42,12 +43,19 @@ export function DisclosureContent({
   const { animated, animating, stopAnimation, visible } = state;
 
   const collapsed = !visible && !animating;
+  const searchable = String(hidden).toLowerCase() === "until-found";
+  const hide = collapsed || (Boolean(hidden) && !searchable);
 
   const panel = useMemo(
     () =>
       mergeRefs(ref, (node: HTMLDivElement | null) => {
         if (!node) {
           return;
+        }
+
+        // React renders hidden as a boolean and drops the until-found value.
+        if (hidden) {
+          node.setAttribute("hidden", hide ? "" : String(hidden));
         }
 
         if (!visible && node.contains(node.ownerDocument.activeElement)) {
@@ -67,7 +75,7 @@ export function DisclosureContent({
 
         return () => animation.cancel();
       }),
-    [animated, animating, visible, trigger, stopAnimation, ref],
+    [animated, animating, visible, trigger, stopAnimation, ref, hidden, hide],
   );
 
   return (
@@ -76,11 +84,11 @@ export function DisclosureContent({
       {...props}
       contained={contained}
       data-paste-element={element}
-      hidden={collapsed || hidden}
+      hidden={collapsed || Boolean(hidden)}
       id={state.baseId}
       inert={!visible || inert}
       ref={panel}
-      style={collapsed || hidden ? { ...style, display: "none" } : style}
+      style={hide ? { ...style, display: "none" } : style}
     />
   );
 }

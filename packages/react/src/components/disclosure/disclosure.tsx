@@ -12,7 +12,7 @@ import {
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import {
-  useDisclosureState,
+  useDisclosureModel,
   type DisclosureInitialState,
   type DisclosureStateReturn,
 } from "./use-disclosure-state.ts";
@@ -61,7 +61,7 @@ export function Disclosure({
   visible,
   ...props
 }: DisclosureProps): JSX.Element {
-  const internal = useDisclosureState({ animated, baseId, visible });
+  const internal = useDisclosureModel({ animated, baseId, visible }, state);
   const trigger = useRef<HTMLButtonElement>(null);
   const [hovered, setHovered] = useState(false);
 
@@ -71,7 +71,10 @@ export function Disclosure({
         contained: variant === "contained",
         hovered,
         setHovered,
-        state: state ?? internal,
+        state:
+          state && internal.animating
+            ? { ...state, animating: true, stopAnimation: internal.stopAnimation }
+            : (state ?? internal),
         trigger,
       }}
     >

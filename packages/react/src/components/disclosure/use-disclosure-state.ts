@@ -9,17 +9,26 @@ export interface DisclosureInitialState {
 }
 
 export function useDisclosureState(initial: DisclosureInitialState = {}) {
+  return useDisclosureModel(initial);
+}
+
+export function useDisclosureModel(
+  initial: DisclosureInitialState,
+  external?: DisclosureInitialState & { animating: boolean },
+) {
   const id = useId();
   const [baseId, setBaseId] = useState(initial.baseId ?? id);
   const [visible, setVisible] = useState(initial.visible ?? false);
   const [animated, setAnimated] = useState(initial.animated ?? false);
   const [animating, setAnimating] = useState(false);
   const unstable_idCountRef = useRef(0);
-  const [previous, setPrevious] = useState(visible);
+  const resolvedVisible = external?.visible ?? visible;
+  const [previous, setPrevious] = useState(resolvedVisible);
+  const stopAnimation = useCallback(() => setAnimating(false), []);
 
-  if (previous !== visible) {
-    setPrevious(visible);
-    setAnimating(Boolean(animated));
+  if (previous !== resolvedVisible) {
+    setPrevious(resolvedVisible);
+    setAnimating(!external?.animating && Boolean(external?.animated ?? animated));
   }
 
   return {
@@ -31,7 +40,7 @@ export function useDisclosureState(initial: DisclosureInitialState = {}) {
     setBaseId,
     setVisible,
     show: () => setVisible(true),
-    stopAnimation: useCallback(() => setAnimating(false), []),
+    stopAnimation,
     toggle: () => setVisible((value) => !value),
     unstable_idCountRef,
     visible,
