@@ -1,7 +1,6 @@
 import type { JSX, ReactElement } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
-import { Label } from "../label/index.ts";
 import { Text } from "../text/index.ts";
 
 export type MeterLabelProps = Omit<
@@ -17,34 +16,38 @@ export type MeterLabelProps = Omit<
 const Row = /* @__PURE__ */ styled(Box<"div">, {
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
-    alignItems: "flex-end",
-    columnGap: "space20",
-    display: "flex",
-    justifyContent: "space-between",
-    overflowWrap: "anywhere",
+    alignItems: { base: "flex-end" },
+    color: { base: "colorText" },
+    columnGap: { base: "space20" },
+    display: { base: "flex" },
+    fontSize: { base: "fontSize30" },
+    fontWeight: { base: "fontWeightMedium" },
+    justifyContent: { base: "space-between" },
+    lineHeight: { base: "lineHeight30" },
+    marginBottom: { base: "space20" },
+    overflowWrap: { base: "anywhere" },
+    textTransform: { base: "none" },
   },
 });
 
 export function MeterLabel({
   children,
   element = "METER_LABEL",
-  hidden,
   htmlFor,
   valueLabel,
   ...props
 }: MeterLabelProps): JSX.Element {
   return (
-    <Row data-paste-element={element + "_WRAPPER"} hidden={hidden}>
-      <Label data-paste-element={element} {...props} as="div" id={`${htmlFor}METER_LABEL`}>
+    <Row data-paste-element={element + "_WRAPPER"} {...props}>
+      <Box as="span" data-paste-element={element} id={`${htmlFor}METER_LABEL`}>
         {children}
-      </Label>
+      </Box>
       {valueLabel && (
         <Text
           aria-hidden="true"
           as="span"
           data-paste-element={element + "_VALUE_LABEL"}
           fontWeight="fontWeightSemibold"
-          marginBottom="space20"
           textAlign="end"
         >
           {valueLabel}

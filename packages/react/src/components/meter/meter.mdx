@@ -97,6 +97,7 @@ Use React's `useId` to pair the label with its meter. The help text and its ID a
 
 - Supply a unique string `id`. Use `value`, `minValue` and `maxValue` for the numeric reading and limits.
   Set the maximum above the minimum. Values outside the range stop at the nearest endpoint.
+  If a calculation returns `NaN`, Meter shows the minimum.
 - Use `minLabel` and `maxLabel` for the start and end captions. Either can appear alone on the default scale.
 - An explicit `aria-label` or `aria-labelledby` replaces the automatic MeterLabel association.
 
@@ -104,6 +105,9 @@ Use React's `useId` to pair the label with its meter. The help text and its ID a
 
 Supply a string as the label's children and the Meter's ID as `htmlFor`.
 The optional `valueLabel` displays the formatted reading beside the name.
+Layout props, events and the ref apply to the whole row. For example, `gridColumn`
+places the name and value together. Use `display="none"` to hide both.
+Only the name labels the meter, even when the row is hidden.
 
 Use strings or styled Text spans for `valueLabel`, `minLabel` and `maxLabel`.
 Keep the spoken value in `aria-valuetext` as a string.

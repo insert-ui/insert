@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
+import { Box } from "../box/index.ts";
 import { Text } from "../text/index.ts";
 import { Meter, MeterFill, MeterLabel } from "./index.ts";
 
@@ -56,6 +57,7 @@ test("the visible label names the measurement without repeating the value", () =
 
 test.each([
   [undefined, 0],
+  [Number.NaN, 0],
   [-5, 0],
   [75, 75],
   [100, 100],
@@ -149,7 +151,7 @@ test("both parts forward refs, events and style overrides", async () => {
     </>,
   );
 
-  expect(label.current).toBe(root.firstElementChild);
+  expect(label.current).toBe(root);
   expect(label.current).toHaveClass("caption");
   expect(meter.current).toBe(root.nextElementSibling);
   const bar = meter.current!;
@@ -163,7 +165,7 @@ test("both parts forward refs, events and style overrides", async () => {
   expect(computed(page.getByText("50%").element(), "color")).toBe(
     resolve("color", lightTheme.textColors.colorTextError),
   );
-  await userEvent.click(label.current!);
+  await userEvent.click(page.getByText("50%"));
   enter.mockClear();
   await userEvent.hover(bar);
   expect(click).toHaveBeenCalledOnce();
@@ -185,4 +187,64 @@ test("both parts forward refs, events and style overrides", async () => {
     );
     expect(computed(bar, "margin-top")).toBe(resolve("margin-top", space));
   }
+});
+
+test("display hides the whole label while the name stays linked", () => {
+  const row = render(
+    <>
+      <MeterLabel display="none" htmlFor="quota" valueLabel="30%">
+        Quota
+      </MeterLabel>
+      <Meter id="quota" value={30} />
+    </>,
+  );
+
+  expect(row).not.toBeVisible();
+  expect(row.nextElementSibling).toHaveAccessibleName("Quota");
+});
+
+test("the label and value share a responsive grid position", async () => {
+  const grid = render(
+    <Box display="grid" gridTemplateColumns="1fr 1fr">
+      <MeterLabel
+        color="colorTextError"
+        display={["none", "flex"]}
+        gridColumn="2"
+        htmlFor="capacity"
+        style={{ fontWeight: 800 }}
+        valueLabel="33%"
+      >
+        Capacity
+      </MeterLabel>
+      <Meter id="capacity" value={33} />
+    </Box>,
+  );
+
+  const row = grid.firstElementChild!;
+  const name = page.getByText("Capacity").element();
+  const reading = page.getByText("33%").element();
+
+  await page.viewport(399, 600);
+  expect(row).not.toBeVisible();
+  expect(reading).not.toBeVisible();
+  await page.viewport(400, 600);
+  expect(row).toBeVisible();
+  expect(name.getBoundingClientRect().left).toBeCloseTo(
+    grid.getBoundingClientRect().left + grid.getBoundingClientRect().width / 2,
+    1,
+  );
+  expect(reading.getBoundingClientRect().right).toBeCloseTo(grid.getBoundingClientRect().right, 1);
+  expect(computed(name, "color")).toBe(resolve("color", lightTheme.textColors.colorTextError));
+  expect(computed(name, "font-weight")).toBe("800");
+  expect(grid.lastElementChild).toHaveAccessibleName("Capacity");
+});
+
+test("an invalid reading shows an empty meter at the minimum", () => {
+  const meter = render(
+    <Meter aria-label="Balance" id="balance" maxValue={60} minValue={20} value={Number.NaN} />,
+  );
+
+  expect(meter).toHaveAttribute("aria-valuenow", "20");
+  expect(meter).toHaveAttribute("aria-valuetext", "0%");
+  expect(meter.firstElementChild!.firstElementChild!.getBoundingClientRect().width).toBe(0);
 });

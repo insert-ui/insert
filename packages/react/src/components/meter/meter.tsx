@@ -70,7 +70,7 @@ export function Meter({
     id,
     maxValue,
     minValue,
-    value,
+    value: Number.isNaN(value) ? minValue : value,
     valueLabel: valueText,
   });
 

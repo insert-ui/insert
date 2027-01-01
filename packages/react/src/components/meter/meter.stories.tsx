@@ -70,6 +70,7 @@ export const CustomLabel = meta.story({
       <Text id="title">Storage space used</Text>
       <Meter
         aria-labelledby="title"
+        aria-valuetext="54 of 60 GB"
         id="custom"
         maxLabel="60 GB"
         maxValue={60}
@@ -88,6 +89,7 @@ export const WithHelpText = meta.story({
       </MeterLabel>
       <Meter
         aria-describedby="help"
+        aria-valuetext="54 of 64 GB"
         id="quota"
         maxLabel="64 GB"
         maxValue={64}
@@ -107,6 +109,7 @@ export const Wrapped = meta.story({
       </MeterLabel>
       <Meter
         aria-describedby="hint"
+        aria-valuetext="54,730 of 600,000 GB"
         id="account"
         maxLabel="000000600000GB"
         maxValue={600_000}
