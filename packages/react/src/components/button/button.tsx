@@ -3,6 +3,7 @@
 import { Children, isValidElement, type JSX, type ReactNode } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
+import { secureExternalLink } from "../anchor/external-link.ts";
 import { ActionElement, AnchorElement, type PressEvents } from "./button-element.tsx";
 import { Spinner } from "../spinner/index.ts";
 import { ArrowIcon, ExternalLinkIcon } from "./button-icons.tsx";
@@ -192,8 +193,6 @@ function ActionButton({
   );
 }
 
-const externalUrl = /^https?:\S*$/;
-
 function AnchorButton({
   children,
   fullWidth = false,
@@ -203,7 +202,7 @@ function AnchorButton({
   size = inferSize(variant, children),
   ...props
 }: AnchorProps): JSX.Element {
-  const isExternal = externalUrl.test(href);
+  const external = secureExternalLink(href);
   const hasLinkIcon = isString(children) && variant !== "reset";
 
   if (process.env.NODE_ENV !== "production") {
@@ -213,7 +212,7 @@ function AnchorButton({
       throw new Error('Button with as="a" needs an href.');
     }
 
-    if (hasLinkIcon && isExternal && !i18nExternalLinkLabel) {
+    if (hasLinkIcon && external && !i18nExternalLinkLabel) {
       throw new Error("Button needs i18nExternalLinkLabel for a text link to an external page.");
     }
   }
@@ -221,8 +220,7 @@ function AnchorButton({
   return (
     <StyledAnchor
       aria-busy={false}
-      rel={isExternal ? "noreferrer noopener" : undefined}
-      target={isExternal ? "_blank" : undefined}
+      {...external}
       {...props}
       as={AnchorElement}
       fullWidth={fullWidth}
@@ -235,7 +233,7 @@ function AnchorButton({
         <ButtonContent variant={variant}>
           {children}
           {hasLinkIcon &&
-            (isExternal ? (
+            (external ? (
               <ExternalLinkIcon label={i18nExternalLinkLabel} />
             ) : (
               <ArrowIcon isMoved={isHovered} />

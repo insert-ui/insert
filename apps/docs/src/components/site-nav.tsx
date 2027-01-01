@@ -46,6 +46,7 @@ export function SiteNav() {
       borderRightWidth={["borderWidth0", null, "borderWidth10"]}
       borderStyle="solid"
       borderTopWidth="borderWidth0"
+      id="components"
       paddingX={["space30", null, "space50"]}
       paddingY={["space30", null, "space100"]}
     >
