@@ -1,0 +1,197 @@
+# Paragraph
+
+Use Paragraph for a block of text about one idea. It adds space below the text
+to separate it from what follows.
+
+## About paragraphs
+
+Each paragraph starts on a new line. The font size, line spacing and space
+below each paragraph stay consistent across themes. These defaults help readers
+follow the lines and see where the next idea starts, even on a busy page.
+
+## Accessibility
+
+Paragraph renders a `p`. Screen readers can use this structure to skip between
+paragraphs. Try the next paragraph command in your screen reader. Check that
+it takes you to the start of the next idea.
+
+Keep enough space between lines and between blocks to make the text easy to read.
+If you change the text or background color, check that the contrast ratio is
+at least 4.5:1 in each theme to meet WCAG AA for normal text.
+
+## Examples
+
+Use Paragraph for most blocks of text, including text inside other components.
+
+### Default paragraph
+
+Narrow the page to see how the article text wraps. The line spacing stays the
+same, and the paragraph keeps its bottom margin even at the end of the article.
+
+## Composition
+
+### When to use a paragraph
+
+Group sentences as you would in a document. Start a new paragraph when the topic
+changes. Most paragraphs need only one to five sentences.
+
+### Set the gap with Stack
+
+A vertical [Stack](../stack/stack.mdx) adds its gap to each paragraph's bottom
+margin. Set `marginBottom="space0"` on both paragraphs to get one gap between
+them and no extra space after the last one.
+
+```tsx
+import { Paragraph, Stack } from "@insert-ui/react";
+
+<Stack gap="space70" orientation="vertical">
+  <Paragraph marginBottom="space0">Your order has shipped.</Paragraph>
+  <Paragraph marginBottom="space0">Check your email for tracking details.</Paragraph>
+</Stack>;
+```
+
+## Do and don't
+
+### Separate blocks of text
+
+**Do** use a paragraph for each block of text.
+
+```tsx
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit
+  sit amet non magna. Nullam quis risus eget urna mollis ornare vel eu leo.
+</Paragraph>
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit
+  sit amet non magna. Nullam quis risus eget urna mollis ornare vel eu leo.
+</Paragraph>
+```
+
+**Don't** add an empty paragraph to create space. It can interrupt screen reader
+navigation. Use a heading for a section title, a list for a set of items and a
+label for a form field. A paragraph cannot tell readers which role the text plays.
+
+```tsx
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit
+</Paragraph>
+<Paragraph />
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit
+</Paragraph>
+```
+
+### Make the text easy to skim
+
+**Do** split the text into short paragraphs so readers can scan for the idea they need.
+
+```tsx
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus
+  mollis interdum. Maecenas sed diam eget risus varius blandit sit amet non magna.
+</Paragraph>
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus
+  mollis interdum. Maecenas sed diam eget risus varius blandit sit amet non magna.
+</Paragraph>
+```
+
+**Don't** put several ideas in one long paragraph. Readers have to search the
+whole block to find the information they need.
+
+```tsx
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus mollis
+  interdum. Maecenas sed diam eget risus varius blandit sit amet non magna. Nullam quis risus eget
+  urna mollis ornare vel eu leo. Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit sit amet non magna.
+  Nullam quis risus eget urna mollis ornare vel eu leo. Maecenas faucibus mollis interdum. Maecenas
+  sed diam eget risus varius blandit sit amet non magna. Nullam quis risus eget urna mollis ornare
+  vel eu leo.
+</Paragraph>
+```
+
+### Use sibling paragraphs
+
+**Do** make paragraphs siblings. Use inline content such as links, strong text
+and emphasis inside each paragraph.
+
+```tsx
+<Paragraph>
+  Donec sed odio dui. <a href="#">Aenean lacinia</a> bibendum nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit
+</Paragraph>
+<Paragraph marginBottom="space0">
+  Donec sed odio dui. <strong>Aenean lacinia bibendum</strong> nulla sed consectetur.
+  Maecenas faucibus mollis interdum. Maecenas sed diam eget risus varius blandit
+</Paragraph>
+```
+
+**Don't** nest paragraphs. The browser closes the first paragraph when it reads
+the next opening `p` tag, so the page structure can differ from your JSX.
+
+```tsx
+<Paragraph>
+  Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus mollis
+  interdum. Maecenas sed diam eget risus varius blandit
+  <Paragraph marginBottom="space0">
+    Donec sed odio dui. Aenean lacinia bibendum nulla sed consectetur. Maecenas faucibus mollis
+    interdum. Maecenas sed diam eget risus varius blandit
+  </Paragraph>
+</Paragraph>
+```
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use Paragraph in Panda's scan.
+
+```tsx
+import { Paragraph } from "@insert-ui/react";
+
+<Paragraph>
+  We have inherited a fear of memories of slavery. It is as if to remember and acknowledge slavery
+  would amount to our being consumed by it. As a matter of fact, in the popular black imagination,
+  it is easier for us to construct ourselves as children of Africa, as the sons and daughters of
+  kings and queens, and thereby ignore the Middle Passage and centuries of enforced servitude in the
+  Americas. Although some of us might indeed be the descendants of African royalty, most of us are
+  probably descendants of their subjects, the daughters and sons of African peasants or workers.
+</Paragraph>;
+```
+
+### Props
+
+Paragraph accepts [ParagraphProps](./paragraph.tsx). All props are optional.
+
+- Pass text and inline elements as `children`.
+- The `ref` points to the `HTMLParagraphElement`. HTML attributes, ARIA attributes
+  and event handlers apply to that same element.
+- The defaults are `colorText`, `fontSize30`, `fontWeightNormal` and `lineHeight40`.
+  Use [Text style props](../text/text.mdx#api) for token values, responsive styles
+  and states. You can also pass a `className` string and a React `style` object.
+  Inline styles take precedence.
+- `marginBottom` defaults to `space70`, even on a single paragraph or the last
+  paragraph in a group. Use `space0` to remove the margin.
+
+### Move from Paste
+
+Keep your existing `marginBottom="space0"` overrides. Insert also accepts other
+spacing tokens. You can pass a string to `id` to link to a paragraph.
+
+Use style props in place of Paste's `element` and Customization Provider.
+Use a [theme](../../../README.md#themes) to change shared token values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Paragraph guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/paragraph/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/paragraph/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/paragraph/CHANGELOG.md).
+
+## Related components
+
+Use [Text](../text/text.mdx) when the content needs a different HTML element.
