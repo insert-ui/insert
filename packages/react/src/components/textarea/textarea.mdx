@@ -1,0 +1,185 @@
+# Textarea
+
+Use TextArea for free text that can span several lines, usually more than one sentence.
+
+## About Textarea
+
+A textarea accepts line breaks and any kind of text. A single-line input
+can request a specific type of value, such as a number or an email address.
+Use a [Label](../label/label.mdx) to name the value. Put instructions below the field.
+
+Type a message or paste several lines. The field grows as you write.
+Delete the text to return to three rows.
+
+## Accessibility
+
+Give every field a visible label. Choose one way to give it an accessible name.
+
+- Prefer Label. Match its `htmlFor` to the TextArea `id`. Select the label to check that focus moves to the field.
+- To use existing visible text, set `aria-labelledby` to its ID.
+- To supply the name directly, set `aria-label`. Match the visible wording.
+
+Avoid placeholders. They disappear as soon as someone types. Older browsers
+may omit them and assistive technology may skip them.
+
+Identify required fields in their labels or at the start of the form.
+If you use the dot on Label, explain at the start that the dot means required.
+Set `required` on TextArea so browsers also know the field is required.
+
+Set `aria-describedby` to the ID of the help or error text. This lets a
+screen reader announce the instructions with the field. Include an error
+icon with an inline error so the change is visible without color.
+
+## Examples
+
+### Require a message
+
+Tell people what to enter. When most fields are optional, mark the few
+required fields with text or a required indicator. Put the rule below
+the field so people can prevent an error. Here the label and help text
+both give the minimum message length. Check the matching IDs in **View TSX**.
+
+### Add text
+
+Use a prefix or suffix to show the expected format. Type a short biography.
+The Bio prefix stays separate from the submitted value.
+
+### Add an action
+
+An icon button can take the same place as a prefix or suffix. Select
+**Get more info** beside Body copy to see where the text will appear.
+
+### Resizable Textarea
+
+By default, the field grows from three rows to ten. It then scrolls.
+Use `minRows` to set the starting height and `maxRows` to limit automatic growth.
+
+Manual resizing is off by default. Set `resize="vertical"` to let people
+drag the bottom corner. Paste six lines here to see the five-row limit.
+Drag the corner to give the message more space.
+
+## States
+
+### Textarea with inline error
+
+If validation fails, set `hasError`. Replace the help below the field with
+an error that repeats the rule and explains how to fix the value. Keep
+the message connected to the field. Here the missing value is a description.
+
+### Disabled Textarea
+
+Use `disabled` when people cannot interact with the field. Tab skips it.
+The browser leaves its value out of the form submission.
+
+### Read-only Textarea
+
+Use `readOnly` when people need to read or copy a value they cannot change.
+Tab to the description and select the text. The form still submits the value.
+
+## Composition notes
+
+Start with a label and a TextArea. The Details field needs no further instructions.
+
+### Positioning form fields
+
+Stack fields vertically with `space80` between them. A single column makes
+the labels easier to scan. If fields must share a row, use a grid.
+
+### Labels and help text
+
+Use a short name for the value. Move instructions out of the label.
+For example, split “Enter the registration code on the back of your SIM card
+below” into the label “SIM registration code” and the help text
+“Find the registration code on the back of your SIM card.”
+
+Omit unnecessary punctuation and articles such as “a” and “the”.
+Shorten “The SIM registration code” to “SIM registration code”.
+
+Word order changes between languages. Avoid labels such as “Remove logs after:”
+that need the field to finish the sentence. Use “Call log expiration date”
+or ask “How long should logs be stored?”
+
+Keep help specific to the format or validation rule. For example, list
+password requirements before someone starts to type.
+
+### Required field indicator
+
+Ask only for information you need. Remove unnecessary fields.
+Use text or a required indicator to mark the fields people must complete.
+
+### Validation
+
+Validate on submission. Checking syntax when a field loses focus can help,
+but people may press Tab just to explore the form. A screen reader user
+may miss an error that appears after focus moves away.
+
+Keep the submit button enabled. A disabled button can be hard to find
+with assistive technology. Explain missing or incorrect values on submission.
+
+### Errors
+
+Give a specific correction next to the field. See the
+[error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx)
+for help writing messages.
+
+### Optional compositional elements
+
+Use a prefix or suffix for context, such as a currency symbol or a character
+counter. Check the locale. American English puts the currency symbol before
+the amount and French puts it after. Keep a separate label.
+
+Put an action on the right. For example, a clear button saves people from
+deleting a long entry by hand. For two actions, keep the one that changes
+the value on the right. Put the other action, such as a help popover, on the left.
+
+## When to use a Textarea
+
+### Choose a field
+
+Space for several lines encourages a longer answer, such as a life story.
+The same space can confuse someone entering a first name. Use a single-line input for that.
+
+### Explain limits
+
+Set a character limit only when you can explain it. Show the reason and a
+counter. Type a job description to see the remaining count. The State motto
+field stops at 120 characters without warning or explanation.
+
+### Keep instructions visible
+
+Type the requested phrase in each field. The help stays visible while you
+check the first answer. The second field loses the instructions on the first keystroke.
+
+### Keep errors short
+
+Compare the Header and Phone number errors. Use at most two short sentences
+for help or an error. Link to instructions or offer a popover for more detail.
+
+### Keep labels visible
+
+Give Footer text a visible label above the field. A prefix inside the
+frame can look like part of the value.
+
+### Reserve disabled fields
+
+Disable Legal use only if another control can enable it. For fixed company
+information, use a read-only field or plain text so people can copy it.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup instructions](https://github.com/insert-ui/insert#readme).
+Import `TextArea` and `TextAreaProps` from `@insert-ui/react`.
+
+### Usage
+
+Select **foo** to focus the required field. The help stays visible after you type.
+
+### TextArea props
+
+- Supply `id` for the label and `name` for form submission. Use `defaultValue` for an initial value or `value` with `onChange` to control it.
+- `variant` defaults to `"default"`. Use `"inverse"` with an inverse label on an inverse background.
+- `minRows` defaults to 3 and `maxRows` to 10. Use them instead of `rows`, `size` or `height`. The field fills its container. Set width on the container.
+- `resize` accepts `"none"` (default) or `"vertical"`.
+- `disabled`, `readOnly`, `required` and `hasError` are off by default. `hasError` sets `aria-invalid`. Spell checking is on by default.
+- `insertBefore` and `insertAfter` place content on either side of the control inside [InputBox](../input-box/input-box.mdx).
+- Native attributes such as `placeholder`, events, ARIA attributes and the ref reach the textarea. Use [Box](../box/box.mdx) style props, responsive values, states, `className` and `style` to customize it.

@@ -36,6 +36,8 @@ export * from "./components/text/index.ts";
 
 export * from "./components/detail-text/index.ts";
 
+export * from "./components/textarea/index.ts";
+
 export * from "./components/truncate/index.ts";
 
 export * from "./components/paragraph/index.ts";
