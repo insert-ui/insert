@@ -1,5 +1,7 @@
 export * from "./components/anchor/index.ts";
 
+export * from "./components/avatar/index.ts";
+
 export * from "./components/box/index.ts";
 
 export * from "./components/aspect-ratio/index.ts";

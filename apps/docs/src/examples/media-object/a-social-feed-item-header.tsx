@@ -1,23 +1,10 @@
-import { Box, Text, MediaBody, MediaFigure, MediaObject } from "@insert-ui/react";
+import { Avatar, Text, MediaBody, MediaFigure, MediaObject } from "@insert-ui/react";
 
 export default function ASocialFeedItemHeader() {
   return (
     <MediaObject as="div" verticalAlign="center">
-      <MediaFigure spacing="space40">
-        <Box
-          alignItems="center"
-          aria-hidden="true"
-          as="span"
-          backgroundColor="colorBackgroundPrimary"
-          borderRadius="borderRadiusCircle"
-          color="colorTextInverse"
-          display="flex"
-          fontSize="fontSize20"
-          justifyContent="center"
-          size="sizeIcon70"
-        >
-          JB
-        </Box>
+      <MediaFigure as="div" spacing="space40">
+        <Avatar aria-hidden="true" name="James Baldwin" size="sizeIcon70" />
       </MediaFigure>
       <MediaBody as="div">
         <Text color="colorTextWeak" fontSize="fontSize20" lineHeight="lineHeight10">

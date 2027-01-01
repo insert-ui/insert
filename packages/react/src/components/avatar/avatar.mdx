@@ -1,0 +1,125 @@
+# Avatar
+
+Use an Avatar to represent a person or an entity. Use AvatarGroup to show several together.
+
+## About Avatar
+
+Choose a circle for a person and a rounded square for an entity such as a business.
+Compare the initials, portraits and icons below. An image takes priority over an
+icon. If you omit both, Avatar takes the initials from the name.
+
+Choose a size from the [Icon scale](../icon/icon.mdx#compare-icon-sizes).
+Use `sizeIcon30` or larger for initials so wide letters have room.
+
+## Accessibility
+
+Give every Avatar a `name`. Hover over the initials, image or drawing to see
+the full name. The name supplies the abbreviation title, the alternative text
+and title for an image, or the accessible title of an icon.
+
+If adjacent text already identifies the person, set `aria-hidden="true"` on
+the Avatar to avoid repeating the name. See the
+[social feed header](../media-object/media-object.mdx#a-social-feed-item-header).
+
+## Examples
+
+### Avatar variants
+
+The default `user` variant represents a person. Compare the user icon with
+the `entity` variant for a business.
+
+### Avatar with initials
+
+When you have no picture, pass the name without `src` or `icon`.
+Avatar takes the first letter of the first and last words. A single word gives one initial.
+
+Avatar supports the small Icon sizes for consistency. At `sizeIcon10` and
+`sizeIcon20`, wide initials such as W can get cut off. Avoid these sizes
+and the smaller `sizeIcon05` for initials.
+
+### Avatar with an image
+
+Pass the image path to `src`, just as you would for an HTML image.
+Keep the required `name`. Avatar crops the picture to fill the frame without
+stretching it. An empty or blank path shows the icon or initials instead.
+If the image fails to load, the browser uses its
+alternative text. To show initials instead, remove `src` and `icon`.
+
+### Avatar with an icon
+
+Import a Tabler drawing and pass it to `icon`. Avatar uses [Icon](../icon/icon.mdx)
+to display it. Supply a `name` even when you use a familiar drawing. Compare the
+user drawings with the icons for Engage, Flex, Voice, Studio and Interconnect.
+
+### Changing the color of an Avatar
+
+Use color to distinguish nearby Avatars. The examples show `default`,
+`decorative10`, `decorative20`, `decorative30` and `decorative40` in order.
+Do not use these colors to indicate a warning, an error or success.
+
+### Responsive sizing
+
+Resize the window. The initials, image and icon change size together at 400
+and 1024 pixels. A fourth entry applies at 1232 pixels. Use `null` to skip a breakpoint.
+
+### Default Avatar Group
+
+Set `size` and `variant` on AvatarGroup. They override each child's size
+and shape. Both settings control how far the Avatars overlap. Large circles
+overlap more than rounded squares. A responsive size array keeps the same
+`spaceNegative20` overlap at every width. Browsers without CSS `:has()` support
+show the Avatars side by side without overlap.
+
+### Avatar Group with overflow
+
+AvatarGroup shows all its children. For more than three entries, show the
+first three and add a count beside the group. Use a
+[link-style Button](../button/button.mdx#link-style-buttons) when readers
+can see more details. Activate **+5** to see the other five names. Press
+Escape to close the popover. Use bold text for a count without an action.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install). Install
+`@insert-ui/react` and include your component files in the Panda scan.
+
+### Usage
+
+Import both components from `@insert-ui/react`. This group shows four
+people with the same size and shape.
+
+### Avatar props
+
+- `name` is a required string. `src` is an optional image URL. `icon` accepts the drawing type from `IconProps["icon"]`.
+- `size` accepts an icon size token or a responsive array. The default is `sizeIcon70`.
+- `variant` accepts `user` (default) or `entity`. `color` accepts the five values above. Images use the body background and a subtle border.
+- `AvatarContentProps` includes `name`, `src`, `icon` and `size`. Use `AvatarProps` for the complete component.
+
+### AvatarGroup props
+
+`AvatarGroupProps` requires `children`, `size` and `variant`. Use the same
+size and variant values as Avatar. Pass the Avatars in reading order.
+
+Both components render a `div`. They accept refs, events, ARIA attributes,
+[Box style props](../box/box.mdx#set-styles-with-tokens), `className` and `style`.
+The optional `element` string sets `data-paste-element`. It defaults to
+`AVATAR` or `AVATAR_GROUP`. Use style props and themes for customization.
+
+### Avatar size token map
+
+Use this table to match surrounding text or icons to an Avatar.
+
+| Size          | Font size    | Line height     | Icon size    |
+| ------------- | ------------ | --------------- | ------------ |
+| `sizeIcon05`  | `fontSize10` | `lineHeight05`  | `sizeIcon10` |
+| `sizeIcon10`  | `fontSize10` | `lineHeight10`  | `sizeIcon10` |
+| `sizeIcon20`  | `fontSize10` | `lineHeight20`  | `sizeIcon10` |
+| `sizeIcon30`  | `fontSize10` | `lineHeight30`  | `sizeIcon10` |
+| `sizeIcon40`  | `fontSize10` | `lineHeight40`  | `sizeIcon10` |
+| `sizeIcon50`  | `fontSize10` | `lineHeight50`  | `sizeIcon20` |
+| `sizeIcon60`  | `fontSize10` | `lineHeight60`  | `sizeIcon20` |
+| `sizeIcon70`  | `fontSize20` | `lineHeight70`  | `sizeIcon30` |
+| `sizeIcon80`  | `fontSize30` | `lineHeight80`  | `sizeIcon40` |
+| `sizeIcon90`  | `fontSize40` | `lineHeight90`  | `sizeIcon50` |
+| `sizeIcon100` | `fontSize60` | `lineHeight100` | `sizeIcon70` |
+| `sizeIcon110` | `fontSize70` | `lineHeight110` | `sizeIcon80` |

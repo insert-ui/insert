@@ -1,4 +1,4 @@
-import { Box, Text, MediaBody, MediaFigure, MediaObject } from "@insert-ui/react";
+import { Avatar, Box, Text, MediaBody, MediaFigure, MediaObject } from "@insert-ui/react";
 
 export default function ChatLogBubble() {
   return (
@@ -20,21 +20,8 @@ export default function ChatLogBubble() {
             Chimamanda Ngozi Adichie
           </Text>
         </MediaBody>
-        <MediaFigure align="end" spacing="space40">
-          <Box
-            alignItems="center"
-            aria-hidden="true"
-            as="span"
-            backgroundColor="colorBackgroundPrimary"
-            borderRadius="borderRadiusCircle"
-            color="colorTextInverse"
-            display="flex"
-            fontSize="fontSize20"
-            justifyContent="center"
-            size="sizeIcon50"
-          >
-            CA
-          </Box>
+        <MediaFigure align="end" as="div" spacing="space40">
+          <Avatar aria-hidden="true" name="Chimamanda Ngozi Adichie" size="sizeIcon50" />
         </MediaFigure>
       </MediaObject>
     </Box>
