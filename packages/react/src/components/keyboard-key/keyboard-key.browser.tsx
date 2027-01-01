@@ -245,7 +245,7 @@ test("Meta release, changed symbol names and window blur clear held keys", async
 function pressCommandKey(key: string, repeat = false) {
   window.dispatchEvent(
     new KeyboardEvent("keydown", {
-      code: "Key" + key,
+      code: "Key" + key.toUpperCase(),
       key,
       metaKey: true,
       repeat,
@@ -310,4 +310,34 @@ test("releasing Command keeps Control held for the next shortcut", async () => {
   await userEvent.keyboard("{/Meta}k{/Control}");
   expect(press).toHaveBeenCalledTimes(2);
   expect(output.textContent).toBe("");
+});
+
+test("adding Shift to Command waits for a fresh letter before firing a shifted shortcut", async () => {
+  const press = vi.fn();
+
+  function Example() {
+    const { activeKeys } = useKeyCombinations({
+      combinations: [
+        { keys: ["Meta", "B"], onCombinationPress: () => press("bold") },
+        { keys: ["Meta", "Shift", "B"], onCombinationPress: () => press("shifted B") },
+        { keys: ["Meta", "Shift", "I"], onCombinationPress: () => press("shifted I") },
+      ],
+    });
+
+    return <output>{activeKeys.join(",")}</output>;
+  }
+
+  const output = render(<Example />);
+  await userEvent.keyboard("{Meta>}");
+  pressCommandKey("b");
+  await userEvent.keyboard("{Shift>}");
+  expect(press.mock.calls).toEqual([["bold"]]);
+  expect(output.textContent).toBe("meta,shift");
+  pressCommandKey("B");
+  pressCommandKey("B", true);
+  pressCommandKey("I");
+  expect(press.mock.calls).toEqual([["bold"], ["shifted B"], ["shifted I"]]);
+  await userEvent.keyboard("{/Meta}");
+  expect(output.textContent).toBe("shift");
+  await userEvent.keyboard("{/Shift}");
 });

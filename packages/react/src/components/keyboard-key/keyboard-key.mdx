@@ -181,6 +181,7 @@ It returns only `activeKeys` in an object. The first matching entry controls the
 Both hooks start with an empty array. Names are lowercase in `activeKeys`.
 Order and case do not affect matching. Pressing the exact set of keys fires
 the callback once. Extra keys and automatic repeats do not trigger it.
-While you hold Command, each new non-modifier key replaces the previous one.
-Releasing Command clears those keys and keeps other held modifiers active.
+While you hold Command, each new press clears the previous non-modifier key.
+For example, after Command B, pressing Shift alone does not trigger Command Shift B.
+Press B again to trigger it. Releasing Command keeps other held modifiers active.
 Leaving the window clears all keys. Unmounting removes the listeners.

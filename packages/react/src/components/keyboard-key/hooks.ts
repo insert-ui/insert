@@ -38,22 +38,24 @@ function createKeyboard() {
         return;
       }
 
-      const commandKey = activeKeys.includes("meta") && !modifiers.has(key);
+      const commandHeld = activeKeys.includes("meta");
+      const freshCommandKey = commandHeld && !modifiers.has(key);
 
-      if (commandKey) {
+      if (!freshCommandKey && keysByCode.has(code)) {
+        return;
+      }
+
+      if (!freshCommandKey && activeKeys.includes(key)) {
+        keysByCode.set(code, key);
+
+        return;
+      }
+
+      if (commandHeld) {
         keepModifiers();
       }
 
-      if (keysByCode.has(code)) {
-        return;
-      }
-
       keysByCode.set(code, key);
-
-      if (!commandKey && activeKeys.includes(key)) {
-        return;
-      }
-
       activeKeys = [...new Set(keysByCode.values())];
       notify();
 
