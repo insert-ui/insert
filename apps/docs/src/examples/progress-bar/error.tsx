@@ -18,17 +18,13 @@ export default function RetryUpload() {
         isIndeterminate={retrying}
         value={50}
       />
-      <DetailText color={retrying ? "colorTextWeak" : "colorTextError"} id={help} role="status">
-        {retrying ? (
-          "Retrying upload…"
-        ) : (
-          <>
-            Upload failed.{" "}
-            <Button onPress={() => setRetrying(true)} variant="link">
-              Retry upload
-            </Button>
-          </>
-        )}
+      <DetailText color={retrying ? "colorTextWeak" : "colorTextError"}>
+        <Box as="span" id={help} role="status">
+          {retrying ? "Retrying upload…" : "Upload failed."}
+        </Box>{" "}
+        <Button loading={retrying} onPress={() => setRetrying(true)} variant="link">
+          Retry upload
+        </Button>
       </DetailText>
     </Box>
   );

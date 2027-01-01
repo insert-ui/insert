@@ -63,7 +63,7 @@ export function ProgressBar({
     id,
     isIndeterminate,
     maxValue,
-    value,
+    value: Number.isNaN(value) ? 0 : value,
     valueLabel,
   });
 

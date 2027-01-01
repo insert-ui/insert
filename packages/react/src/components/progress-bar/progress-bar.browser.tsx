@@ -61,6 +61,7 @@ test("explicit names take precedence and unknown progress has no value", async (
 
 test.each([
   [undefined, undefined, 0, 0],
+  [Number.NaN, 100, 0, 0],
   [-1, 100, 0, 0],
   [688, 834, 688, 82],
   [120, 100, 100, 100],
