@@ -1,0 +1,129 @@
+# Skeleton Loader
+
+Use Skeleton Loader when you know the shape of the content that will appear.
+
+## About Skeleton Loader
+
+A placeholder shows where content will appear while the page loads. People can
+anticipate the layout before they can read the content. This can reduce
+frustration and make the page feel more responsive. Learn more about
+[perceived performance](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Perceived_performance).
+
+Use [Spinner](../spinner/spinner.mdx) when a task has no predictable layout.
+For example, a spinner can show that a request is in progress. A row of
+placeholders can also show people where to expect the results.
+
+### Replace content while it loads
+
+Put the placeholder where the text will go. Open **View TSX** to see how
+the same condition shows the placeholder or the line of text.
+
+## Accessibility
+
+Skeleton Loader sets `aria-busy="true"` to indicate that content is loading.
+This attribute alone does not announce a message. If a group of shapes
+represents one request, give the group one loading message.
+
+Keep a single `role="status"` outside the busy region. Update its text when
+loading starts and when the request succeeds or fails. If the message is
+already visible, use that text for the status. Otherwise, use
+[Screen Reader Only](../screen-reader-only/screen-reader-only.mdx).
+Set `aria-hidden` on decorative placeholders or their wrapper. Keep the
+status and loaded content outside that hidden wrapper.
+
+Turn on reduced motion in your operating system. The highlight should stop
+moving and the placeholder should stay visible.
+
+## Examples
+
+Choose **Load content** to replace the shapes with the result. Choose
+**Reset** to see the placeholders again.
+
+### Default Skeleton Loader
+
+The default line fills the available width in a block layout. Its height is
+`sizeIcon20` and its corner radius is `borderRadius20`. Set `width` to
+represent a shorter line.
+
+### Changing the Skeleton Loader height
+
+Set `height` to a [sizing token](../box/box.mdx#set-styles-with-tokens).
+For a measurement that changes at runtime, use `style`. The slider starts
+at 150 pixels. Use the arrow keys to change the height. CSS lengths such
+as `px` and `rem` work in `style`. A percentage height needs a containing
+block with a definite height.
+
+### Loading text
+
+Use a short line for a short label. Compare its width with the loaded text.
+
+### Loading a paragraph
+
+Use a vertical [Stack](../stack/stack.mdx) to match the space between lines.
+Shorten the last line. With a screen reader, check that **Reset** gives one
+"Loading paragraph" update for all five lines.
+
+### Loading a heading
+
+Match the height of each heading. Compare the six sizes before and after
+the headings appear. Keep the heading levels in the loaded content.
+
+### Loading buttons
+
+Reserve space for each button. Press Tab to check that the placeholders
+stay out of the tab order. The buttons become available when they load.
+
+### Loading an avatar
+
+Set `size` to the avatar size and `borderRadius` to `borderRadiusCircle`.
+The initials should fit the same circle.
+
+### Loading an icon
+
+Use the icon's size for both dimensions. The calendar replaces a square
+that uses `sizeIcon30`.
+
+### Loading a card
+
+Keep the card frame in place. Use a taller placeholder for the heading
+and a stack of lines for the paragraph.
+
+### Loading a table
+
+Keep the column headers visible. Use a fixed table layout so the columns
+stay in place. Vary the widths of the name placeholders and use the same
+width for each date. On a narrow screen, scroll across the table.
+
+## API
+
+### Installation and usage
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include the files
+that use Skeleton Loader in Panda's scan.
+
+```tsx
+import { SkeletonLoader, Text } from "@insert-ui/react";
+
+function Summary({ loaded }: { loaded: boolean }) {
+  return loaded ? <Text as="span">Single line of text</Text> : <SkeletonLoader width="size10" />;
+}
+```
+
+### Props
+
+`SkeletonLoaderProps` has no required props. The empty div accepts a ref,
+HTML attributes, events, `className`, `style` and [Box](../box/box.mdx)
+style props. The placeholder ignores pointer input.
+
+- Set `size` for a square. Set `width` or `height` to override one dimension.
+  Use sizing tokens for these props and for `minWidth`, `maxWidth`,
+  `minHeight` and `maxHeight`. Use responsive values to change the shape
+  at a breakpoint. Use `display` to change how the div fits in the layout.
+- Use radius tokens for `borderRadius`, `borderTopLeftRadius`,
+  `borderTopRightRadius`, `borderBottomLeftRadius` and `borderBottomRightRadius`.
+- The surface uses `colorBackgroundStrong`. The highlight uses
+  `colorBackground` and repeats every 4.5 seconds.
+
+When migrating from Paste, replace raw dimension strings with sizing tokens.
+Use `style` for measured values. Replace `element` and `CustomizationProvider`
+with style props for individual instances and theme overrides for shared colors.

@@ -50,6 +50,12 @@ export function insertConfig(include: Array<string>) {
     strictTokens: true,
     theme: {
       breakpoints: { lg: "1232px", md: "1024px", sm: "400px" },
+      keyframes: {
+        insertSkeletonLoader: {
+          "0%": { transform: "translateX(-100%) skew(155deg)" },
+          "50%, 100%": { transform: "translateX(100%) skew(155deg)" },
+        },
+      },
       semanticTokens: createSemanticTokens(lightTheme),
     },
     utilities,
