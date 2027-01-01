@@ -1,0 +1,85 @@
+# Truncate
+
+Use Truncate to shorten text or a link that must fit on one line.
+
+## About Truncate
+
+Wrap the full text in Truncate. Set a width or maximum width on its parent.
+If the text overflows, an ellipsis (…) replaces the part that does not fit.
+Widen the container and the hidden text comes back.
+
+Use Truncate for breadcrumbs, long URLs and long friendly names. Let page
+headings, titles, labels, errors, validation messages, notifications and
+service identifiers (SIDs) wrap so people can read them in full. A long
+friendly name that doubles as a page title is an exception.
+
+Truncate works on one line only. To shorten text across several lines,
+use a separate solution such as a JavaScript line limit.
+
+## Accessibility
+
+Truncate keeps the full text in the page for assistive technology. You
+decide whether people can still understand the visible part. Check what
+remains at 200% zoom. A browser can show the title on hover. People who
+use a keyboard or touch screen may never see it. If they need the whole
+message to act, let it wrap.
+
+## Examples
+
+### Basic Truncate
+
+Compare the paragraph with and without `maxWidth="size30"` on the
+[Box](../box/box.mdx). If the container can grow to fit the sentence,
+there is no overflow and no ellipsis.
+
+### Truncate URL
+
+Put Truncate inside an [Anchor](../anchor/anchor.mdx) so the entire URL
+remains the link name. Tab to the link and check that you can see its
+focus ring. The title describes the destination.
+
+### Keep the external link icon visible
+
+When you use `showExternal`, the icon needs space beside the label.
+Put the Anchor in a [Flex](../flex/flex.mdx) row. Set `minWidth="size0"`
+on the Anchor so it can shrink. Use `display="inline-flex"` and
+`alignItems="center"` to keep the icon beside the text. Wrap only the
+label in Truncate. Translate `i18nExternalLinkLabel` into the same
+language as the link.
+
+Narrow the row. The label should end in an ellipsis and the icon should
+stay visible. Tab to the link and check that the focus ring surrounds both.
+
+## Do and don't
+
+Shorten a description when space is limited. In the error below, the
+ellipsis hides the fact that the account is suspended. Show the full
+error so people know what happened.
+
+## API
+
+### Installation and usage
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include files
+that use Truncate in Panda’s scan.
+
+```tsx
+import { Truncate } from "@insert-ui/react";
+```
+
+### Props
+
+- `children` (required, `NonNullable<ReactNode>`) supplies the complete content.
+- `title` (required, `string`) supplies the native title. Match the full text
+  or describe the destination of a link.
+
+Truncate renders a `span` and accepts a ref to its `HTMLSpanElement`,
+events, HTML and ARIA attributes. As in Paste, `as` accepts a tag name
+but the element stays a span.
+
+The inline block aligns to the bottom and inherits text decoration.
+It uses a maximum width of 100%, hides overflow and prevents wrapping.
+Use [Box](../box/box.mdx) style props, `className` or `style` to override
+these defaults. In a [Flex](../flex/flex.mdx) row, put Truncate directly
+next to its siblings. If you wrap it, set `minWidth="size0"` on the flex
+item so it can shrink.
