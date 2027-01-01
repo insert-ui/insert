@@ -77,8 +77,8 @@ const sizes = {
 
 export const avatarStyles = /* @__PURE__ */ cva({
   base: {
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
-    "& > img": { height: "[100%]", width: "[100%]" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    "& > img": { height: "[100%]", objectFit: "cover", width: "[100%]" },
     alignItems: { base: "center" },
     display: { base: "flex" },
     flexShrink: { base: 0 },

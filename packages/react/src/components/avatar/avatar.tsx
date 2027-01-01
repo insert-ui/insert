@@ -26,10 +26,16 @@ export type AvatarProps = AvatarContentProps &
 
 const Frame = /* @__PURE__ */ styled(Box<"div">, avatarStyles);
 
+const graphemes = /* @__PURE__ */ new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+function initial(word: string) {
+  return graphemes.segment(word).containing(0)?.segment ?? "";
+}
+
 function initials(name: string) {
   const words = name.trim().split(/\s+/u);
 
-  return (words[0]?.charAt(0) ?? "") + (words.length > 1 ? words.at(-1)?.charAt(0) : "");
+  return initial(words[0]!) + (words.length > 1 ? initial(words.at(-1)!) : "");
 }
 
 export function Avatar({
@@ -43,6 +49,7 @@ export function Avatar({
   ...props
 }: AvatarProps): JSX.Element {
   const group = useContext(AvatarGroupContext);
+  const image = src?.trim();
   const dimensions = group?.size ?? size;
   const [base, sm, md, lg] = [dimensions].flat();
 
@@ -54,11 +61,11 @@ export function Avatar({
       sizeLg={lg ?? undefined}
       sizeMd={md ?? undefined}
       sizeSm={sm ?? undefined}
-      tone={src == null ? color : "image"}
+      tone={image ? "image" : color}
       variant={group?.variant ?? variant}
     >
-      {src != null ? (
-        <Box alt={name} as="img" src={src} title={name} />
+      {image ? (
+        <Box alt={name} as="img" src={image} title={name} />
       ) : icon ? (
         <Icon icon={icon} title={name} />
       ) : (

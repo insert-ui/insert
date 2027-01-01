@@ -18,18 +18,33 @@ export const AvatarGroupContext = createContext<Group | null>(null);
 
 const styles = /* @__PURE__ */ cva({
   base: {
-    '&[hidden]:not([hidden="until-found"])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     alignItems: { base: "center" },
     display: { base: "flex" },
     flexWrap: { base: "wrap" },
   },
   variants: {
     overlap: {
-      large: { "& > :not([hidden]) ~ *": { marginInlineStart: "spaceNegative30" } },
-      larger: { "& > :not([hidden]) ~ *": { marginInlineStart: "spaceNegative40" } },
-      largest: { "& > :not([hidden]) ~ *": { marginInlineStart: "spaceNegative50" } },
-      regular: { "& > :not([hidden]) ~ *": { marginInlineStart: "spaceNegative20" } },
-      small: { "& > :not([hidden]) ~ *": { marginInlineStart: "spaceNegative10" } },
+      large: {
+        "& > *": { marginInlineEnd: "spaceNegative30" },
+        paddingInlineEnd: { base: "space30" },
+      },
+      larger: {
+        "& > *": { marginInlineEnd: "spaceNegative40" },
+        paddingInlineEnd: { base: "space40" },
+      },
+      largest: {
+        "& > *": { marginInlineEnd: "spaceNegative50" },
+        paddingInlineEnd: { base: "space50" },
+      },
+      regular: {
+        "& > *": { marginInlineEnd: "spaceNegative20" },
+        paddingInlineEnd: { base: "space20" },
+      },
+      small: {
+        "& > *": { marginInlineEnd: "spaceNegative10" },
+        paddingInlineEnd: { base: "space10" },
+      },
     },
   },
 });

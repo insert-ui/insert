@@ -40,6 +40,7 @@ test("a loaded image takes priority over the icon and keeps the full name", asyn
   expect(image.title).toBe(image.alt);
   expect(image.width).toBe(32);
   expect(image.height).toBe(32);
+  expect(computed(image, "object-fit")).toBe("cover");
   expect(frame.querySelector("svg")).toBeNull();
   expect(computed(frame, "background-color")).toBe(
     resolve("background-color", lightTheme.backgroundColors.colorBackgroundBody),
@@ -208,3 +209,94 @@ test.each(["10", "20", "30", "40"] as const)(
     );
   },
 );
+
+test("blank sources keep the icon or complete initials and use the selected color", async () => {
+  const row = render(
+    <div>
+      <Avatar color="decorative20" name="👩🏽‍💻 Support" src="" />
+      <Avatar name="Ána Smith" src="  " />
+      <Avatar icon={IconUser} name="Alex" src="  " />
+    </div>,
+  );
+
+  expect(row.querySelector("img")).toBeNull();
+  expect(row.firstElementChild?.textContent).toBe("👩🏽‍💻S");
+  expect(row.children[1]?.textContent).toBe("ÁS");
+  expect(computed(row.firstElementChild!, "background-color")).toBe(
+    resolve("background-color", lightTheme.backgroundColors.colorBackgroundDecorative20Weakest),
+  );
+  await expect.element(page.getByRole("img", { name: "Alex" })).toBeVisible();
+});
+
+test.each(["ltr", "rtl"])(
+  "wrapped rows start flush in %s and fit exactly at the breakpoint",
+  (dir) => {
+    const group = render(
+      <AvatarGroup dir={dir} size="sizeIcon110" style={{ width: 150 }} variant="user">
+        <Avatar name="Alice" />
+        <Avatar name="Bob" />
+        <Avatar name="Chris" />
+      </AvatarGroup>,
+    );
+
+    const positions = () =>
+      [...group.children].map((child) => {
+        const bounds = group.getBoundingClientRect();
+        const box = child.getBoundingClientRect();
+
+        return [
+          dir === "ltr" ? box.left - bounds.left : bounds.right - box.right,
+          box.top - bounds.top,
+        ];
+      });
+
+    expect(positions()).toEqual([
+      [0, 0],
+      [48, 0],
+      [0, 64],
+    ]);
+    expect(group.scrollWidth).toBe(group.clientWidth);
+    group.setAttribute("style", "width:160px");
+    expect(positions()).toEqual([
+      [0, 0],
+      [48, 0],
+      [96, 0],
+    ]);
+  },
+);
+
+test("until-found stays in layout regardless of case", () => {
+  const row = render(
+    <div>
+      <Avatar name="Jane" />
+      <AvatarGroup size="sizeIcon70" variant="user">
+        <Avatar name="John" />
+      </AvatarGroup>
+    </div>,
+  );
+
+  for (const item of row.children) {
+    item.setAttribute("hidden", "Until-Found");
+    expect(computed(item, "display")).toBe("flex");
+  }
+});
+
+test("responsive style overrides preserve defaults below the breakpoint", async () => {
+  const group = render(
+    <AvatarGroup alignItems={{ sm: "flex-start" }} size="sizeIcon70" variant="entity">
+      <Avatar borderRadius={{ sm: "borderRadius0" }} name="Jane" width={{ sm: "sizeIcon90" }} />
+    </AvatarGroup>,
+  );
+
+  const avatar = group.firstElementChild!;
+  await page.viewport(399, 600);
+  expect(computed(group, "align-items")).toBe("center");
+  expect(computed(avatar, "border-radius")).toBe(
+    resolve("border-radius", lightTheme.radii.borderRadius30),
+  );
+  expect(avatar.clientWidth).toBe(32);
+  await page.viewport(400, 600);
+  expect(computed(group, "align-items")).toBe(resolve("align-items", "flex-start"));
+  expect(computed(avatar, "border-radius")).toBe("0px");
+  expect(avatar.clientWidth).toBe(40);
+});

@@ -40,7 +40,9 @@ and the smaller `sizeIcon05` for initials.
 ### Avatar with an image
 
 Pass the image path to `src`, just as you would for an HTML image.
-Keep the required `name`. If the image fails to load, the browser uses its
+Keep the required `name`. Avatar crops the picture to fill the frame without
+stretching it. An empty or blank path shows the icon or initials instead.
+If the image fails to load, the browser uses its
 alternative text. To show initials instead, remove `src` and `icon`.
 
 ### Avatar with an icon
