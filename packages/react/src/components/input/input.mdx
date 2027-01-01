@@ -56,7 +56,7 @@ Choose a default that causes no harm if someone accepts it by mistake. Explain t
 
 ### Translate the buttons
 
-Supply `i18nStepUpLabel` and `i18nStepDownLabel` in the reader's language. Increase the amount to make both buttons available. Their accessible names are "incrementar" and "decrementar". Translating these names does not change the browser's number format.
+Supply `i18nStepUpLabel` and `i18nStepDownLabel` in the reader's language. Press Tab to focus the increase button. Press Enter to increase the amount and return focus to the field. Both buttons are now available. Their accessible names are "incrementar" and "decrementar". Translating these names does not change the browser's number format.
 
 ## States
 
@@ -153,6 +153,12 @@ Both parts accept the [input types](#choose-an-input-type) above. Set `id` for t
 `disabled`, `readOnly`, `required` and `hasError` default to false. `hasError` sets `aria-invalid`. It does not block submission. Native constraints such as `required`, `pattern`, `min`, `max` and `step` control validity.
 
 Number inputs step by 1 unless you supply `step`. Use `step="any"` to allow any precision. Input hides the step buttons for that setting and for disabled or read-only fields. Each step returns focus to the input.
+
+### Migrate number inputs from Paste
+
+Paste supplied English names for the step buttons. Insert requires both `i18nStepDownLabel` and `i18nStepUpLabel` when the buttons can appear. Provide both even if the value starts at a limit or the field can switch between editable and disabled.
+
+You can omit both labels for a number field that always has `disabled`, `readOnly` or `step="any"`. Other input types and InputElement do not need step labels.
 
 ### InputElement props
 

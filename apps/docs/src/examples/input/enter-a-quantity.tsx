@@ -10,8 +10,8 @@ export default function EnterAQuantity() {
       <Input
         aria-describedby={id + "-help"}
         defaultValue="0"
-        i18nStepDownLabel="Decrease amount"
-        i18nStepUpLabel="Increase amount"
+        i18nStepDownLabel="Decrease reload amount"
+        i18nStepUpLabel="Increase reload amount"
         id={id}
         max="1000"
         min="0"

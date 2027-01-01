@@ -6,13 +6,15 @@ import { Button } from "../button/index.ts";
 import { Icon } from "../icon/index.ts";
 import type { InputProps } from "./input.tsx";
 
+declare const process: { env: { NODE_ENV?: string } };
+
 type NumberButtonsProps = Pick<InputProps, "i18nStepDownLabel" | "i18nStepUpLabel" | "variant"> & {
   input: RefObject<HTMLInputElement | null>;
 };
 
 export function NumberButtons({
-  i18nStepDownLabel = "step value down",
-  i18nStepUpLabel = "step value up",
+  i18nStepDownLabel,
+  i18nStepUpLabel,
   input,
   variant,
 }: NumberButtonsProps): JSX.Element {
@@ -65,6 +67,13 @@ export function NumberButtons({
     field.dispatchEvent(new Event("input", { bubbles: true }));
     field.dispatchEvent(new Event("change", { bubbles: true }));
     field.focus();
+  }
+
+  if (
+    process.env.NODE_ENV !== "production" &&
+    (!i18nStepDownLabel?.trim() || !i18nStepUpLabel?.trim())
+  ) {
+    throw new Error("Input needs i18nStepDownLabel and i18nStepUpLabel for number buttons.");
   }
 
   const inverse = variant === "inverse";

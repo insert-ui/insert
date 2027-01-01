@@ -10,11 +10,19 @@ import { NumberButtons } from "./number-buttons.tsx";
 
 export type InputVariants = NonNullable<InputBoxProps["variant"]>;
 
+type WithoutStepButtons =
+  | { type?: Exclude<InputElementProps["type"], "number"> }
+  | { disabled: true }
+  | { readOnly: true }
+  | { step: "any" };
+
+type StepLabels =
+  | { i18nStepDownLabel: string; i18nStepUpLabel: string }
+  | (WithoutStepButtons & { i18nStepDownLabel?: never; i18nStepUpLabel?: never });
+
 export type InputProps = InputElementProps &
-  Pick<InputBoxProps, "insertAfter" | "insertBefore"> & {
-    i18nStepDownLabel?: string;
-    i18nStepUpLabel?: string;
-  };
+  Pick<InputBoxProps, "insertAfter" | "insertBefore"> &
+  StepLabels;
 
 const FieldDisplay = /* @__PURE__ */ styled(Box<"div">, {
   base: { display: { base: "contents" } },

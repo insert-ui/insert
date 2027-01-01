@@ -109,9 +109,9 @@ for (const variant of ["default", "inverse"] as const) {
   test(variant + " disabled, read-only and continuous quantities have no step actions", () => {
     const root = render(
       <div>
-        <Input {...labels} aria-label="Disabled" disabled type="number" variant={variant} />
-        <Input {...labels} aria-label="Fixed" readOnly type="number" variant={variant} />
-        <Input {...labels} aria-label="Any" step="any" type="number" variant={variant} />
+        <Input aria-label="Disabled" disabled type="number" variant={variant} />
+        <Input aria-label="Fixed" readOnly type="number" variant={variant} />
+        <Input aria-label="Any" step="any" type="number" variant={variant} />
       </div>,
     );
 
@@ -149,12 +149,16 @@ test("number buttons follow native steps, arrow keys, one-sided limits and reset
   const down = page.getByRole("button", { name: "decrementar" });
   const up = page.getByRole("button", { name: "incrementar" });
   await expect.element(down).not.toBeInTheDocument();
-  await up.click();
+  await userEvent.keyboard("{Tab}{Tab}");
+  await expect.element(up).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
   expect(ref.current).toHaveValue(0.2);
   expect(ref.current).toHaveFocus();
   await userEvent.keyboard("{ArrowUp}");
   expect(ref.current).toHaveValue(0.3);
-  await down.click();
+  await userEvent.keyboard("{Tab}{Tab}");
+  await expect.element(down).toHaveFocus();
+  await userEvent.keyboard(" ");
   expect(ref.current).toHaveValue(0.2);
   await page.getByText("Reset").click();
   expect(ref.current).toHaveValue(0.1);

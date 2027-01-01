@@ -12,8 +12,8 @@ export default function QuantitiesAndIdentifiers() {
       <Label htmlFor={id}>Reload amount</Label>
       <Input
         defaultValue="0"
-        i18nStepDownLabel="Decrease amount"
-        i18nStepUpLabel="Increase amount"
+        i18nStepDownLabel="Decrease reload amount"
+        i18nStepUpLabel="Increase reload amount"
         id={id}
         max="1000"
         min="0"
