@@ -28,24 +28,34 @@ const styles = /* @__PURE__ */ cva({
   variants: {
     overlap: {
       large: {
-        "& > *": { marginInlineEnd: "spaceNegative30" },
-        [hasMembers]: { paddingInlineEnd: "space30" },
+        [hasMembers]: {
+          "& > *": { marginInlineEnd: "spaceNegative30" },
+          paddingInlineEnd: "space30",
+        },
       },
       larger: {
-        "& > *": { marginInlineEnd: "spaceNegative40" },
-        [hasMembers]: { paddingInlineEnd: "space40" },
+        [hasMembers]: {
+          "& > *": { marginInlineEnd: "spaceNegative40" },
+          paddingInlineEnd: "space40",
+        },
       },
       largest: {
-        "& > *": { marginInlineEnd: "spaceNegative50" },
-        [hasMembers]: { paddingInlineEnd: "space50" },
+        [hasMembers]: {
+          "& > *": { marginInlineEnd: "spaceNegative50" },
+          paddingInlineEnd: "space50",
+        },
       },
       regular: {
-        "& > *": { marginInlineEnd: "spaceNegative20" },
-        [hasMembers]: { paddingInlineEnd: "space20" },
+        [hasMembers]: {
+          "& > *": { marginInlineEnd: "spaceNegative20" },
+          paddingInlineEnd: "space20",
+        },
       },
       small: {
-        "& > *": { marginInlineEnd: "spaceNegative10" },
-        [hasMembers]: { paddingInlineEnd: "space10" },
+        [hasMembers]: {
+          "& > *": { marginInlineEnd: "spaceNegative10" },
+          paddingInlineEnd: "space10",
+        },
       },
     },
   },

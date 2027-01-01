@@ -67,7 +67,8 @@ and 1024 pixels. A fourth entry applies at 1232 pixels. Use `null` to skip a bre
 Set `size` and `variant` on AvatarGroup. They override each child's size
 and shape. Both settings control how far the Avatars overlap. Large circles
 overlap more than rounded squares. A responsive size array keeps the same
-`spaceNegative20` overlap at every width.
+`spaceNegative20` overlap at every width. Browsers without CSS `:has()` support
+show the Avatars side by side without overlap.
 
 ### Avatar Group with overflow
 
