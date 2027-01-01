@@ -24,6 +24,8 @@ export * from "./components/sibling-box/index.ts";
 
 export * from "./components/icon/index.ts";
 
+export * from "./components/corner-ornament/index.ts";
+
 export * from "./components/inline-code/index.ts";
 
 export * from "./components/skeleton-loader/index.ts";
