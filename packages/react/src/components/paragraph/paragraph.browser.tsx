@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { expect, test, vi } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { darkTheme, lightTheme } from "../../tokens/index.ts";
 import { Stack } from "../stack/index.ts";
@@ -81,4 +81,49 @@ test("the paragraph receives attributes, style overrides and focus events from a
   await userEvent.tab();
   expect(document.activeElement).toBe(paragraph.querySelector("a"));
   expect(onFocus).toHaveBeenCalledOnce();
+});
+
+test("undefined style props keep the paragraph defaults", () => {
+  const paragraph = render(
+    <div style={{ fontWeight: 700 }}>
+      <Paragraph data-target fontWeight={undefined} lineHeight={undefined} marginBottom={undefined}>
+        Delivery updates
+      </Paragraph>
+    </div>,
+  );
+
+  expect(computed(paragraph, "font-weight")).toBe(lightTheme.fontWeights.fontWeightNormal);
+  expect(computed(paragraph, "line-height")).toBe(
+    resolve("line-height", lightTheme.lineHeights.lineHeight40),
+  );
+  expect(computed(paragraph, "margin-bottom")).toBe(
+    resolve("margin-bottom", lightTheme.spacings.space70),
+  );
+});
+
+test("responsive overrides keep the paragraph defaults below md", async () => {
+  const paragraph = render(
+    <div style={{ fontWeight: 700 }}>
+      <Paragraph
+        data-target
+        fontWeight={{ md: "fontWeightMedium" }}
+        lineHeight={{ md: "lineHeight50" }}
+        marginBottom={{ md: "space0" }}
+      >
+        Delivery updates
+      </Paragraph>
+    </div>,
+  );
+
+  const { fontWeights, lineHeights, spacings } = lightTheme;
+
+  for (const [width, weight, height, margin] of [
+    [1023, fontWeights.fontWeightNormal, lineHeights.lineHeight40, spacings.space70],
+    [1024, fontWeights.fontWeightMedium, lineHeights.lineHeight50, spacings.space0],
+  ] as const) {
+    await page.viewport(width, 600);
+    expect(computed(paragraph, "font-weight")).toBe(weight);
+    expect(computed(paragraph, "line-height")).toBe(resolve("line-height", height));
+    expect(computed(paragraph, "margin-bottom")).toBe(resolve("margin-bottom", margin));
+  }
 });
