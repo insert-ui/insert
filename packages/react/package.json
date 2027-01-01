@@ -71,7 +71,8 @@
     "@tabler/icons-react": "3.64.0",
     "csstype": "3.2.4",
     "react-aria": "3.54.0",
-    "react-aria-components": "1.23.0"
+    "react-aria-components": "1.23.0",
+    "react-textarea-autosize": "8.5.9"
   },
   "devDependencies": {
     "@pandacss/dev": "2.7.0",
