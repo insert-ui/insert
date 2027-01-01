@@ -6,6 +6,8 @@ export * from "./components/input-box/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/card/index.ts";
+
 export * from "./components/screen-reader-only/index.ts";
 
 export * from "./components/separator/index.ts";

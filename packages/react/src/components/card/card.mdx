@@ -1,0 +1,161 @@
+# Card
+
+Use a Card to group a short piece of information with the actions that belong to it.
+Like a business card or a baseball card, each card should make sense on its own.
+
+## About cards
+
+Choose the content that fits your task. A common combination is a heading,
+a [Paragraph](../paragraph/paragraph.mdx) and a [Button](../button/button.mdx)
+or [Anchor](../anchor/anchor.mdx). None of these parts is required.
+
+### Card vs. Box
+
+Card is a [Box](../box/box.mdx) with a specific background, border width,
+border color and corner radius. Keep those features consistent so people can
+recognize a group of related items. If the defaults get in your way, check
+with the design system maintainers first. Another pattern may fit the task.
+Use Box for a general layout or a surface that needs a different appearance.
+
+## Accessibility
+
+Card renders an `article`. Give it one heading that describes its purpose.
+Choose the level that fits the page. To name the article, set `aria-labelledby`
+to the heading's `id`.
+
+Card has no built-in hover, click or focus behavior. Put actions on buttons
+and destinations on links inside the card. Press Tab in the examples.
+Focus should move to each control and skip the card itself.
+
+## Examples
+
+### Default card
+
+The book title, passage and author link share one surface. The default padding
+is `space100` on all four sides. Use a spacing token to change it.
+
+### Adjusting padding
+
+Set `padding="space0"` to let the separator reach both edges.
+Give the illustration and the text their own padding. To change just one
+edge, try `paddingLeft="space0"` on a default card.
+
+### Title, body and button
+
+Each organization has a heading, a short explanation and a link to support
+its work. The repeated structure helps readers scan the choices and find
+the next step. The parent [Stack](../stack/stack.mdx) sets the gap.
+
+### Fill height
+
+Compare the bottom edges. The taller article determines the row height.
+The short article uses `fillHeight` to fill its grid cell. Without it,
+the article stops after its content and padding. Give the parent a height
+or let the grid establish one.
+
+### Fill width
+
+A block card normally fills the available width. In a flex row, it can
+shrink to fit its content. Compare the two short messages. The one with
+`fillWidth` requests the full width of its cell. The parent decides when
+the cards move from one column to two.
+
+### Marketing cards
+
+Use an upgrade or a related product suggestion sparingly. Show it when it
+helps someone solve a current problem. Twilio research found that developers
+who were fixing urgent problems ignored offers for other products, regardless
+of presentation, until the offer applied to their project.
+
+Start at the top of this list. Add or remove emphasis as you go.
+
+1. Put the message at the top of the page.
+2. Give it more padding than nearby text or cards. Start at `space130` and increase it in 8px steps.
+3. Add an illustration.
+4. For a suggestion across products such as Segment, SendGrid, Communications or Flex, add a brand badge.
+
+Keep the main task easy to find. Use one or two of these techniques for
+a secondary suggestion and at most three for the main message. Never use
+all four together. For less emphasis, try Box with `colorBackgroundWeak`.
+
+### Voice Intelligence
+
+Pair the illustration with one action. Space around the message separates
+the offer from nearby content.
+
+### User verification
+
+The illustration draws attention to verification. The primary action starts
+the task. A secondary link lets readers learn more first.
+
+### Segment
+
+The brand badge tells readers which product they can access with their
+existing account. The illustration shows what they can do there.
+
+### Transcription
+
+This suggestion uses a Box with a background and extra padding. It needs
+no card border. For a custom design, ask your brand team for a creative
+review and check the result against its guidelines.
+
+### Compare plans
+
+Compare the current plan with an upgrade. Keep the price, action and
+features in the same order so readers can see what changes.
+
+## Composition
+
+Put the most important information in the heading. Start the paragraph with
+the most useful new detail. Avoid repeating the heading. Use the same
+structure for cards of equal importance. Let the parent set the columns,
+alignment and space between cards.
+
+## Do and don't
+
+### Headings and actions
+
+Use one heading per card so readers know what to expect. Keep its level
+consistent with the page structure. Give each card a clear next step in
+the same place at the bottom. Use at most one primary and one secondary
+button. Avoid competing primary actions within a card or across a page.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use Card in Panda's scan.
+
+```tsx
+import { Card } from "@insert-ui/react";
+
+<Card>Hello world</Card>;
+```
+
+### Props
+
+All [CardProps](./card.tsx) are optional.
+
+- `children` supplies the content. The ref points to the article's `HTMLElement`.
+  HTML attributes, ARIA attributes and events apply to that element.
+- `padding` defaults to `space100`. Use `paddingTop`, `paddingRight`,
+  `paddingBottom` or `paddingLeft` to override individual sides.
+- `fillHeight` and `fillWidth` are booleans. Both default to false.
+  Each sets its dimension to 100% of the parent. You can use them together.
+- The background is `colorBackgroundWeakest`. The solid border uses
+  `borderWidth10`, `colorBorderWeaker` and `borderRadius30`.
+- Use [Box style props](../box/box.mdx#api) for responsive values, states
+  and overrides, including explicit width and height. Card accepts
+  `className` and `style`. Inline styles take precedence.
+
+### Move from Paste
+
+Replace Paste's `element` and Customization Provider with style props for
+one card or a [theme](../../../README.md#themes) for shared values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Card guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/card/index.mdx),
+[examples](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/component-examples/CardExamples.ts)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/card/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/card/CHANGELOG.md).
