@@ -1,0 +1,166 @@
+# Description List
+
+Use a Description List to show a small amount of static data, such as
+account names and their IDs. Each term names the information. The details
+give its value or definition.
+
+## About Description List
+
+Wrap the entries in `DescriptionList`. Put each group in a
+`DescriptionListSet` so you can control its spacing and appearance.
+Inside each set, put all the `DescriptionListTerm` elements first.
+Follow them with all the `DescriptionListDetails` elements that apply to
+those terms. Start a new set when the association changes.
+
+Several names can share a definition. One name can also have several
+values. If a value is missing, keep its details element empty or show
+a symbol such as `-`.
+
+## Accessibility
+
+The list uses `<dl>`. Each set is a `<div>` that groups terms (`<dt>`)
+with their details (`<dd>`). Screen readers vary in how they announce
+these relationships. Read the list in source order. Check that each
+value follows the terms it describes, even when lines wrap.
+
+If a term or detail is missing, keep its empty element. Otherwise, a
+screen reader can associate the next value with the wrong term.
+When terms or details belong together, list them in order without
+empty elements between them. See the [examples](#examples).
+
+## Examples
+
+### Basic Description List
+
+Use one set for each pair. Compare the gap within a pair with the
+larger gap before the next term.
+
+### Description List with icon
+
+Use the [Object Status pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/object-status/index.mdx)
+to show the status of each channel. The text gives the status even if
+you cannot see the color or shape. Mark each [Icon](../icon/icon.mdx)
+as decorative so screen readers read the status once.
+
+### Description List with multiple terms
+
+Service 123 and Default Service identify the same service.
+Put both names before the shared ID.
+
+### Description List with multiple details
+
+Put each account SID in a separate details element after the same term.
+Narrow the window to see long IDs wrap within the list.
+
+### Description List with empty state
+
+Ramon has no phone number. The hyphen shows that the value is missing.
+You can also use an empty `<DescriptionListDetails />`.
+
+## Composition
+
+Include text in every term. An icon or another image alone cannot
+tell every reader what the term means.
+
+### Missing phone number
+
+In this example, the email address applies to **both** Phone Number
+and Email. The two terms share the only value in the set.
+
+```tsx
+<DescriptionList>
+  <DescriptionListSet>
+    <DescriptionListTerm>Phone Number</DescriptionListTerm>
+    <DescriptionListTerm>Email</DescriptionListTerm>
+    <DescriptionListDetails>twilion@twilio.com</DescriptionListDetails>
+  </DescriptionListSet>
+</DescriptionList>
+```
+
+Give Phone Number its own set with an empty details element or a hyphen.
+Put Email and its value in a separate set.
+
+```tsx
+<DescriptionList>
+  <DescriptionListSet>
+    <DescriptionListTerm>Phone Number</DescriptionListTerm>
+    <DescriptionListDetails />
+  </DescriptionListSet>
+  <DescriptionListSet>
+    <DescriptionListTerm>Email</DescriptionListTerm>
+    <DescriptionListDetails>twilion@twilio.com</DescriptionListDetails>
+  </DescriptionListSet>
+</DescriptionList>
+```
+
+## Usage guidelines
+
+- Use sets to separate groups. Direct children of the list can be sets
+  or plain `<div>` groups. You can also put terms and details directly
+  in the list. Keep one structure throughout. Keep other elements outside
+  the list or inside a term or detail.
+- Reserve the list for small amounts of static information. Keep form
+  controls and interactive data out of it. For larger data sets with
+  columns or column headers, use a table. For interactive cells, consider
+  a data grid.
+- Use flow content such as text and paragraphs inside terms and details.
+  Keep headers and footers out of both. Keep headings out of terms.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that use Description List in Panda's scan.
+
+```tsx
+import {
+  DescriptionList,
+  DescriptionListDetails,
+  DescriptionListSet,
+  DescriptionListTerm,
+} from "@insert-ui/react";
+
+<DescriptionList>
+  <DescriptionListSet>
+    <DescriptionListTerm>Paste</DescriptionListTerm>
+    <DescriptionListDetails>
+      A design system that helps Twilio build accessible, consistent, high-quality customer
+      experiences.
+    </DescriptionListDetails>
+  </DescriptionListSet>
+</DescriptionList>;
+```
+
+### Props and defaults
+
+All props are optional. Each part accepts `children` of type `ReactNode`.
+Its ref, native attributes, ARIA attributes and events apply to its
+fixed HTML element.
+
+- [DescriptionListProps](./description-list.tsx) applies to the `dl`
+  (`HTMLDListElement`). Its top and bottom margins are zero.
+- [DescriptionSetListProps](./description-list-set.tsx) applies to the
+  `div` (`HTMLDivElement`). Sets have `space60` between them. Inside a
+  set, repeated terms or details have `space10` between them. The last
+  term has `space20` below it.
+- [DescriptionListTermProps](./description-list-term.tsx) applies to
+  the `dt` (`HTMLElement`). Terms use `fontWeightSemibold`.
+- [DescriptionListDetailsProps](./description-list-details.tsx) applies
+  to the `dd` (`HTMLElement`). Details use `fontWeightNormal`, have no
+  indent and wrap long words with `overflowWrap="break-word"`.
+
+Terms and details use `colorText`, `fontSize30` and `lineHeight30`.
+Outside sets, they have zero margins.
+
+Use [Box style props](../box/box.mdx#api) on each part for responsive
+values and states. You can also pass `className` and `style`. Inline
+styles take precedence. Replace Paste's `element` and Customization
+Provider with style props for individual parts or a
+[theme](../../../README.md#themes) for shared values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Description List guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/description-list/index.mdx),
+[examples](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/component-examples/DescriptionListExamples.ts)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/description-list/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/description-list/CHANGELOG.md).
