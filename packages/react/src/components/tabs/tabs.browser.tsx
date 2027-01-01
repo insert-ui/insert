@@ -1,0 +1,280 @@
+import { I18nProvider } from "react-aria-components/I18nProvider";
+import { expect, test, vi } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { createRef, useState } from "react";
+import { computed, render } from "../../../browser-setup/render.ts";
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from "./index.ts";
+
+test("keyboard selection links explicit IDs, skips disabled tabs and hides mounted flex panels", async () => {
+  const ref = createRef<HTMLDivElement>();
+  const click = vi.fn();
+  const press = vi.fn();
+  render(
+    <Tabs>
+      <TabList aria-label="Languages">
+        <Tab id="js" ref={ref}>
+          JavaScript
+        </Tab>
+        <Tab id="py" isDisabled>
+          Python
+        </Tab>
+        <Tab id="rb" onClick={click} onPress={press}>
+          Ruby
+        </Tab>
+      </TabList>
+      <TabPanels>
+        <TabPanel display="flex" id="rb" style={{ display: "flex" }}>
+          puts
+        </TabPanel>
+        <TabPanel id="py">print</TabPanel>
+        <TabPanel id="js">console.log</TabPanel>
+      </TabPanels>
+    </Tabs>,
+  );
+  const panel = page.getByRole("tabpanel");
+  await expect.element(panel).toHaveAccessibleName("JavaScript");
+  expect(ref.current?.getAttribute("aria-controls")).toBe(panel.element().id);
+  await expect.element(page.getByText("puts")).not.toBeVisible();
+  await userEvent.keyboard("{Tab}{ArrowRight}");
+  await expect.element(page.getByRole("tab", { name: "Ruby" })).toHaveFocus();
+  await expect.element(panel).toHaveTextContent("puts");
+  await userEvent.keyboard("{Home}");
+  await expect.element(panel).toHaveTextContent("console.log");
+  await page.getByRole("tab", { name: "Ruby" }).click();
+  expect(click).toHaveBeenCalledOnce();
+  expect(press).toHaveBeenCalledOnce();
+});
+
+function Demo() {
+  const [selected, setSelected] = useState<string | number>("one");
+
+  return (
+    <Tabs
+      keyboardActivation="manual"
+      onSelectionChange={setSelected}
+      orientation="vertical"
+      selectedKey={selected}
+    >
+      <TabList aria-label="Code">
+        <Tab id="one">One</Tab>
+        <Tab id="two">Two</Tab>
+      </TabList>
+      <TabPanels>
+        <TabPanel id="one">A</TabPanel>
+        <TabPanel id="two">
+          <button onClick={() => setSelected("one")} type="button">
+            Back
+          </button>
+        </TabPanel>
+      </TabPanels>
+    </Tabs>
+  );
+}
+
+test("manual vertical selection and application state share the selected key", async () => {
+  render(<Demo />);
+  await userEvent.keyboard("{Tab}{ArrowDown}");
+  await expect.element(page.getByRole("tab", { name: "Two" })).toHaveFocus();
+  await expect.element(page.getByRole("tabpanel")).toHaveTextContent("A");
+  await userEvent.keyboard("{Enter}");
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect.element(page.getByRole("tabpanel")).toHaveTextContent("A");
+});
+
+test.each(["ltr", "rtl"])("overflow preserves browsing on resize in %s", async (dir) => {
+  const names = ["JavaScript", "Ruby", "Python", "C#", "Java", "Go", "TypeScript"];
+
+  const root = render(
+    <Tabs data-target defaultSelectedKey="TypeScript" dir={dir} style={{ width: 215 }}>
+      <TabList aria-label="Languages">
+        {names.map((name) => (
+          <Tab id={name} key={name}>
+            {name}
+          </Tab>
+        ))}
+      </TabList>
+      <TabPanels>
+        {names.map((name) => (
+          <TabPanel id={name} key={name}>
+            {name}
+          </TabPanel>
+        ))}
+      </TabPanels>
+    </Tabs>,
+  );
+
+  const list = page.getByRole("tablist").element();
+
+  const visible = () => {
+    const selected = page.getByRole("tab", { selected: true }).element().getBoundingClientRect();
+    const bounds = list.getBoundingClientRect();
+    expect(selected.left).toBeGreaterThanOrEqual(bounds.left - 1);
+    expect(selected.right).toBeLessThanOrEqual(bounds.right + 1);
+  };
+
+  await vi.waitFor(visible);
+  expect(computed(list, "scroll-padding-inline-start")).not.toBe("auto");
+  await vi.waitFor(() => expect(root.querySelector("button")).toBeTruthy());
+  const back = root.querySelectorAll("button")[dir === "rtl" ? 1 : 0]!;
+  back.click();
+  await vi.waitFor(() =>
+    expect(Math.abs(list.scrollLeft)).toBeLessThan(list.scrollWidth - list.clientWidth - 10),
+  );
+  list.scrollLeft = 0;
+  await vi.waitFor(() => expect(computed(back, "visibility")).toBe("hidden"));
+  root.setAttribute("style", "width: 200px");
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  expect(Math.abs(list.scrollLeft)).toBe(0);
+  await expect.element(page.getByRole("tabpanel")).toHaveTextContent("TypeScript");
+  await userEvent.keyboard("{Tab}{Home}");
+  await expect.element(page.getByRole("tab", { name: "JavaScript" })).toHaveFocus();
+  await vi.waitFor(visible);
+  await userEvent.keyboard("{End}");
+  await expect.element(page.getByRole("tab", { name: "TypeScript" })).toHaveFocus();
+  await vi.waitFor(visible);
+});
+
+test("native hidden overrides inline display and until-found can be revealed", () => {
+  const style = { display: "flex" };
+
+  const root = render(
+    <Tabs data-target hidden style={style}>
+      <TabList aria-label="Files" hidden style={style}>
+        <Tab hidden id="files" style={style}>
+          Files
+        </Tab>
+      </TabList>
+      <TabPanels hidden style={style}>
+        <TabPanel hidden id="files" style={style}>
+          Reports
+        </TabPanel>
+      </TabPanels>
+    </Tabs>,
+  );
+
+  const parts = [root, ...root.querySelectorAll("[hidden]")];
+  expect(parts).toHaveLength(5);
+  const list = root.querySelector('[role="tablist"]')!;
+  const frame = list.parentElement!;
+  expect(computed(frame, "display")).toBe("none");
+
+  for (const part of parts) {
+    expect(computed(part, "display")).toBe("none");
+    part.removeAttribute("style");
+
+    for (const value of ["until-found", "Until-Found", "UNTIL-FOUND"]) {
+      part.setAttribute("hidden", value);
+      expect(computed(part, "display")).not.toBe("none");
+
+      if (part === list) {
+        expect(computed(frame, "display")).toBe("flex");
+      }
+    }
+
+    part.removeAttribute("hidden");
+    expect(computed(part, "display")).not.toBe("none");
+  }
+
+  expect(computed(frame, "display")).toBe("flex");
+  expect(root.querySelector('[role="tab"]')!.getBoundingClientRect().width).toBeGreaterThan(0);
+});
+
+test("RTL arrows loop and skip disabled tabs", async () => {
+  render(
+    <I18nProvider locale="ar">
+      <Tabs dir="rtl" shouldFocusWrap>
+        <TabList aria-label="Files">
+          <Tab id="docs">Files</Tab>
+          <Tab id="images" isDisabled>
+            Images
+          </Tab>
+          <Tab id="audio">Audio</Tab>
+        </TabList>
+        <TabPanels>
+          <TabPanel id="docs">Docs</TabPanel>
+          <TabPanel id="images">Photos</TabPanel>
+          <TabPanel id="audio">Songs</TabPanel>
+        </TabPanels>
+      </Tabs>
+    </I18nProvider>,
+  );
+  page.getByRole("tab", { name: "Files" }).element().focus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(page.getByRole("tab", { name: "Audio" })).toHaveFocus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(page.getByRole("tab", { name: "Files" })).toHaveFocus();
+  await expect.element(page.getByRole("tabpanel")).toHaveTextContent("Docs");
+});
+
+test.each(["fitted", "full_width", "inverse", "inverse_fitted", "inverse_full_width"] as const)(
+  "%s applies selection styles and accepts consumer overrides",
+  async (variant) => {
+    const root = render(
+      <Tabs data-target variant={variant}>
+        <TabList aria-label="Code" columnGap="space0">
+          <Tab className="language" fontWeight="fontWeightBold" id="js">
+            JS
+          </Tab>
+          <Tab id="ts">TypeScript</Tab>
+        </TabList>
+        <TabPanels paddingTop="space20">
+          <TabPanel id="js" paddingTop="space0">
+            A
+          </TabPanel>
+          <TabPanel id="ts">B</TabPanel>
+        </TabPanels>
+      </Tabs>,
+    );
+
+    const list = page.getByRole("tablist").element();
+    const first = root.querySelector(".language")!;
+    const last = page.getByRole("tab", { name: "TypeScript" });
+    expect(computed(list, "column-gap")).toBe("0px");
+    expect(computed(first, "font-weight")).toBe("700");
+    expect(computed(page.getByRole("tabpanel").element(), "padding-top")).toBe("0px");
+    expect(computed(first, "background-color")).not.toBe("rgba(0, 0, 0, 0)");
+
+    if (variant !== "inverse") {
+      expect(first.getBoundingClientRect().width).toBeCloseTo(
+        last.element().getBoundingClientRect().width,
+        0,
+      );
+    }
+
+    page.getByRole("tab", { name: "JS" }).element().focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect.element(last).toHaveFocus();
+    expect(computed(last.element(), "box-shadow")).not.toBe("none");
+    expect(computed(first, "background-color")).toBe("rgba(0, 0, 0, 0)");
+  },
+);
+
+test("disabled keys and no wrapping restrict keyboard navigation", async () => {
+  const change = vi.fn();
+  render(
+    <Tabs
+      defaultSelectedKey="a"
+      disabledKeys={["b"]}
+      onSelectionChange={change}
+      shouldFocusWrap={false}
+    >
+      <TabList aria-label="Files">
+        <Tab id="a">Documents</Tab>
+        <Tab id="b">Images</Tab>
+        <Tab id="c">Audio</Tab>
+      </TabList>
+      <TabPanels>
+        <TabPanel id="a">Reports</TabPanel>
+        <TabPanel id="b">Photos</TabPanel>
+        <TabPanel id="c">Songs</TabPanel>
+      </TabPanels>
+    </Tabs>,
+  );
+  const first = page.getByRole("tab", { name: "Documents" });
+  first.element().focus();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(first).toHaveFocus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(page.getByRole("tab", { name: "Audio" })).toHaveFocus();
+  expect(change).toHaveBeenLastCalledWith("c");
+});

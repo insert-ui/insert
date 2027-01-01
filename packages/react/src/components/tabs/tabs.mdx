@@ -1,0 +1,142 @@
+# Tabs
+
+Use Tabs to switch between related views on the same page. Show the views
+side by side if people need to compare them.
+
+## About Tabs
+
+Each tab shows a different view of the same subject. For example, the
+[Twilio API guide](https://www.twilio.com/docs/usage/api) shows the same code
+in different languages. On [Reddit](https://www.reddit.com/t/technology/),
+Posts, Communities and Related Topics offer different views of one topic.
+
+### Tabs vs. In Page Navigation
+
+A tab replaces the contents of the panel and keeps the same URL.
+Use a group of [links](../anchor/anchor.mdx) for in-page navigation when
+each destination has its own URL. For example, Code and Pull requests on
+[GitHub](https://github.com/twilio-labs/paste) look like tabs. Each link
+opens a different page.
+
+Use distinct styles so people can predict what will happen. The tab and
+link roles give screen reader users the same distinction.
+See [Tabs, Used Right](https://www.nngroup.com/articles/tabs-used-right/)
+from Nielsen Norman Group.
+
+## Accessibility
+
+Give the list a name with `aria-label`. Put buttons and links inside the
+panel. A control inside a tab makes it difficult for people who use
+assistive technology to focus or activate the tab.
+
+Press Tab to focus the selected tab. Use Left and Right in a horizontal
+list or Up and Down in a vertical list. Home and End move to the first
+and last available tabs. By default, focus opens the corresponding panel.
+With `keyboardActivation="manual"`, press Enter or Space to open it.
+
+Arrow keys skip disabled tabs. A disabled tab cannot open its panel.
+Focus wraps at each end unless you set `shouldFocusWrap={false}`.
+When labels overflow, scroll the list or use the arrows at its edges to
+see more labels.
+Scrolling alone keeps the current selection.
+
+## Examples
+
+### Horizontal Tabs
+
+Start with horizontal tabs. Like tabs on physical folders, the labels sit
+above the content where people can see them easily. Internet of things
+opens first. Press Left to skip Super network and see Messaging and Voice.
+
+### Full-width Tabs
+
+Use equal shares of a fixed width in compact spaces. Switch from Account
+security to Solutions. The labels keep their widths as the cards change.
+
+### Vertical Tabs
+
+Use a vertical list for tall, narrow panels or when people often switch
+views as they scroll. Press Down from Developer tools to see the
+Marketplace channels and add-ons.
+
+### Using state hooks
+
+Use React’s `useState` to share the selection with your app. Start with
+the ID of the view to show. Pass the value to `selectedKey` and the setter
+to `onSelectionChange`. The tab list and the buttons in the panels then
+update the same value. Try both buttons to move forward and back.
+
+## Variants and states
+
+The default tabs fit their labels. Use `full_width` to share the row
+equally while keeping room for each label. Use `fitted` to truncate long
+labels when space runs out. Use `inverse`, `inverse_full_width` or
+`inverse_fitted` on an inverse background. Width variants apply only
+to horizontal lists.
+
+## Composition
+
+Group the controls in `TabList` and their views in `TabPanels` inside
+`Tabs`. Each `Tab` selects one `TabPanel`. Give the tab and its panel the same ID.
+Inactive panels stay mounted so form values survive a switch.
+
+### When to use Tabs
+
+Use tabs for parallel views such as code samples in several languages.
+Use links to go to a different URL. Make labels easy to scan and specific
+enough to predict the content. Use parallel parts of speech, such as
+Documents, Images and Downloads. Use one or two words unless a longer
+label is necessary to distinguish the views.
+
+## API
+
+Install `@insert-ui/react`. Import `Tabs`, `TabList`, `Tab`, `TabPanels`,
+and `TabPanel` from that package. This example starts on
+Tab 3, disables Tab 2 and adds space above the panels.
+
+### Tabs props
+
+- `orientation` is `horizontal` by default. Use `vertical` to put the list
+  beside the panel.
+- Omit `variant` for natural widths. Choose a [width and background](#variants-and-states)
+  for the whole set.
+- `defaultSelectedKey` is the initial tab ID. React Aria selects the first
+  enabled tab by default.
+- Use `selectedKey` and `onSelectionChange(key)` for controlled selection.
+  A key is a string or a number.
+- `keyboardActivation` is `automatic` by default. Set it to `manual` if
+  opening a panel takes time.
+- `shouldFocusWrap` defaults to true. Set it to false to stop at the ends.
+- Set `isDisabled` to disable the set or pass an iterable of IDs to `disabledKeys`.
+
+### Parts
+
+Each part accepts children, a div ref, HTML attributes, Insert style
+props, `className` and `style`. Use `element` to override its `data-element` name.
+
+- `TabList` requires a string `aria-label`. Its optional `variant` sets
+  the list appearance. Set the variant on `Tabs` to style the tabs too.
+- `Tab` requires an `id`. Set `isDisabled` to prevent selection.
+  Use `onPress` for a press from a pointer, keyboard or touch screen.
+- `TabPanels` groups the views and accepts spacing for the whole group.
+- `TabPanel` requires the same `id` as its tab. Set `paddingTop="space0"`
+  to remove the default `space60`.
+
+### Migrate from Paste
+
+Use the [controlled example](#using-state-hooks) in place of `useTabState`,
+`state` and `select(id)`. Replace `selectedId` with `defaultSelectedKey`
+for an initial selection. Replace `baseId`, positional pairing and
+`tabId` with matching keys. React Aria generates the DOM IDs and connects
+the tab to its panel. Use a separate attribute for test selectors.
+
+Replace `manual` with `keyboardActivation`, `loop` with `shouldFocusWrap`
+and `disabled` with `isDisabled`. Disabled tabs leave keyboard navigation.
+For right-to-left layouts, set `dir="rtl"` and supply the matching locale
+to React Aria’s `I18nProvider`.
+
+Insert does not export Paste’s `TabsContext` or Reakit state types,
+registration methods, virtual focus or composite navigation controls.
+For unstyled tabs, import `Tabs`, `TabList`, `Tab`, `TabPanels` and
+`TabPanel` from `react-aria-components`. Use `TabListStateContext` from
+that package to read the collection and selection inside the set.
