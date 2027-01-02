@@ -196,3 +196,77 @@ test("display styles cannot expose hidden parts", () => {
     expect(computed(part, "display"), part.getAttribute("data-paste-element") ?? "").toBe("none");
   }
 });
+
+test("responsive overrides keep the base layout and unrelated hover styles", async () => {
+  await page.viewport(375, 600);
+
+  const root = render(
+    <SummaryDetail
+      display={{ md: "grid" }}
+      flexDirection={{ md: "row" }}
+      rowGap={{ md: "space60" }}
+      visible
+    >
+      <SummaryDetailHeading columnGap={{ md: "space0" }}>
+        <SummaryDetailToggleButton _hover={{ color: "colorText" }} width={{ md: "sizeIcon50" }} />
+        <SummaryDetailHeadingContent width={{ md: "size10" }}>Call</SummaryDetailHeadingContent>
+      </SummaryDetailHeading>
+      <SummaryDetailContent padding={{ md: "space40" }}>Agent</SummaryDetailContent>
+    </SummaryDetail>,
+  );
+
+  const toggle = page.getByRole("button");
+  const row = root.firstElementChild;
+  const label = page.getByText("Call").element();
+  const panel = page.getByText("Agent").element();
+  const gap = resolve("row-gap", lightTheme.spacings.space40);
+  expect(root).toHaveStyle({ display: "flex", flexDirection: "column", rowGap: gap });
+  expect(row).toHaveStyle({ columnGap: gap });
+  expect(toggle.element()).toHaveStyle({ width: resolve("width", lightTheme.sizings.sizeIcon30) });
+  expect(label.getBoundingClientRect().right).toBe(root.getBoundingClientRect().right);
+  expect(panel).toHaveStyle({ padding: "0px" });
+  await userEvent.hover(toggle);
+  await expect
+    .poll(() => computed(toggle.element(), "background-color"))
+    .toBe(resolve("background-color", lightTheme.backgroundColors.colorBackground));
+  expect(computed(toggle.element(), "color")).toBe(
+    resolve("color", lightTheme.textColors.colorText),
+  );
+
+  await page.viewport(1024, 600);
+  expect(root).toHaveStyle({
+    display: "grid",
+    flexDirection: "row",
+    rowGap: resolve("row-gap", lightTheme.spacings.space60),
+  });
+  expect(row).toHaveStyle({ columnGap: "0px" });
+  expect(toggle.element()).toHaveStyle({ width: resolve("width", lightTheme.sizings.sizeIcon50) });
+  expect(label).toHaveStyle({ width: resolve("width", lightTheme.sizings.size10) });
+  expect(panel).toHaveStyle({ padding: resolve("padding", lightTheme.spacings.space40) });
+});
+
+test.each(["colorTextWeaker", "colorText"] as const)(
+  "the disabled chevron stays %s on hover",
+  async (color) => {
+    render(
+      <SummaryDetail>
+        <SummaryDetailHeading>
+          <SummaryDetailToggleButton
+            _disabled={color === "colorText" ? { color: "colorText" } : undefined}
+            disabled
+          />
+          <SummaryDetailHeadingContent>History</SummaryDetailHeadingContent>
+        </SummaryDetailHeading>
+        <SummaryDetailContent>Call details</SummaryDetailContent>
+      </SummaryDetail>,
+    );
+
+    const toggle = page.getByRole("button", { name: "History" });
+    const icon = toggle.element().querySelector("svg");
+    const expected = resolve("color", lightTheme.textColors[color]);
+    expect(icon).toHaveStyle({ color: expected });
+    await userEvent.hover(toggle);
+    expect(icon).toHaveStyle({ color: expected });
+    expect(toggle.element()).toHaveStyle({ backgroundColor: "rgba(0, 0, 0, 0)" });
+  },
+);
