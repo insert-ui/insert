@@ -1,3 +1,4 @@
+import { Focusable } from "react-aria-components/Tooltip";
 import { useState } from "react";
 import { Button } from "../button/index.ts";
 import { DialogTrigger } from "react-aria-components/Dialog";
@@ -5,7 +6,7 @@ import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
-import { Tooltip } from "../tooltip/index.ts";
+import { Tooltip, TooltipTrigger } from "../tooltip/index.ts";
 import { MinimizableDialog, MinimizableDialogHeader, MinimizableDialogContent } from "./index.ts";
 
 const dialog = page.getByRole("dialog", { name: "Chat" });
@@ -86,9 +87,12 @@ test("Escape closes the tooltip before the dialog", async () => {
       <MinimizableDialog aria-label="Chat">
         {header}
         <MinimizableDialogContent>
-          <Tooltip text="Send draft">
-            <button type="button">Send</button>
-          </Tooltip>
+          <TooltipTrigger>
+            <Focusable>
+              <button type="button">Send</button>
+            </Focusable>
+            <Tooltip>Send draft</Tooltip>
+          </TooltipTrigger>
         </MinimizableDialogContent>
       </MinimizableDialog>
     </DialogTrigger>,

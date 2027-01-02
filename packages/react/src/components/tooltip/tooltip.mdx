@@ -20,7 +20,7 @@ Open it on request and let people move focus into it.
 
 ## Accessibility
 
-Give Tooltip one natively focusable child, such as an enabled [Button](../button/button.mdx)
+Give TooltipTrigger one natively focusable control, such as an enabled [Button](../button/button.mdx)
 or an [Anchor](../anchor/anchor.mdx) with a destination. Keyboard users cannot focus a
 disabled button or a plain icon.
 
@@ -56,19 +56,22 @@ explains the number before you follow the link.
 ### Tooltips require their children to forwardRefs
 
 A custom child must pass its ref and the supplied events and ARIA attributes
-to the same focusable element. Insert Button and Anchor already do this.
+to the same focusable element. Insert Button connects to TooltipTrigger directly.
+For [Anchor](../anchor/anchor.mdx), a native element or a custom button, wrap the
+control in `Focusable` from `react-aria-components/Tooltip`. It passes React Aria's
+events, description and ref to the control without adding a DOM element.
 In React 19, pass [ref as a prop](https://react.dev/reference/react/forwardRef).
 Focus the Fancy button and check that the tooltip points to it.
 
 ### Using state hooks
 
-Tooltip manages its own state by default. To show guidance after another action,
-call `useTooltipState` and pass the result as `state`. Set the initial options on
-the hook. When you supply `state`, Tooltip ignores its own state options.
+TooltipTrigger manages its own state by default. To show guidance after another
+action, use React's `useState`. Pass the value as `isOpen` and the setter as
+`onOpenChange` so hover, focus and Escape can also update it. The controlled
+value takes precedence over `defaultOpen`.
 
-Press Open tooltip on click to call `show()`. The message appears next to the
-first button. Focus stays on the button you pressed. Press Close tooltip on click
-to call `hide()`. See [useTooltipState](#usetooltipstate) for the other controls.
+Press Open tooltip on click. The message appears next to the first button.
+Focus stays on the button you pressed. Press Close tooltip on click to hide it.
 
 ## Composition notes
 
@@ -93,59 +96,58 @@ files in Panda's scan. These examples use React Aria's portal provider to keep
 the overlay inside the selected preview theme.
 
 ```tsx
-import { Tooltip, useTooltipState } from "@insert-ui/react";
+import { Tooltip, TooltipTrigger, TooltipShortcuts } from "@insert-ui/react";
 ```
 
 ### Tooltip props
 
-Supply one React element as `children`. The Tooltip ref points to its focusable
-HTML element. Try the button below and inspect its description ID, `tooltip-example`.
+Put the control and Tooltip next to each other inside TooltipTrigger.
+Pass the translated description as Tooltip children. Inspect Open Tooltip
+while the message is visible. React Aria connects the button's
+`aria-describedby` to the generated tooltip ID. Put the trigger ref on the
+control. The Tooltip ref points to the description.
 
-Choose one content type.
+- Set `defaultOpen` on TooltipTrigger for an initially open tooltip.
+  Use `isOpen` and `onOpenChange` for [controlled state](#using-state-hooks).
+- Set `delay` and `closeDelay` on TooltipTrigger in milliseconds. Insert opens
+  immediately by default. The default close delay is 500 ms so the pointer can
+  reach the text. Nearby tooltips can open without the initial hover delay.
+  Keyboard focus opens immediately. Blur, Escape and a press close immediately.
+- Use `trigger="focus"` for keyboard focus only. Set `isDisabled` to disable
+  the tooltip or `shouldCloseOnPress={false}` to keep it open on press.
+- Set `placement` on Tooltip. The default is `top`. Use a side such as `bottom`
+  or add an alignment such as `bottom start` or `right top`. Set `shouldFlip={false}`
+  to keep that side. Use `offset` for the gap (12 pixels by default),
+  `crossOffset` for the other axis and `containerPadding` for clearance at the edge.
+- Pass [Box style props](../box/box.mdx), `className` and `style` to Tooltip.
+  The arrow inherits the background. Functions for children, `className` and
+  `style` receive `placement`, `isEntering`, `isExiting` and `state`.
+  If you use `render`, forward the supplied props and ref to the surface.
+- For a standalone description, pass the target's `triggerRef` and open state
+  to Tooltip. Connect the control to the description yourself.
+  See [React Aria Tooltip](https://react-aria.adobe.com/Tooltip) for the full API.
 
-- `TooltipProps` requires `text`, a string.
-- `KeyboardKeyTooltipProps` requires `keyCombinationsActions`, an array of actions.
-  Each action has a `name` string and an `eventKeyCombination` array of key names.
-  Use an empty name for an unlabeled group. Set `disabled` to true to dim a group.
-  The optional `actionHeader` string introduces the list. Set `aria-keyshortcuts`
-  on the trigger and implement the shortcuts in your app.
-
-`TooltipVariantProps` accepts either type. Pass [Box style props](../box/box.mdx),
-HTML attributes, events, `className` and `style` to the tooltip surface.
-The arrow follows the background color.
-
-### useTooltipState
-
-The hook and Tooltip accept the following optional settings, typed as
-`UseTooltipInitialStateProps`.
-
-- `baseId` sets a unique string ID. React generates one by default.
-- `visible` starts the tooltip open. It defaults to false.
-- `placement` defaults to `top`. Use `top`, `bottom`, `left` or `right`, optionally
-  followed by `-start` or `-end`. React Aria placements such as `top start`
-  and `right bottom` also work.
-- `gutter` sets the gap in pixels. The default is 12.
-- `shouldFlip` defaults to true. Set it to false to keep the requested side.
-- `delay` sets the initial hover delay in milliseconds. It defaults to 0.
-  Subsequent tooltips can open immediately. Keyboard focus opens without a delay.
-- `closeDelay` defaults to 500 milliseconds. It gives the pointer time to reach
-  the tooltip. Blur, a press on the trigger and Escape close it immediately.
-
-Pass the result, `TooltipStateReturn` or `UseTooltipStateReturnProps`, to `state`.
-Read `visible`, `baseId` and the requested `placement`. Call `show()`, `hide()`,
-`toggle()`, `setVisible(boolean)`, `place(placement)` or `setBaseId(string)`.
-
-For unstyled behavior, import `TooltipTrigger` and `Tooltip` from
-`react-aria-components/Tooltip`. Use Insert style props in place of Paste's
-`element` customization names.
+For [keyboard shortcuts](../keyboard-key/keyboard-key.mdx#keyboard-key-within-tooltip),
+put TooltipShortcuts inside Tooltip. Pass an optional `actionHeader` and a
+`keyCombinationsActions` array. Each entry needs a `name` and an
+`eventKeyCombination` array of key names. Use an empty name for an unlabeled
+group. Set `disabled` to dim a group. Set `aria-keyshortcuts` on the control
+and implement the shortcuts in your app.
 
 ### Migrating from Paste
 
-Replace `auto`, `auto-start` and `auto-end` with a preferred side and alignment.
+Replace the wrapping Tooltip and its `text` prop with the sibling elements above.
+Move shortcut props to TooltipShortcuts. Replace `useTooltipState`, `state`,
+`show()`, `hide()` and `visible` with the controlled example or `defaultOpen`.
+Remove `baseId`. React Aria generates the description ID.
+For unstyled controls, import TooltipTrigger and Tooltip from
+`react-aria-components/Tooltip`. Use Insert style props for Paste's `element` customizations.
+
+Change `bottom-start` to `bottom start`. Replace `auto`, `auto-start` and `auto-end` with a preferred side and alignment.
 Keep `shouldFlip` enabled so the tooltip can switch sides near an edge.
 Read `data-placement` on the tooltip to check the side React Aria chose.
 
-Use `gutter` for the gap, `shouldFlip` for `unstable_flip` and `delay` for
+Use `offset` for `gutter`, `shouldFlip` for `unstable_flip` and `delay` for
 `unstable_timeout`. React Aria handles overflow and updates the position when
 the content changes. Remove calls to `unstable_update()` and references to
 Popper styles, offsets and internal refs. Use CSS transitions with

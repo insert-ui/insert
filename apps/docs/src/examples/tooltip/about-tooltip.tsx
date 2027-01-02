@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
-import { Box, Button, Tooltip } from "@insert-ui/react";
+import { Box, Button, Tooltip, TooltipTrigger } from "@insert-ui/react";
 
 export default function Action() {
   const container = useRef<HTMLDivElement>(null);
@@ -8,9 +8,10 @@ export default function Action() {
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <Tooltip text="Black Lives Matter. We stand with the Black community.">
+        <TooltipTrigger>
           <Button variant="primary">✊ Action</Button>
-        </Tooltip>
+          <Tooltip>Black Lives Matter. We stand with the Black community.</Tooltip>
+        </TooltipTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );

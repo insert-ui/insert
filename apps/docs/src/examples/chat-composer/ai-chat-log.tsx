@@ -33,6 +33,7 @@ import {
   useChatLogger,
   ChatComposerActionRow,
   Tooltip,
+  TooltipTrigger,
   Stack,
 } from "@insert-ui/react";
 
@@ -232,7 +233,7 @@ export default function Conversation() {
           >
             <Icon decorative icon={IconPaperclip} />
           </Button>
-          <Tooltip text="Chat history">
+          <TooltipTrigger>
             <Button
               aria-label="Chat history"
               onPress={() => scroller.current?.focus()}
@@ -241,7 +242,8 @@ export default function Conversation() {
             >
               <Icon decorative icon={IconHistory} />
             </Button>
-          </Tooltip>
+            <Tooltip>Chat history</Tooltip>
+          </TooltipTrigger>
           <MenuTrigger>
             <Box
               aria-label="More actions"

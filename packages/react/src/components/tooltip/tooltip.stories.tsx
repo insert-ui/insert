@@ -1,4 +1,14 @@
-import { Anchor, Box, Button, Icon, Stack, Tooltip, useTooltipState } from "@insert-ui/react";
+import { Focusable } from "react-aria-components/Tooltip";
+import {
+  Anchor,
+  Box,
+  Button,
+  Icon,
+  Stack,
+  Tooltip,
+  TooltipTrigger,
+  TooltipShortcuts,
+} from "@insert-ui/react";
 import IconInfoCircle from "@tabler/icons-react/icons/IconInfoCircle";
 import { type ReactNode, useState } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
@@ -29,9 +39,10 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   render: () => (
-    <Tooltip text="Welcome to Insert!" visible>
+    <TooltipTrigger defaultOpen>
       <Button>Open tooltip</Button>
-    </Tooltip>
+      <Tooltip>Welcome to Insert!</Tooltip>
+    </TooltipTrigger>
   ),
 });
 
@@ -40,9 +51,10 @@ export const Placements = meta.story({
     <Box padding="space190">
       <Stack gap="space70" justifyContent="center" orientation="horizontal">
         {(["left", "top", "bottom", "right"] as const).map((side) => (
-          <Tooltip key={side} placement={side} text="Welcome to Insert!">
+          <TooltipTrigger key={side}>
             <Button>{side}</Button>
-          </Tooltip>
+            <Tooltip placement={side}>Welcome to Insert!</Tooltip>
+          </TooltipTrigger>
         ))}
       </Stack>
     </Box>
@@ -52,25 +64,31 @@ export const Placements = meta.story({
 export const Edges = meta.story({
   render: () => (
     <>
-      <Box left="space0" position="absolute" top="space0">
-        <Tooltip text="Welcome to Insert!">
+      <Box left="0" position="absolute" top="0">
+        <TooltipTrigger>
           <Button>Top left</Button>
-        </Tooltip>
+          <Tooltip>Welcome to Insert!</Tooltip>
+        </TooltipTrigger>
       </Box>
-      <Box position="absolute" right="space0" top="space0">
-        <Tooltip text="Welcome to Insert!">
+      <Box position="absolute" right="0" top="0">
+        <TooltipTrigger>
           <Button>Top right</Button>
-        </Tooltip>
+          <Tooltip>Welcome to Insert!</Tooltip>
+        </TooltipTrigger>
       </Box>
-      <Box bottom="space0" left="space0" position="absolute">
-        <Tooltip placement="bottom" text="This tooltip moved above the button to stay on screen.">
+      <Box bottom="0" left="0" position="absolute">
+        <TooltipTrigger>
           <Button>Bottom left</Button>
-        </Tooltip>
+          <Tooltip placement="bottom">
+            This tooltip moved above the button to stay on screen.
+          </Tooltip>
+        </TooltipTrigger>
       </Box>
-      <Box bottom="space0" position="absolute" right="space0">
-        <Tooltip text="Welcome to Insert!">
+      <Box bottom="0" position="absolute" right="0">
+        <TooltipTrigger>
           <Button>Bottom right</Button>
-        </Tooltip>
+          <Tooltip>Welcome to Insert!</Tooltip>
+        </TooltipTrigger>
       </Box>
     </>
   ),
@@ -79,19 +97,24 @@ export const Edges = meta.story({
 export const MultipleTriggers = meta.story({
   render: () => (
     <Stack gap="space60" orientation="horizontal">
-      <Tooltip text="Welcome to Insert!">
+      <TooltipTrigger>
         <Button size="icon" variant="secondary">
           <Icon icon={IconInfoCircle} title="Information" />
         </Button>
-      </Tooltip>
-      <Tooltip text="Read the guide.">
-        <Anchor href="https://insert-ui.dev">
-          <Icon icon={IconInfoCircle} title="Insert documentation" />
-        </Anchor>
-      </Tooltip>
-      <Tooltip closeDelay={200} delay={600} text="This description has a hover delay.">
+        <Tooltip>Welcome to Insert!</Tooltip>
+      </TooltipTrigger>
+      <TooltipTrigger>
+        <Focusable>
+          <Anchor href="https://insert-ui.dev">
+            <Icon icon={IconInfoCircle} title="Insert documentation" />
+          </Anchor>
+        </Focusable>
+        <Tooltip>Read the guide.</Tooltip>
+      </TooltipTrigger>
+      <TooltipTrigger closeDelay={200} delay={600}>
         <Button>Delayed tooltip</Button>
-      </Tooltip>
+        <Tooltip>This description has a hover delay.</Tooltip>
+      </TooltipTrigger>
     </Stack>
   ),
 });
@@ -103,55 +126,62 @@ const shortcuts = [
 
 export const Shortcuts = meta.story({
   render: () => (
-    <Tooltip actionHeader="Search shortcuts" keyCombinationsActions={shortcuts} visible>
+    <TooltipTrigger defaultOpen>
       <Button aria-keyshortcuts="Meta+K Control+K">Click to search</Button>
-    </Tooltip>
+      <Tooltip>
+        <TooltipShortcuts actionHeader="Search shortcuts" keyCombinationsActions={shortcuts} />
+      </Tooltip>
+    </TooltipTrigger>
   ),
 });
 
 export const Customization = meta.story({
   render: () => (
     <Stack gap="space80" orientation="horizontal">
-      <Tooltip
-        backgroundColor="colorBackgroundErrorWeakest"
-        color="colorTextErrorStrong"
-        maxWidth="size10"
-        text="Try again."
-        textAlign="center"
-      >
+      <TooltipTrigger>
         <Button variant="secondary">Retry</Button>
-      </Tooltip>
-      <Tooltip
-        backgroundColor="colorBackgroundSuccessWeakest"
-        color="colorTextSuccess"
-        keyCombinationsActions={[
-          { disabled: true, eventKeyCombination: ["Control", "S"], name: "Save" },
-        ]}
-        textAlign="left"
-      >
+        <Tooltip
+          backgroundColor="colorBackgroundErrorWeakest"
+          color="colorTextErrorStrong"
+          maxWidth="size10"
+          textAlign="center"
+        >
+          Try again.
+        </Tooltip>
+      </TooltipTrigger>
+      <TooltipTrigger>
         <Button>Saved</Button>
-      </Tooltip>
+        <Tooltip
+          backgroundColor="colorBackgroundSuccessWeakest"
+          color="colorTextSuccess"
+          textAlign="left"
+        >
+          <TooltipShortcuts
+            keyCombinationsActions={[
+              { disabled: true, eventKeyCombination: ["Control", "S"], name: "Save" },
+            ]}
+          />
+        </Tooltip>
+      </TooltipTrigger>
     </Stack>
   ),
 });
 
 function Controlled() {
-  const tooltip = useTooltipState({
-    baseId: "action",
-    gutter: 20,
-    placement: "bottom-start",
-    shouldFlip: false,
-  });
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <Stack gap="space60" orientation="horizontal">
-      <Tooltip state={tooltip} text="This should be visible by pressing another button.">
+      <TooltipTrigger isOpen={isOpen} onOpenChange={setOpen}>
         <Button>Open tooltip</Button>
-      </Tooltip>
-      <Button onPress={tooltip.show}>Show</Button>
-      <Button onPress={tooltip.hide}>Hide</Button>
+        <Tooltip offset={20} placement="bottom start" shouldFlip={false}>
+          This should be visible by pressing another button.
+        </Tooltip>
+      </TooltipTrigger>
+      <Button onPress={() => setOpen(true)}>Show</Button>
+      <Button onPress={() => setOpen(false)}>Hide</Button>
     </Stack>
   );
 }
 
-export const StateHook = meta.story({ render: () => <Controlled /> });
+export const ControlledTrigger = meta.story({ render: () => <Controlled /> });

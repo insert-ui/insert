@@ -31,6 +31,9 @@ client.messages
       to: '+15558675310'
     })
   .then(message => console.log(message.sid));`}
+          i18nCopyLabelAfter="Copied!"
+          i18nCopyLabelBefore="Copy code block"
+          i18nCopyLabelError="Copy failed. Select and copy the code manually."
           language="javascript"
           maxLines={10}
         />
@@ -63,6 +66,9 @@ class Program
         Console.WriteLine(message.Sid);
     }
 }`}
+          i18nCopyLabelAfter="Copied!"
+          i18nCopyLabelBefore="Copy code block"
+          i18nCopyLabelError="Copy failed. Select and copy the code manually."
           language="csharp"
           maxLines={10}
         />
