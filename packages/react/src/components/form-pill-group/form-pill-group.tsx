@@ -1,30 +1,30 @@
 "use client";
 
-import { createContext, type JSX, type ReactNode, useId, useImperativeHandle } from "react";
-import { FocusScope, useFocusManager } from "react-aria/FocusScope";
-import { mergeRefs } from "react-aria/mergeRefs";
-import { styled } from "../../../styled-system/jsx/index.js";
-import { Box, type BoxProps } from "../box/index.ts";
+import { createContext, type JSX, type Ref, useId } from "react";
+import { ListBox, type ListBoxProps } from "react-aria-components/ListBox";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { css, cva, cx } from "../../../styled-system/css/index.js";
+import { splitCssProps } from "../../../styled-system/jsx/index.js";
+import type { StyleProps } from "../../styling/style-props.ts";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
-import { type FormPillStateReturn, splitState } from "./use-form-pill-state.ts";
 
-type Layout = { size: "default" | "large"; variant: "listbox" | "tree" };
+type Size = "default" | "large";
 
-export const FormPillContext = createContext<Layout>({ size: "default", variant: "listbox" });
+export const PillSize = createContext<Size>("default");
 
-export type FormPillGroupProps = Omit<BoxProps, "as" | "children" | "size" | "role" | "tabIndex"> &
-  FormPillStateReturn &
-  Partial<Layout> & {
-    "aria-label": string;
-    children: ReactNode;
+export type FormPillGroupProps<T extends object = object> = ListBoxProps<T> &
+  Omit<StyleProps, keyof ListBoxProps<T> | "size"> & {
     element?: string;
+    hidden?: boolean;
     i18nKeyboardControls: string;
-  };
+    ref?: Ref<HTMLDivElement>;
+    size?: Size;
+  } & ({ "aria-label": string } | { "aria-labelledby": string });
 
-const Group = /* @__PURE__ */ styled(Box<"div">, {
+const groupStyles = /* @__PURE__ */ cva({
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
-    display: { base: "flex" },
+    display: "flex",
     flexWrap: "wrap",
     lineHeight: "lineHeight30",
     margin: "space0",
@@ -34,68 +34,30 @@ const Group = /* @__PURE__ */ styled(Box<"div">, {
   variants: { large: { false: { gap: "space20" }, true: { gap: "space30" } } },
 });
 
-function Collection(input: FormPillGroupProps): JSX.Element {
-  const {
-    props: {
-      "aria-describedby": description,
-      children,
-      element = "FORM_PILL_GROUP",
-      i18nKeyboardControls,
-      ref,
-      size = "default",
-      variant = "listbox",
-      ...props
-    },
-    state,
-  } = splitState(input);
-
+export function FormPillGroup<T extends object>({
+  "aria-describedby": description,
+  className,
+  element = "FORM_PILL_GROUP",
+  i18nKeyboardControls,
+  size = "default",
+  ...props
+}: FormPillGroupProps<T>): JSX.Element {
   const controls = useId();
-
-  const focus = useFocusManager();
-  const { currentId, manager, setCurrentId } = state;
-  useImperativeHandle(manager, () => focus, [focus]);
-
-  function syncTabStop(root: HTMLDivElement | null) {
-    if (!root) {
-      return;
-    }
-
-    const pills = Array.from(root.querySelectorAll<HTMLElement>("[data-form-pill]")).filter(
-      (pill) => !pill.hidden && getComputedStyle(pill).display !== "none",
-    );
-
-    const current = pills.find((pill) => pill.id === currentId) ?? pills[0];
-
-    if (current?.id !== currentId) {
-      setCurrentId(current?.id);
-    }
-  }
+  const [styles, attributes] = splitCssProps(props);
 
   return (
-    <FormPillContext.Provider value={{ size, variant }}>
-      <Group
-        aria-multiselectable="true"
-        aria-orientation="horizontal"
-        id={state.baseId}
-        {...props}
+    <PillSize.Provider value={size}>
+      <ScreenReaderOnly id={controls}>{i18nKeyboardControls}</ScreenReaderOnly>
+      <ListBox<T>
+        orientation="horizontal"
+        shouldFocusWrap
+        {...attributes}
         aria-describedby={[description, controls].filter(Boolean).join(" ")}
+        className={composeRenderProps(className, (name) =>
+          cx(css(groupStyles.raw({ large: size === "large" }), styles), name),
+        )}
         data-paste-element={element}
-        large={size === "large"}
-        ref={mergeRefs(syncTabStop, ref)}
-        role={variant}
-        tabIndex={-1}
-      >
-        <ScreenReaderOnly id={controls}>{i18nKeyboardControls}</ScreenReaderOnly>
-        {children}
-      </Group>
-    </FormPillContext.Provider>
-  );
-}
-
-export function FormPillGroup(props: FormPillGroupProps): JSX.Element {
-  return (
-    <FocusScope>
-      <Collection {...props} />
-    </FocusScope>
+      />
+    </PillSize.Provider>
   );
 }

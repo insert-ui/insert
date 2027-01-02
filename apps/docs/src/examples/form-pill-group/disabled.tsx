@@ -1,29 +1,26 @@
-import { FormPill, FormPillGroup, Icon, useFormPillState } from "@insert-ui/react";
+import { FormPill, FormPillGroup, Icon } from "@insert-ui/react";
 import IconShieldCheck from "@tabler/icons-react/icons/IconShieldCheck";
 import IconVideo from "@tabler/icons-react/icons/IconVideo";
 
 export default function DisabledExample() {
-  const pillState = useFormPillState();
-
   return (
     <form>
       <FormPillGroup
-        i18nKeyboardControls="Use Left and Right Arrow to move between products."
-        {...pillState}
         aria-label="Products:"
+        i18nKeyboardControls="Use Left and Right Arrow to move between products."
       >
-        <FormPill {...pillState} disabled>
+        <FormPill id="Voice" isDisabled textValue="Voice">
           Voice
         </FormPill>
-        <FormPill {...pillState} disabled>
+        <FormPill id="Video" isDisabled textValue="Video">
           <Icon decorative icon={IconVideo} size="sizeIcon10" />
           Video
         </FormPill>
-        <FormPill {...pillState} disabled>
+        <FormPill id="Verify" isDisabled textValue="Verify">
           <Icon decorative icon={IconShieldCheck} size="sizeIcon10" />
           Verify
         </FormPill>
-        <FormPill {...pillState} disabled>
+        <FormPill id="Usage" isDisabled textValue="Usage">
           Usage
         </FormPill>
       </FormPillGroup>

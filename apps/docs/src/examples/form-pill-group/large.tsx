@@ -1,24 +1,21 @@
-import { FormPill, FormPillGroup, Icon, useFormPillState } from "@insert-ui/react";
+import { FormPill, FormPillGroup, Icon } from "@insert-ui/react";
 import IconShieldCheck from "@tabler/icons-react/icons/IconShieldCheck";
 import IconVideo from "@tabler/icons-react/icons/IconVideo";
 
 export default function LargeExample() {
-  const pillState = useFormPillState();
-
   return (
     <form>
       <FormPillGroup
-        i18nKeyboardControls="Use Left and Right Arrow to move between products."
-        {...pillState}
         aria-label="Products:"
+        i18nKeyboardControls="Use Left and Right Arrow to move between products."
         size="large"
       >
-        <FormPill {...pillState}>Voice</FormPill>
-        <FormPill {...pillState}>
+        <FormPill id="Voice">Voice</FormPill>
+        <FormPill id="Video" textValue="Video">
           <Icon decorative icon={IconVideo} size="sizeIcon10" />
           Video
         </FormPill>
-        <FormPill {...pillState}>
+        <FormPill id="Verify" textValue="Verify">
           <Icon decorative icon={IconShieldCheck} size="sizeIcon10" />
           Verify
         </FormPill>

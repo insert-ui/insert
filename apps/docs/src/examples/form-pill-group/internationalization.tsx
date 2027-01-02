@@ -1,24 +1,21 @@
-import { FormPill, FormPillGroup, useFormPillState } from "@insert-ui/react";
+import { FormPill, FormPillGroup } from "@insert-ui/react";
 
 export default function InternationalizationExample() {
-  const pillState = useFormPillState();
-
   return (
     <form>
       <FormPillGroup
-        {...pillState}
         aria-label="Vos sports préférés"
         i18nKeyboardControls="Utilisez les flèches gauche et droite pour parcourir les sports."
         lang="fr"
       >
-        <FormPill {...pillState} i18nErrorLabel="(Erreur)" variant="error">
+        <FormPill i18nErrorLabel="(Erreur)" id="Le tennis" textValue="Le tennis" variant="error">
           Le tennis
         </FormPill>
-        <FormPill {...pillState}>Le football américain</FormPill>
-        <FormPill {...pillState} i18nErrorLabel="(Erreur)" variant="error">
+        <FormPill id="Le football américain">Le football américain</FormPill>
+        <FormPill i18nErrorLabel="(Erreur)" id="Le ski" textValue="Le ski" variant="error">
           Le ski
         </FormPill>
-        <FormPill {...pillState}>Le football</FormPill>
+        <FormPill id="Le football">Le football</FormPill>
       </FormPillGroup>
     </form>
   );
