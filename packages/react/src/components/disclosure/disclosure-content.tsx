@@ -14,7 +14,6 @@ export type DisclosureContentProps = Omit<BoxProps, "as" | "children" | "hidden"
 };
 
 const styles = /* @__PURE__ */ cva({
-  base: { backgroundColor: { base: "colorBackgroundBody" }, padding: { base: "space50" } },
   variants: {
     contained: {
       true: {
@@ -26,19 +25,27 @@ const styles = /* @__PURE__ */ cva({
         transition: { base: "border-color 100ms ease-out" },
       },
     },
+    framed: {
+      true: { backgroundColor: { base: "colorBackgroundBody" }, padding: { base: "space50" } },
+    },
   },
 });
 
 const Panel = /* @__PURE__ */ styled(Box<"div">, styles);
 
-export function DisclosureContent({
+export function DisclosureContent(props: DisclosureContentProps): JSX.Element {
+  return <DisclosurePanel {...props} framed />;
+}
+
+export function DisclosurePanel({
   element = "DISCLOSURE_CONTENT",
+  framed,
   hidden,
   inert,
   ref,
   style,
   ...props
-}: DisclosureContentProps): JSX.Element {
+}: DisclosureContentProps & { framed: boolean }): JSX.Element {
   const { contained, hovered, state, trigger } = useDisclosureContext();
   const { animated, animating, stopAnimation, visible } = state;
 
@@ -111,6 +118,7 @@ export function DisclosureContent({
       {...props}
       contained={contained}
       data-paste-element={element}
+      framed={framed}
       hidden={collapsed || Boolean(hidden)}
       id={state.baseId}
       inert={!visible || inert}
