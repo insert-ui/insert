@@ -28,10 +28,13 @@ type IconSize = "circle" | "circle_small" | "icon" | "icon_small";
 
 type TextSize = "default" | "reset" | "rounded_small" | "small";
 
+export type ButtonSize =
+  | { fullWidth?: boolean; size?: TextSize }
+  | { fullWidth?: false; size: IconSize };
+
 type Appearance<Variant extends ActionVariant> =
   | { fullWidth?: boolean; size?: "reset"; variant?: Variant | "reset" }
-  | { fullWidth?: boolean; size?: TextSize; variant?: Variant }
-  | { fullWidth?: false; size: IconSize; variant?: Variant };
+  | (ButtonSize & { variant?: Variant });
 
 type ElementProps<Element extends "a" | "button"> = Omit<
   BoxProps<Element>,
@@ -146,15 +149,16 @@ function getState(disabled: boolean, loading: boolean): "default" | "disabled" |
   return loading ? "loading" : "default";
 }
 
-function ActionButton({
+export function ActionButton({
   children,
   disabled = false,
   fullWidth = false,
+  isToggle = false,
   loading = false,
   variant = "primary",
   size = inferSize(variant, children),
   ...props
-}: ActionProps): JSX.Element {
+}: ActionProps & { isToggle?: boolean }): JSX.Element {
   const state = getState(disabled, loading);
 
   if (process.env.NODE_ENV !== "production") {
@@ -170,7 +174,7 @@ function ActionButton({
       fullWidth={fullWidth}
       isPending={state === "loading"}
       size={size}
-      state={state}
+      state={isToggle && state === "default" ? "toggle" : state}
       variant={variant}
     >
       <ButtonContent isHidden={state === "loading"} variant={variant}>
