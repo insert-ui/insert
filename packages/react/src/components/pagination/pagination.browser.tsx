@@ -342,3 +342,60 @@ test("standalone page labels stay hidden with their number list", () => {
 
   expect(nav.getBoundingClientRect().height).toBe(0);
 });
+
+function textCenter(element: Element): number {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const { left, right } = range.getBoundingClientRect();
+
+  return (left + right) / 2;
+}
+
+test.each(["ltr", "rtl"] as const)(
+  "responsive page labels center under their numbers in %s",
+  async (dir) => {
+    const numbers = (
+      <PaginationNumbers display={["none", "inline-flex"]} pageLabel="Page 2 of 3">
+        <PaginationNumber label="One">1</PaginationNumber>
+        <PaginationNumber isCurrent label="Two">
+          2
+        </PaginationNumber>
+        <PaginationNumber label="Three">3</PaginationNumber>
+      </PaginationNumbers>
+    );
+
+    const nav = render(
+      <Pagination dir={dir} label="Orders">
+        {numbers}
+        <PaginationItems>
+          <PaginationArrow label="Previous" variant="back" />
+          {numbers}
+          <PaginationArrow label="Next" variant="forward" />
+        </PaginationItems>
+      </Pagination>,
+    );
+
+    const labels = nav.querySelectorAll('[data-paste-element="PAGINATION_LABEL"]');
+    const pages = nav.querySelectorAll('[aria-current="true"]');
+    await page.viewport(399, 600);
+
+    for (const element of [...labels, ...pages]) {
+      expect(element.getClientRects()).toHaveLength(0);
+    }
+
+    await page.viewport(700, 600);
+
+    for (const i of [0, 1]) {
+      const label = labels.item(i);
+      const number = pages.item(i);
+      expect(label.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        number.getBoundingClientRect().bottom,
+      );
+      expect(Math.abs(textCenter(label) - textCenter(number))).toBeLessThan(1);
+    }
+
+    expect(nav.querySelector("ul > li > ul")!.getBoundingClientRect().width).toBeLessThan(
+      nav.clientWidth,
+    );
+  },
+);
