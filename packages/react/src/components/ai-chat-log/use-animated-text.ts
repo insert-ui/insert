@@ -49,7 +49,7 @@ export function useAnimatedText(
 
   const began = useRef<number>(null);
   const finished = useRef(false);
-  const active = count !== null;
+  const active = count !== null && Number.isFinite(count);
 
   const animate = useCallback(
     (node: HTMLDivElement | null) => {
@@ -59,7 +59,8 @@ export function useAnimatedText(
 
       if (!busy || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         finished.current = true;
-        setCount(null);
+        // Children.map assigns keys. Keep those keys after typing to preserve DOM selections.
+        setCount(began.current === null ? null : Infinity);
         onEnd?.();
 
         return;
@@ -85,5 +86,5 @@ export function useAnimatedText(
     [active, busy, onEnd, onStart, speed],
   );
 
-  return { animate, busy, text: busy ? text : children };
+  return { animate, busy, text };
 }

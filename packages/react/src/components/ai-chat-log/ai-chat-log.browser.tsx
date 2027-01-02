@@ -142,6 +142,29 @@ test("a rich reply stays busy until the last character and runs each callback on
   expect(end).toHaveBeenCalledOnce();
 });
 
+test("a selection in a formatted reply survives the end of typing", async () => {
+  const tail = " more text".repeat(12);
+
+  const body = render(
+    <AIChatMessageBody animated>
+      <strong>Selected</strong>
+      {tail}
+    </AIChatMessageBody>,
+  );
+
+  await expect.poll(() => body.querySelector("strong")?.textContent).toBe("Selected");
+  expect(body.getAttribute("aria-busy")).toBe("true");
+  const strong = body.querySelector("strong")!;
+  const selection = window.getSelection()!;
+  selection.selectAllChildren(strong);
+  expect(selection.toString()).toBe("Selected");
+
+  await expect.poll(() => body.hasAttribute("aria-busy"), { timeout: 4000 }).toBe(false);
+  expect(body.textContent).toBe("Selected" + tail);
+  expect(body.querySelector("strong")).toBe(strong);
+  expect(selection.toString()).toBe("Selected");
+});
+
 test("reduced motion finishes a reply without typing", async () => {
   const session = cdp();
   await session.send("Emulation.setEmulatedMedia", {
