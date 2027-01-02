@@ -37,7 +37,7 @@ export function ScrollRow({ children, element, inverse }: ScrollRowProps): JSX.E
       return;
     }
 
-    let lastOffset = row.scrollLeft;
+    let revealedOffset = Math.abs(row.scrollLeft);
     let current: Element | null = null;
 
     const measure = () => {
@@ -54,13 +54,16 @@ export function ScrollRow({ children, element, inverse }: ScrollRowProps): JSX.E
     const update = () => {
       const active = row.querySelector('a[aria-current="page"]:not([hidden])');
 
+      const maxOffset = row.scrollWidth - row.clientWidth;
+      const expectedOffset = Math.min(revealedOffset, maxOffset);
+      const browsing = Math.abs(Math.abs(row.scrollLeft) - expectedOffset) > 1;
+
       const target =
-        row.querySelector("a:focus") ??
-        (active !== current || row.scrollLeft === lastOffset ? active : null);
+        row.querySelector("a:focus") ?? (active !== current || !browsing ? active : null);
 
       if (target) {
         reveal(row, target);
-        lastOffset = row.scrollLeft;
+        revealedOffset = Math.abs(row.scrollLeft);
       }
 
       current = active;

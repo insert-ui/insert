@@ -157,18 +157,38 @@ function Pages({ dir }: { dir: string }) {
   );
 }
 
+function expectVisibleLink(row: Element, name: string) {
+  const link = page.getByText(name).element().getBoundingClientRect();
+  const bounds = row.getBoundingClientRect();
+  expect(link.left).toBeGreaterThanOrEqual(bounds.left - 1);
+  expect(link.right).toBeLessThanOrEqual(bounds.right + 1);
+}
+
+test.each(["ltr", "rtl"])(
+  "resizing restores the current link after scroll clamping in %s",
+  async (dir) => {
+    const root = render(<Pages dir={dir} />);
+    const row = page.getByRole("list").element().parentElement!;
+
+    await vi.waitFor(() => expectVisibleLink(row, "History"));
+    root.setAttribute("style", "width:1200px");
+    await vi.waitFor(() => expect(root.querySelector("button")).toBeNull());
+    expect(row.scrollLeft).toBe(0);
+    root.setAttribute("style", "width:230px");
+    await vi.waitFor(() => expectVisibleLink(row, "History"));
+    root.setAttribute("style", "width:350px");
+    await vi.waitFor(() => expect(row.clientWidth).toBeGreaterThan(230));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    root.setAttribute("style", "width:230px");
+    await vi.waitFor(() => expectVisibleLink(row, "History"));
+  },
+);
+
 test.each(["ltr", "rtl"])("native scrolling, current page and manual resize in %s", async (dir) => {
   const root = render(<Pages dir={dir} />);
   const row = page.getByRole("list").element().parentElement!;
 
-  function visible(name: string) {
-    const link = page.getByText(name).element().getBoundingClientRect();
-    const bounds = row.getBoundingClientRect();
-    expect(link.left).toBeGreaterThanOrEqual(bounds.left - 1);
-    expect(link.right).toBeLessThanOrEqual(bounds.right + 1);
-  }
-
-  await vi.waitFor(() => visible("History"));
+  await vi.waitFor(() => expectVisibleLink(row, "History"));
   expect(computed(row, "scroll-padding-inline-start")).not.toBe("auto");
   const back = root.querySelectorAll("button")[dir === "rtl" ? 1 : 0]!;
   await vi.waitFor(() => expect(computed(back, "visibility")).toBe("visible"));
@@ -182,10 +202,10 @@ test.each(["ltr", "rtl"])("native scrolling, current page and manual resize in %
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   expect(row.scrollLeft).toBe(0);
   await page.getByText("Change page").click();
-  await vi.waitFor(() => visible("Downloads"));
+  await vi.waitFor(() => expectVisibleLink(row, "Downloads"));
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.element(page.getByText("History")).toHaveFocus();
-  await vi.waitFor(() => visible("History"));
+  await vi.waitFor(() => expectVisibleLink(row, "History"));
   root.setAttribute("style", "width:1200px");
   await vi.waitFor(() => expect(root.querySelector("button")).toBeNull());
 });
