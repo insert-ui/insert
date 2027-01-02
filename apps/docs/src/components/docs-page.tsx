@@ -1,8 +1,8 @@
-import { Box, Icon, Text } from "@insert-ui/react";
+import { Box, Icon, InPageNavigation, InPageNavigationItem, Text } from "@insert-ui/react";
 import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
 import type { ReactNode } from "react";
 import { useGuides } from "../pages.ts";
-import { PlainAnchor, TextLink } from "./links.tsx";
+import { TextLink } from "./links.tsx";
 
 export interface Section {
   id: string;
@@ -48,8 +48,6 @@ export function DocsPage({
         )}
       </Box>
       <Box
-        aria-labelledby="page-sections"
-        as="nav"
         borderLeftColor="colorBorderWeaker"
         borderLeftStyle="solid"
         borderLeftWidth="borderWidth10"
@@ -57,7 +55,12 @@ export function DocsPage({
         paddingX="space80"
         paddingY="space100"
       >
-        <Box position="sticky" top="2.25rem">
+        <Box
+          display="grid"
+          gridTemplateRows="auto fit-content(calc(100dvh - 10rem))"
+          position="sticky"
+          top="2.25rem"
+        >
           <Text
             fontSize="fontSize40"
             fontWeight="fontWeightBold"
@@ -67,20 +70,23 @@ export function DocsPage({
           >
             On this page
           </Text>
-          <Box
-            as="ul"
-            display="grid"
-            gap="space40"
-            listStyleType="none"
-            margin="space0"
-            padding="space0"
+          <InPageNavigation
+            aria-label="On this page"
+            orientation="vertical"
+            overflowY="auto"
+            padding="space30"
           >
             {sections.map(({ id, label }) => (
-              <li key={id}>
-                <PlainAnchor href={`#${id}`}>{label}</PlainAnchor>
-              </li>
+              <InPageNavigationItem
+                _focus={{ boxShadow: "shadowFocus" }}
+                _hover={{ borderColor: "colorBorderWeak", color: "colorTextLink" }}
+                href={`#${id}`}
+                key={id}
+              >
+                {label ?? id}
+              </InPageNavigationItem>
             ))}
-          </Box>
+          </InPageNavigation>
         </Box>
       </Box>
     </Box>
