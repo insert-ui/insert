@@ -1,4 +1,10 @@
 import {
+  Callout,
+  CalloutHeading,
+  CalloutText,
+  Blockquote,
+  BlockquoteCitation,
+  BlockquoteContent,
   Box,
   CodeBlock,
   ExampleText,
@@ -42,10 +48,12 @@ export default function ChooseAFormat() {
           <Th scope="row">Blockquote</Th>
           <Td>Quote an outside source or share customer feedback.</Td>
           <Td>
-            <Box as="blockquote" margin="space0">
-              This is a Blockquote pulled from an outside source.
-              <footer>Google</footer>
-            </Box>
+            <Blockquote marginBottom="space0">
+              <BlockquoteContent>
+                This is a Blockquote pulled from an outside source.
+              </BlockquoteContent>
+              <BlockquoteCitation author="Google" />
+            </Blockquote>
           </Td>
         </Tr>
         <Tr>
@@ -98,9 +106,10 @@ export default function ChooseAFormat() {
           <Th scope="row">Callout</Th>
           <Td>Draw attention to other important information.</Td>
           <Td>
-            <Box backgroundColor="colorBackgroundWeak" padding="space40">
-              <strong>Heads up!</strong> This is some information you need to know.
-            </Box>
+            <Callout i18nLabel="Information" variant="neutral">
+              <CalloutHeading as="h4">Heads up!</CalloutHeading>
+              <CalloutText>This is some information you need to know.</CalloutText>
+            </Callout>
           </Td>
         </Tr>
       </TBody>

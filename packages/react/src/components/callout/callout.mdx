@@ -1,0 +1,130 @@
+# Callout
+
+Use a Callout to highlight important information about a page or one of its sections.
+
+## About Callout
+
+A Callout can stay on the page or appear after an action. In this example,
+the heading draws attention to a message that everyone needs to see.
+For a system-wide issue, use an Alert. [Compare message types](#alert-vs-callout-vs-toast-vs-help-text).
+
+## Accessibility
+
+Give the Callout a short heading so screen reader users can find it in the
+page outline. Set `as` on CalloutHeading to the next level below the section
+heading. Skipping levels can make the structure hard to follow.
+
+Supply a translated `i18nLabel` for the icon. Describe the message type once.
+Keep the heading for the subject of the message.
+
+Static messages need no live region. For a routine update, put `role="status"`
+on the Callout before changing its text. Use `role="alert"` for an urgent
+error that needs immediate attention. Use one live region per message.
+Check that a screen reader announces each change once and focus stays on the task.
+
+## Examples
+
+Each of the five variants pairs a color with a different icon.
+
+### Neutral Callout
+
+Use `neutral` for information about the current page or task. It often stays
+on the page. Here the location and format help readers identify a category ID.
+
+### Success Callout
+
+Use `success` to confirm an outcome for one section or when readers need
+more context. Omit “successfully” when the result already makes that clear.
+This example explains who can receive messages after setup.
+
+### Warning Callout
+
+Use `warning` to prevent a problem or explain an unexpected outcome.
+Identify the risk, the action to take and the consequence of doing nothing.
+Here readers have 30 days to protect their access.
+
+### Error Callout
+
+Use `error` for a problem in a section or across the page. Name the field
+and explain how to fix it. See Paste's [error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+
+### New Callout
+
+Use `new` to draw attention to a recent addition or change. This example
+lists the AI features available for early access and explains what to try.
+
+### Dismissible Callout
+
+Allow dismissal if the message is temporary or people can find it elsewhere.
+Keep persistent account or system status visible if this is its only location.
+
+Tab to **Dismiss conference notice** and press Enter or Space. Choose
+**Show conference notice** to read it again. The app controls visibility,
+focus after removal and any timeout or pause behavior.
+
+### Callout with a list
+
+Group related items in a list. Here readers can check three kinds of personal
+data. Use CalloutList and CalloutListItem to keep the variant color.
+
+For several errors, give a [summary above the fields](../form/form.mdx#validation).
+Keep [Help Text](../help-text/help-text.mdx) beside each field so people can
+correct it without returning to the summary.
+
+### Callout with margin
+
+Use `marginY` to separate a Callout from the paragraphs above and below it.
+Notice the space around the reminder to label each input. For space on one
+side, set `marginTop` or `marginBottom` on a surrounding [Box](../box/box.mdx).
+
+## Composition notes
+
+- Keep the optional heading short. Summarize the issue.
+- Use the default body style. Add detail without repeating the heading.
+  Include an [Anchor](../anchor/anchor.mdx) for more information or an action on another page.
+- End complete sentences with periods.
+
+### Alert vs. Callout vs. Toast vs. Help Text
+
+- Use an Alert for system-wide information. Avoid Alerts for feedback after an action.
+- Use a Callout for a section or page, including several related messages such as an error summary. The information can be static or respond to an action.
+- Use a Toast for a brief, simple response to an action. Choose a Callout if you need more than two sentences (about 140 characters) or more than one link or button. Use Help Text or a Callout for feedback specific to one part of a page.
+- Use Help Text for instructions or feedback beside a control. It can appear before or after an action.
+
+## API
+
+[Install Insert](../../../README.md#install) and import the parts you use.
+
+```tsx
+import {
+  Callout,
+  CalloutHeading,
+  CalloutList,
+  CalloutListItem,
+  CalloutText,
+} from "@insert-ui/react";
+```
+
+- [Callout](./callout.tsx) renders a `div`. Set `variant` to `neutral`, `success`, `warning`, `error` or `new`. Supply `i18nLabel` as a string. Use `marginY` for vertical spacing. The default padding is `space70`.
+- To add a close button, pass both `onDismiss` (a function with no required arguments) and `i18nDismissLabel` (a translated string). The [Button](../button/button.mdx) uses React Aria for pointer and keyboard presses. Calling the function leaves the Callout in place until your app removes it.
+- [CalloutHeading](./callout-heading.tsx) defaults to `h3`. It accepts the [Heading](../heading/heading.mdx) `as` values. Use `h1` through `h6` for a native heading.
+- [CalloutText](./callout-text.tsx) renders a paragraph.
+- [CalloutList](./callout-list.tsx) requires `as="ul"` for bullets or `as="ol"` for numbers. Use [CalloutListItem](./callout-list-item.tsx) for each `li`.
+
+Each part takes children, a ref, events, HTML and ARIA attributes, `className`,
+`style` and responsive [style props](../box/box.mdx#api) including states.
+Inline styles take precedence. Append `Props` to each name to import its type.
+
+### Move from Paste
+
+Replace English defaults with translated labels. Keep the same children and
+dismiss callback. The optional `element` string sets `data-paste-element`.
+Use style props for individual changes and [themes](../../../README.md#themes)
+for shared values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Callout guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/callout/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/callout/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/callout/CHANGELOG.md).

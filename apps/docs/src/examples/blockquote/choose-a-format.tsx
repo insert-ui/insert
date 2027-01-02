@@ -2,7 +2,9 @@ import {
   Blockquote,
   BlockquoteCitation,
   BlockquoteContent,
-  Box,
+  Callout,
+  CalloutHeading,
+  CalloutText,
   ExampleText,
   Table,
   THead,
@@ -50,9 +52,10 @@ export default function ChooseAFormat() {
           <Th scope="row">Callout</Th>
           <Td>Draw attention to other important information.</Td>
           <Td>
-            <Box backgroundColor="colorBackgroundWeak" padding="space40">
-              <strong>Heads up!</strong> This is some information you need to know.
-            </Box>
+            <Callout i18nLabel="Information" variant="neutral">
+              <CalloutHeading as="h4">Heads up!</CalloutHeading>
+              <CalloutText>This is some information you need to know.</CalloutText>
+            </Callout>
           </Td>
         </Tr>
       </TBody>
