@@ -1,4 +1,5 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 test("the app header and its skip link appear together", async ({ page }) => {
   await page.goto("/app-header");
@@ -29,7 +30,7 @@ test("compact push reserves space after lazy navigation and closes completely on
   page,
 }) => {
   await page.goto("/box");
-  await page.getByRole("radio", { name: "Dark" }).check();
+  await selectExampleTheme(page, "Dark");
   await page.getByRole("link", { exact: true, name: "Sidebar" }).first().click();
   const demo = page.getByRole("region", { exact: true, name: "Compact push Sidebar" });
   const rail = demo.locator('[data-panda-theme="dark"] aside');
