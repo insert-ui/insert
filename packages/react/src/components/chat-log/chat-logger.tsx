@@ -7,12 +7,14 @@ import type { Chat } from "./use-chat-logger.ts";
 
 export type ChatLoggerProps = ChatLogProps & { chats: Array<Chat>; children?: never };
 
+type EntryData = Pick<Chat, "id" | "content"> & { variant?: string };
+
 function Entry({
   chat,
   exiting,
   onExit,
 }: {
-  chat: Chat;
+  chat: EntryData;
   exiting: boolean;
   onExit: (id: string) => void;
 }): JSX.Element {
@@ -60,6 +62,14 @@ function Entry({
 }
 
 export function ChatLogger({ chats, ...props }: ChatLoggerProps): JSX.Element {
+  return (
+    <ChatLog overflowX="clip" {...props}>
+      <ChatEntries chats={chats} />
+    </ChatLog>
+  );
+}
+
+export function ChatEntries({ chats }: { chats: Array<EntryData> }): JSX.Element {
   const [previous, setPrevious] = useState(chats);
   const [entries, setEntries] = useState(chats);
   const active = new Set(chats.map((chat) => chat.id));
@@ -81,10 +91,10 @@ export function ChatLogger({ chats, ...props }: ChatLoggerProps): JSX.Element {
   );
 
   return (
-    <ChatLog overflowX="clip" {...props}>
+    <>
       {entries.map((chat) => (
         <Entry chat={chat} exiting={!active.has(chat.id)} key={chat.id} onExit={remove} />
       ))}
-    </ChatLog>
+    </>
   );
 }

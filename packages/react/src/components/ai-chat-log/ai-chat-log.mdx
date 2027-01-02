@@ -1,0 +1,119 @@
+# AI Chat Log
+
+Show a conversation between a person and an AI assistant. For a conversation between people, use [Chat Log](../chat-log/chat-log.mdx).
+
+## About AI Chat Log
+
+AI replies can be long. Arrange the conversation from top to bottom so people can follow the answer and return to the question. Put each speaker’s name in AIChatMessageAuthor and their words in one AIChatMessageBody.
+
+## Accessibility
+
+Mount AIChatLog before messages arrive. Give it a name with `aria-label` or `aria-labelledby`. The log contains a list. Its polite live region lets assistive technology announce new items when the reader pauses. Append messages without moving focus or replacing the log.
+
+Keep the author, body and action group in the same AIChatMessage so readers can tell which reply the controls affect. Give each AIChatMessageActionCard a descriptive `aria-label`, such as “Rate this answer”. Give icon buttons accessible names.
+
+## Examples
+
+### Bot
+
+Use `variant="bot"` for the assistant. Its reply uses the available width. The robot beside the name identifies the assistant visually.
+
+### User
+
+Use `variant="user"` for the person asking a question. Their message moves to the end of the row. Include the author so alignment alone does not convey who spoke.
+
+### Message body sizes
+
+Use `default` in a compact panel. Choose `fullScreen` for larger text and wider bubbles on a full page. Set the size on AIChatLog for the whole conversation or on an individual body to enlarge it.
+
+### Feedback
+
+Use AIChatMessageActionGroup for quick responses and tools. Wrap each related set of controls in an AIChatMessageActionCard. Use reset buttons inside the card. Keep ratings separate from actions such as Rewrite and Copy.
+
+### Response buttons
+
+When the assistant offers choices as part of its answer, put the buttons inside AIChatMessageBody. Narrow the example to see the choices wrap.
+
+### Loading
+
+Use AIChatMessageLoading while the assistant processes a request. Its three lines vary in length between messages. Pause input and prevent new messages until the operation ends. The app controls the composer and the request.
+
+### Stop generation
+
+Choose **Stop generating** to replace the pending reply. In your app, cancel the request and allow input again. Supply the visible button text and the extra screen reader text in the reader’s language.
+
+### Animating
+
+Apply `animated` only to new AI replies. Choose **Add animated bot message**. The example follows the reply as it appears. Scroll up to read earlier messages and the view stays in place. Use `onAnimationStart` and `onAnimationEnd` to coordinate scrolling and enable input again. With reduced motion, the complete reply appears without typing.
+
+For Markdown, [markdown-to-jsx](https://www.npmjs.com/package/markdown-to-jsx) lets you map elements to Insert components. See how the Paste Assistant [renders a message](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/components/assistant/AssistantMessage.tsx#L27) and [configures Markdown](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/components/assistant/AssistantMarkdown.tsx#L48).
+
+### Customizing avatars
+
+For people, pass `avatarIcon`, `avatarSrc` or `avatarName` to show an icon, an image or initials. The visible name can still say “You”.
+
+### Example AI Chat Log
+
+Follow the SMS question through a choice of error codes, a reply with feedback and a follow-up question. Stop the pending reply to end generation.
+
+### Adding and removing a chat
+
+Use `useAIChatLogger` when an event adds or removes a message. **Push** adds a greeting. For bot replies, the example removes a loading message by ID before it adds the answer. **Pop** removes the last greeting. **Clear** empties the conversation.
+
+## Composition
+
+Keep generated content in one body per message. Use [Chat Composer](../chat-composer/chat-composer.mdx#ai-chat-log) for the draft so new replies leave text selection and undo history intact.
+
+## Error states
+
+Show the most critical error first. Wait until the person recovers before showing another. Say what failed, give a recovery action and offer another way to contact support if the problem continues. See Paste’s [recommended error wording](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx#recommended-phrasings-and-templates).
+
+### Generation error
+
+If generation or regeneration fails before an answer arrives, replace the answer with an inline Callout. For a partial answer, put the Callout between the body and action group. Offer **Regenerate** in the conversation and link to support.
+
+### Response action error
+
+If a choice requests another reply and fails, put the Callout below the answer and its choices. Keep the support link near the error.
+
+### Feedback error
+
+If an action such as Copy or a rating fails, the conversation can continue. Use HelpText with `variant="error"` beside the affected controls.
+
+### Sending error
+
+Keep the unsent message visible. Put the delivery error and **Try again** in its action card.
+
+### System error
+
+For a history failure, timeout or network error, place an Alert above the composer. Remove it when the page reloads or the problem clears.
+
+## API
+
+### Basic usage
+
+Install `@insert-ui/react` and import the parts you need from the package root. Replace Paste imports with these exports. Use Insert Button’s `onPress` for keyboard and pointer actions. The log uses native live region semantics. It needs no Reakit state or trigger.
+
+### Messages and events
+
+- AIChatLog accepts children and an optional `size` of `default` or `fullScreen`.
+- AIChatMessage requires `variant` of `bot`, `user` or `agent`. Use `agent` for a person who takes over from the bot. The optional `id` identifies the body for controls. The message generates one if omitted.
+- AIChatMessageAuthor takes a string child. The bot uses a robot icon. For people, an image takes precedence over an icon. Initials use the avatar name or the child text.
+- AIChatMessageBody accepts children, `size`, a `timestamp` string and the animation props above. Animation is off by default. Set it when the body mounts. The end callback also runs when motion is skipped.
+- AIChatMessageLoading takes no children. With `onStopLoading`, supply both `i18nStopGeneratingLabel` and `i18nAIScreenReaderText`.
+- AIChatMessageActionGroup takes one or more cards. Each AIChatMessageActionCard requires `aria-label`.
+- AIChatEvent takes event content. Set `withSeparator` to show a rule on each side.
+- AIChatMessageSource takes a string footnote number. Give AIChatMessageSourceLink the matching `number`, a `url`, source details as children, visible `i18nSourceLabel` text and an `i18nExternalLinkLabel` for the external link icon.
+
+Visual parts accept style props, `className`, `style`, refs and `element` for the data attribute. Use style props in place of Paste customization rules.
+
+### Logger state
+
+Pass initial entries as separate arguments to `useAIChatLogger`. Each AIPartialIDChat needs a message element as `content` and its `variant`. Supply a unique string `id` or let the hook generate one.
+
+- `aiChats` contains the ordered AIChat entries with IDs.
+- `push(entry)` appends an entry.
+- `pop()` removes the last entry. Use `pop(id)` to remove a specific entry.
+- `clear()` removes all entries.
+
+Pass the array to `<AIChatLogger aiChats={aiChats} />` in place of AIChatLog. It takes no children. Messages fade in and out unless the reader prefers reduced motion.
