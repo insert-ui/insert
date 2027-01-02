@@ -74,6 +74,8 @@ export function FileUploaderDropzone({
 }: FileUploaderDropzoneProps) {
   const { disabled, id, name, required } = useContext(FileUploaderContext);
   const [dragging, setDragging] = useState(false);
+  const canDrop = !disabled && Boolean(onDrop);
+  const showDrop = dragging && canDrop;
   const [styles, input] = splitCssProps(props);
 
   function drag(
@@ -83,8 +85,8 @@ export function FileUploaderDropzone({
   ) {
     event.preventDefault();
     event.stopPropagation();
-    event.dataTransfer.dropEffect = disabled ? "none" : "copy";
-    setDragging(active && !disabled);
+    event.dataTransfer.dropEffect = canDrop ? "copy" : "none";
+    setDragging(active);
 
     if (!disabled) {
       handler?.(event);
@@ -94,7 +96,7 @@ export function FileUploaderDropzone({
   return (
     <Zone
       _hover={
-        disabled
+        disabled || dragging
           ? undefined
           : {
               backgroundColor: "colorBackgroundPrimaryWeakest",
@@ -105,16 +107,17 @@ export function FileUploaderDropzone({
       backgroundColor={
         disabled
           ? "colorBackground"
-          : dragging
+          : showDrop
             ? "colorBackgroundPrimaryWeakest"
             : "colorBackgroundWeak"
       }
       borderColor={
-        disabled ? "colorBorderWeaker" : dragging ? "colorBorderPrimaryStrong" : "colorBorderStrong"
+        disabled ? "colorBorderWeaker" : showDrop ? "colorBorderPrimaryStrong" : "colorBorderStrong"
       }
       borderStyle={disabled ? "solid" : "dashed"}
       className={className}
       color={disabled ? "colorTextWeaker" : "colorText"}
+      data-insert-input-state=""
       data-paste-element={element}
       hidden={hidden}
       htmlFor={id}

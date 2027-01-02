@@ -35,7 +35,9 @@ library you add. For example, see the [React DnD keyboard discussion](https://gi
 [React Aria drag and drop](https://react-spectrum.adobe.com/react-aria/dnd.html)
 and [WCAG guidance on dragging](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
 
-The dropzone shows when a file is over it. Your app reads the dropped files.
+Supply `onDrop` to highlight the dropzone during a drag and read the dropped files.
+Without this handler, the field accepts files only through the chooser.
+Dropping a file leaves the current selection in place.
 This example uses browser events. Drop two images or choose them with the
 keyboard. Watch the spinner change to a file icon after three seconds.
 Try leaving the zone before dropping, cancelling the chooser, choosing the

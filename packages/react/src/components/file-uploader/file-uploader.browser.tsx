@@ -59,13 +59,73 @@ test("the named input keeps multiple files for submission and reset", async () =
   expect(form).toContainElement(input);
 });
 
-test("disabled fields block drops and removal", () => {
+test("the visible zone follows keyboard focus and native and app validation", async () => {
+  const field = render(
+    <FileUploader name="files" required>
+      <FileUploaderLabel>Files</FileUploaderLabel>
+      <FileUploaderDropzone
+        _focus={{ paddingRight: "space30" }}
+        _focusVisible={{ paddingBottom: "space40" }}
+        _invalid={{ paddingLeft: "space60" }}
+        acceptedMimeTypes={[]}
+      />
+    </FileUploader>,
+  );
+
+  const input = field.querySelector("input")!;
+  const zone = input.parentElement!;
+  expect(computed(zone, "padding-left")).toBe("20px");
+  await userEvent.tab();
+  expect(computed(zone, "padding-right")).toBe("8px");
+  expect(computed(zone, "padding-bottom")).toBe("12px");
+  await userEvent.upload(input, new File(["local"], "report.pdf"));
+  expect(computed(zone, "padding-left")).toBe("16px");
+});
+
+test("browse-only fields reject drops without replacing the native selection", async () => {
+  const over = vi.fn();
+
+  const field = render(
+    <FileUploader name="files">
+      <FileUploaderLabel>Files</FileUploaderLabel>
+      <FileUploaderDropzone acceptedMimeTypes={[]} onDragOver={over} />
+    </FileUploader>,
+  );
+
+  const input = field.querySelector("input")!;
+  const zone = input.parentElement!;
+  await userEvent.upload(input, new File(["local"], "chosen.pdf"));
+  await userEvent.hover(field.querySelector("label")!);
+  const idle = computed(zone, "background-color");
+  const dataTransfer = new DataTransfer();
+  const effect = vi.spyOn(dataTransfer, "dropEffect", "set");
+  dataTransfer.items.add(new File(["local"], "dropped.pdf"));
+
+  for (const type of ["dragenter", "dragover", "drop"]) {
+    expect(
+      input.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer })),
+    ).toBe(false);
+    expect(effect).toHaveBeenCalledWith("none");
+    await new Promise(requestAnimationFrame);
+    expect(computed(zone, "background-color")).toBe(idle);
+  }
+
+  expect(over).toHaveBeenCalledOnce();
+  expect(input.files?.[0]?.name).toBe("chosen.pdf");
+});
+
+test("disabled fields block hover, drops and removal", async () => {
   const action = vi.fn();
 
   const field = render(
     <FileUploader disabled name="files">
       <FileUploaderLabel>Files</FileUploaderLabel>
-      <FileUploaderDropzone acceptedMimeTypes={[]} onDrop={action} />
+      <FileUploaderDropzone
+        _disabled={{ paddingTop: "space60" }}
+        _hover={{ paddingBottom: "space0" }}
+        acceptedMimeTypes={[]}
+        onDrop={action}
+      />
       <FileUploaderItemsList>
         <FileUploaderItem i18nButtonText="Remove" onButtonClick={action} />
       </FileUploaderItemsList>
@@ -74,12 +134,17 @@ test("disabled fields block drops and removal", () => {
 
   const input = field.querySelector("input")!;
   expect(input).toBeDisabled();
+  await userEvent.hover(input.parentElement!);
+  expect(input.parentElement!.matches(":hover")).toBe(true);
+  expect(computed(input.parentElement!, "padding-top")).toBe("20px");
+  expect(computed(input.parentElement!, "padding-bottom")).toBe("16px");
+  const dataTransfer = new DataTransfer();
+  const effect = vi.spyOn(dataTransfer, "dropEffect", "set");
   expect(field.querySelector("button")).toBeDisabled();
   expect(
-    input.dispatchEvent(
-      new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: new DataTransfer() }),
-    ),
+    input.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer })),
   ).toBe(false);
+  expect(effect).toHaveBeenCalledWith("none");
   expect(action).not.toHaveBeenCalled();
 });
 
@@ -89,7 +154,13 @@ test("translated errors and progress identify the affected files and actions", a
   const field = render(
     <FileUploader name="files">
       <FileUploaderLabel>Archivos</FileUploaderLabel>
-      <FileUploaderDropzone acceptedMimeTypes={[]} aria-invalid className="zone" padding="space0" />
+      <FileUploaderDropzone
+        _invalid={{ marginLeft: "space60" }}
+        acceptedMimeTypes={[]}
+        aria-invalid
+        className="zone"
+        padding="space0"
+      />
       <FileUploaderErrorText>Falló la carga</FileUploaderErrorText>
       <FileUploaderItemsList rowGap="space0">
         <FileUploaderItem
@@ -112,6 +183,7 @@ test("translated errors and progress identify the affected files and actions", a
   );
 
   expect(field.querySelector("input")).toHaveAccessibleDescription("Falló la carga");
+  expect(computed(field.querySelector(".zone")!, "margin-left")).toBe("20px");
   expect(computed(field.querySelector(".zone")!, "padding")).toBe("0px");
   expect(computed(field.querySelector("li")!, "padding")).toBe("0px");
   expect(computed(field.querySelector("ul")!, "row-gap")).toBe("0px");
@@ -163,8 +235,10 @@ test("drag feedback clears after a drop and preserves responsive overrides", asy
   await page.viewport(1100, 600);
   expect(computed(zone, "border-radius")).not.toBe("0px");
   expect(computed(zone, "font-weight")).toBe("800");
+  await userEvent.hover(field.querySelector("label")!);
   const idle = computed(zone, "background-color");
   const dataTransfer = new DataTransfer();
+  const effect = vi.spyOn(dataTransfer, "dropEffect", "set");
   dataTransfer.items.add(new File(["local"], "report.pdf"));
 
   for (const type of ["dragenter", "dragover"]) {
@@ -174,5 +248,6 @@ test("drag feedback clears after a drop and preserves responsive overrides", asy
 
   input.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer }));
   await expect.poll(() => computed(zone, "background-color")).toBe(idle);
+  expect(effect).toHaveBeenCalledWith("copy");
   expect(drop).toHaveBeenCalledExactlyOnceWith("report.pdf");
 });
