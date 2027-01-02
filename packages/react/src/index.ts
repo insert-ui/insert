@@ -24,6 +24,8 @@ export * from "./components/button/index.ts";
 
 export * from "./components/disclosure/index.ts";
 
+export * from "./components/summary-detail/index.ts";
+
 export * from "./components/card/index.ts";
 
 export * from "./components/description-list/index.ts";
