@@ -1,0 +1,36 @@
+# Profile menu
+
+Use a profile menu for actions that apply to the signed-in person, such as opening user settings, changing the product language or logging out.
+
+## About profile menus
+
+Put an [Avatar](../avatar/avatar.mdx) in a [Button](../button/button.mdx). Use the button to open a [Menu](../menu/menu.mdx). Show the person's name and email so they can check which profile they are about to change.
+
+Open **Profile for Alex Chen**. Move to **Spanish** and press Space. The menu stays open. The check mark moves from English to Spanish. Choose **Theme** to switch the badge between Light and Dark. These preferences apply only to the example.
+
+If people need to edit their name or use several controls together, open a [Popover](../popover/popover.mdx) with a named PopoverDialog. A menu item supports one action. Keyboard users cannot reach a text field inside it.
+
+## Accessibility
+
+Give the button a name that identifies the action and the person, such as “Profile for Alex Chen”. Hide the avatar from assistive technology when the button name or adjacent text already identifies the person.
+
+- Focus the button and press Enter or Space to open the menu.
+- Press Down or Up to move between items. Focus skips the unavailable **User settings** item, group labels and separators.
+- Press Enter or Space to activate an item. **Log out** shows a message without ending your session.
+- Press Escape to close the menu and return focus to the button.
+
+## Examples
+
+Pass the person's name to Avatar. Use `icon` for a drawing or `src` for a photo. Omit both to show initials, as in the [app header](../app-header/app-header.mdx#compare-headers).
+
+### Use a profile photo
+
+Click **Dark** and reopen the menu. The photo identifies the same person on the button and in the menu. The Theme badge and check mark show the saved choice. Choose **Language** to switch between EN and ES. Follow **Avatar guide** to learn how to set the image.
+
+## API
+
+Put Button and Popover inside MenuTrigger. Put Menu inside Popover. The examples use React Aria's portal provider to keep the open menu in the example theme. See [Menu setup](../menu/menu.mdx#api) for imports and dependencies.
+
+Use MenuSeparator to separate groups of related actions. Give each MenuItem a stable `id`. Use `href` for links and `onAction` for commands. Supply `textValue` when an item includes an icon or badge so people can type its label to find it.
+
+Set `selectionMode="single"` and `disallowEmptySelection` on the MenuSection that requires one choice. Keep the selected ID in React state with `selectedKeys` and `onSelectionChange`. The choice survives when the menu closes. Links and commands outside that section leave it unchanged.

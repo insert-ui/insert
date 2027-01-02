@@ -1,0 +1,33 @@
+import { expect, test } from "playwright/test";
+
+test("profile commands leave the selected language unchanged", async ({ page }) => {
+  await page.goto("/app-header");
+  await page.getByRole("radio", { name: "Forest" }).check();
+  await page.getByRole("link", { exact: true, name: "profile menu" }).click();
+  const example = page.getByRole("region", { exact: true, name: "About profile menus" });
+  const trigger = example.getByRole("button", { name: "Profile for Alex Chen" });
+  const menu = example.locator('[data-panda-theme="forest"]').getByRole("menu");
+  await trigger.press("Enter");
+  const link = menu.getByRole("menuitem", { name: "Avatar guide" });
+  await expect(link).toBeFocused();
+  await expect(link).toHaveAttribute("href", "/avatar");
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitem", { name: /Theme/ })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("menuitemradio", { name: "English" })).toBeChecked();
+  await page.keyboard.press("ArrowDown");
+  const spanish = menu.getByRole("menuitemradio", { name: "Spanish" });
+  await expect(spanish).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(spanish).toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.press("Space");
+  await menu.getByRole("menuitem", { name: "Log out" }).click();
+  await expect(example.getByRole("status")).toContainText("Log out selected");
+  await trigger.press("Enter");
+  await expect(spanish).toBeChecked();
+  await expect(menu.getByRole("menuitemradio", { checked: true })).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});

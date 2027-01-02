@@ -1,4 +1,5 @@
 import {
+  Avatar,
   Box,
   Button,
   Combobox,
@@ -9,6 +10,7 @@ import {
   Label,
   Menu,
   MenuItem,
+  MenuSeparator,
   MenuTrigger,
   Option,
   Popover,
@@ -79,6 +81,7 @@ export default function CompareHeaders() {
   );
 
   const id = useId();
+  const profile = useRef<HTMLDivElement>(null);
   const [configuration, setConfiguration] = useState("Basic");
   const [message, setMessage] = useState("");
   const consoleApp = configuration === "Twilio Console";
@@ -241,13 +244,55 @@ export default function CompareHeaders() {
               ))}
             </Select>
           </Box>
-          <Button
-            disabled={!hydrated}
-            onPress={() => setMessage("User settings, theme, language, and log out")}
-            variant="link"
-          >
-            Profile
-          </Button>
+          <Box ref={profile}>
+            <UNSAFE_PortalProvider getContainer={() => profile.current}>
+              <MenuTrigger>
+                <Button
+                  aria-label="Profile for Alex Chen"
+                  disabled={!hydrated}
+                  size="reset"
+                  variant="reset"
+                >
+                  <Avatar aria-hidden="true" name="Alex Chen" size="sizeIcon40" />
+                </Button>
+                <Popover placement="bottom end">
+                  <Menu aria-label="Profile actions">
+                    <MenuItem
+                      id="settings"
+                      onAction={() => setMessage("Manage your name and email address.")}
+                    >
+                      User settings
+                    </MenuItem>
+                    <MenuItem href="/profile-menu" id="guide">
+                      Profile menu guide
+                    </MenuItem>
+                    <MenuSeparator />
+                    <MenuItem
+                      id="theme"
+                      onAction={() => setMessage("Choose a theme in user settings.")}
+                    >
+                      Theme
+                    </MenuItem>
+                    <MenuItem
+                      id="language"
+                      onAction={() => setMessage("Choose a language in user settings.")}
+                    >
+                      Language
+                    </MenuItem>
+                    <MenuSeparator />
+                    <MenuItem
+                      id="logout"
+                      onAction={() =>
+                        setMessage("Log out selected. This demo keeps you signed in.")
+                      }
+                    >
+                      Log out
+                    </MenuItem>
+                  </Menu>
+                </Popover>
+              </MenuTrigger>
+            </UNSAFE_PortalProvider>
+          </Box>
         </Box>
       </Box>
       <Text as="p" marginTop="space40" role="status">
