@@ -1,3 +1,4 @@
+import { AIChatLogger, AIChatEvent, useAIChatLogger } from "../ai-chat-log/index.ts";
 import { ClearEditorPlugin } from "@lexical/react/LexicalClearEditorPlugin";
 import { $getRoot, CLEAR_EDITOR_COMMAND, type LexicalEditor } from "lexical";
 import { createRef, useState } from "react";
@@ -92,6 +93,32 @@ test.each([true, false])("paste text and detect links when autoLink is %s", asyn
   );
 });
 
+function AITranscript() {
+  const { aiChats, push } = useAIChatLogger({
+    content: <AIChatEvent>Start</AIChatEvent>,
+    variant: "agent",
+  });
+
+  return (
+    <div>
+      <AIChatLogger
+        aiChats={aiChats}
+        aria-label="Support"
+        style={{ height: 100, overflow: "auto" }}
+      />
+      <button
+        onClick={() =>
+          push({ content: <AIChatEvent>Reply {aiChats.length}</AIChatEvent>, variant: "bot" })
+        }
+        type="button"
+      >
+        Receive
+      </button>
+      <ChatComposer aria-label="Draft" config={config} initialValue="draft" />
+    </div>
+  );
+}
+
 function Transcript() {
   const { chats, push } = useChatLogger({ content: <ChatEvent>Start</ChatEvent> });
 
@@ -109,38 +136,45 @@ function Transcript() {
   );
 }
 
-test("log additions preserve scrollback, selection, composition and undo", async () => {
-  const root = render(<Transcript />);
-  const log = page.getByRole("log").element();
-  const receive = root.querySelector("button")!;
-  expect(log.getAttribute("aria-live")).toBe("polite");
+test.each([Transcript, AITranscript])(
+  "%s preserves scrollback, selection, composition and undo",
+  async (Conversation) => {
+    const root = render(<Conversation />);
+    const log = page.getByRole("log").element();
+    const receive = root.querySelector("button")!;
+    expect(log.getAttribute("aria-live")).toBe("polite");
 
-  for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 10; i++) {
+      receive.click();
+    }
+
+    await expect.poll(() => log.querySelectorAll('[role="listitem"]').length).toBe(11);
+    log.scrollTop = 45;
+    await userEvent.click(field());
+    await userEvent.keyboard(
+      "{Home}{ArrowRight}{Shift>}{ArrowRight}{ArrowRight}{ArrowRight}{/Shift}",
+    );
     receive.click();
-  }
-
-  await expect.poll(() => log.querySelectorAll('[role="listitem"]').length).toBe(11);
-  log.scrollTop = 45;
-  await userEvent.click(field());
-  await userEvent.keyboard(
-    "{Home}{ArrowRight}{Shift>}{ArrowRight}{ArrowRight}{ArrowRight}{/Shift}",
-  );
-  receive.click();
-  await expect.poll(() => log.textContent).toContain("Reply 11");
-  expect(window.getSelection()?.toString()).toBe("raf");
-  await cdp().send("Input.imeSetComposition", { selectionEnd: 2, selectionStart: 2, text: "日本" });
-  receive.click();
-  await expect.poll(() => log.textContent).toContain("Reply 12");
-  expect(field().textContent).toContain("d日本t");
-  await cdp().send("Input.insertText", { text: "日本語" });
-  await expect.poll(() => field().textContent).toBe("d日本語t");
-  await userEvent.keyboard("{Control>}z{/Control}");
-  expect(field().textContent).toBe("draft");
-  expect(document.activeElement).toBe(field());
-  expect(log.scrollTop).toBe(45);
-  expect(page.getByRole("log").element()).toBe(log);
-  expect(log.textContent.match(/Reply 12/gu)).toHaveLength(1);
-});
+    await expect.poll(() => log.textContent).toContain("Reply 11");
+    expect(window.getSelection()?.toString()).toBe("raf");
+    await cdp().send("Input.imeSetComposition", {
+      selectionEnd: 2,
+      selectionStart: 2,
+      text: "日本",
+    });
+    receive.click();
+    await expect.poll(() => log.textContent).toContain("Reply 12");
+    expect(field().textContent).toContain("d日本t");
+    await cdp().send("Input.insertText", { text: "日本語" });
+    await expect.poll(() => field().textContent).toBe("d日本語t");
+    await userEvent.keyboard("{Control>}z{/Control}");
+    expect(field().textContent).toBe("draft");
+    expect(document.activeElement).toBe(field());
+    expect(log.scrollTop).toBe(45);
+    expect(page.getByRole("log").element()).toBe(log);
+    expect(log.textContent.match(/Reply 12/gu)).toHaveLength(1);
+  },
+);
 
 function Attachments({ dir }: { dir: string }) {
   const [disabled, setDisabled] = useState(true);
