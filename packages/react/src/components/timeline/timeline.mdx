@@ -1,0 +1,180 @@
+# Timeline
+
+Show events in time order so readers can see what happened and when.
+
+## About Timeline
+
+Use Timeline for past, current or scheduled events. For example, show project milestones,
+system logs or activity on an account. The first example puts the oldest event first.
+
+## Accessibility
+
+Timeline renders an ordered list. Each event and group is a list item.
+A group contains another ordered list. Give the timeline an accessible name with
+`aria-label` or `aria-labelledby` when readers need to distinguish it from another list.
+
+Press Tab to reach an interactive title, a disclosure button or an action in the details.
+Static events and decorative markers stay out of the tab order.
+Press Enter or Space on a title to run its action. Press either key on the chevron
+to open or close the details. The title and the chevron work independently.
+
+A collapsible event uses [Summary Detail](../summary-detail/summary-detail.mdx).
+The toggle takes its name from the timestamp or, without a timestamp, from `collapsibleHeading`.
+If the name is long or unclear, set `collapsibleLabelText` to a short description such as
+“Call details for August 10”. Check that the name identifies the right event.
+
+Screen readers skip the marker. Write warnings, errors and success messages in the event itself.
+
+### Progress Steps vs Ordered Display List vs Timeline
+
+- Use [Progress Steps](../progress-steps/progress-steps.mdx) for a complex task across pages or apps.
+  People can interact with the steps and check their progress and status.
+- Use an [Ordered Display List](../list/list.mdx#ordered-display-list) to organize tasks
+  when you do not need to show progress or status.
+- Use Timeline for events that continue without user input. Actions are secondary to the history.
+
+## Examples
+
+### Basic Timeline
+
+Start with a timestamp and a title for each event. In this price history,
+only the last price needs the renewal terms and the current status.
+
+### Timeline with interactive title
+
+Set `onClick` only when the title takes readers to that exact moment in another view.
+If there is no matching view, keep the title static.
+
+Select a support event to see the time and full title below the list.
+Long button labels end in an ellipsis but keep their full accessible name.
+The last title is disabled.
+
+### Timeline with icons
+
+Import a [Tabler drawing](../icon/icon.mdx) and pass it to `icon` to replace the dot.
+Mix icons and dots to draw attention to specific events. Read the message history
+without the icons. The words must still explain each event and its status.
+Only direct children of Timeline show markers. Icons on grouped events have no visible effect.
+
+### Collapsible Timeline content
+
+Set `collapsible` when readers only need the details occasionally.
+Open the inbound SMS to check the agent, queue and notes. Close it to scan the campaign and card events.
+
+### Grouped Timeline
+
+Group events that share a time or category when readers think of them as one sequence.
+Events with the same timestamp can stay separate if that makes them easier to understand.
+
+Each group below shows its date once. Individual events can omit that date.
+If a collapsible event has no timestamp, supply a `collapsibleHeading`.
+Open **More details** to check the pricing plan.
+
+## Timeline event loading
+
+### Load more
+
+When space is limited, show a batch of events. Select **Load more** to add the same
+number again. Keep focus on the button until all events are visible.
+Then remove the button and move focus to the first event in the last batch.
+
+### Infinite scroll
+
+Use infinite scroll only at the end of a page or panel. New events can push a footer
+or other controls out of reach. Focus the example and press End to load the next ten events.
+A [Skeleton Loader](../skeleton-loader/skeleton-loader.mdx) shows where delayed results will appear.
+
+### Side modal
+
+For a long history, repeated clicks on **Load more** can become tiring.
+Show recent events on the page and put the full list in a side modal with infinite scroll.
+Select **Show activity history** to open the [Side Modal](../side-modal/side-modal.mdx).
+Scroll to see earlier events. Press Escape to return to the button.
+
+## Composition notes
+
+Supply events in the order readers need. Timeline preserves the order of its children.
+
+- Put the newest event first when the latest information matters most.
+  An SMS tracker needs to show whether delivery succeeded or failed.
+  In a busy call log, agents need to find the last conversation quickly.
+- Put the oldest event first when the sequence explains the result.
+  Trace platform issue reports from the first symptom or check how prices changed in a payment history.
+
+An event can contain any detail, including a table, a link or a status.
+In this example, check which channels received the message, then find when it was scheduled.
+
+### Timestamp
+
+Follow the Paste guidelines for [dates](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/foundations/content/product-style-guide/index.mdx?plain=1#L107)
+and [time](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/foundations/content/product-style-guide/index.mdx?plain=1#L211).
+Separate the values and put the largest unit first. For example, use
+“August 10, 2024 | 12:38:00 pm | 0.2 s” for the date, time and duration.
+Compare the seconds to see the order of the carrier events.
+
+## Dos and don'ts
+
+### Include timestamps
+
+Give every event a time or a shared group date. Even identical titles are easier to distinguish by date.
+
+### Avoid task navigation
+
+Sign up, email verification and profile setup are tasks. Use Progress Steps if people must complete them in order.
+
+### Show status in words
+
+Use a [Status Badge](../status-badge/status-badge.mdx) or explicit text in the details. Readers can tell which message needs attention.
+
+### Avoid status markers
+
+A warning triangle beside “Undelivered” cannot tell a screen reader user what went wrong.
+Explain the warning in the details. Keep “Sending” in text while delivery is in progress.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that render Timeline in Panda's scan.
+
+### Usage
+
+Import `Timeline`, `TimelineItem` and, for grouped events, `TimelineItemGroup` from `@insert-ui/react`.
+
+### Props and defaults
+
+All three parts accept native attributes, refs, `className`, `style` and
+[Box style props](../box/box.mdx#api), including responsive values and states.
+Set `element` to change the part's `data-paste-element` name.
+
+- [Timeline](./timeline.tsx) renders an `ol` with no list numbers, margin or padding.
+  Its default element name is `TIMELINE`. Supply items and groups as children.
+- [TimelineItem](./timeline-item.tsx) renders an `li` named `TIMELINE_ITEM`.
+  Supply a string `title`. The optional `timestamp` is a string. Children provide the details.
+  The title wraps unless you pass an `onClick` handler, which receives the button click.
+  Set `disabled` to disable that button. The disclosure stays available.
+  Both `disabled` and `collapsible` default to false. A collapsible item starts closed.
+  Supply a timestamp or a string `collapsibleHeading`. The timestamp takes precedence.
+  The optional string `collapsibleLabelText` changes only the toggle's accessible name.
+- [TimelineItemGroup](./timeline-item-group.tsx) renders an `li` named `TIMELINE_ITEM_GROUP`.
+  Its optional `timestamp` labels the nested list. Supply events or groups as children.
+  Group events such as `onClick` receive the list item as `currentTarget`.
+
+Items and groups accept the same optional `icon` drawing as Icon.
+The default marker is a dot. The connector stops at the last visible event.
+In a React Server Components app, put event handlers in a client component.
+
+### Migrate from Paste
+
+Remove `disabled`, `collapsible` and `collapsibleHeading` from `TimelineItemGroup`.
+Paste accepted these props but did not use them on groups. Set them on each
+`TimelineItem` that needs them. A group click handler receives the native list item.
+An item title handler receives the button.
+
+Summary Detail uses React Aria Disclosure and DisclosurePanel.
+Use `collapsibleLabelText` for a custom toggle name. The visible heading stays in place.
+
+### Attribution
+
+Adapted from Twilio Paste's [Timeline guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/timeline/index.mdx),
+[examples](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/component-examples/TimelineExamples.ts)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/timeline/api.mdx).

@@ -2,6 +2,7 @@
 
 import { Children, isValidElement, type JSX, type ReactNode } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
+import { visibleAt } from "../../styling/visible-at.ts";
 import { Box, type BoxProps } from "../box/index.ts";
 import { secureExternalLink } from "../anchor/external-link.ts";
 import { ActionElement, AnchorElement, type PressEvents } from "./button-element.tsx";
@@ -72,7 +73,7 @@ const StyledAction = /* @__PURE__ */ styled(Box<typeof ActionElement>, buttonSty
 
 const StyledAnchor = /* @__PURE__ */ styled(Box<typeof AnchorElement>, buttonStyles);
 
-function isString(value: ReactNode | BoxProps["display"]): value is string {
+function isString(value: ReactNode): value is string {
   return typeof value === "string";
 }
 
@@ -249,39 +250,6 @@ function AnchorButton({
       )}
     </StyledAnchor>
   );
-}
-
-const breakpoints = ["base", "sm", "md", "lg"] as const;
-
-// Panda sorts display values by name when two keys produce the same media query.
-function sameRange(first: BoxProps["display"], second: BoxProps["display"]) {
-  return isString(first) && isString(second) && first > second ? first : (second ?? first);
-}
-
-export function visibleAt(props: Pick<BoxProps, "display" | "style">): string | undefined {
-  const display = props.style?.display || props.display;
-
-  if (!display || isString(display)) {
-    return display === "none" ? undefined : "base sm md lg";
-  }
-
-  const rules = Array.isArray(display) ? {} : display;
-
-  const [base, sm, md, lg] = Array.isArray(display)
-    ? display
-    : [rules.base, rules.sm, rules.md, rules.lg];
-
-  const belowLg = rules.lgDown ?? base;
-  const belowMd = rules.mdDown ?? belowLg;
-
-  const ranges = [
-    rules.smDown ?? belowMd,
-    rules.smToLg ?? sameRange(rules.smOnly, rules.smToMd) ?? sm ?? belowMd,
-    sameRange(rules.mdOnly, rules.mdToLg) ?? md ?? rules.smToLg ?? sm ?? belowLg,
-    sameRange(rules.lgOnly, lg ?? undefined) ?? md ?? sm ?? base,
-  ];
-
-  return breakpoints.filter((_, index) => ranges[index] !== "none").join(" ");
 }
 
 export function Button(props: ButtonProps): JSX.Element {

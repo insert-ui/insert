@@ -50,6 +50,8 @@ export * from "./components/toggle-button/index.ts";
 
 export * from "./components/summary-detail/index.ts";
 
+export * from "./components/timeline/index.ts";
+
 export * from "./components/card/index.ts";
 
 export * from "./components/description-list/index.ts";
@@ -153,6 +155,8 @@ export * from "./components/footnote/index.ts";
 export * from "./components/side-modal/index.ts";
 
 export * from "./components/side-panel/index.ts";
+
+export * from "./components/sidebar/index.ts";
 
 export * from "./components/display-heading/index.ts";
 
