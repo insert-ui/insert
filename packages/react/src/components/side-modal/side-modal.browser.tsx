@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { darkTheme, lightTheme } from "../../tokens/index.ts";
 import { Button } from "../button/index.ts";
+import { Modal } from "../modal/index.ts";
 import {
   SideModal,
   SideModalBody,
@@ -365,4 +366,91 @@ test("a hidden dialog asks once when a controlled trigger keeps its open state",
   expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
   expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(dialog.query()).toBeNull();
+});
+
+test.each(["bare", "triggered"])(
+  "a hidden %s child leaves the parent open and dismissible",
+  async (mode) => {
+    const child = <SideModal aria-label="Details" hidden />;
+
+    const opener = render(
+      <DialogTrigger>
+        <Button>Open record</Button>
+        <SideModal aria-label="Record">
+          <SideModalHeader i18nDismissLabel="Close record" />
+          <SideModalBody>
+            {mode === "bare" ? (
+              child
+            ) : (
+              <DialogTrigger defaultOpen>
+                <Button>Show details</Button>
+                {child}
+              </DialogTrigger>
+            )}
+          </SideModalBody>
+        </SideModal>
+      </DialogTrigger>,
+    );
+
+    const record = page.getByRole("dialog", { name: "Record" });
+    const open = page.getByRole("button", { name: "Open record" });
+
+    await open.click();
+    expect(opener).toHaveAttribute("aria-expanded", "true");
+    await expect.element(record).toHaveFocus();
+    expect(page.getByRole("dialog", { name: "Details" }).query()).toBeNull();
+
+    if (mode === "triggered") {
+      const details = page.getByRole("button", { name: "Show details" });
+      await expect.element(details).toHaveAttribute("aria-expanded", "false");
+      await details.click();
+      await expect.element(details).toHaveAttribute("aria-expanded", "false");
+      await expect.element(details).toHaveFocus();
+    }
+
+    await page.getByRole("button", { name: "Close record" }).click();
+    await expect.element(open).toHaveFocus();
+    await open.click();
+    await expect.element(record).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    await expect.element(open).toHaveFocus();
+    expect(opener).toHaveAttribute("aria-expanded", "false");
+  },
+);
+
+test("a hidden side modal does not request dismissal of a standalone modal", async () => {
+  const dismiss = vi.fn();
+
+  render(
+    <div>
+      <Modal aria-label="Record" isOpen onDismiss={dismiss}>
+        <Button>Save</Button>
+        <SideModal aria-label="Details" hidden />
+      </Modal>
+    </div>,
+  );
+
+  await expect.element(page.getByRole("dialog", { name: "Record" })).toBeVisible();
+  expect(dismiss).not.toHaveBeenCalled();
+});
+
+test("render props still close the parent when it contains a hidden dialog", async () => {
+  render(
+    <DialogTrigger>
+      <Button>Open record</Button>
+      <SideModal aria-label="Record">
+        {({ close: closeRecord }) => (
+          <SideModalBody>
+            <SideModal aria-label="Details" hidden />
+            <Button onPress={closeRecord}>Finish</Button>
+          </SideModalBody>
+        )}
+      </SideModal>
+    </DialogTrigger>,
+  );
+
+  const open = page.getByRole("button", { name: "Open record" });
+  await open.click();
+  await page.getByRole("button", { name: "Finish" }).click();
+  await expect.element(open).toHaveFocus();
 });

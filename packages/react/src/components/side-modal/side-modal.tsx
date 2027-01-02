@@ -1,7 +1,8 @@
 "use client";
 
 import { type JSX, useContext, useRef } from "react";
-import { Dialog, OverlayTriggerStateContext } from "react-aria-components/Dialog";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { Dialog, DialogContext, OverlayTriggerStateContext } from "react-aria-components/Dialog";
 import { Modal, ModalOverlay, type ModalOverlayProps } from "react-aria-components/Modal";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
@@ -61,6 +62,7 @@ function CloseHiddenTrigger({ close }: { close: () => void }): JSX.Element {
 }
 
 export function SideModal({
+  children,
   defaultOpen,
   element = "SIDE_MODAL",
   hidden,
@@ -73,11 +75,13 @@ export function SideModal({
   ...props
 }: SideModalProps): JSX.Element | null {
   const trigger = useContext(OverlayTriggerStateContext);
+  // DialogTrigger supplies both contexts. Only the overlay state belongs inside the dialog.
+  const dialog = useContext(DialogContext);
 
   if (hidden) {
-    return trigger?.isOpen && isOpen === undefined && defaultOpen === undefined ? (
-      <CloseHiddenTrigger close={trigger.close} />
-    ) : null;
+    const ownsTrigger = dialog != null && isOpen === undefined && defaultOpen === undefined;
+
+    return ownsTrigger && trigger?.isOpen ? <CloseHiddenTrigger close={trigger.close} /> : null;
   }
 
   return (
@@ -103,7 +107,11 @@ export function SideModal({
         right="0"
         top="0"
       >
-        <Surface {...props} as={Dialog} data-paste-element={element} />
+        <Surface {...props} as={Dialog} data-paste-element={element}>
+          {composeRenderProps(children, (content) => (
+            <DialogContext value={null}>{content}</DialogContext>
+          ))}
+        </Surface>
       </Box>
     </Box>
   );
