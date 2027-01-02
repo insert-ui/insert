@@ -1,4 +1,5 @@
 import { useState, createRef } from "react";
+import { DisclosureGroup } from "react-aria-components/DisclosureGroup";
 import { expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render, computed } from "../../../browser-setup/render.ts";
@@ -241,4 +242,34 @@ test("closing a controlled panel returns focus to its trigger", async () => {
   render(<Controlled />);
   await page.getByRole("button", { name: "Cerrar" }).click();
   await expect.element(page.getByRole("button", { name: "Cuenta" })).toHaveFocus();
+});
+
+test("React Aria group selection uses numeric IDs and panel render props", async () => {
+  const select = vi.fn();
+  render(
+    <DisclosureGroup defaultExpandedKeys={[1]} onExpandedChange={select}>
+      {[1, 2].map((id) => (
+        <SidebarNavigationDisclosure id={id} key={id}>
+          <SidebarNavigationDisclosureHeadingWrapper>
+            <SidebarNavigationDisclosureHeading>Grupo {id}</SidebarNavigationDisclosureHeading>
+          </SidebarNavigationDisclosureHeadingWrapper>
+          <SidebarNavigationDisclosurePanel
+            className={({ isFocusVisibleWithin }) => (isFocusVisibleWithin ? "focused" : "resting")}
+            display="flex"
+            paddingLeft="space0"
+          >
+            <SidebarNavigationItem href="#content">Página {id}</SidebarNavigationItem>
+          </SidebarNavigationDisclosurePanel>
+        </SidebarNavigationDisclosure>
+      ))}
+    </DisclosureGroup>,
+  );
+  const second = page.getByRole("button", { name: "Grupo 2" });
+  await second.click();
+  expect(select).toHaveBeenCalledExactlyOnceWith(new Set([2]));
+  await expect
+    .element(page.getByRole("button", { name: "Grupo 1" }))
+    .toHaveAttribute("aria-expanded", "false");
+  const panel = page.getByRole("link", { name: "Página 2" }).element().closest(".resting");
+  expect(panel).toHaveStyle({ paddingLeft: "0px" });
 });

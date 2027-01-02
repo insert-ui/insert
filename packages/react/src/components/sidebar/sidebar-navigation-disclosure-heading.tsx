@@ -2,44 +2,22 @@
 
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
-import { type JSX, type ReactNode, type ComponentPropsWithRef, useContext } from "react";
-import { Button } from "react-aria-components/Button";
+import { type JSX, type ReactNode, useContext } from "react";
 import { DisclosureStateContext } from "react-aria-components/Disclosure";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
-import { cx } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
-import { Box, type BoxProps } from "../box/index.ts";
+import { Box } from "../box/index.ts";
+import { TriggerButton, type TriggerProps } from "../disclosure/disclosure-trigger.tsx";
 import { Icon } from "../icon/index.ts";
 import { NavigationContext } from "./sidebar-context.ts";
 import { rowStyles } from "./navigation.styles.ts";
 
-type Props = ComponentPropsWithRef<typeof Button>;
+export type SidebarNavigationDisclosureHeadingProps = TriggerProps & {
+  icon?: ReactNode;
+  selected?: boolean;
+};
 
-export type SidebarNavigationDisclosureHeadingProps = Omit<
-  BoxProps<typeof Button>,
-  "as" | "className"
-> &
-  Pick<Props, "className"> & { element?: string; icon?: ReactNode; selected?: boolean };
-
-function Trigger({
-  buttonClassName,
-  className,
-  slot = "trigger",
-  ...props
-}: Omit<Props, "className"> & {
-  buttonClassName?: Props["className"];
-  className?: string;
-}): JSX.Element {
-  return (
-    <Button
-      {...props}
-      className={composeRenderProps(buttonClassName, (name) => cx(className, name))}
-      slot={slot}
-    />
-  );
-}
-
-const Heading = /* @__PURE__ */ styled(Box<typeof Trigger>, rowStyles);
+const Heading = /* @__PURE__ */ styled(Box<typeof TriggerButton>, rowStyles);
 
 export function SidebarNavigationDisclosureHeading({
   children,
@@ -55,7 +33,7 @@ export function SidebarNavigationDisclosureHeading({
   return (
     <Heading
       {...props}
-      as={Trigger}
+      as={TriggerButton}
       buttonClassName={className}
       current={selected}
       data-paste-element={element}

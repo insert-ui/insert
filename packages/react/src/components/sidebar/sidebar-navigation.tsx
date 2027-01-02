@@ -28,6 +28,7 @@ export function SidebarNavigation({
   element = "SIDEBAR_NAVIGATION",
   hideItemsOnCollapse = false,
   hierarchical = false,
+  id,
   ...props
 }: SidebarNavigationProps): JSX.Element {
   const { sidebarNavigationSkipLinkID } = useContext(SidebarContext);
@@ -35,7 +36,7 @@ export function SidebarNavigation({
   return (
     <NavigationContext value={{ hideItemsOnCollapse, hierarchical, nested: false }}>
       <Nav
-        id={sidebarNavigationSkipLinkID}
+        id={sidebarNavigationSkipLinkID ?? id}
         tabIndex={-1}
         {...props}
         as="nav"
