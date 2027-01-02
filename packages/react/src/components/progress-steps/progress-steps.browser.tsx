@@ -225,3 +225,78 @@ test("responsive styles and custom names reach the chosen elements", async () =>
   await page.viewport(640, 500);
   expect(computed(current.current!, "padding-top")).toBe("16px");
 });
+
+test("partial state and breakpoint styles retain base layout and keyboard focus", async () => {
+  await page.viewport(320, 600);
+  render(
+    <ProgressSteps>
+      <ProgressStepCurrent
+        _focus={{ backgroundColor: "colorBackgroundBody" }}
+        as="button"
+        display={{ md: "inline-flex" }}
+        onClick={vi.fn()}
+      >
+        Review
+      </ProgressStepCurrent>
+    </ProgressSteps>,
+  );
+
+  const step = page.getByRole("button").element();
+
+  expect(computed(step, "display")).toBe("flex");
+  await userEvent.tab();
+  expect(computed(step, "box-shadow")).not.toBe("none");
+  expect(computed(step, "background-color")).toBe(
+    resolve("color", lightTheme.backgroundColors.colorBackgroundBody),
+  );
+  await page.viewport(1100, 600);
+  expect(computed(step, "display")).toBe("inline-flex");
+});
+
+test.each(["ltr", "rtl"])("only connect steps on the same row in %s", async (dir) => {
+  await page.viewport(320, 600);
+
+  const list = render(
+    <ProgressSteps dir={dir}>
+      <ProgressStepComplete>One</ProgressStepComplete>
+      <ProgressStepError display="none">Skipped</ProgressStepError>
+      <ProgressStepCurrent>Two</ProgressStepCurrent>
+      <ProgressStepIncomplete>
+        LongUnbrokenAccountRegistrationNameThatMustWrap
+      </ProgressStepIncomplete>
+    </ProgressSteps>,
+  );
+
+  const [first, skipped, second, last] = Array.from(list.children);
+
+  expect(skipped!.getClientRects()).toHaveLength(0);
+  expect(second!.getBoundingClientRect().top).toBeLessThan(last!.getBoundingClientRect().top);
+  expect(getComputedStyle(first!, "::after").visibility).toBe("visible");
+  expect(getComputedStyle(second!, "::after").visibility).toBe("hidden");
+  await page.viewport(1100, 600);
+  await expect.poll(() => getComputedStyle(second!, "::after").visibility).toBe("visible");
+  expect(getComputedStyle(last!, "::after").content).toBe("none");
+});
+
+test.each(["horizontal", "vertical"] as const)(
+  "responsive hiding removes the %s item and its gap",
+  async (orientation) => {
+    await page.viewport(320, 600);
+
+    const list = render(
+      <ProgressSteps orientation={orientation}>
+        <ProgressStepComplete>One</ProgressStepComplete>
+        <ProgressStepCurrent display={{ base: "none", md: "flex" }}>Two</ProgressStepCurrent>
+        <ProgressStepIncomplete>Three</ProgressStepIncomplete>
+      </ProgressSteps>,
+    );
+
+    const middle = list.children[1]!;
+
+    expect(middle.getClientRects()).toHaveLength(0);
+    await page.viewport(1100, 600);
+    await expect.poll(() => middle.getClientRects().length).toBe(1);
+    await page.viewport(320, 600);
+    await expect.poll(() => middle.getClientRects().length).toBe(0);
+  },
+);
