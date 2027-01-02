@@ -4,6 +4,7 @@ import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import { Button } from "../button/index.ts";
+import { ToggleButton } from "../toggle-button/index.ts";
 import { ButtonGroup } from "./index.ts";
 
 function layer(button: Element) {
@@ -88,14 +89,12 @@ test.each(["ltr", "rtl"])("attached buttons keep the outside corners in %s", (di
 test("focus paints over both neighbors, including pressed and hovered buttons", async () => {
   const group = render(
     <ButtonGroup aria-label="Format" attached>
-      <Button aria-pressed variant="secondary">
-        Bold
-      </Button>
-      <Button variant="secondary">Italic</Button>
-      <Button variant="secondary">Underline</Button>
-      <Button aria-pressed disabled>
+      <ToggleButton defaultSelected>Bold</ToggleButton>
+      <ToggleButton>Italic</ToggleButton>
+      <Button variant="secondary">Clear</Button>
+      <ToggleButton defaultSelected disabled>
         Strike
-      </Button>
+      </ToggleButton>
     </ButtonGroup>,
   );
 
@@ -234,6 +233,30 @@ test("attached action styles allow consumer radius and layer overrides", () => {
   expect(computed(group.children[0]!, "border-end-end-radius")).toBe("4px");
   expect(computed(group.children[1]!, "border-start-start-radius")).toBe("12px");
   expect(layer(group.children[1]!)).toBe(70);
+});
+
+test("attached toggles and actions round only the visible ends", async () => {
+  const group = render(
+    <ButtonGroup aria-label="Formatting" attached>
+      <ToggleButton display={{ base: "none", md: "inline-block" }}>Bold</ToggleButton>
+      <ToggleButton defaultSelected>Italic</ToggleButton>
+      <Button variant="secondary">Clear</Button>
+      <ToggleButton display={["none", null, "inline-block"]}>Strike</ToggleButton>
+    </ButtonGroup>,
+  );
+
+  const [bold, italic, clear, strike] = group.querySelectorAll("button");
+
+  for (const width of [1024, 399]) {
+    await page.viewport(width, 600);
+    const wide = width >= 1024;
+    expect(computed(bold!, "display")).toBe(wide ? "block" : "none");
+    expect(computed(strike!, "display")).toBe(wide ? "block" : "none");
+    expect(computed(italic!, "border-start-start-radius")).toBe(wide ? "0px" : "8px");
+    expect(computed(italic!, "border-start-end-radius")).toBe("0px");
+    expect(computed(clear!, "border-end-start-radius")).toBe("0px");
+    expect(computed(clear!, "border-end-end-radius")).toBe(wide ? "0px" : "8px");
+  }
 });
 
 test.each(["ltr", "rtl"])("attached edges follow responsive actions in %s", async (dir) => {

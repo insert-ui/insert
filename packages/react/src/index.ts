@@ -4,6 +4,8 @@ export * from "./components/breadcrumb/index.ts";
 
 export * from "./components/avatar/index.ts";
 
+export * from "./components/badge/index.ts";
+
 export * from "./components/box/index.ts";
 
 export * from "./components/aspect-ratio/index.ts";
@@ -30,6 +32,8 @@ export * from "./components/button-group/index.ts";
 
 export * from "./components/disclosure/index.ts";
 
+export * from "./components/toggle-button/index.ts";
+
 export * from "./components/summary-detail/index.ts";
 
 export * from "./components/card/index.ts";
@@ -47,6 +51,8 @@ export * from "./components/date-picker/index.ts";
 export * from "./components/sibling-box/index.ts";
 
 export * from "./components/file-picker/index.ts";
+
+export * from "./components/inline-control-group/index.ts";
 
 export * from "./components/icon/index.ts";
 
