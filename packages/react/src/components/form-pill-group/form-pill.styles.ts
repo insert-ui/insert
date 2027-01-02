@@ -7,7 +7,6 @@ const pillStyles = /* @__PURE__ */ cva({
     _focus: { boxShadow: "shadowFocus" },
     "&:focus-visible": { outline: "2px solid transparent" },
     "&:focus:hover": { boxShadow: "shadowFocus" },
-    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     "& > :not([data-close])": { minWidth: "size0", overflow: "hidden", textOverflow: "ellipsis" },
     alignItems: "center",
     border: "none",

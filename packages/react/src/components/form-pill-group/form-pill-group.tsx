@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type JSX, type Ref, useId } from "react";
+import { createContext, type JSX, type Ref, useId, useMemo } from "react";
 import { ListBox, type ListBoxProps } from "react-aria-components/ListBox";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import { css, cva, cx } from "../../../styled-system/css/index.js";
@@ -10,7 +10,10 @@ import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
 
 type Size = "default" | "large";
 
-export const PillSize = createContext<Size>("default");
+export const PillGroupContext = createContext<{ hasAction: boolean; size: Size }>({
+  hasAction: false,
+  size: "default",
+});
 
 export type FormPillGroupProps<T extends object = object> = ListBoxProps<T> &
   Omit<StyleProps, keyof ListBoxProps<T> | "size"> & {
@@ -43,11 +46,15 @@ export function FormPillGroup<T extends object>({
   ...props
 }: FormPillGroupProps<T>): JSX.Element {
   const controls = useId();
+  const hasAction = !!props.onAction;
+  const context = useMemo(() => ({ hasAction, size }), [size, hasAction]);
   const [styles, attributes] = splitCssProps(props);
 
   return (
-    <PillSize.Provider value={size}>
-      <ScreenReaderOnly id={controls}>{i18nKeyboardControls}</ScreenReaderOnly>
+    <PillGroupContext.Provider value={context}>
+      <ScreenReaderOnly hidden={props.hidden} id={controls}>
+        {i18nKeyboardControls}
+      </ScreenReaderOnly>
       <ListBox<T>
         orientation="horizontal"
         shouldFocusWrap
@@ -58,6 +65,6 @@ export function FormPillGroup<T extends object>({
         )}
         data-paste-element={element}
       />
-    </PillSize.Provider>
+    </PillGroupContext.Provider>
   );
 }

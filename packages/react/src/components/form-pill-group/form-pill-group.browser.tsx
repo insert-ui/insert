@@ -169,7 +169,12 @@ test("dynamic collections use IDs, disabled keys, translated errors and render p
 test("native hidden and consumer styles reach both parts", async () => {
   render(
     <>
-      <FormPillGroup aria-label="Hidden" display="flex" hidden i18nKeyboardControls="Arrows">
+      <FormPillGroup
+        aria-label="Hidden"
+        display="flex"
+        hidden
+        i18nKeyboardControls="Hidden instructions"
+      >
         <FormPill>Voice</FormPill>
       </FormPillGroup>
       <FormPillGroup
@@ -193,7 +198,8 @@ test("native hidden and consumer styles reach both parts", async () => {
       </FormPillGroup>
     </>,
   );
-  expect(document.querySelectorAll("[hidden][data-paste-element]")).toHaveLength(2);
+  expect(page.getByText("Hidden instructions").element()).not.toBeVisible();
+  expect(document.querySelector("[hidden][role=listbox]")).not.toBeVisible();
   const group = page.getByRole("listbox").element();
   expect(group).toHaveAttribute("data-paste-element", "PRODUCTS");
   expect(computed(group, "gap")).toBe(resolve("gap", lightTheme.spacings.space40));
@@ -260,4 +266,73 @@ test("RTL navigation skips disabled keys and respects shouldFocusWrap", async ()
   await expect.element(page.getByRole("option", { name: "جري" })).toHaveFocus();
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(page.getByRole("option", { name: "تنس" })).toHaveFocus();
+});
+
+function Filters() {
+  const [hidden, setHidden] = useState(true);
+
+  return (
+    <FormPillGroup
+      aria-label="Filters"
+      i18nKeyboardControls="Use arrows"
+      onAction={() => setHidden(!hidden)}
+    >
+      <FormPill id="first">First</FormPill>
+      <FormPill hidden={hidden} id="middle">
+        Middle
+      </FormPill>
+      <FormPill id="last">Last</FormPill>
+    </FormPillGroup>
+  );
+}
+
+test("arrows skip hidden items, wrap and follow visibility changes", async () => {
+  render(<Filters />);
+  const first = page.getByRole("option", { name: "First" });
+  const last = page.getByRole("option", { name: "Last" });
+  await userEvent.tab();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(last).toHaveFocus();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(first).toHaveFocus();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(last).toHaveFocus();
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(first).toHaveFocus();
+  await userEvent.keyboard("{Enter}{ArrowRight}");
+  await expect.element(page.getByRole("option", { name: "Middle" })).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(last).toHaveFocus();
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(first).toHaveFocus();
+});
+
+test("group actions style enabled pills and respect custom styles", async () => {
+  render(
+    <FormPillGroup aria-label="Filters" i18nKeyboardControls="Press Enter" onAction={vi.fn()}>
+      <FormPill>Voice</FormPill>
+      <FormPill isDisabled>Video</FormPill>
+      <FormPill _hover={{ color: "colorTextError" }} cursor="help">
+        Verify
+      </FormPill>
+    </FormPillGroup>,
+  );
+  const voice = page.getByRole("option", { name: "Voice" });
+  await userEvent.hover(voice);
+  expect(computed(voice.element(), "cursor")).toBe("pointer");
+  expect(computed(voice.element(), "color")).toBe(
+    resolve("color", lightTheme.textColors.colorTextPrimaryStronger),
+  );
+  const video = page.getByRole("option", { name: "Video" });
+  await userEvent.hover(video);
+  expect(computed(video.element(), "cursor")).toBe("not-allowed");
+  expect(computed(video.element(), "color")).toBe(
+    resolve("color", lightTheme.textColors.colorText),
+  );
+  const verify = page.getByRole("option", { name: "Verify" });
+  await userEvent.hover(verify);
+  expect(computed(verify.element(), "cursor")).toBe("help");
+  expect(computed(verify.element(), "color")).toBe(
+    resolve("color", lightTheme.textColors.colorTextError),
+  );
 });

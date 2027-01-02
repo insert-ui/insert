@@ -12,7 +12,7 @@ import { Box } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
 import { Truncate } from "../truncate/index.ts";
-import { PillSize } from "./form-pill-group.tsx";
+import { PillGroupContext } from "./form-pill-group.tsx";
 import { pillClass } from "./form-pill.styles.ts";
 
 export type FormPillProps<T = object> = ListBoxItemProps<T> &
@@ -48,8 +48,13 @@ export function FormPill<T>({
   textValue,
   variant = "default",
   ...props
-}: FormPillProps<T>): JSX.Element {
-  const size = useContext(PillSize);
+}: FormPillProps<T>): JSX.Element | null {
+  const { hasAction, size } = useContext(PillGroupContext);
+
+  if (props.hidden) {
+    return null;
+  }
+
   const large = size === "large";
   const error = variant === "error";
   const iconSize = large ? "sizeIcon20" : "sizeIcon10";
@@ -60,7 +65,14 @@ export function FormPill<T>({
       {...attributes}
       className={composeRenderProps(className, (name, state) =>
         cx(
-          pillClass(styles, size, state, error, !!onDismiss, !!props.onAction || !!props.href),
+          pillClass(
+            styles,
+            size,
+            state,
+            error,
+            !!onDismiss,
+            hasAction || !!props.onAction || !!props.href,
+          ),
           name,
         ),
       )}
