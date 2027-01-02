@@ -134,6 +134,7 @@ export function ChatComposer({
     <Root
       {...styles}
       aria-disabled={disabled}
+      aria-invalid={props["aria-invalid"]}
       className={className}
       data-paste-element={element}
       hidden={hidden}
