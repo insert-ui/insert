@@ -1,12 +1,20 @@
 import { Button, Callout, CalloutText } from "@insert-ui/react";
 import { useState } from "react";
 
-export default function DismissibleCallout() {
-  const [visible, setVisible] = useState(true);
+function focusShowButton(button: HTMLButtonElement | null) {
+  button?.focus();
+}
 
-  if (!visible) {
+function focusDismissButton(notice: HTMLDivElement | null) {
+  notice?.querySelector("button")?.focus();
+}
+
+export default function DismissibleCallout() {
+  const [state, setState] = useState<"initial" | "dismissed" | "restored">("initial");
+
+  if (state === "dismissed") {
     return (
-      <Button onPress={() => setVisible(true)} variant="secondary">
+      <Button onPress={() => setState("restored")} ref={focusShowButton} variant="secondary">
         Show conference notice
       </Button>
     );
@@ -16,7 +24,8 @@ export default function DismissibleCallout() {
     <Callout
       i18nDismissLabel="Dismiss conference notice"
       i18nLabel="New"
-      onDismiss={() => setVisible(false)}
+      onDismiss={() => setState("dismissed")}
+      ref={state === "restored" ? focusDismissButton : undefined}
       variant="new"
     >
       <CalloutText>
