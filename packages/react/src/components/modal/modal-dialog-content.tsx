@@ -39,13 +39,14 @@ const styles = /* @__PURE__ */ cva({
   },
   variants: {
     size: {
+      alert: { maxWidth: "size40" },
       default: { maxWidth: "size60" },
       wide: { "@media (width >= 51rem)": { maxWidth: "size80" }, maxWidth: "size60" },
     },
   },
 });
 
-const Content = /* @__PURE__ */ styled(Box<typeof Dialog>, styles);
+export const Content = /* @__PURE__ */ styled(Box<typeof Dialog>, styles);
 
 export function ModalDialogContent({
   ariaLabelledby,

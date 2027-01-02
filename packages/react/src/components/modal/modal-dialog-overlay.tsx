@@ -13,7 +13,7 @@ export type ModalDialogOverlayProps = Omit<
   onDismiss?: () => void;
 };
 
-const Overlay = /* @__PURE__ */ styled(Box<typeof ModalOverlay>, {
+export const Overlay = /* @__PURE__ */ styled(Box<typeof ModalOverlay>, {
   base: {
     "@media (prefers-reduced-motion: no-preference)": {
       "&[data-entering]": { animation: "insertModalFade 180ms ease-out" },
