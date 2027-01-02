@@ -300,3 +300,36 @@ test.each(["horizontal", "vertical"] as const)(
     await expect.poll(() => middle.getClientRects().length).toBe(0);
   },
 );
+
+test("content keeps its defaults below a responsive override and accepts scalar styles", async () => {
+  render(
+    <ProgressSteps orientation="vertical">
+      <ProgressStepError>
+        Connection failed
+        <ProgressStepContent color={{ md: "colorTextWeak" }} paddingY={{ md: "space60" }}>
+          Check the account
+        </ProgressStepContent>
+        <ProgressStepContent color="colorTextPrimary" paddingY="space20">
+          Retry
+        </ProgressStepContent>
+      </ProgressStepError>
+    </ProgressSteps>,
+  );
+
+  const responsive = page.getByText("Check the account").element();
+  const scalar = page.getByText("Retry").element();
+  const colors = lightTheme.textColors;
+
+  for (const width of [320, 1100]) {
+    await page.viewport(width, 600);
+    const padding = width === 320 ? "12px" : "20px";
+    const color = width === 320 ? colors.colorText : colors.colorTextWeak;
+
+    expect(computed(responsive, "color")).toBe(resolve("color", color));
+    expect(computed(responsive, "padding-top")).toBe(padding);
+    expect(computed(responsive, "padding-bottom")).toBe(padding);
+    expect(computed(scalar, "color")).toBe(resolve("color", colors.colorTextPrimary));
+    expect(computed(scalar, "padding-top")).toBe("4px");
+    expect(computed(scalar, "padding-bottom")).toBe("4px");
+  }
+});
