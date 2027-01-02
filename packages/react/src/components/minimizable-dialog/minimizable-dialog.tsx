@@ -37,20 +37,8 @@ const Frame = /* @__PURE__ */ styled(Box<typeof Dialog>, {
   },
 });
 
-export function MinimizableDialog({
-  defaultMinimized,
-  element = "MINIMIZABLE_DIALOG",
-  isMinimized,
-  onMinimizedChange,
-  ...props
-}: MinimizableDialogProps) {
+export function MinimizableDialog(props: MinimizableDialogProps) {
   const trigger = useContext(OverlayTriggerStateContext);
-
-  const minimized = useToggleState({
-    defaultSelected: defaultMinimized,
-    isSelected: isMinimized,
-    onChange: onMinimizedChange,
-  });
 
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const boundary = useObjectRef<HTMLDivElement>(setHost);
@@ -85,29 +73,47 @@ export function MinimizableDialog({
       {host && (
         <Overlay disableFocusManagement portalContainer={host}>
           <FocusScope restoreFocus>
-            <Minimized value={minimized}>
-              <Frame
-                backgroundColor="colorBackgroundWeaker"
-                borderRadius="borderRadius20"
-                bottom="0"
-                boxShadow="shadowElevationTop20"
-                display="flex"
-                flexDirection="column"
-                insetInlineEnd="0"
-                marginBottom={minimized.isSelected ? "space0" : "space70"}
-                marginInlineEnd="space70"
-                overflowY="auto"
-                position="fixed"
-                width="size40"
-                zIndex="zIndex80"
-                {...props}
-                as={Dialog}
-                data-paste-element={element}
-              />
-            </Minimized>
+            <OpenDialog {...props} />
           </FocusScope>
         </Overlay>
       )}
     </Box>
+  );
+}
+
+function OpenDialog({
+  defaultMinimized,
+  element = "MINIMIZABLE_DIALOG",
+  isMinimized,
+  onMinimizedChange,
+  ...props
+}: MinimizableDialogProps) {
+  const minimized = useToggleState({
+    defaultSelected: defaultMinimized,
+    isSelected: isMinimized,
+    onChange: onMinimizedChange,
+  });
+
+  return (
+    <Minimized value={minimized}>
+      <Frame
+        backgroundColor="colorBackgroundWeaker"
+        borderRadius="borderRadius20"
+        bottom="0"
+        boxShadow="shadowElevationTop20"
+        display="flex"
+        flexDirection="column"
+        insetInlineEnd="0"
+        marginBottom={minimized.isSelected ? "space0" : "space70"}
+        marginInlineEnd="space70"
+        overflowY="auto"
+        position="fixed"
+        width="size40"
+        zIndex="zIndex80"
+        {...props}
+        as={Dialog}
+        data-paste-element={element}
+      />
+    </Minimized>
   );
 }

@@ -157,6 +157,10 @@ test("controlled minimization works, RTL places the panel on the left and app st
   await page.getByText("Collapse").click();
   await expect.element(toggle).toHaveFocus();
   await expect.element(page.getByText("Draft")).not.toBeVisible();
+  await close.click();
+  await page.getByRole("button", { name: "Open" }).click();
+  await expect.element(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect.element(page.getByText("Draft")).not.toBeVisible();
 });
 
 test("a controlled opener requests changes and honors a cancelled Escape", async () => {
@@ -238,3 +242,34 @@ test("dialog actions stay independent of the trigger and the render prop closes 
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.element(open).toHaveFocus();
 });
+
+test.each([undefined, true])(
+  "reopening starts with defaultMinimized %s",
+  async (defaultMinimized) => {
+    const change = vi.fn();
+    render(
+      <DialogTrigger>
+        <Button>Open</Button>
+        <MinimizableDialog
+          aria-label="Chat"
+          defaultMinimized={defaultMinimized}
+          onMinimizedChange={change}
+        >
+          {header}
+          <MinimizableDialogContent>Draft</MinimizableDialogContent>
+        </MinimizableDialog>
+      </DialogTrigger>,
+    );
+    const open = page.getByRole("button", { name: "Open" });
+    await open.click();
+    await toggle.click();
+    await expect.element(toggle).toHaveAttribute("aria-pressed", String(!defaultMinimized));
+    await close.click();
+    await expect.element(open).toHaveFocus();
+    await open.click();
+    await expect.element(dialog).toHaveFocus();
+    await expect.element(toggle).toHaveAttribute("aria-pressed", String(Boolean(defaultMinimized)));
+    expect(page.getByText("Draft").element().checkVisibility()).toBe(!defaultMinimized);
+    expect(change).toHaveBeenCalledExactlyOnceWith(!defaultMinimized);
+  },
+);
