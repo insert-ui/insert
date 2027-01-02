@@ -11,6 +11,9 @@ export default function SingleLineExample() {
 
         return formattedCode;
       }}
+      i18nCopyLabelAfter="Copied!"
+      i18nCopyLabelBefore="Copy code block"
+      i18nCopyLabelError="Copy failed. Select and copy the code manually."
       language="shell"
       variant="single-line"
     />

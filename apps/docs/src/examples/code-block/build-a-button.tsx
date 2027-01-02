@@ -22,7 +22,14 @@ export default function BuildAButton() {
   return (
     <CodeBlockWrapper>
       <CodeBlockHeader as="h4">Build a button</CodeBlockHeader>
-      <CodeBlock code={rubyCode} language="ruby" showLineNumbers />
+      <CodeBlock
+        code={rubyCode}
+        i18nCopyLabelAfter="Copied!"
+        i18nCopyLabelBefore="Copy code block"
+        i18nCopyLabelError="Copy failed. Select and copy the code manually."
+        language="ruby"
+        showLineNumbers
+      />
     </CodeBlockWrapper>
   );
 }

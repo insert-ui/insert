@@ -62,6 +62,9 @@ export default function ChooseAFormat() {
           <Td>
             <CodeBlock
               code="const accountSID = process.env.TWILIO_ACCOUNT_SID"
+              i18nCopyLabelAfter="Copied!"
+              i18nCopyLabelBefore="Copy code block"
+              i18nCopyLabelError="Copy failed. Select and copy the code manually."
               language="javascript"
               variant="single-line"
               wrapLines

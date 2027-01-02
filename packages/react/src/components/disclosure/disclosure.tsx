@@ -1,84 +1,83 @@
 "use client";
 
-import {
-  createContext,
-  type JSX,
-  type ReactNode,
-  type RefObject,
-  useContext,
-  useRef,
-  useState,
-} from "react";
+import { createContext, type ComponentPropsWithRef, type JSX, useState } from "react";
+import { Disclosure as AriaDisclosure } from "react-aria-components/Disclosure";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { cx } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
-import {
-  useDisclosureState,
-  type startAnimation,
-  type DisclosureInitialState,
-  type DisclosureStateReturn,
-} from "./use-disclosure-state.ts";
 
 export type DisclosureVariants = "default" | "contained";
 
-export type DisclosureProps = Omit<BoxProps, "as" | "children"> &
-  DisclosureInitialState & {
-    children: NonNullable<ReactNode>;
-    element?: string;
-    state?: DisclosureStateReturn;
-    variant?: DisclosureVariants;
-  };
+type RootProps = ComponentPropsWithRef<typeof AriaDisclosure>;
 
-interface DisclosureContextValue {
-  contained: boolean;
-  hovered: boolean;
-  setHovered: (hovered: boolean) => void;
-  state: DisclosureStateReturn & { [startAnimation]?: (running: boolean) => void };
-  trigger: RefObject<HTMLButtonElement | null>;
-}
+export type DisclosureProps = Omit<
+  BoxProps<typeof AriaDisclosure>,
+  "as" | "className" | "children"
+> & {
+  children: NonNullable<RootProps["children"]>;
+  className?: RootProps["className"];
+  element?: string;
+  variant?: DisclosureVariants;
+};
 
-const DisclosureContext = createContext<DisclosureContextValue | null>(null);
-
-export function useDisclosureContext(): DisclosureContextValue {
-  const context = useContext(DisclosureContext);
-
-  if (!context) {
-    throw new Error("Wrap DisclosureHeading and DisclosureContent in Disclosure.");
-  }
-
-  return context;
-}
-
-const Root = /* @__PURE__ */ styled(Box<"div">, {
-  base: { '&[hidden]:not([hidden="until-found" i])': { display: "none" } },
+export const DisclosureAppearance = createContext({
+  contained: false,
+  hovered: false,
+  setHovered: (_hovered: boolean) => {},
 });
 
-export function Disclosure({
-  animated = true,
-  baseId,
-  children,
-  element = "DISCLOSURE",
-  state,
-  variant = "default",
-  visible,
+function Surface({
+  className,
+  rootClassName,
   ...props
-}: DisclosureProps): JSX.Element {
-  const internal = useDisclosureState({ animated, baseId, visible });
-  const trigger = useRef<HTMLButtonElement>(null);
+}: Omit<RootProps, "className"> & {
+  className?: string;
+  rootClassName?: RootProps["className"];
+}): JSX.Element {
+  return (
+    <AriaDisclosure
+      {...props}
+      className={composeRenderProps(rootClassName, (name) => cx(className, name))}
+    />
+  );
+}
+
+const Root = /* @__PURE__ */ styled(Box<typeof Surface>, {
+  base: { '&[hidden]:not([hidden="until-found" i])': { display: "none!" } },
+  variants: {
+    summary: {
+      true: {
+        display: { base: "flex" },
+        flexDirection: { base: "column" },
+        rowGap: { base: "space40" },
+      },
+    },
+  },
+});
+
+export function Disclosure(props: DisclosureProps): JSX.Element {
+  return <DisclosureRoot {...props} summary={false} />;
+}
+
+export function DisclosureRoot({
+  className,
+  element = "DISCLOSURE",
+  summary,
+  variant = "default",
+  ...props
+}: DisclosureProps & { summary: boolean }): JSX.Element {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <DisclosureContext
-      value={{
-        contained: variant === "contained",
-        hovered,
-        setHovered,
-        state: state ?? internal,
-        trigger,
-      }}
-    >
-      <Root {...props} data-paste-element={element}>
-        {children}
-      </Root>
-    </DisclosureContext>
+    <DisclosureAppearance value={{ contained: variant === "contained", hovered, setHovered }}>
+      <Root
+        {...props}
+        as={Surface}
+        data-paste-element={element}
+        rootClassName={className}
+        summary={summary}
+      />
+    </DisclosureAppearance>
   );
 }

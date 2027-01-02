@@ -9,7 +9,7 @@ import {
 
 export default function OpenByDefault() {
   return (
-    <SummaryDetail visible>
+    <SummaryDetail defaultExpanded>
       <SummaryDetailHeading>
         <SummaryDetailToggleButton />
         <SummaryDetailHeadingContent>

@@ -9,6 +9,7 @@ import {
   Input,
   Label,
   Tooltip,
+  TooltipTrigger,
 } from "@insert-ui/react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
@@ -27,9 +28,10 @@ function Chat({ minimized = false, open = false }: { minimized?: boolean; open?:
             <Label htmlFor="question">Question</Label>
             <Input id="question" type="text" />
             <Box marginTop="space50">
-              <Tooltip text="Send your question to support.">
+              <TooltipTrigger>
                 <Button>Send</Button>
-              </Tooltip>
+                <Tooltip>Send your question to support.</Tooltip>
+              </TooltipTrigger>
             </Box>
           </MinimizableDialogContent>
         </MinimizableDialog>

@@ -1,25 +1,36 @@
-import { Box, Button, Icon, Stack, Tooltip } from "@insert-ui/react";
+import {
+  Box,
+  Button,
+  Icon,
+  Stack,
+  Tooltip,
+  TooltipTrigger,
+  TooltipShortcuts,
+} from "@insert-ui/react";
 import IconSearch from "@tabler/icons-react/icons/IconSearch";
 import { useRef } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 
 function Search({ showWindows = false }: { showWindows?: boolean }) {
   return (
-    <Tooltip
-      actionHeader="Search shortcut"
-      keyCombinationsActions={
-        showWindows
-          ? [
-              { eventKeyCombination: ["Command", "K"], name: "Mac" },
-              { eventKeyCombination: ["Control", "K"], name: "Windows" },
-            ]
-          : [{ eventKeyCombination: ["Command", "K"], name: "" }]
-      }
-    >
+    <TooltipTrigger>
       <Button aria-keyshortcuts={showWindows ? "Meta+K Control+K" : "Meta+K"} variant="primary">
         <Icon icon={IconSearch} title="Search" />
       </Button>
-    </Tooltip>
+      <Tooltip>
+        <TooltipShortcuts
+          actionHeader="Search shortcut"
+          keyCombinationsActions={
+            showWindows
+              ? [
+                  { eventKeyCombination: ["Command", "K"], name: "Mac" },
+                  { eventKeyCombination: ["Control", "K"], name: "Windows" },
+                ]
+              : [{ eventKeyCombination: ["Command", "K"], name: "" }]
+          }
+        />
+      </Tooltip>
+    </TooltipTrigger>
   );
 }
 

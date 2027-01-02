@@ -1,4 +1,4 @@
-import { Box, Button, ButtonGroup, Icon, Tooltip } from "@insert-ui/react";
+import { Box, Button, ButtonGroup, Icon, Tooltip, TooltipTrigger } from "@insert-ui/react";
 import IconBold from "@tabler/icons-react/icons/IconBold";
 import IconItalic from "@tabler/icons-react/icons/IconItalic";
 import IconUnderline from "@tabler/icons-react/icons/IconUnderline";
@@ -15,7 +15,7 @@ function FormatButton({ icon, label }: (typeof formats)[number]) {
   const [pressed, setPressed] = useState(false);
 
   return (
-    <Tooltip text={label}>
+    <TooltipTrigger>
       <Button
         aria-label={label}
         aria-pressed={pressed}
@@ -29,7 +29,8 @@ function FormatButton({ icon, label }: (typeof formats)[number]) {
       >
         <Icon decorative icon={icon} />
       </Button>
-    </Tooltip>
+      <Tooltip>{label}</Tooltip>
+    </TooltipTrigger>
   );
 }
 

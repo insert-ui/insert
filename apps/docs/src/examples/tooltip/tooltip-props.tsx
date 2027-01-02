@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
-import { Box, Button, Tooltip } from "@insert-ui/react";
+import { Box, Button, Tooltip, TooltipTrigger } from "@insert-ui/react";
 
 export default function TooltipExample() {
   const container = useRef<HTMLDivElement>(null);
@@ -8,9 +8,10 @@ export default function TooltipExample() {
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <Tooltip baseId="tooltip-example" text="Tooltip text...">
+        <TooltipTrigger>
           <Button variant="primary">Open Tooltip</Button>
-        </Tooltip>
+          <Tooltip>Tooltip text...</Tooltip>
+        </TooltipTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );

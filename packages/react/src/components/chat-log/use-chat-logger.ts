@@ -14,17 +14,21 @@ export type UseChatLogger = (...initialChats: Array<PartialIDChat>) => {
   push: (chat: PartialIDChat) => void;
 };
 
-export const useChatLogger: UseChatLogger = (...initialChats) => {
+export const useChatLogger: UseChatLogger = useChatEntries;
+
+export function useChatEntries<T extends { content: ReactElement; id?: string }>(
+  ...initialChats: Array<T>
+) {
   const prefix = useId();
 
-  const [chats, setChats] = useState<Array<Chat>>(() =>
+  const [chats, setChats] = useState<Array<T & { id: string }>>(() =>
     initialChats.map((chat, index) => ({ ...chat, id: chat.id ?? `uid${prefix}-${index}` })),
   );
 
   const next = useRef(chats.length);
 
   const push = useCallback(
-    (chat: PartialIDChat) => {
+    (chat: T) => {
       const id = chat.id ?? `uid${prefix}-${next.current++}`;
       setChats((current) => [...current, { ...chat, id }]);
     },
@@ -42,4 +46,4 @@ export const useChatLogger: UseChatLogger = (...initialChats) => {
   const clear = useCallback(() => setChats([]), []);
 
   return { chats, clear, pop, push };
-};
+}

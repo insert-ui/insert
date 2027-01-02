@@ -24,15 +24,17 @@ import {
   ChatComposer,
   ChatComposerActionGroup,
   ChatComposerContainer,
-  ChatBubble,
-  ChatLogger,
-  ChatMessage,
-  ChatMessageMeta,
-  ChatMessageMetaItem,
+  AIChatMessageBody,
+  AIChatLogger,
+  AIChatMessage,
+  AIChatMessageAuthor,
+  AIChatMessageActionCard,
+  AIChatMessageActionGroup,
   Icon,
-  useChatLogger,
+  useAIChatLogger,
   ChatComposerActionRow,
   Tooltip,
+  TooltipTrigger,
   Stack,
 } from "@insert-ui/react";
 
@@ -40,27 +42,29 @@ function Feedback() {
   const [helpful, setHelpful] = useState<boolean>();
 
   return (
-    <Stack aria-label="Feedback form" gap="space20" orientation="horizontal" role="group">
-      Is this helpful?
-      <Button
-        aria-label="This is a helpful response"
-        aria-pressed={helpful === true}
-        onPress={() => setHelpful(true)}
-        size="icon"
-        variant="secondary_icon"
-      >
-        <Icon decorative icon={IconThumbUp} />
-      </Button>
-      <Button
-        aria-label="This is not a helpful response"
-        aria-pressed={helpful === false}
-        onPress={() => setHelpful(false)}
-        size="icon"
-        variant="secondary_icon"
-      >
-        <Icon decorative icon={IconThumbDown} />
-      </Button>
-    </Stack>
+    <AIChatMessageActionGroup>
+      <AIChatMessageActionCard aria-label="Feedback form">
+        Is this helpful?
+        <Button
+          aria-label="This is a helpful response"
+          aria-pressed={helpful === true}
+          onPress={() => setHelpful(true)}
+          size="icon"
+          variant="secondary_icon"
+        >
+          <Icon decorative icon={IconThumbUp} />
+        </Button>
+        <Button
+          aria-label="This is not a helpful response"
+          aria-pressed={helpful === false}
+          onPress={() => setHelpful(false)}
+          size="icon"
+          variant="secondary_icon"
+        >
+          <Icon decorative icon={IconThumbDown} />
+        </Button>
+      </AIChatMessageActionCard>
+    </AIChatMessageActionGroup>
   );
 }
 
@@ -108,25 +112,27 @@ export default function Conversation() {
   const preferences = useId();
   const editor = useRef<LexicalEditor>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const historyRequested = useRef(false);
   const follow = useRef(true);
   const [message, setMessage] = useState("");
 
-  const { chats, push } = useChatLogger(
+  const { aiChats, push } = useAIChatLogger(
     {
       content: (
-        <ChatMessage variant="outbound">
-          <ChatBubble>Hi, I am getting error codes when sending an SMS.</ChatBubble>
-          <ChatMessageMeta aria-label="You said at 2:36 PM">
-            <ChatMessageMetaItem>Gibby Radki</ChatMessageMetaItem>
-          </ChatMessageMeta>
-        </ChatMessage>
+        <AIChatMessage variant="user">
+          <AIChatMessageAuthor avatarName="Gibby Radki">You</AIChatMessageAuthor>
+          <AIChatMessageBody timestamp="2:36 PM">
+            Hi, I am getting error codes when sending an SMS.
+          </AIChatMessageBody>
+        </AIChatMessage>
       ),
-      variant: "outbound",
+      variant: "user",
     },
     {
       content: (
-        <ChatMessage variant="inbound">
-          <ChatBubble>
+        <AIChatMessage variant="bot">
+          <AIChatMessageAuthor>Good Bot</AIChatMessageAuthor>
+          <AIChatMessageBody>
             Error codes can be returned from various parts of the process. What error codes are you
             encountering?
             <Stack
@@ -151,14 +157,11 @@ export default function Conversation() {
                 </Button>
               ))}
             </Stack>
-          </ChatBubble>
-          <ChatMessageMeta aria-label="AI said">
-            <ChatMessageMetaItem>Good Bot</ChatMessageMetaItem>
-          </ChatMessageMeta>
+          </AIChatMessageBody>
           <Feedback />
-        </ChatMessage>
+        </AIChatMessage>
       ),
-      variant: "inbound",
+      variant: "bot",
     },
   );
 
@@ -170,23 +173,21 @@ export default function Conversation() {
     const time = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "numeric" });
     push({
       content: (
-        <ChatMessage variant="outbound">
-          <ChatBubble>{message}</ChatBubble>
-          <ChatMessageMeta aria-label={"You said at " + time}>
-            <ChatMessageMetaItem>Gibby Radki · {time}</ChatMessageMetaItem>
-          </ChatMessageMeta>
-        </ChatMessage>
+        <AIChatMessage variant="user">
+          <AIChatMessageAuthor avatarName="Gibby Radki">You</AIChatMessageAuthor>
+          <AIChatMessageBody timestamp={time}>{message}</AIChatMessageBody>
+        </AIChatMessage>
       ),
-      variant: "outbound",
+      variant: "user",
     });
     editor.current?.dispatchCommand(CLEAR_EDITOR_COMMAND, undefined);
   }
 
   return (
     <Box>
-      <ChatLogger
+      <AIChatLogger
+        aiChats={aiChats}
         aria-label="AI assistant"
-        chats={chats}
         maxHeight="size50"
         onScroll={({ currentTarget: log }) => {
           follow.current = log.scrollHeight - log.scrollTop - log.clientHeight < 2;
@@ -232,7 +233,7 @@ export default function Conversation() {
           >
             <Icon decorative icon={IconPaperclip} />
           </Button>
-          <Tooltip text="Chat history">
+          <TooltipTrigger>
             <Button
               aria-label="Chat history"
               onPress={() => scroller.current?.focus()}
@@ -241,8 +242,15 @@ export default function Conversation() {
             >
               <Icon decorative icon={IconHistory} />
             </Button>
-          </Tooltip>
-          <MenuTrigger>
+            <Tooltip>Chat history</Tooltip>
+          </TooltipTrigger>
+          <MenuTrigger
+            onOpenChange={(open) => {
+              if (open) {
+                historyRequested.current = false;
+              }
+            }}
+          >
             <Box
               aria-label="More actions"
               as={MenuButton}
@@ -253,7 +261,11 @@ export default function Conversation() {
             >
               <Icon decorative icon={IconDots} />
             </Box>
-            <Popover>
+            <Popover
+              restoreFocus={({ defaultTarget }) =>
+                historyRequested.current ? scroller.current : defaultTarget
+              }
+            >
               <Box
                 backgroundColor="colorBackgroundBody"
                 boxShadow="shadowElevation10"
@@ -262,7 +274,13 @@ export default function Conversation() {
               >
                 <ScreenReaderOnly id={preferences}>Preferences</ScreenReaderOnly>
                 <Menu aria-labelledby={preferences}>
-                  <MenuItem onAction={() => scroller.current?.focus()}>Chat history</MenuItem>
+                  <MenuItem
+                    onAction={() => {
+                      historyRequested.current = true;
+                    }}
+                  >
+                    Chat history
+                  </MenuItem>
                   <MenuItem>Contact an agent</MenuItem>
                   <MenuItem>Quick Start Guide</MenuItem>
                   <MenuItem>Privacy Policy</MenuItem>

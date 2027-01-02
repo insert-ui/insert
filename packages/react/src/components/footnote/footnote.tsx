@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Button } from "../button/index.ts";
-import { Tooltip } from "../tooltip/index.ts";
+import { Tooltip, TooltipTrigger } from "../tooltip/index.ts";
 
 export type FootnoteProps = Omit<BoxProps<"sup">, "as" | "children" | "dangerouslySetInnerHTML"> & {
   children: string;
@@ -46,7 +46,7 @@ export function Footnote({
   return (
     <Marker as="sup" data-paste-element={element} interactive={Boolean(tooltipText)} {...props}>
       {tooltipText ? (
-        <Tooltip data-paste-element={`${element}_TOOLTIP`} text={tooltipText}>
+        <TooltipTrigger>
           <Button
             _hover={{ boxShadow: "shadowBorderWeaker" }}
             borderRadius="borderRadiusCircle"
@@ -60,7 +60,8 @@ export function Footnote({
           >
             {children}
           </Button>
-        </Tooltip>
+          <Tooltip data-paste-element={`${element}_TOOLTIP`}>{tooltipText}</Tooltip>
+        </TooltipTrigger>
       ) : (
         children
       )}

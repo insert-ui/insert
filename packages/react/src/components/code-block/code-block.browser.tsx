@@ -1,9 +1,10 @@
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
 import {
   CodeBlock,
+  type CodeBlockProps,
   CodeBlockHeader,
   CodeBlockTab,
   CodeBlockTabList,
@@ -22,6 +23,10 @@ test("numbered, limited code stays selectable and copies the full formatted sour
         code={code}
         copyTextFormatter={(text) => text.toUpperCase()}
         externalLink="https://example.com"
+        i18nCopyLabelAfter="¡Copiado!"
+        i18nCopyLabelBefore="Copy code block"
+        i18nCopyLabelError="Copy failed. Select and copy the code manually."
+        i18nLinkLabel="Abrir código en otra página"
         language="javascript"
         maxLines={2}
         ref={ref}
@@ -42,15 +47,15 @@ test("numbered, limited code stays selectable and copies the full formatted sour
   expect(getComputedStyle(pre.querySelector("[data-line]")!, "::before").content).toBe('"1"');
   window.getSelection()?.selectAllChildren(pre);
   expect(window.getSelection()?.toString()).toBe(code);
-  const link = page.getByRole("link", { name: "Open code block in new page" });
+  const link = page.getByRole("link", { name: "Abrir código en otra página" });
   await expect.element(link).toHaveAttribute("target", "_blank");
   const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
 
   try {
     page.getByRole("button").element().focus();
     await userEvent.keyboard("{Enter}");
-    await expect.element(page.getByRole("button", { name: "Copied!" })).toHaveFocus();
-    await expect.element(page.getByRole("tooltip")).toHaveTextContent("Copied!");
+    await expect.element(page.getByRole("button", { name: "¡Copiado!" })).toHaveFocus();
+    await expect.element(page.getByRole("tooltip")).toHaveTextContent("¡Copiado!");
     expect(write).toHaveBeenCalledWith(code.toUpperCase());
   } finally {
     write.mockRestore();
@@ -61,8 +66,9 @@ test("a rejected write reports failure and leaves the source available", async (
   const root = render(
     <CodeBlock
       code="$ curl"
-      i18nCopyLabelBefore="Copy command"
-      i18nCopyLabelError="Select the command"
+      i18nCopyLabelAfter="¡Copiado!"
+      i18nCopyLabelBefore="Copiar comando"
+      i18nCopyLabelError="Selecciona el comando"
       language="shell"
       variant="single-line"
     />,
@@ -71,11 +77,11 @@ test("a rejected write reports failure and leaves the source available", async (
   const write = vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("Denied"));
 
   try {
-    await page.getByRole("button", { name: "Copy command" }).click();
-    await expect.element(page.getByRole("button", { name: "Select the command" })).toBeVisible();
-    await expect.element(page.getByRole("tooltip")).toHaveTextContent("Select the command");
+    await page.getByRole("button", { name: "Copiar comando" }).click();
+    await expect.element(page.getByRole("button", { name: "Selecciona el comando" })).toBeVisible();
+    await expect.element(page.getByRole("tooltip")).toHaveTextContent("Selecciona el comando");
     expect(root.querySelector("code")?.textContent).toBe("$ curl");
-    await expect.element(page.getByRole("button", { name: "Copy command" })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: "Copiar comando" })).toBeVisible();
   } finally {
     write.mockRestore();
   }
@@ -86,13 +92,30 @@ test("style overrides, wrapping and native hidden work in both layouts", () => {
     <div style={{ width: 240 }}>
       <CodeBlock
         code={"x".repeat(100)}
+        i18nCopyLabelAfter="¡Copiado!"
+        i18nCopyLabelBefore="Copy code block"
+        i18nCopyLabelError="Copy failed. Select and copy the code manually."
         language="c"
         paddingX="space0"
         variant="single-line"
         wrapLines
       />
-      <CodeBlock code={"x".repeat(100)} language="c" />
-      <CodeBlock code="hidden" hidden language="c" style={{ display: "flex" }} />
+      <CodeBlock
+        code={"x".repeat(100)}
+        i18nCopyLabelAfter="¡Copiado!"
+        i18nCopyLabelBefore="Copy code block"
+        i18nCopyLabelError="Copy failed. Select and copy the code manually."
+        language="c"
+      />
+      <CodeBlock
+        code="hidden"
+        hidden
+        i18nCopyLabelAfter="¡Copiado!"
+        i18nCopyLabelBefore="Copy code block"
+        i18nCopyLabelError="Copy failed. Select and copy the code manually."
+        language="c"
+        style={{ display: "flex" }}
+      />
       <CodeBlockHeader display="block" hidden>
         hidden
       </CodeBlockHeader>
@@ -121,7 +144,13 @@ test("overflow controls browse independently and keyboard focus reveals the acti
       </CodeBlockTabList>
       {names.map((name) => (
         <CodeBlockTabPanel display="flex" id={name} key={name}>
-          <CodeBlock code={name} language="javascript" />
+          <CodeBlock
+            code={name}
+            i18nCopyLabelAfter="¡Copiado!"
+            i18nCopyLabelBefore="Copy code block"
+            i18nCopyLabelError="Copy failed. Select and copy the code manually."
+            language="javascript"
+          />
         </CodeBlockTabPanel>
       ))}
     </CodeBlockWrapper>,
@@ -174,6 +203,9 @@ test("each part forwards consumer styles, attributes and interactions", async ()
           className="request"
           code="curl"
           element="REQUEST"
+          i18nCopyLabelAfter="¡Copiado!"
+          i18nCopyLabelBefore="Copy code block"
+          i18nCopyLabelError="Copy failed. Select and copy the code manually."
           language="shell"
           paddingBottom="space0"
           role="group"
@@ -202,4 +234,17 @@ test("each part forwards consumer styles, attributes and interactions", async ()
   await expect
     .element(page.getByRole("tab", { name: "POST" }))
     .toHaveAttribute("aria-disabled", "true");
+});
+
+test("copy and link actions require their translated labels", () => {
+  expectTypeOf<
+    Pick<CodeBlockProps, "i18nCopyLabelBefore" | "i18nCopyLabelAfter" | "i18nCopyLabelError">
+  >().toEqualTypeOf<{
+    i18nCopyLabelAfter: string;
+    i18nCopyLabelBefore: string;
+    i18nCopyLabelError: string;
+  }>();
+  expectTypeOf<
+    Omit<CodeBlockProps, "i18nLinkLabel"> & { externalLink: string }
+  >().not.toExtend<CodeBlockProps>();
 });

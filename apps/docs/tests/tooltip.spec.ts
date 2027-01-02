@@ -16,7 +16,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     const description = "Save a copy to your device.";
 
     await expect(page.getByRole("radio", { name: "Light" })).toBeEnabled();
-    await page.getByRole("link", { name: "Box style props" }).focus();
+    await page.getByRole("link", { exact: true, name: "keyboard shortcuts" }).focus();
     await page.evaluate(() => {
       document.addEventListener("transitionrun", (event) => {
         const target = document.querySelector('[role="tooltip"]');
@@ -52,5 +52,30 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     }
 
     await expect(tooltip).toHaveCount(0);
+  });
+}
+
+for (const theme of ["light", "dark", "forest"]) {
+  test("shortcut tooltips stay in the " + theme + " preview", async ({ page }) => {
+    await page.goto("/keyboard-key");
+    await page.getByRole("radio", { name: theme }).check();
+    const example = page.getByRole("region", { name: "Keyboard Key within Tooltip" });
+    const buttons = example.getByRole("button", { name: "Search" });
+    const tooltip = example.locator('[data-panda-theme="' + theme + '"]').getByRole("tooltip");
+
+    await buttons.last().focus();
+
+    for (const [index, keys] of [
+      ["Command", "K", "Control", "K"],
+      ["Command", "K"],
+    ].entries()) {
+      const button = buttons.nth(index);
+      await page.keyboard.press(index === 0 ? "Shift+Tab" : "Tab");
+      await expect(button).toBeFocused();
+      await expect(tooltip.locator("kbd")).toHaveText(keys);
+      await expect(button).toHaveAccessibleDescription(/Search shortcut/);
+      await page.keyboard.press("Escape");
+      await expect(tooltip).toHaveCount(0);
+    }
   });
 }
