@@ -203,3 +203,22 @@ export const Responsive = meta.story({
     </ButtonGroup>
   ),
 });
+
+export const DisplayRanges = meta.story({
+  render: () => (
+    <ButtonGroup aria-label="File actions" attached>
+      <Button display={{ smDown: "none" }} variant="secondary">
+        Add
+      </Button>
+      <Button variant="secondary">Save</Button>
+      <Button
+        as="a"
+        display={{ base: "none", smOnly: "inline-block" }}
+        href="#history"
+        variant="secondary"
+      >
+        History
+      </Button>
+    </ButtonGroup>
+  ),
+});

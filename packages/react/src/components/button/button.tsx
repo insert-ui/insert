@@ -246,24 +246,33 @@ function AnchorButton({
 
 const breakpoints = ["base", "sm", "md", "lg"] as const;
 
+// Panda sorts display values by name when two keys produce the same media query.
+function sameRange(first: BoxProps["display"], second: BoxProps["display"]) {
+  return isString(first) && isString(second) && first > second ? first : (second ?? first);
+}
+
 function visibleAt(display: BoxProps["display"] | string): string | undefined {
   if (!display || isString(display)) {
     return display === "none" ? undefined : "base sm md lg";
   }
 
-  let visible = true;
+  const rules = Array.isArray(display) ? {} : display;
 
-  return breakpoints
-    .filter((name, index) => {
-      const value = Array.isArray(display) ? display[index] : display[name];
+  const [base, sm, md, lg] = Array.isArray(display)
+    ? display
+    : [rules.base, rules.sm, rules.md, rules.lg];
 
-      if (value != null) {
-        visible = value !== "none";
-      }
+  const belowLg = rules.lgDown ?? base;
+  const belowMd = rules.mdDown ?? belowLg;
 
-      return visible;
-    })
-    .join(" ");
+  const ranges = [
+    rules.smDown ?? belowMd,
+    rules.smToLg ?? sameRange(rules.smOnly, rules.smToMd) ?? sm ?? belowMd,
+    sameRange(rules.mdOnly, rules.mdToLg) ?? md ?? rules.smToLg ?? sm ?? belowLg,
+    sameRange(rules.lgOnly, lg ?? undefined) ?? md ?? sm ?? base,
+  ];
+
+  return breakpoints.filter((_, index) => ranges[index] !== "none").join(" ");
 }
 
 export function Button(props: ButtonProps): JSX.Element {

@@ -263,3 +263,64 @@ test.each(["ltr", "rtl"])("attached edges follow responsive actions in %s", asyn
     expect(computed(history!, "border-end-end-radius")).toBe(showDelete ? "0px" : "8px");
   }
 });
+
+test.each(["ltr", "rtl"])("range displays keep the visible outside corners in %s", async (dir) => {
+  const container = render(
+    <div dir={dir}>
+      <ButtonGroup aria-label="Ranges" attached>
+        <Button display={{ smDown: "none" }}>Add</Button>
+        <Button>Save</Button>
+        <Button as="a" display={{ base: "none", smOnly: "inline-block" }} href="/history">
+          History
+        </Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Down" attached>
+        <Button display={{ mdDown: "none" }}>Add</Button>
+        <Button>Save</Button>
+        <Button display={{ lgDown: "none" }}>History</Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Only" attached>
+        <Button display={{ mdOnly: "none" }}>Add</Button>
+        <Button>Save</Button>
+        <Button display={{ lgOnly: "none" }}>History</Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="To" attached>
+        <Button display={{ smToMd: "none" }}>Add</Button>
+        <Button>Save</Button>
+        <Button display={{ mdToLg: "none" }}>History</Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Equivalent ranges" attached>
+        <Button display={{ smOnly: "none", smToMd: "inline-block" }}>Add</Button>
+        <Button>Save</Button>
+        <Button
+          display={{ lg: "none", lgOnly: "inline-block", mdOnly: "inline-block", mdToLg: "none" }}
+        >
+          History
+        </Button>
+      </ButtonGroup>
+      <ButtonGroup aria-label="Overlapping ranges" attached>
+        <Button display={{ md: "inline-block", smToLg: "none" }}>Add</Button>
+        <Button>Save</Button>
+        <Button
+          display={{ lgDown: "none", mdDown: "inline-block", smDown: "none", smToLg: "none" }}
+        >
+          History
+        </Button>
+      </ButtonGroup>
+    </div>,
+  );
+
+  for (const width of [399, 400, 1023, 1024, 1231, 1232, 800]) {
+    await page.viewport(width, 600);
+
+    for (const group of container.children) {
+      const [first, middle, last] = group.children;
+      expect(computed(middle!, "border-start-start-radius")).toBe(
+        computed(first!, "display") === "none" ? "8px" : "0px",
+      );
+      expect(computed(middle!, "border-end-end-radius")).toBe(
+        computed(last!, "display") === "none" ? "8px" : "0px",
+      );
+    }
+  }
+});
