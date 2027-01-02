@@ -5,32 +5,27 @@ import {
   SummaryDetailToggleButton,
   SummaryDetailContent,
   Text,
-  useSummaryDetailState,
 } from "@insert-ui/react";
 import { useState } from "react";
 
 export default function StateHook() {
-  const state = useSummaryDetailState();
+  const [expanded, setExpanded] = useState(false);
   const [waiting, setWaiting] = useState(false);
 
-  function toggle() {
-    if (waiting) {
-      return;
-    }
-
+  function requestChange(next: boolean) {
     setWaiting(true);
     setTimeout(() => {
-      state.toggle();
+      setExpanded(next);
       setWaiting(false);
     }, 500);
   }
 
-  const label = state.visible ? "Hide with delay" : "Show with delay";
+  const label = expanded ? "Hide with delay" : "Show with delay";
 
   return (
-    <SummaryDetail state={{ ...state, toggle }}>
+    <SummaryDetail isExpanded={expanded} onExpandedChange={requestChange}>
       <SummaryDetailHeading>
-        <SummaryDetailToggleButton aria-disabled={waiting} />
+        <SummaryDetailToggleButton isPending={waiting} />
         <SummaryDetailHeadingContent aria-live="polite">
           {waiting ? "Please wait..." : label}
         </SummaryDetailHeadingContent>

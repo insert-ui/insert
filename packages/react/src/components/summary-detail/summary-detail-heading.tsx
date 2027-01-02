@@ -9,7 +9,7 @@ export type SummaryDetailHeadingProps = Omit<BoxProps, "as" | "children"> & {
 
 const Row = /* @__PURE__ */ styled(Box<"div">, {
   base: {
-    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     alignItems: { base: "center" },
     columnGap: { base: "space40" },
     display: { base: "flex" },

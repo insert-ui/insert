@@ -1,4 +1,4 @@
-import { Disclosure, DisclosureContent, DisclosureHeading, Flex, Text } from "@insert-ui/react";
+import { Disclosure, DisclosurePanel, DisclosureHeading, Flex, Text } from "@insert-ui/react";
 
 export default function ShowACount() {
   return (
@@ -11,7 +11,7 @@ export default function ShowACount() {
           </Text>
         </Flex>
       </DisclosureHeading>
-      <DisclosureContent>Content</DisclosureContent>
+      <DisclosurePanel>Content</DisclosurePanel>
     </Disclosure>
   );
 }

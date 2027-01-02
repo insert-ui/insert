@@ -12,7 +12,7 @@ import {
   ChatComposerActionGroup,
   Disclosure,
   DisclosureHeading,
-  DisclosureContent,
+  DisclosurePanel,
   Heading,
   Icon,
   MenuTrigger,
@@ -193,14 +193,14 @@ function Filters({ narrow = false }) {
             Direction: ["Incoming", "Outgoing"],
             Status: ["Delivered", "Failed", "Pending", "Scheduled", "Canceled", "Sent"],
           }).map(([group, items]) => (
-            <Disclosure key={group} variant="contained" visible>
+            <Disclosure defaultExpanded key={group} variant="contained">
               <DisclosureHeading as="h3" variant="heading50">
                 {group}{" "}
                 <Badge as="span" size="small" variant="neutral_counter">
                   Selected: {selected[group] ? 1 : 0}
                 </Badge>
               </DisclosureHeading>
-              <DisclosureContent>
+              <DisclosurePanel>
                 <RadioGroup
                   legend={group}
                   name={group}
@@ -216,7 +216,7 @@ function Filters({ narrow = false }) {
                 <Button onPress={() => setSelected({ ...selected, [group]: "" })} variant="link">
                   Clear {group}
                 </Button>
-              </DisclosureContent>
+              </DisclosurePanel>
             </Disclosure>
           ))}
         </SidePanelBody>

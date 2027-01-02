@@ -1,23 +1,17 @@
-import {
-  SummaryDetailContent,
-  SummaryDetailHeadingContent,
-  SummaryDetailToggleButton,
-} from "./index.ts";
+import { SummaryDetail, SummaryDetailHeadingContent } from "./index.ts";
+import { Disclosure, DisclosureHeading } from "../disclosure/index.ts";
 
-// @ts-expect-error Set baseId on the root or hook so aria-controls points to the panel.
-<SummaryDetailContent id="other">Details</SummaryDetailContent>;
+// @ts-expect-error The app supplies the visible heading.
+<DisclosureHeading as="h2" variant="heading20" />;
+
+// @ts-expect-error The app supplies the summary label.
+<SummaryDetailHeadingContent />;
 
 // @ts-expect-error The label ID must match the toggle's aria-labelledby.
 <SummaryDetailHeadingContent id="other">Summary</SummaryDetailHeadingContent>;
 
-// @ts-expect-error The toggle owns the relationship with the panel.
-<SummaryDetailToggleButton aria-controls="other" />;
+// @ts-expect-error Use defaultExpanded.
+<SummaryDetail visible>Details</SummaryDetail>;
 
-// @ts-expect-error The toggle reports the current state.
-<SummaryDetailToggleButton aria-expanded />;
-
-// @ts-expect-error A toggle inside a form must not submit it.
-<SummaryDetailToggleButton type="submit" />;
-
-// @ts-expect-error The toggle supplies its own icon.
-<SummaryDetailToggleButton>Label</SummaryDetailToggleButton>;
+// @ts-expect-error Use isExpanded and onExpandedChange.
+<Disclosure state={{ visible: true }}>Details</Disclosure>;

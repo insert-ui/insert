@@ -1,13 +1,13 @@
 "use client";
 
 import type { JSX } from "react";
-import { DisclosurePanel, type DisclosureContentProps } from "../disclosure/disclosure-content.tsx";
+import { StyledPanel, type DisclosurePanelProps } from "../disclosure/disclosure-panel.tsx";
 
-export type SummaryDetailContentProps = DisclosureContentProps;
+export type SummaryDetailContentProps = DisclosurePanelProps;
 
 export function SummaryDetailContent({
   element = "SUMMARY_DETAIL_CONTENT",
   ...props
 }: SummaryDetailContentProps): JSX.Element {
-  return <DisclosurePanel element={element} {...props} framed={false} />;
+  return <StyledPanel element={element} {...props} framed={false} />;
 }
