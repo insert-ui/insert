@@ -6,6 +6,8 @@ import {
   FormControl,
   Heading,
   Label,
+  Radio,
+  RadioGroup,
   Paragraph,
 } from "@insert-ui/react";
 import { useId } from "react";
@@ -53,29 +55,11 @@ export default function HorizontalLayouts() {
         </Box>
       </FormControl>
       <FormControl display="grid" gridTemplateColumns="minmax(0, 1fr)">
-        <Box as="fieldset" border="none" margin="space0" minWidth="size0" padding="space0">
-          <Label as="legend">Select payment method</Label>
-          <Box display="flex" flexWrap="wrap" gap="space40">
-            <Box alignItems="center" display="flex" gap="space20">
-              <input id={id + "-cc"} name="payment-method" type="radio" value="cc" />
-              <Label htmlFor={id + "-cc"} marginBottom="space0">
-                Credit card
-              </Label>
-            </Box>
-            <Box alignItems="center" display="flex" gap="space20">
-              <input id={id + "-pp"} name="payment-method" type="radio" value="pp" />
-              <Label htmlFor={id + "-pp"} marginBottom="space0">
-                PayPal
-              </Label>
-            </Box>
-            <Box alignItems="center" display="flex" gap="space20">
-              <input id={id + "-dd"} name="payment-method" type="radio" value="dd" />
-              <Label htmlFor={id + "-dd"} marginBottom="space0">
-                Direct deposit
-              </Label>
-            </Box>
-          </Box>
-        </Box>
+        <RadioGroup legend="Select payment method" name="payment-method" orientation="horizontal">
+          <Radio value="cc">Credit card</Radio>
+          <Radio value="pp">PayPal</Radio>
+          <Radio value="dd">Direct deposit</Radio>
+        </RadioGroup>
       </FormControl>
       <FormActions>
         <Button type="submit" variant="primary">
