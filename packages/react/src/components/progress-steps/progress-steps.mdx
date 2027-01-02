@@ -1,0 +1,177 @@
+# Progress Steps
+
+Show people what they have done, where they are and what remains in a complex task.
+
+## About Progress Steps
+
+Use Progress Steps for a task with three to five steps. They help people return
+after a break or complete steps in a different order. A short task with a clear
+sequence usually needs less explanation.
+
+Each step tells people what action they need to take.
+
+- **Complete** means the step needs no more work.
+- **Incomplete** means the person started the step and still has work to do.
+- **Current** identifies the open step.
+- **Error** means a problem in a step they visited prevents them from finishing the task.
+- **Incomplete and disabled** means they cannot start that step yet.
+
+### Choose a component
+
+Use Progress Steps to show status and let people move between steps across
+pages or apps. Use an [Ordered Display List](../list/list.mdx#ordered-display-list)
+to explain a sequence without tracking progress.
+
+Use a [Timeline](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/timeline/index.mdx)
+to show what happened over time. Choose it when the process continues without
+input and interaction is secondary.
+
+## Accessibility
+
+Give each step a short label that describes its goal. Progress Steps exposes
+a list with one list item per step. Each icon has a title that tells screen
+reader users the status. Translate the title with the label.
+
+Use one `ProgressStepCurrent` for the open step. It sets `aria-current="step"`.
+For links, give the surrounding navigation a name that identifies the task.
+Use Tab to check that focus follows the task order and skips disabled buttons.
+Use Enter to follow links. Use Space or Enter to activate buttons.
+If you add Previous and Next controls, include the destination in each label.
+
+## Examples
+
+### Buttons
+
+Use buttons for actions on the same page when steps have no separate URLs.
+Save the person's work before switching steps. Only buttons can be disabled.
+
+Choose **Add friends** to see the selected action. **Start event** stays
+disabled. This preview reports actions and leaves the example statuses in place.
+
+### Links
+
+Use links when each step has its own URL. In this example, each link goes to
+a different section of this guide. Replace the fragments with your step URLs.
+
+### Static steps
+
+Use the default `div` for steps that only report progress. Tab skips these labels.
+
+### Vertical steps
+
+Use a column for a tall, narrow space or when you need room below each label.
+Compare the order with the horizontal list above.
+
+### Additional content
+
+Put `ProgressStepContent` inside a static vertical step for a short instruction
+or action. For example, open a dialog, go to another page or ask for text.
+Use this layout when people must follow a sequence and need to see their
+progress throughout the task.
+
+**Track progress in your app.** Opening another URL does not update a step.
+Save the result and restore the correct status when the person returns.
+
+Review the Snowflake connection. Choose **Edit**, **Remove** or **Define model**
+to see which action the app receives. These previews leave the data unchanged.
+**Continue mapping** stays disabled until a model exists.
+
+### Internationalization
+
+Inspect the French labels and icon titles in **View TSX**. Change each
+status title separately. Set the language on the list if it differs from the page.
+
+## Composition
+
+Give every step a label of fewer than five words. Start with a verb when
+possible. Omit articles such as "a" and "the" to save space.
+
+If five verb and noun pairs take too much space, use verbs alone. Put the
+full task in the page heading. For example, use "Add" for the step and
+"Add entry step" for the page. If actions do not describe the process well,
+use consistent names such as "Business profile" and "Brand registration".
+
+CSS draws the lines between steps. Since Paste 2.2.1, you can omit
+`ProgressStepSeparator`. Existing uses still work.
+
+### When to use an error step
+
+Use `ProgressStepError` for a problem in another step. When the person
+returns to that step, use `ProgressStepCurrent`. Show validation messages
+on the page so the person can correct the problem. See the
+[Error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+
+## Do and don't
+
+### Task length
+
+Use three to five steps for complex work that can take several visits, such
+as registration of a brand and campaign. A short form for a name, email and
+password rarely needs a tracker. For two pages, try "Step 1 of 2".
+
+### Step labels
+
+Keep labels short, descriptive and consistent. Compare "Create profile",
+"Register brand" and "Register campaign" with the longer labels below.
+Mixing a long description, a name and an instruction makes the sequence
+harder to scan.
+
+### Placement
+
+Keep Progress Steps in the same location on each page. Moving the list makes
+people look for it again. Use only one list per task or page. Avoid a second
+tracker inside a step that the first list already tracks.
+
+## API
+
+Follow the [setup instructions](../../../README.md) to install `@insert-ui/react`.
+
+### Usage
+
+Import the parts you need from `@insert-ui/react`. Compare this example with
+**Buttons**. The explicit separators have no effect on the number of lines or steps.
+
+### List and steps
+
+`ProgressSteps` accepts steps as children. Its optional `orientation` has type
+`Orientation` and defaults to `"horizontal"`. Labels and rows wrap to fit.
+Use `"vertical"` for a column. The list follows the document direction.
+
+Each step requires a label as `children`. The optional status title is a string.
+
+- `ProgressStepComplete` uses `i18nCompleteLabel` with the default "Completed".
+- `ProgressStepCurrent` uses `i18nCurrentLabel` with the default "Current".
+- `ProgressStepError` uses `i18nErrorLabel` with the default "Error".
+- `ProgressStepIncomplete` uses `i18nIncompleteLabel` with the default "Incomplete".
+
+Use `as="div"` for static text. This is the default. Use `as="a"` with an
+`href` string for a link. Use `as="button"` with an `onClick` handler for
+an action. Buttons have `type="button"` and do not submit forms. The
+`disabled` boolean defaults to false. Use it on an incomplete button for
+a step that is not available yet.
+
+### Content and separators
+
+`ProgressStepContent` renders its children in a div with `colorText` and
+`paddingY="space40"`. Pass responsive spacing tokens to change the padding.
+`ProgressStepSeparator` renders nothing. It ignores its props and ref.
+
+### Shared props
+
+Each component exports a type with the suffix `Props`, such as
+`ProgressStepsProps`. Each visible part accepts [Box style props](../box/box.mdx#api),
+responsive values, states, `className` and `style`. Inline styles take precedence.
+Refs, events and ARIA attributes reach the list div, the chosen step element
+or the content div. Use themes for shared values.
+
+The optional `element` string sets `data-paste-element`. The list defaults to
+`PROGRESS_STEPS`. The other visible parts use `PROGRESS_STEP_COMPLETE`,
+`PROGRESS_STEP_CURRENT`, `PROGRESS_STEP_ERROR`, `PROGRESS_STEP_INCOMPLETE`
+and `PROGRESS_STEP_CONTENT`.
+
+### Attribution
+
+Adapted from Twilio Paste's [Progress Steps guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/progress-steps/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/progress-steps/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/progress-steps/CHANGELOG.md).
