@@ -1,64 +1,140 @@
 "use client";
 
 import {
-  cloneElement,
+  type ComponentPropsWithRef,
   type JSX,
-  type ReactElement,
-  type Ref,
+  useContext,
   useCallback,
   useMemo,
   useRef,
+  type ReactNode,
 } from "react";
-import { mergeRefs } from "react-aria/mergeRefs";
-import { mergeProps } from "react-aria/mergeProps";
-import { useTooltipTrigger } from "react-aria/useTooltipTrigger";
 import {
   Tooltip as AriaTooltip,
+  TooltipTrigger as AriaTooltipTrigger,
+  type TooltipTriggerComponentProps,
   OverlayArrow,
+  TooltipContext,
   TooltipTriggerStateContext,
 } from "react-aria-components/Tooltip";
-import { styled } from "../../../styled-system/jsx/index.js";
-import { Box, type BoxProps } from "../box/index.ts";
-import { KeyboardKey, KeyboardKeyGroup } from "../keyboard-key/index.ts";
-import { Stack } from "../stack/index.ts";
-import {
-  ariaPlacement,
-  useTooltipState,
-  type TooltipStateReturn,
-  type UseTooltipInitialStateProps,
-} from "./use-tooltip-state.ts";
+import { mergeRefs } from "react-aria/mergeRefs";
+import { useTooltipTriggerState } from "react-stately/useTooltipTriggerState";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { cx } from "../../../styled-system/css/index.js";
+import { splitCssProps, styled } from "../../../styled-system/jsx/index.js";
+import type { StyleProps } from "../../styling/style-props.ts";
+import { Box } from "../box/index.ts";
 
-type CommonProps = Omit<
-  BoxProps,
-  "as" | "children" | "id" | "ref" | "role" | "tabIndex" | "dangerouslySetInnerHTML"
-> &
-  UseTooltipInitialStateProps & {
-    children: ReactElement<{ "aria-describedby"?: string; ref?: Ref<HTMLElement> }>;
-    ref?: Ref<HTMLElement>;
-    state?: TooltipStateReturn;
-  };
+type AriaProps = ComponentPropsWithRef<typeof AriaTooltip>;
 
-export type TooltipProps = CommonProps & {
-  actionHeader?: never;
-  keyCombinationsActions?: never;
-  text: string;
-};
+export type TooltipProps = AriaProps & Omit<StyleProps, keyof AriaProps> & { hidden?: boolean };
 
-export type KeyboardKeyTooltipProps = CommonProps & {
-  actionHeader?: string;
-  keyCombinationsActions: ReadonlyArray<{
-    disabled?: boolean;
-    eventKeyCombination: ReadonlyArray<string>;
-    name: string;
-  }>;
-  text?: never;
-};
+export type TooltipTriggerProps = TooltipTriggerComponentProps;
 
-export type TooltipVariantProps = TooltipProps | KeyboardKeyTooltipProps;
+export function TooltipTrigger({ delay = 0, ...props }: TooltipTriggerProps): JSX.Element {
+  return <AriaTooltipTrigger delay={delay} {...props} />;
+}
 
-const Surface = /* @__PURE__ */ styled(Box<"div">, {
+// React Aria reads the trigger context for positioning and dismissal even for standalone tooltips.
+function Standalone({
+  children,
+  defaultOpen,
+  isOpen,
+  onOpenChange,
+}: Pick<AriaProps, "isOpen" | "defaultOpen" | "onOpenChange"> & {
+  children: ReactNode;
+}): JSX.Element {
+  const state = useTooltipTriggerState({ defaultOpen, isOpen, onOpenChange });
+
+  return <TooltipTriggerStateContext value={state}>{children}</TooltipTriggerStateContext>;
+}
+
+function Layer({ className, tooltip }: { className?: string; tooltip: AriaProps }): JSX.Element {
+  const { children, className: name, ref, style, ...props } = tooltip;
+  const context = useContext(TooltipContext);
+
+  const triggerRef =
+    props.triggerRef ?? (context && "triggerRef" in context ? context.triggerRef : undefined);
+
+  const state = useContext(TooltipTriggerStateContext);
+  const focusPosition = useRef<DOMRect | undefined>(undefined);
+
+  const onOpen = useCallback(
+    (node: HTMLDivElement | null) => {
+      const trigger = triggerRef?.current;
+
+      if (!node || !trigger) {
+        return;
+      }
+
+      // Tab can scroll before focus and deliver the scroll event after the tooltip opens.
+      if (trigger.matches(":focus")) {
+        focusPosition.current = trigger.getBoundingClientRect();
+      }
+
+      const frame = requestAnimationFrame(() => {
+        focusPosition.current = undefined;
+      });
+
+      // React Aria stops Escape at document capture but leaves native popover dismissal active.
+      function keepParentOpen(event: KeyboardEvent) {
+        if (event.key === "Escape" && trigger && event.composedPath().includes(trigger)) {
+          event.preventDefault();
+        }
+      }
+
+      window.addEventListener("keydown", keepParentOpen, true);
+
+      return () => {
+        cancelAnimationFrame(frame);
+        focusPosition.current = undefined;
+        window.removeEventListener("keydown", keepParentOpen, true);
+      };
+    },
+    [triggerRef],
+  );
+
+  const surfaceRef = useMemo(
+    () => mergeRefs(ref, state?.isOpen ? onOpen : undefined),
+    [ref, state?.isOpen, onOpen],
+  );
+
+  function close(immediate?: boolean) {
+    const start = focusPosition.current;
+
+    if (immediate && start) {
+      const current = triggerRef?.current?.getBoundingClientRect();
+
+      if (current?.x === start.x && current.y === start.y) {
+        return;
+      }
+    }
+
+    state?.close(immediate);
+  }
+
+  return (
+    <TooltipTriggerStateContext value={state && { ...state, close }}>
+      <AriaTooltip
+        ref={surfaceRef}
+        {...props}
+        className={composeRenderProps(name, (value) => cx(className, value))}
+        style={composeRenderProps(style, (value) => ({ zIndex: undefined, ...value }))}
+      >
+        {composeRenderProps(children, (content) => (
+          <>
+            <Arrow as={OverlayArrow} />
+            {content}
+          </>
+        ))}
+      </AriaTooltip>
+    </TooltipTriggerStateContext>
+  );
+}
+
+const Surface = /* @__PURE__ */ styled(Box<typeof Layer>, {
   base: {
-    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     backgroundColor: "colorBackgroundInverseElevation",
     borderRadius: "borderRadius30",
     boxShadow: "shadowElevationInverse10",
@@ -86,149 +162,19 @@ const Arrow = /* @__PURE__ */ styled(Box<typeof OverlayArrow>, {
   },
 });
 
-export function Tooltip({
-  actionHeader,
-  baseId,
-  children,
-  closeDelay,
-  delay,
-  gutter,
-  keyCombinationsActions,
-  placement,
-  ref,
-  shouldFlip,
-  state,
-  style,
-  text,
-  visible,
-  ...props
-}: TooltipVariantProps): JSX.Element {
-  const local = useTooltipState({
-    baseId,
-    closeDelay,
-    delay,
-    gutter,
-    placement,
-    shouldFlip,
-    visible,
-  });
+export function Tooltip({ offset = 12, ...props }: TooltipProps): JSX.Element {
+  const [styles, attributes] = splitCssProps(props);
+  const state = useContext(TooltipTriggerStateContext);
+  const { defaultOpen, isOpen, onOpenChange, ...rest } = attributes;
+  const surface = <Surface {...styles} as={Layer} tooltip={{ ...rest, offset }} />;
 
-  const tooltip = state ?? local;
-  const triggerRef = useRef<HTMLElement>(null);
-  const { triggerProps } = useTooltipTrigger({}, tooltip.trigger, triggerRef);
-
-  const focusPosition = useRef<DOMRect | undefined>(undefined);
-
-  const onOpen = useCallback((surface: HTMLDivElement | null) => {
-    const trigger = triggerRef.current;
-
-    if (!surface) {
-      return;
-    }
-
-    // Tab moves the trigger before focus. The scroll event can arrive after mount.
-    if (trigger?.matches(":focus")) {
-      focusPosition.current = trigger.getBoundingClientRect();
-      requestAnimationFrame(() => {
-        focusPosition.current = undefined;
-      });
-    }
-
-    // React Aria stops propagation at document capture. Cancel native dismissal
-    // only when Escape came from this trigger.
-    function keepParentOpen(event: KeyboardEvent) {
-      const target = triggerRef.current;
-
-      if (event.key === "Escape" && target && event.composedPath().includes(target)) {
-        event.preventDefault();
-      }
-    }
-
-    window.addEventListener("keydown", keepParentOpen, true);
-
-    return () => window.removeEventListener("keydown", keepParentOpen, true);
-  }, []);
-
-  function closeOverlay(immediate?: boolean) {
-    const start = focusPosition.current;
-
-    if (immediate && start) {
-      const current = triggerRef.current?.getBoundingClientRect();
-
-      if (current?.x === start.x && current.y === start.y) {
-        return;
-      }
-    }
-
-    tooltip.trigger.close(immediate);
+  if (!state || isOpen != null || defaultOpen != null) {
+    return (
+      <Standalone defaultOpen={defaultOpen} isOpen={isOpen} onOpenChange={onOpenChange}>
+        {surface}
+      </Standalone>
+    );
   }
 
-  const description =
-    [children.props["aria-describedby"], tooltip.visible && tooltip.baseId]
-      .filter(Boolean)
-      .join(" ") || undefined;
-
-  const mergedRef = useMemo(
-    // oxlint-disable-next-line react/refs -- mergeRefs creates a callback. Only that callback reads the refs.
-    () => mergeRefs(triggerRef, children.props.ref, ref),
-    [children.props.ref, ref],
-  );
-
-  return (
-    <>
-      {cloneElement(children, {
-        ...mergeProps(children.props, triggerProps, { "aria-describedby": description }),
-        ref: mergedRef,
-      })}
-      <TooltipTriggerStateContext value={{ ...tooltip.trigger, close: closeOverlay }}>
-        <AriaTooltip
-          offset={tooltip.gutter}
-          placement={ariaPlacement(tooltip.placement)}
-          ref={tooltip.visible ? onOpen : undefined}
-          render={({ style: position, ...aria }) => (
-            <Surface
-              id={tooltip.baseId}
-              {...mergeProps(aria, props)}
-              style={{ ...position, zIndex: undefined, ...style }}
-            />
-          )}
-          shouldFlip={tooltip.shouldFlip}
-          triggerRef={triggerRef}
-        >
-          <Arrow as={OverlayArrow} />
-          {keyCombinationsActions ? (
-            <Stack gap="space40" orientation="vertical">
-              {actionHeader && (
-                <Box as="p" fontWeight="fontWeightSemibold" margin="space0">
-                  {actionHeader}
-                </Box>
-              )}
-              {keyCombinationsActions.map(({ disabled, eventKeyCombination, name }) => (
-                <Box
-                  alignItems="center"
-                  display="flex"
-                  flexWrap="wrap"
-                  justifyContent="space-between"
-                  key={name + eventKeyCombination.join("+")}
-                >
-                  {name && (
-                    <Box as="span" marginRight="space70">
-                      {name}
-                    </Box>
-                  )}
-                  <KeyboardKeyGroup disabled={disabled} variant="inverse">
-                    {eventKeyCombination.map((key) => (
-                      <KeyboardKey key={key}>{key}</KeyboardKey>
-                    ))}
-                  </KeyboardKeyGroup>
-                </Box>
-              ))}
-            </Stack>
-          ) : (
-            <Box as="span">{text}</Box>
-          )}
-        </AriaTooltip>
-      </TooltipTriggerStateContext>
-    </>
-  );
+  return surface;
 }

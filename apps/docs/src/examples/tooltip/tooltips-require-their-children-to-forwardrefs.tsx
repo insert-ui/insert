@@ -1,6 +1,7 @@
+import { Focusable } from "react-aria-components/Tooltip";
 import { useRef } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
-import { Box, Tooltip, type BoxProps } from "@insert-ui/react";
+import { Box, Tooltip, TooltipTrigger, type BoxProps } from "@insert-ui/react";
 
 function FancyButton({ children, ref, ...props }: Omit<BoxProps<"button">, "as">) {
   return (
@@ -28,9 +29,12 @@ export default function CustomTrigger() {
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <Tooltip text="Forwarding refs correctly!">
-          <FancyButton>Fancy!</FancyButton>
-        </Tooltip>
+        <TooltipTrigger>
+          <Focusable>
+            <FancyButton>Fancy!</FancyButton>
+          </Focusable>
+          <Tooltip>Forwarding refs correctly!</Tooltip>
+        </TooltipTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );

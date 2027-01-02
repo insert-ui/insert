@@ -1,13 +1,14 @@
 export {
   Tooltip,
+  TooltipTrigger,
   type TooltipProps,
-  type KeyboardKeyTooltipProps,
-  type TooltipVariantProps,
+  type TooltipTriggerProps,
 } from "./tooltip.tsx";
 
-export {
-  useTooltipState,
-  type TooltipStateReturn,
-  type UseTooltipInitialStateProps,
-  type UseTooltipStateReturnProps,
-} from "./use-tooltip-state.ts";
+export { TooltipShortcuts, type TooltipShortcutsProps } from "./tooltip-shortcuts.tsx";
+
+export type {
+  TooltipRenderProps,
+  TooltipTriggerComponentProps,
+  TooltipTriggerState,
+} from "react-aria-components/Tooltip";
