@@ -55,6 +55,14 @@
     },
     "./types": {
       "types": "./styled-system/types/index.d.ts"
+    },
+    "./patterns": {
+      "types": "./styled-system/patterns/index.d.ts",
+      "default": "./styled-system/patterns/index.js"
+    },
+    "./patterns/*": {
+      "types": "./styled-system/patterns/*.d.ts",
+      "default": "./styled-system/patterns/*.js"
     }
   },
   "publishConfig": {

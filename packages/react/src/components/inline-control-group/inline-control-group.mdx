@@ -1,0 +1,116 @@
+# Inline Control Group
+
+Give related controls one question, with instructions above the choices and an error below them.
+
+## About Inline Control Group
+
+Group checkboxes when people can select several options, such as the capabilities
+of a phone number. For a single choice, give radio inputs the same name.
+The controls own selection and keyboard behavior. The group sets their layout.
+
+Start with a vertical list. It is easier to scan when labels have more than
+three words or the choices wrap to a second line. Use a row for short labels.
+
+## Accessibility
+
+The fieldset starts with a [legend](../label/label.mdx). Keep it visible so
+people can see which choices belong together. If the group is the only field
+and its purpose is clear from the page, you can put the legend text in
+[ScreenReaderOnly](../screen-reader-only/screen-reader-only.mdx).
+Give each control its own label.
+
+For a required choice, supply the translated marker text and explain the
+minimum in the help text. The marker does not validate the selection.
+A required checkbox must itself be checked. To require at least one of
+several checkboxes, validate the set in your app.
+
+### Translated requirement
+
+Tab to the first checkbox. Check that the group name includes “Obligatoire”
+once and that the description includes the instruction and the error.
+
+## Examples
+
+### Vertical
+
+Select several capabilities. Each choice has its own line.
+
+### Vertical required
+
+Hover over the dot before the legend to see the requirement.
+
+### Vertical help text
+
+Put shared instructions directly under the question.
+
+### Vertical error text
+
+Use a group error to explain how to correct an invalid selection.
+
+### Vertical all options
+
+Compare the minimum in the instruction with the action in the error. Both describe the group.
+
+### Horizontal
+
+Reduce the available width. Choices wrap in reading order.
+
+### Horizontal required
+
+The marker applies to the whole row. Each checkbox keeps its own name.
+
+### Horizontal help text
+
+The instruction stays above the first row when choices wrap.
+
+### Horizontal error text
+
+Narrow the example. The error follows the last row of choices.
+
+### Horizontal all options
+
+Keep the instruction visible when you show the error. These examples show a fixed validation result.
+
+### Control spacing
+
+Compare the groups between the shaded lines, with and without errors. The surrounding grid sets the space between columns.
+
+### Customized
+
+Compare the default and custom element names. Both groups indent the choices, highlight the fields and add space above the error.
+
+### Disabled
+
+Try to select a capability. Disabled native inputs skip the tab order and do not submit a value.
+
+### Picker layout
+
+Compare full-width options in the column with equal-width options in the row. Each field uses a grid so the shorter option fills the height of the longer one. The row uses a wider gap than the column.
+
+## API
+
+Follow the [installation guide](../../../README.md#install). Import
+`InlineControlGroup` and `InlineControlGroupProps` from `@insert-ui/react`.
+
+- Supply `legend` (a non-null React node) and `children` (the controls).
+- `orientation` defaults to `"vertical"`. Use `"horizontal"` for a wrapping row.
+- `disabled` and `required` default to false. If `required` can be true,
+  supply `i18nRequiredLabel` as a string for the dot's title and hidden text.
+- `helpText` and `errorText` accept React nodes. The group adds their
+  [Help Text](../help-text/help-text.mdx) IDs to `aria-describedby`.
+- `fieldStyleProps` enables the Visual Picker layout. It applies Box style
+  props to each field wrapper, including responsive values and states.
+  Use nonnegative spacing tokens for the gaps.
+  - In a column, the first field starts `space40` below the legend or help.
+    Set `marginTop` for the gap between fields. It defaults to `space40`.
+  - In a row, `marginTop` sets the space above the row. It defaults to
+    `space40`. The fields share the width without wrapping. Set `marginRight`
+    for the single gap between fields in either reading direction. It defaults
+    to `space30` and adds no space after the last field.
+- `element` defaults to `"INLINE_CONTROL_GROUP"`. The set, field and error
+  wrapper append `_SET`, `_FIELD` and `_ERROR_TEXT_WRAPPER` to this name
+  in `data-paste-element`.
+
+The ref, native attributes, events and [Box](../box/box.mdx) style props
+reach the fieldset. Use responsive values, states, `className` or `style`
+to customize it. Handle changes on the controls.

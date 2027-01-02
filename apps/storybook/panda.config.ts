@@ -5,6 +5,10 @@ import { forest } from "./themes.ts";
 // `storybook build` uses the built package, set up as an app sets it up.
 export default defineConfig({
   designSystem: "@insert-ui/react",
-  include: ["../../packages/react/src/**/*.stories.tsx", "./.storybook/preview.tsx"],
+  include: [
+    "../docs/src/examples/inline-control-group/*.tsx",
+    "../../packages/react/src/**/*.stories.tsx",
+    "./.storybook/preview.tsx",
+  ],
   presets: [themePreset({ forest: createTheme(lightTheme, forest) })],
 });
