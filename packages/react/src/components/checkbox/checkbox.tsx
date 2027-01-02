@@ -47,9 +47,23 @@ const Root = /* @__PURE__ */ styled(Box<"div">, {
     flexDirection: "column",
     position: "relative",
   },
+  variants: {
+    panel: {
+      true: {
+        backgroundColor: { base: "colorBackground" },
+        borderRadius: { base: "borderRadius20" },
+        display: { base: "flex" },
+        padding: { base: "space50" },
+      },
+    },
+  },
 });
 
-export function Checkbox({
+export function Checkbox(props: CheckboxProps) {
+  return <CheckboxLayout {...props} />;
+}
+
+export function CheckboxLayout({
   "aria-describedby": description,
   checked,
   children,
@@ -67,10 +81,11 @@ export function Checkbox({
   isSelectAllChild,
   name,
   onChange,
+  panelElement,
   required,
   style,
   ...props
-}: CheckboxProps) {
+}: CheckboxProps & { panelElement?: string }) {
   const group = useContext(CheckboxContext);
   const generated = useId();
   const inputId = id ?? generated;
@@ -90,8 +105,9 @@ export function Checkbox({
       {...styles}
       className={className}
       data-insert-input-state=""
-      data-paste-element={element}
+      data-paste-element={panelElement ?? element}
       hidden={hidden}
+      panel={panelElement !== undefined}
       style={style}
     >
       <HiddenCheckbox

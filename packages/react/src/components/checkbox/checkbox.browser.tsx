@@ -60,6 +60,7 @@ function Results() {
   return (
     <CheckboxGroup isSelectAll legend="Results" name="results">
       <Checkbox
+        _mixed={{ paddingTop: "space30" }}
         checked={all}
         indeterminate={!all}
         name=""
@@ -91,14 +92,17 @@ test("mixed selection tracks both children without adding a form value", async (
   const all = form.querySelector("input")!;
   const values = () => new FormData(all.form!).getAll("results");
   expect(all.indeterminate).toBe(true);
+  expect(computed(all.parentElement!, "padding-top")).toBe("8px");
   expect(all).toHaveAttribute("aria-checked", "mixed");
   expect(values()).toEqual(["identity"]);
   await userEvent.click(page.getByText("Select all"));
   expect(all.indeterminate).toBe(false);
+  expect(computed(all.parentElement!, "padding-top")).toBe("4px");
   expect(all.checked).toBe(true);
   expect(values()).toEqual(["identity", "caller_name"]);
   await userEvent.click(page.getByText("Caller name"));
   expect(all.indeterminate).toBe(true);
+  expect(computed(all.parentElement!, "padding-top")).toBe("8px");
   expect(values()).toEqual(["identity"]);
 });
 
@@ -318,4 +322,110 @@ test("visible option styles follow the native field through focus, selection and
   expect(computed(option!, "padding-top")).toBe("4px");
   document.forms[0]!.reset();
   expect(computed(option!, "padding-top")).toBe("0px");
+});
+
+test("the disclaimer panel follows its own checkbox through keyboard selection and reset", async () => {
+  const form = render(
+    <form>
+      <CheckboxDisclaimer
+        _checked={{ paddingTop: "space20" }}
+        _focus={{ paddingRight: "space30" }}
+        _focusVisible={{ paddingBottom: "space40" }}
+        _invalid={{ paddingLeft: "space60" }}
+        element="TERMS"
+        errorText="Accept the terms."
+        helpText={<input aria-label="Other" defaultChecked type="checkbox" />}
+      >
+        Accept
+      </CheckboxDisclaimer>
+    </form>,
+  );
+
+  const panel = form.querySelector('[data-paste-element="TERMS"]')!;
+  expect(computed(panel, "padding-top")).toBe("16px");
+  expect(computed(panel, "padding-left")).toBe("20px");
+  await userEvent.tab();
+  await expect.element(page.getByRole("checkbox", { name: "Accept" })).toHaveFocus();
+  expect(computed(panel, "padding-right")).toBe("8px");
+  expect(computed(panel, "padding-bottom")).toBe("12px");
+  await userEvent.keyboard("[Space]");
+  expect(computed(panel, "padding-top")).toBe("4px");
+  document.forms[0]!.reset();
+  expect(computed(panel, "padding-top")).toBe("16px");
+  await userEvent.tab();
+  await expect.element(page.getByRole("checkbox", { name: "Other" })).toHaveFocus();
+  expect(computed(panel, "padding-right")).toBe("16px");
+  expect(computed(panel, "padding-bottom")).toBe("16px");
+});
+
+test("the disclaimer panel reflects group disable and group errors", () => {
+  const group = render(
+    <CheckboxGroup disabled errorText="Confirm the agreement." legend="Terms" name="terms">
+      <CheckboxDisclaimer
+        _disabled={{ paddingTop: "space20" }}
+        _invalid={{ paddingLeft: "space60" }}
+      >
+        Agree
+      </CheckboxDisclaimer>
+    </CheckboxGroup>,
+  );
+
+  const panels = group.querySelectorAll('[data-paste-element="CHECKBOX_DISCLAIMER"]');
+  expect(computed(panels[0]!, "padding-top")).toBe("4px");
+  expect(computed(panels[0]!, "padding-left")).toBe("20px");
+});
+
+test.each(["horizontal", "vertical"] as const)(
+  "select all uses the first field across %s fragments",
+  (orientation) => {
+    const root = render(
+      <CheckboxGroup isSelectAll legend="Locations" name="locations" orientation={orientation}>
+        {false}
+        <>
+          {null}
+          <Checkbox>Everywhere</Checkbox>
+          <>
+            <Checkbox>East</Checkbox>
+          </>
+        </>
+        <Checkbox>West</Checkbox>
+      </CheckboxGroup>,
+    );
+
+    const [summary, ...choices] = root.querySelectorAll("[data-insert-input-state]");
+    expect(computed(summary!, "padding-block-start")).toBe("4px");
+    expect(computed(summary!, "background-color")).not.toBe("rgba(0, 0, 0, 0)");
+    expect(choices).toHaveLength(2);
+
+    for (const choice of choices) {
+      expect(computed(choice, "padding-inline-start")).toBe(
+        orientation === "vertical" ? "8px" : "0px",
+      );
+      expect(computed(choice, "padding-block-start")).toBe("0px");
+    }
+  },
+);
+
+test("hover styles skip disabled choices and apply to enabled choices", async () => {
+  const form = render(
+    <form>
+      <Checkbox _hover={{ paddingBottom: "space40" }} disabled>
+        Standalone
+      </Checkbox>
+      <CheckboxGroup disabled legend="Delivery" name="delivery">
+        <Checkbox _hover={{ paddingBottom: "space40" }}>Express</Checkbox>
+      </CheckboxGroup>
+      <Checkbox _hover={{ paddingBottom: "space40" }}>Available</Checkbox>
+    </form>,
+  );
+
+  const options = form.querySelectorAll("[data-insert-input-state]");
+  expect(options).toHaveLength(3);
+
+  for (const [index, option] of options.entries()) {
+    const label = option.querySelector("label")!;
+    await userEvent.hover(label);
+    expect(computed(option, "padding-bottom")).toBe(index === 2 ? "12px" : "0px");
+    await userEvent.unhover(label);
+  }
 });

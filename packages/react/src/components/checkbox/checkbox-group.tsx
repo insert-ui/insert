@@ -1,6 +1,13 @@
 "use client";
 
-import { Children, createContext, cloneElement, isValidElement } from "react";
+import {
+  Children,
+  Fragment,
+  type ReactNode,
+  createContext,
+  cloneElement,
+  isValidElement,
+} from "react";
 import { InlineControlGroup, type InlineControlGroupProps } from "../inline-control-group/index.ts";
 import type { CheckboxProps } from "./checkbox.tsx";
 
@@ -15,6 +22,30 @@ export const CheckboxContext = createContext<Pick<
   "disabled" | "errorText" | "name" | "onChange"
 > | null>(null);
 
+function selectAllFields(children: ReactNode, horizontal: boolean) {
+  let first = true;
+
+  function visit(child: ReactNode): ReactNode {
+    if (!isValidElement<CheckboxProps>(child)) {
+      return child;
+    }
+
+    if (child.type === Fragment) {
+      return Children.map(child.props.children, visit);
+    }
+
+    const summary = first;
+    first = false;
+
+    return cloneElement(child, {
+      isSelectAll: summary,
+      isSelectAllChild: !summary && !horizontal,
+    });
+  }
+
+  return Children.map(children, visit);
+}
+
 export function CheckboxGroup({
   children,
   element = "CHECKBOX_GROUP",
@@ -28,16 +59,7 @@ export function CheckboxGroup({
       value={{ disabled: props.disabled, errorText: props.errorText, name, onChange }}
     >
       <InlineControlGroup {...props} element={element} name={name}>
-        {isSelectAll
-          ? Children.map(children, (child, index) =>
-              isValidElement<CheckboxProps>(child)
-                ? cloneElement(child, {
-                    isSelectAll: index === 0,
-                    isSelectAllChild: index !== 0 && props.orientation !== "horizontal",
-                  })
-                : child,
-            )
-          : children}
+        {isSelectAll ? selectAllFields(children, props.orientation === "horizontal") : children}
       </InlineControlGroup>
     </CheckboxContext>
   );
