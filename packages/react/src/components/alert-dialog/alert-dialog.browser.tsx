@@ -152,3 +152,24 @@ test("controlled confirmation requests closure and leaves the decision to the ap
   expect(onOpenChange).toHaveBeenCalledWith(false);
   await expect.element(page.getByRole("alertdialog")).toBeVisible();
 });
+
+test("a hidden alert leaves its trigger collapsed without closing the parent", async () => {
+  const dismiss = vi.fn();
+  render(
+    <div>
+      <Modal aria-label="Proyecto" isOpen onDismiss={dismiss}>
+        <ModalBody>
+          <AlertDialog {...labels} hidden />
+          <DialogTrigger>
+            <Button>Revisar</Button>
+            <AlertDialog {...labels} hidden />
+          </DialogTrigger>
+        </ModalBody>
+      </Modal>
+    </div>,
+  );
+  const trigger = page.getByRole("button", { name: "Revisar" });
+  await trigger.click();
+  expect(trigger.element()).toHaveAttribute("aria-expanded", "false");
+  expect(dismiss).not.toHaveBeenCalled();
+});

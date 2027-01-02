@@ -2,12 +2,18 @@
 
 import { type JSX, type ReactNode, useId } from "react";
 import type { PressEvent } from "react-aria-components/Button";
-import { Dialog, type DialogProps, type DialogRenderProps } from "react-aria-components/Dialog";
+import {
+  Dialog,
+  DialogContext,
+  type DialogProps,
+  type DialogRenderProps,
+} from "react-aria-components/Dialog";
 import { Modal, ModalOverlay } from "react-aria-components/Modal";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Button } from "../button/index.ts";
 import { ModalFooter, ModalFooterActions, ModalHeading } from "../modal/index.ts";
+import { HiddenDialog } from "../modal/hidden-dialog.tsx";
 import { Content } from "../modal/modal-dialog-content.tsx";
 import { Overlay } from "../modal/modal-dialog-overlay.tsx";
 
@@ -41,7 +47,7 @@ export function AlertDialog({
   const description = useId();
 
   if (hidden) {
-    return null;
+    return <HiddenDialog defaultOpen={overlayProps?.defaultOpen} isOpen={overlayProps?.isOpen} />;
   }
 
   return (
@@ -63,7 +69,7 @@ export function AlertDialog({
                   {heading}
                 </ModalHeading>
                 <Box id={description} overflowY="auto" paddingBottom="space90" paddingX="space90">
-                  {content}
+                  <DialogContext value={null}>{content}</DialogContext>
                 </Box>
                 <ModalFooter paddingTop="space0">
                   <ModalFooterActions>

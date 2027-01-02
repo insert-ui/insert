@@ -1,11 +1,12 @@
 "use client";
 
-import { type JSX, useContext, useRef } from "react";
+import type { JSX } from "react";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
-import { Dialog, DialogContext, OverlayTriggerStateContext } from "react-aria-components/Dialog";
+import { Dialog, DialogContext } from "react-aria-components/Dialog";
 import { Modal, ModalOverlay, type ModalOverlayProps } from "react-aria-components/Modal";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
+import { HiddenDialog } from "../modal/hidden-dialog.tsx";
 
 type Name = { "aria-label": string } | { "aria-labelledby": string };
 
@@ -44,23 +45,6 @@ const Surface = /* @__PURE__ */ styled(Box<typeof Dialog>, {
   },
 });
 
-function CloseHiddenTrigger({ close }: { close: () => void }): JSX.Element {
-  // A controlled trigger can decline the request and stay open.
-  const requested = useRef(false);
-
-  return (
-    <span
-      hidden
-      ref={(node) => {
-        if (node && !requested.current) {
-          requested.current = true;
-          close();
-        }
-      }}
-    />
-  );
-}
-
 export function SideModal({
   children,
   defaultOpen,
@@ -74,14 +58,8 @@ export function SideModal({
   shouldCloseOnInteractOutside,
   ...props
 }: SideModalProps): JSX.Element | null {
-  const trigger = useContext(OverlayTriggerStateContext);
-  // DialogTrigger supplies both contexts. Only the overlay state belongs inside the dialog.
-  const dialog = useContext(DialogContext);
-
   if (hidden) {
-    const ownsTrigger = dialog != null && isOpen === undefined && defaultOpen === undefined;
-
-    return ownsTrigger && trigger?.isOpen ? <CloseHiddenTrigger close={trigger.close} /> : null;
+    return <HiddenDialog defaultOpen={defaultOpen} isOpen={isOpen} />;
   }
 
   return (
