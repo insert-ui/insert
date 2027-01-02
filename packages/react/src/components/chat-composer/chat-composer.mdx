@@ -1,0 +1,185 @@
+# Chat Composer
+
+Use Chat Composer to write rich text messages. Pair it with a conversation so people can read and reply in one place.
+
+## About Chat Composer
+
+ChatComposer is the editing area. Use it alone when the page already provides the controls.
+Use ChatComposerContainer to put the editor, attachments and actions together.
+Try typing a web address or an email address. The editor turns it into a link.
+
+The first examples show the layout of the Attach and Send buttons. The [Chat Log example](#chat-log) connects Send to a conversation.
+
+## Accessibility
+
+Give the editable region a name. If a label is available to screen readers, pass its ID to
+`aria-labelledby`. Otherwise, describe the input with `aria-label`. A placeholder disappears
+as soon as someone types. It cannot replace the name.
+
+Use `aria-describedby` to connect help or error text. Name each icon button.
+If Enter sends a message, explain how to start a new line. Let people confirm text
+with an input method editor before you act on Enter.
+
+Keep the [Chat Log](../chat-log/chat-log.mdx) mounted while people type.
+It announces new messages when the reader pauses. Keep the reader's place if they
+scroll back. Leave focus in the editor when a reply arrives.
+
+## Examples
+
+Type in these examples to check how the editor handles text, formatting and actions.
+
+### Placeholder
+
+Set `placeholder` to show a hint while the editor is empty. Type a letter and delete it to see the hint return.
+
+### Initial value
+
+Use `initialValue` for a single line of text. You can edit it immediately.
+For multiple paragraphs or formatted text, use the `editorState` callback in `config`.
+
+### Max height
+
+Set `maxHeight` to limit how much space the editor takes. Scroll through the ten paragraphs
+in this example. The editor stops growing at `size10`.
+
+### Rich text
+
+Use [toggleFormat](https://lexical.dev/docs/api/classes/lexical.TextNode#toggleformat)
+on a text node to start with bold or italic text. Select “world!” and use Control+B
+or Command+B to remove the bold formatting.
+
+### Attachments
+
+Put a ChatComposerAttachmentCard in ChatComposerAttachmentGroup for each file.
+Show a download icon, link and file size so people can check what they will send.
+Replace the sample `#` with the file URL.
+
+Resize the window. The `columns` array changes the layout from one column to two,
+then three. Remove a file with the keyboard. Focus returns to the editor.
+
+### Contained
+
+Use the default container for an editor that sits against the conversation.
+Choose `variant="contained"` for rounded corners and a shadow that separates it from the page.
+
+### Disabled
+
+Set `disabled` on ChatComposer. The container shows the disabled state and its file
+removal buttons stop working. Set the same state on your action buttons.
+Clear **Disable input** to edit the text and enable both buttons.
+
+### Chat Log
+
+Use ChatLogger and useChatLogger to show messages, files and events.
+Type a reply and press Enter or choose **Send**. The message appears in the log
+and the editor clears. Shift+Enter starts a new line. The example sends plain text.
+Use the editor state if your app needs to keep formatting.
+
+### AI Chat Log
+
+Use the contained variant for a conversation with an AI assistant.
+This example uses ChatLogger for the user and assistant messages.
+Choose an error code to add it to the draft. Rate the answer, send a message
+or open **More actions**. ChatComposerActionRow puts the extra actions below the editor.
+
+## Composition
+
+[Lexical](https://lexical.dev) manages rich text, selection and undo history.
+Configure the editor with JSX. Pass [Lexical plugins](https://lexical.dev/docs/react/plugins)
+or your own plugins as children of ChatComposer so they can read the editor context.
+The built-in AutoLinkPlugin recognizes URLs and email addresses. Set `autoLink={false}`
+to leave them as text.
+
+### Read changes
+
+The `onChange` callback receives the [editor state](https://lexical.dev/docs/concepts/editor-state),
+the editor and the update tags. Read the state before you call `$getRoot()`.
+The root contains the document. Store its text for the Send button.
+
+```tsx
+onChange={(state) => setMessage(state.read(() => $getRoot().getTextContent()))}
+```
+
+### Clear the editor from a button
+
+Pass a ref to `editorInstanceRef` to access the editor outside the plugin context.
+Add ClearEditorPlugin to register the clear command. After you send the message,
+dispatch the command through the ref.
+
+```tsx
+const editor = useRef<LexicalEditor>(null);
+
+<ChatComposer aria-label="Message" config={config} editorInstanceRef={editor}>
+  <ClearEditorPlugin />
+</ChatComposer>;
+
+editor.current?.dispatchCommand(CLEAR_EDITOR_COMMAND, undefined);
+```
+
+### Send with Enter
+
+Open **View TSX** under [Chat Log](#chat-log) for the complete EnterKeySubmitPlugin.
+It reads the editor with `useLexicalComposerContext` and registers `KEY_ENTER_COMMAND`
+at high priority. It returns the cleanup function so the command runs only once.
+
+Leave Shift+Enter, Control+Enter and text composition to the editor. For Enter alone,
+prevent the line break and stop propagation. Call the same function as **Send** to
+add the message and clear the draft. A plugin can render JSX, such as the shortcut
+instructions. Put buttons in ChatComposerActionGroup beside the editor.
+
+## API
+
+Follow [the installation instructions](../../../README.md#install) to install Insert. Import all eight parts
+and their corresponding props types from `@insert-ui/react`. If you import Lexical
+APIs or plugins, install the same versions as Insert so they share the editor context.
+
+```sh
+bun add lexical@0.54.0 @lexical/react@0.54.0 @lexical/link@0.54.0
+```
+
+```tsx
+import { ChatComposer } from "@insert-ui/react";
+
+const config = {
+  namespace: "customer-chat",
+  onError(error: Error) {
+    throw error;
+  },
+};
+
+<ChatComposer ariaLabel="A basic chat composer" config={config} placeholder="Chat text" />;
+```
+
+### ChatComposer
+
+Pass a Lexical `InitialConfigType` as `config`. Supply a namespace and an error handler.
+The editor reads the configuration once. Its `editorState` takes precedence over
+`initialValue`. Add nodes and theme classes in the same configuration.
+
+- `initialValue` and `placeholder` are optional strings. Both default to empty.
+- `autoLink` defaults to true. History and rich text are always available.
+- `disabled` is a boolean. The editor starts enabled unless you disable it or set `config.editable` to false.
+- `editorInstanceRef` takes a React ref to a LexicalEditor. The ordinary `ref` points to the scrolling div.
+- `onChange` is optional. Pass plugins as `children`. Input events, IDs and ARIA attributes go to the editable region. Lexical names such as `ariaLabel` also work.
+- `maxHeight` defaults to `size30`. Use `fontSize` and `lineHeight` to change the text.
+
+### Container and actions
+
+ChatComposerContainer accepts `variant="default"` or `variant="contained"`.
+It defaults to `default` and scrolls at `maxHeight="size40"`.
+ChatComposerActionGroup places controls beside the editor.
+ChatComposerActionRow spans the next row. Both take controls as children.
+
+### Attachment parts
+
+ChatComposerAttachmentGroup accepts a number or responsive array for `columns`.
+It defaults to two columns. ChatComposerAttachmentCard requires children.
+Use `attachmentIcon` for an optional icon. Pass an `onDismiss` callback to show the
+remove button. Set `i18nDismissLabel` to replace “Remove attachment” with a file-specific name.
+
+ChatComposerAttachmentLink requires an `href` and a string for the file name.
+It accepts [Anchor](../anchor/anchor.mdx) props and keeps the full name in the title
+when the text is too long. ChatComposerAttachmentDescription takes a string for details.
+
+All parts accept [Box style props](../box/box.mdx), `className` and `style`.
+Use `element` to change the default `data-paste-element` name.
