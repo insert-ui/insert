@@ -70,12 +70,13 @@ export function Radio({
   const { focusProps, isFocusVisible } = useFocusRing();
   const { hoverProps, isHovered } = useHover({ isDisabled });
   const [styles, attributes] = splitCssProps(props);
-  const selected = group?.value === undefined ? checked : group.value === value;
+  const selected = group?.value === undefined ? checked : group.value === (value ?? "on");
 
   return (
     <Root
       {...styles}
       className={className}
+      data-insert-input-state=""
       data-paste-element={element}
       hidden={hidden}
       style={style}

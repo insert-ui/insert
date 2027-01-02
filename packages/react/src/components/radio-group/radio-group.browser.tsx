@@ -78,6 +78,7 @@ function Payment() {
 
   return (
     <RadioGroup legend="Method" name="method" onChange={setValue} value={value}>
+      <Radio>Standard</Radio>
       <Radio value="">None</Radio>
       <Radio defaultChecked value="card">
         Card
@@ -91,6 +92,23 @@ test("a controlled value overrides option defaults and follows label clicks", as
   await expect.element(page.getByRole("radio", { name: "None" })).toBeChecked();
   await page.getByText("Card").click();
   await expect.element(page.getByRole("radio", { name: "Card" })).toBeChecked();
+});
+
+test("controlled selection round-trips the native default and an explicit empty value", async () => {
+  render(
+    <form>
+      <Payment />
+    </form>,
+  );
+  const form = document.forms[0]!;
+
+  await page.getByText("Standard").click();
+  await expect.element(page.getByRole("radio", { name: "Standard" })).toBeChecked();
+  expect(new FormData(form).get("method")).toBe("on");
+
+  await page.getByText("None").click();
+  await expect.element(page.getByRole("radio", { name: "None" })).toBeChecked();
+  expect(new FormData(form).get("method")).toBe("");
 });
 
 test("disabled selections stay visible and do not submit", () => {
@@ -268,4 +286,56 @@ test("radios follow the visible group error unless an option overrides it", asyn
   await expect.element(group).not.toHaveAccessibleDescription();
   expect(invalid()).toEqual(["false", "false", "true"]);
   await expect.poll(() => background(label)).toBe(primary);
+});
+
+test("Radio style props follow the native input through keyboard selection and reset", async () => {
+  const form = render(
+    <form>
+      <RadioGroup legend="Delivery" name="delivery">
+        <Radio
+          _checked={{ paddingLeft: "space40" }}
+          _focus={{ paddingTop: "space30" }}
+          _focusVisible={{ paddingRight: "space40" }}
+          defaultChecked
+          value="email"
+        >
+          Email
+        </Radio>
+        <Radio _disabled={{ paddingBottom: "space40" }} disabled value="post">
+          Post
+        </Radio>
+        <Radio
+          _checked={{ paddingLeft: "space40" }}
+          _invalid={{ paddingBottom: "space30" }}
+          hasError
+          value="sms"
+        >
+          SMS
+        </Radio>
+      </RadioGroup>
+      <button type="reset">Reset</button>
+    </form>,
+  );
+
+  const choices = form.querySelectorAll('[data-paste-element="RADIO"]');
+  const email = getComputedStyle(choices.item(0));
+  const post = getComputedStyle(choices.item(1));
+  const sms = getComputedStyle(choices.item(2));
+
+  expect(email.paddingLeft).toBe("12px");
+  expect(post.paddingBottom).toBe("12px");
+  expect(sms.paddingBottom).toBe("8px");
+  expect(sms.paddingLeft).toBe("0px");
+
+  await userEvent.tab();
+  expect(email.paddingTop).toBe("8px");
+  expect(email.paddingRight).toBe("12px");
+  await userEvent.keyboard("[ArrowDown]");
+  await expect.element(page.getByRole("radio", { name: "SMS" })).toHaveFocus();
+  expect(email.padding).toBe("0px");
+  expect(sms.paddingLeft).toBe("12px");
+
+  await page.getByRole("button").click();
+  expect(email.paddingLeft).toBe("12px");
+  expect(sms.paddingLeft).toBe("0px");
 });
