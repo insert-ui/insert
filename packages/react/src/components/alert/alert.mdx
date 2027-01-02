@@ -1,0 +1,168 @@
+# Alert
+
+Use an Alert for an urgent or time-sensitive system change that affects the
+person’s current task.
+
+## About Alerts
+
+An Alert tells people about a change that happened independently of their
+actions. Use neutral for a relevant update, warning to help someone avoid a
+problem and error for a problem that blocks progress or needs a fix.
+
+An unrelated interruption can annoy people and teach them to ignore later
+messages. See Nielsen Norman Group’s
+[Indicators, Validations, and Notifications](https://www.nngroup.com/articles/indicators-validations-notifications/).
+[Compare the alternatives](#alert-vs-callout-vs-toast-vs-help-text) before you interrupt.
+
+## Accessibility
+
+A neutral Alert uses `role="status"` so a screen reader can finish speaking
+before it reads the update. Warnings and errors use `role="alert"` to announce
+changes immediately. Override the role if the urgency differs.
+
+Update the message in one mounted Alert. Avoid a second live region or a
+separate announcement. Check that you hear the new message once and that
+focus stays on the current control. If you mount the same Alert on several
+pages, people may hear it on each page. Consider allowing dismissal.
+
+Render the Alert only when people need it. Screen readers can read visually
+hidden content before you reveal it. Each variant uses both a color and a
+distinct icon. Supply a translated icon name so people can identify the
+type without seeing the color or shape.
+
+## Examples
+
+Compare the three variants and a dismissible neutral notice. The example
+links point to sections of this guide. In your app, link to the relevant
+dashboard or billing page.
+
+### Neutral
+
+Use a neutral Alert for a change that helps people reach their current goal.
+Keep promotions elsewhere. Usually, keep the default status role and allow
+dismissal. If you add [Text](../text/text.mdx) inside any variant, set
+`color="inherit"` to keep the message color.
+
+### Warning
+
+Use a warning sparingly. An urgent interruption can cause stress. Explain
+the risk, how to avoid it and what happens if the reader does nothing.
+If someone can act now, provide a link or action. Usually, keep the alert role.
+
+### Error
+
+Explain a critical system issue, such as a service disruption, an active
+incident or expired billing information. Keep the alert role in most cases.
+Give people a way to fix the issue when possible. See the
+[error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx)
+and [compare message types](#alert-vs-callout-vs-toast-vs-help-text).
+
+### Dismissible
+
+Let people dismiss temporary information. Give them another way to find it.
+Keep a notice visible when all three conditions apply.
+
+- It describes an ongoing system or account condition.
+- It matters to the task on this page.
+- Closing it would remove the only way to find the information.
+
+A notice that stays too long can look like part of the page. People may
+stop noticing it. Tab to the close button and press Enter or Space. Use
+the button that appears to retrieve the security notice.
+
+### Internationalization
+
+Translate the children and the label for the selected icon. For example,
+use `i18nErrorLabel` for an error. When you supply `onDismiss`, also supply
+`i18nDismissLabel`. Check the French message, the icon name “Avertissement”
+and the button name “Fermer l’alerte”.
+
+## Composition
+
+Keep only the highest priority information. Aim for
+[90 characters](https://practicaltypography.com/responsive-web-design.html).
+
+- Start with an optional short, bold title that summarizes the issue.
+- Use one or two sentences in the default text style. Explain what happened,
+  how to fix it and, if possible, what happens without action. Avoid repeating the title.
+- Use an [Anchor](../anchor/anchor.mdx) to go to another page. Buttons can
+  compete with other controls. Use a small [Button](../button/button.mdx)
+  only for an action.
+- End full sentences with periods. Avoid exclamation marks.
+
+Prefer active voice, as in “You updated the API.” When the result of a
+system action matters most, “The API was updated” also works.
+
+### Alert vs. Callout vs. Toast vs. Help Text
+
+- **Alert** communicates a system change independent of a user action.
+- **Callout** explains a section or page. Use it for several related details,
+  such as an error summary. It can be static or respond to a user action.
+- **Toast** gives brief, easy-to-understand feedback after an action. Use a
+  Callout for more than two sentences (about 140 characters) or more than
+  one link or button. For feedback tied to a specific area, use a Callout
+  or Help Text.
+- **[Help Text](../help-text/help-text.mdx)** gives local guidance or feedback
+  with or without a user action.
+
+### Placement and behavior
+
+Match the scroll behavior and lifetime of the area the Alert describes.
+For example, a notice about sticky navigation can stay with it as people
+scroll or change pages. Limit it to relevant pages so it keeps its impact.
+
+## Do and don't
+
+Reserve Alerts for important changes. Marketing and trial status messages
+can cause stress and dilute urgent information.
+
+### One message
+
+Use one Alert per page. If two are essential, put them in separate
+containers with `space30` between them. Never use more than two. Compare
+the complete account explanation with the three disconnected messages.
+
+### Placement
+
+Put global and page notices at the top of the page. Put other notices at
+the top of the relevant container. Leave room for the Alert so it never
+covers a heading or control.
+
+### Links and actions
+
+Both controls go to the composition guidance. A link gives people the
+usual navigation options, including opening a new tab. A button suggests
+an action on this page.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install) and include
+your component files in Panda’s scan.
+
+```tsx
+import { Alert, type AlertProps } from "@insert-ui/react";
+```
+
+### Props
+
+- `children` (required, `NonNullable<ReactNode>`) supplies the message and any actions.
+- `variant` (required) selects `"neutral"`, `"warning"` or `"error"`.
+- Supply the matching required string, `i18nNeutralLabel`,
+  `i18nWarningLabel` or `i18nErrorLabel`, for the icon.
+- `role` accepts an HTML role. Use `"status"` for a polite update or
+  `"alert"` for an immediate one. Defaults depend on the variant.
+- `onDismiss` (optional, `() => void`) adds the close button.
+  `i18nDismissLabel` (string) is required with it. The app controls visibility,
+  focus after removal, timeouts and pauses.
+- `element` (string, default `"ALERT"`) sets `data-paste-element`. The icon,
+  close button and close icon add `_ICON`, `_DISMISS_BUTTON` and `_DISMISS_ICON`.
+
+The root div accepts an HTMLDivElement ref, events, HTML and ARIA attributes,
+[Box](../box/box.mdx) style props, `className` and `style`.
+
+### Migrating from Paste
+
+Change the import and supply the labels that Paste provided in English.
+Use style props for instance overrides and theme tokens for shared colors.
+The Insert Button uses React Aria to handle presses. Handle dismissal in
+`onDismiss` because a press may stop before it reaches a parent handler.

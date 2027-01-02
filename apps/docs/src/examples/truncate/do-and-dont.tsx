@@ -1,9 +1,9 @@
-import { Box, Stack, Text, Truncate } from "@insert-ui/react";
+import { Alert, Box, Stack, Text, Truncate } from "@insert-ui/react";
 
 const description = "Some very long text to truncate";
 
 const error =
-  "Your account balance is low and your credit card has expired. As a result we have suspended your account";
+  "Your account balance is low and your credit card has expired. As a result, we have suspended your account.";
 
 export default function Example() {
   return (
@@ -19,13 +19,17 @@ export default function Example() {
       <Text as="p" fontWeight="fontWeightBold">
         Don’t shorten an error message.
       </Text>
-      <Box backgroundColor="colorBackgroundErrorWeakest" padding="space60" role="alert">
+      <Alert i18nErrorLabel="Error" variant="error">
         <Box maxWidth="size20">
-          <Text as="span" color="colorTextErrorStronger">
-            <Truncate title={error}>{error}</Truncate>
-          </Text>
+          <Truncate title={error}>{error}</Truncate>
         </Box>
-      </Box>
+      </Alert>
+      <Text as="p" fontWeight="fontWeightBold">
+        Do show the full error.
+      </Text>
+      <Alert i18nErrorLabel="Error" variant="error">
+        {error}
+      </Alert>
     </Stack>
   );
 }
