@@ -48,6 +48,7 @@ test("minimize keeps the draft and keyboard focus, Tab reaches the page and dism
   await userEvent.tab();
   await userEvent.keyboard("{Enter}");
   await expect.element(dialog).toHaveFocus();
+  await expect.element(page.getByRole("group", { name: "Chat" })).toBeVisible();
   expect(press).toHaveBeenCalledOnce();
   expect(frame.current).toBe(dialog.element());
   expect(button.current).toHaveAttribute("aria-expanded", "true");
@@ -65,6 +66,9 @@ test("minimize keeps the draft and keyboard focus, Tab reaches the page and dism
   expect(dialog.element().getBoundingClientRect().bottom).toBe(window.innerHeight);
   await userEvent.keyboard("{Enter}");
   await expect.element(toggle).toHaveFocus();
+  await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect.element(toggle).toHaveAccessibleName("Réduire");
+  await expect.element(close).toHaveAccessibleName("Fermer");
   await expect.element(draft).toHaveValue("Hello");
   expect(computed(draft.element().parentElement!, "display")).toBe("grid");
   await draft.click();

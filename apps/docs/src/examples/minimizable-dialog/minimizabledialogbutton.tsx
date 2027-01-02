@@ -6,12 +6,13 @@ import {
   MinimizableDialogHeader,
   MinimizableDialogContent,
   Box,
+  ButtonGroup,
   Icon,
 } from "@insert-ui/react";
 
 export default function Example() {
   return (
-    <Box columnGap="space70" display="flex" flexDirection="row" flexWrap="wrap">
+    <ButtonGroup aria-label="Dialog triggers" columnGap="space70">
       <MinimizableDialogContainer>
         <MinimizableDialogButton variant="primary">Open dialog</MinimizableDialogButton>
         <MinimizableDialog aria-label="Dialog">
@@ -53,6 +54,6 @@ export default function Example() {
           </MinimizableDialogContent>
         </MinimizableDialog>
       </MinimizableDialogContainer>
-    </Box>
+    </ButtonGroup>
   );
 }

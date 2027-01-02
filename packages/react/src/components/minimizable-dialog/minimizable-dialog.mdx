@@ -93,6 +93,11 @@ Each visual part accepts a ref, style props, `className`, `style` and an
 
 ### Migrating from Paste
 
+Paste supplied English button names. Insert requires both `i18nMinimizeLabel`
+and `i18nDismissLabel` on every header. Pass translations from your app.
+Keep the minimize label when the icon changes to Restore. The pressed state
+identifies the minimized dialog.
+
 Use React Aria's open state options in place of Reakit settings.
 Replace initial `visible` with `defaultOpen`. For unstyled behavior, import
 `Dialog` from `react-aria-components/Dialog`. The Insert dialog stays at

@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import IconMinus from "@tabler/icons-react/icons/IconMinus";
 import IconChevronUp from "@tabler/icons-react/icons/IconChevronUp";
 import IconX from "@tabler/icons-react/icons/IconX";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Button } from "../button/index.ts";
+import { ButtonGroup } from "../button-group/index.ts";
 import { Icon } from "../icon/index.ts";
 import { useDialogContext } from "./minimizable-dialog-container.tsx";
 
@@ -25,6 +26,7 @@ export function MinimizableDialogHeader({
   ...props
 }: MinimizableDialogHeaderProps) {
   const state = useDialogContext();
+  const headingId = useId();
   const previous = useRef(state.minimized);
 
   return (
@@ -50,13 +52,14 @@ export function MinimizableDialogHeader({
         flex="1 1 auto"
         fontSize="fontSize30"
         fontWeight="fontWeightSemibold"
+        id={headingId}
         lineHeight="lineHeight30"
         margin="space0"
         overflowWrap="anywhere"
       >
         {children}
       </Box>
-      <Box display="flex" gap="space30">
+      <ButtonGroup aria-labelledby={headingId} columnGap="space30" flexWrap="nowrap">
         <Button
           _focus={{ outline: "2px solid currentColor", outlineOffset: "2px" }}
           aria-label={i18nMinimizeLabel}
@@ -94,7 +97,7 @@ export function MinimizableDialogHeader({
             size="sizeIcon20"
           />
         </Button>
-      </Box>
+      </ButtonGroup>
     </Box>
   );
 }
