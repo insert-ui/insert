@@ -1,0 +1,92 @@
+# In Page Navigation
+
+Use In Page Navigation to link related pages. The line beside or below a link
+shows which page is open.
+
+## About In Page Navigation
+
+Put the same set of links on each page so readers can go back and forth.
+`InPageNavigation` groups the links. Each `InPageNavigationItem` is an
+anchor with its own URL. In this example, Super SIM is the current page.
+
+### In Page Navigation vs Tabs
+
+Use [Tabs](../tabs/tabs.mdx) to show one of several related views at a time
+at the same URL. For example, show the same code in different languages or
+the same data in different chart formats.
+
+Use In Page Navigation for separate pages, especially when each page has
+its own actions. For example, link to different settings pages.
+
+## Accessibility
+
+Give each `InPageNavigation` a unique `aria-label`. Omit the word
+“navigation” because screen readers already announce the landmark role.
+
+Set `currentPage` on the link for the open page. The link gets
+`aria-current="page"` so screen readers can identify it.
+
+Press Tab to move between links. Press Enter to follow a link.
+The examples use fragment links. In your app, supply page URLs and update
+`currentPage` when the URL changes.
+
+## Examples
+
+### Horizontal In Page Navigation
+
+Use the default horizontal layout in most cases. Narrow the window.
+If the links no longer fit, scroll or use the arrows to see more links.
+
+### Full width In Page Navigation
+
+Use `variant="fullWidth"` in compact spaces. Home, Detection and Settings
+each take a third of the available width.
+
+### Vertical In Page Navigation
+
+Use a vertical list for a second level below horizontal or full-width
+navigation. Put the list on the left of the page. Wrap it in a
+[Box](../box/box.mdx) with `marginRight="space110"` to separate the
+links from the page content.
+
+## Composition notes
+
+Keep other controls out of each link. Nested controls make it difficult
+for people who use assistive technology to focus or activate the link.
+
+Use parallel labels so readers can scan the list and predict what each
+page contains. For example, use nouns such as Documents, Images and Downloads.
+
+- Link to related settings pages. Use Tabs to switch views on one page.
+- Keep labels to one or two words. Use more only if a shorter label
+  would be unclear.
+
+## API
+
+Install `@insert-ui/react`. Import `InPageNavigation` and
+`InPageNavigationItem` from that package. In this example, About is current.
+
+### InPageNavigation props
+
+- `aria-label` is a required string. Pass items as children.
+- `orientation` defaults to `horizontal`. Choose `vertical` to stack links.
+- `variant` defaults to `default`. Use `fullWidth` for equal widths.
+  On an inverse background, use `inverse` or `inverse_fullWidth`.
+  Vertical lists use the available width in all four variants.
+- Horizontal lists have a bottom border and a `space60` bottom margin.
+  Set `marginBottom="space0"` to remove the margin. Use `hideBottomBorder`
+  sparingly. It defaults to `false` and leaves the current link indicator intact.
+
+### InPageNavigationItem props
+
+- Supply a string `href` and children for the link label. HTTP and HTTPS
+  URLs open in a new tab by default. Set `target="_self"` for the same tab.
+- `currentPage` defaults to `false`. Set it on exactly one item.
+- Supply the full label as `title`, especially in vertical lists and rows
+  with more than three items where space can be limited. Keep the visible
+  text meaningful even when it gets cut short.
+
+Both components accept HTML attributes, Insert style props, `className`
+and `style`. Refs point to the navigation landmark and the anchor.
+Use `element` to change the default `IN_PAGE_NAVIGATION` and
+`IN_PAGE_NAVIGATION_ITEM` names. The anchor adds `_ANCHOR` to the item name.
