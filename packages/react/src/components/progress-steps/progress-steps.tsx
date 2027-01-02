@@ -34,6 +34,7 @@ const styles = /* @__PURE__ */ cva({
               borderRadius: "borderRadius20",
               content: '""',
               flexGrow: 1,
+              height: "sizeBase0",
               marginBottom: "[calc(0.625rem - token(borderWidths.borderWidth20))]",
               marginTop: "[0.625rem]",
               minWidth: "sizeBase40",

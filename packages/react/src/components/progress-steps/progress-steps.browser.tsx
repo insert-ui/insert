@@ -334,7 +334,7 @@ test("content keeps its defaults below a responsive override and accepts scalar 
   }
 });
 
-test.each(["center", "flex-end"] as const)(
+test.each(["flex-start", "center", "flex-end", "stretch"] as const)(
   "unequal label heights keep both connectors with %s alignment",
   async (alignItems) => {
     await page.viewport(1440, 600);
@@ -353,8 +353,10 @@ test.each(["center", "flex-end"] as const)(
 
     const [first, middle, last] = Array.from(list.children);
 
-    expect(middle!.getBoundingClientRect().top).toBeLessThan(first!.getBoundingClientRect().top);
-    expect(middle!.getBoundingClientRect().top).toBeLessThan(last!.getBoundingClientRect().top);
+    if (alignItems === "center" || alignItems === "flex-end") {
+      expect(middle!.getBoundingClientRect().top).toBeLessThan(first!.getBoundingClientRect().top);
+      expect(middle!.getBoundingClientRect().top).toBeLessThan(last!.getBoundingClientRect().top);
+    }
 
     const { documents, strings } = await cdp().send("DOMSnapshot.captureSnapshot", {
       computedStyles: [],
@@ -375,11 +377,23 @@ test.each(["center", "flex-end"] as const)(
     );
 
     expect(lines).toHaveLength(2);
-    expect(lines[0]![1]).toBe(lines[1]![1]);
 
-    for (const item of [first, middle]) {
+    const icons = Array.from(list.querySelectorAll("svg"), (icon) => {
+      const { height, top } = icon.getBoundingClientRect();
+
+      return top + height / 2;
+    });
+
+    if (alignItems === "stretch") {
+      expect(icons).toEqual([icons[0], icons[0], icons[0]]);
+    }
+
+    for (const [index, item] of [first, middle].entries()) {
       const line = getComputedStyle(item!, "::after");
+      const [, top, , height] = lines[index]!;
+      const paintedTop = top! + height! - Number.parseFloat(line.borderBottomWidth);
 
+      expect(paintedTop).toBe(icons[0]);
       expect(line.borderBottomWidth).toBe("2px");
       expect(line.visibility).toBe("visible");
     }
