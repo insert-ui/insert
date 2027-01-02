@@ -266,7 +266,7 @@ export const buttonStyles = /* @__PURE__ */ cva({
         backgroundColor: "colorBackgroundBody",
         boxShadow: "shadowBorderWeaker",
       },
-      state: "loading",
+      state: ["loading", "toggleLoading"],
       variant: ["primary", "destructive", "secondary", "destructive_secondary"],
     },
     {
@@ -358,7 +358,6 @@ export const buttonStyles = /* @__PURE__ */ cva({
       },
       toggleLoading: {
         backgroundColor: "colorBackgroundBody",
-        boxShadow: "shadowBorderWeaker",
         color: "colorTextIcon",
         cursor: "wait",
       },

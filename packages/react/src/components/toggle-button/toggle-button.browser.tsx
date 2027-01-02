@@ -160,7 +160,7 @@ test.each(["secondary", "secondary_icon", "destructive_secondary"] as const)(
 
     render(
       <div>
-        <ToggleButton loading variant={variant}>
+        <ToggleButton loading transition="none" variant={variant}>
           Off
         </ToggleButton>
         <ToggleButton defaultSelected loading onChange={change} transition="none" variant={variant}>
@@ -172,6 +172,9 @@ test.each(["secondary", "secondary_icon", "destructive_secondary"] as const)(
     const off = page.getByRole("button", { name: "Off" }).element();
     const on = page.getByRole("button", { name: "On" }).element();
 
+    expect(computed(off, "box-shadow")).toBe(
+      variant === "secondary_icon" ? "none" : resolve("box-shadow", boxShadows.shadowBorderWeaker),
+    );
     expect(computed(off, "background-color")).toBe(
       resolve("background-color", backgroundColors.colorBackgroundBody),
     );
@@ -185,6 +188,7 @@ test.each(["secondary", "secondary_icon", "destructive_secondary"] as const)(
     );
     expect(on.querySelector("svg")).not.toBeNull();
     await userEvent.tab();
+    expect(computed(off, "box-shadow")).toBe(resolve("box-shadow", boxShadows.shadowFocus));
     await userEvent.tab();
     expect(document.activeElement).toBe(on);
     expect(computed(on, "box-shadow")).toBe(
