@@ -36,3 +36,29 @@ for (const name of ["Support", "AI assistant"]) {
     },
   );
 }
+
+for (const theme of ["Light", "Dark", "Forest"]) {
+  test("AI chat history receives focus only when requested in " + theme, async ({ page }) => {
+    await page.goto("/chat-composer");
+    await page.getByRole("radio", { name: theme }).check();
+    const log = page.getByRole("log", { name: "AI assistant" });
+    const example = page.locator("section").filter({ has: log }).last();
+    const field = example.getByRole("textbox", { name: "Message" });
+    const trigger = example.getByRole("button", { name: "More actions" });
+    const history = page.getByRole("menuitem", { name: "Chat history" });
+
+    await field.click();
+    await page.keyboard.type("Keep this draft");
+    await trigger.press("Enter");
+    await expect(history).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(log).toBeFocused();
+    await expect(field).toHaveText("Keep this draft");
+
+    await trigger.press("Enter");
+    await expect(history).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(field).toHaveText("Keep this draft");
+  });
+}

@@ -112,6 +112,7 @@ export default function Conversation() {
   const preferences = useId();
   const editor = useRef<LexicalEditor>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const historyRequested = useRef(false);
   const follow = useRef(true);
   const [message, setMessage] = useState("");
 
@@ -243,7 +244,13 @@ export default function Conversation() {
             </Button>
             <Tooltip>Chat history</Tooltip>
           </TooltipTrigger>
-          <MenuTrigger>
+          <MenuTrigger
+            onOpenChange={(open) => {
+              if (open) {
+                historyRequested.current = false;
+              }
+            }}
+          >
             <Box
               aria-label="More actions"
               as={MenuButton}
@@ -254,7 +261,11 @@ export default function Conversation() {
             >
               <Icon decorative icon={IconDots} />
             </Box>
-            <Popover>
+            <Popover
+              restoreFocus={({ defaultTarget }) =>
+                historyRequested.current ? scroller.current : defaultTarget
+              }
+            >
               <Box
                 backgroundColor="colorBackgroundBody"
                 boxShadow="shadowElevation10"
@@ -263,7 +274,13 @@ export default function Conversation() {
               >
                 <ScreenReaderOnly id={preferences}>Preferences</ScreenReaderOnly>
                 <Menu aria-labelledby={preferences}>
-                  <MenuItem onAction={() => scroller.current?.focus()}>Chat history</MenuItem>
+                  <MenuItem
+                    onAction={() => {
+                      historyRequested.current = true;
+                    }}
+                  >
+                    Chat history
+                  </MenuItem>
                   <MenuItem>Contact an agent</MenuItem>
                   <MenuItem>Quick Start Guide</MenuItem>
                   <MenuItem>Privacy Policy</MenuItem>
