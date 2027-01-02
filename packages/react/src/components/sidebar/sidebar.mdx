@@ -1,0 +1,73 @@
+# Sidebar
+
+Put app navigation on the left of the screen. Start with a compact push Sidebar for a desktop app with interactive content.
+
+## About Sidebar
+
+Choose how the page responds when the Sidebar opens. A push layout makes room for navigation. An overlay covers part of the page. Choose the collapsed state separately. A compact Sidebar keeps a strip of icons. The default variant closes completely.
+
+Below the `sm` breakpoint (400px), both variants use the full width when open and disappear when closed. Keep a control outside the Sidebar so people can open it again.
+
+## Accessibility
+
+Use `SidebarCollapseButton` inside the Sidebar. It tells screen readers which `aside` it controls through `aria-controls` and whether it is open through `aria-expanded`. Translate both button labels. Give the external button the same relationship and state. Set an explicit Sidebar ID so the external button can refer to it.
+
+### Skip links
+
+Put the Sidebar first in the app. Press Tab to reveal the [skip links](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-skip.html). Press Enter to bypass repeated controls. Use a unique ID for each destination. A missing or incorrect ID prevents the browser from moving focus.
+
+- Set `mainContentSkipLinkID` to the ID of the main content. This link bypasses both navigation and the app header.
+- Supply `sidebarNavigationSkipLinkID`. The [Sidebar Navigation](../sidebar-navigation/sidebar-navigation.mdx) inside the Sidebar uses that ID. The link is available while the navigation is visible.
+- When the app has a header, pass its ID in `topbarSkipLinkID` and its link text in `i18nTopbarSkipLinkText`. Omit both when the header is absent.
+
+Set `tabIndex={-1}` on the main content and header so they can receive focus. Try the [app header example](../app-header/app-header.mdx#sidebar-with-and-without-a-header) with and without the header.
+
+## Examples
+
+Choose **Toggle Push Sidebar** or **Toggle Overlay Sidebar**. Compare the position of the message with the left edge of the page. Use the arrow button to close the Sidebar.
+
+### Compact push Sidebar
+
+The page moves as the Sidebar opens and closes. The fixed strip keeps common destinations within reach. Paste recommends this layout for most Twilio desktop apps because people can still see and use the page controls.
+
+### Push Sidebar
+
+Close the Sidebar to give all the space back to the page. Use this option for responsive layouts where space is limited.
+
+### Compact overlay Sidebar
+
+The strip stays in place. Opening the Sidebar hides part of the page. People with low vision or cognitive disabilities can lose track of information or controls behind it. Check which tasks this would interrupt before choosing an overlay.
+
+### Overlay Sidebar
+
+The page stays in place. Close the Sidebar to uncover the whole page.
+
+## Composition
+
+Use the header, body and footer in this order. Only the navigation needs to scroll.
+
+### Sidebar header
+
+Show the app name in `SidebarHeaderLabel`. Use a product or brand icon in `SidebarHeaderIconButton` to help people recognize the app. Prefer `as="a"` with a home URL so people can open it in another tab. For an action, use `as="button"` with `onPress`.
+
+### Sidebar body
+
+Put the main Sidebar content in `SidebarBody`, between the header and footer. Open **Connections** to find **Overview**.
+
+### Sidebar beta badge
+
+Place a `SidebarBetaBadge` beside the name of a product or feature that is in beta. Use a span for a label. Use a button beside a disclosure trigger if people can open details.
+
+### Sidebar footer
+
+Keep `SidebarCollapseButton` in the footer at the bottom of the Sidebar. Use the arrow to switch between the full Sidebar and its icon strip.
+
+## API
+
+Import the parts from `@insert-ui/react`. Pass the same `collapsed` boolean and `variant` to `Sidebar` and either `SidebarPushContentWrapper` or `SidebarOverlayContentWrapper`. Put the page in the wrapper. The defaults are `false` and `"default"`. Choose `"compact"` to reserve `sizeSidebarCompact` when closed on larger screens. The open Sidebar uses `sizeSidebar`.
+
+- Supply both required destination IDs and translate `i18nMainContentSkipLinkText` and `i18nNavigationSkipLinkText`. The optional header pair replaces Paste's required Topbar destination.
+- Set `i18nCollapseLabel`, `i18nExpandLabel` and an `onPress` handler on `SidebarCollapseButton`. Update the app's collapsed state in the handler.
+- Read `SidebarContext` inside the Sidebar for `sidebarId`, `sidebarNavigationSkipLinkID`, `variant` and `collapsed`.
+- Use `SidebarHeader`, `SidebarBody` and `SidebarFooter` to group children. For `SidebarBetaBadge`, set `as="span"` or use `as="button"` with `onClick`. Supply the text as children.
+- Use style props, `className` or `style` on each part. Set `element` to change its `data-paste-element` attribute.
