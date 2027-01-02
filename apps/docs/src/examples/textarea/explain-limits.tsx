@@ -1,4 +1,4 @@
-import { Box, Label, Text, TextArea } from "@insert-ui/react";
+import { Box, HelpText, Label, Text, TextArea } from "@insert-ui/react";
 import { useId, useState } from "react";
 
 export default function Example() {
@@ -20,10 +20,10 @@ export default function Example() {
           onChange={(event) => setValue(event.currentTarget.value)}
           value={value}
         />
-        <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
+        <HelpText id={id + "-help"}>
           Keep the description within 120 characters so it fits on the job card.{" "}
           {120 - value.length} characters left.
-        </Text>
+        </HelpText>
       </Box>
       <Box>
         <Text as="p" fontWeight="fontWeightBold">

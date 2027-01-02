@@ -1,4 +1,4 @@
-import { Box, Label, Text, TimePicker } from "@insert-ui/react";
+import { Box, HelpText, Label, TimePicker } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function DisableAField() {
@@ -10,9 +10,7 @@ export default function DisableAField() {
         Set a curfew for your child
       </Label>
       <TimePicker aria-describedby={id + "-help"} disabled id={id} />
-      <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
-        Choose a time.
-      </Text>
+      <HelpText id={id + "-help"}>Choose a time.</HelpText>
     </Box>
   );
 }

@@ -1,7 +1,7 @@
 import {
   Box,
   Button,
-  DetailText,
+  HelpText,
   ProgressBar,
   ProgressBarFill,
   ProgressBarLabel,
@@ -44,9 +44,9 @@ export default function CustomDownloads() {
             borderRadius="borderRadius0"
           />
         </ProgressBar>
-        <DetailText id={help}>
+        <HelpText id={help}>
           Increasing your RAM helps your computer run faster. {value}% complete.
-        </DetailText>
+        </HelpText>
       </Box>
       <Box>
         <ProgressBarLabel

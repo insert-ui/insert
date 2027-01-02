@@ -1,4 +1,4 @@
-import { Box, Label, Text, TextArea, Icon, Button } from "@insert-ui/react";
+import { Box, Button, HelpText, Icon, Label, TextArea } from "@insert-ui/react";
 import IconInfoCircle from "@tabler/icons-react/icons/IconInfoCircle";
 import { useId, useState } from "react";
 
@@ -29,9 +29,9 @@ export default function Example() {
         placeholder="Ahoy, World"
         required
       />
-      <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
+      <HelpText id={id + "-help"}>
         Enter text for the copy area.{open && " This text appears between the header and footer."}
-      </Text>
+      </HelpText>
     </Box>
   );
 }

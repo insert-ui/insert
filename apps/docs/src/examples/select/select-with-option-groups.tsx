@@ -1,4 +1,4 @@
-import { Label, Option, OptionGroup, Select, Text } from "@insert-ui/react";
+import { HelpText, Label, Option, OptionGroup, Select } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function SelectWithOptionGroupsExample() {
@@ -26,9 +26,7 @@ export default function SelectWithOptionGroupsExample() {
           <Option value="recordings">Recordings</Option>
         </OptionGroup>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-        Select a product to learn more.
-      </Text>
+      <HelpText id={id + "-help0"}>Select a product to learn more.</HelpText>
     </>
   );
 }

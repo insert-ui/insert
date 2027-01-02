@@ -1,4 +1,4 @@
-import { Box, Input, Label, Stack, Text, TimePicker, formatReturnTime } from "@insert-ui/react";
+import { Box, HelpText, Input, Label, Stack, TimePicker, formatReturnTime } from "@insert-ui/react";
 import { useId, useState } from "react";
 
 function formatTime(time: string, pattern: string) {
@@ -45,9 +45,7 @@ export default function TimeFormatting() {
           id={id}
           onChange={(event) => setTime(event.currentTarget.value)}
         />
-        <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
-          Select a time above.
-        </Text>
+        <HelpText id={id + "-help"}>Select a time above.</HelpText>
       </Box>
       <output htmlFor={id + " " + id + "-pattern"}>
         Return value: {formatTime(time, pattern)}

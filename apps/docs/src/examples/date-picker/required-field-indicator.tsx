@@ -1,4 +1,4 @@
-import { Anchor, Box, DatePicker, Label, RequiredDot, Text } from "@insert-ui/react";
+import { Anchor, Box, DatePicker, HelpText, Label, RequiredDot, Text } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function RequiredFieldIndicator() {
@@ -15,7 +15,7 @@ export default function RequiredFieldIndicator() {
         Juneteenth)?
       </Label>
       <DatePicker aria-describedby={help} id={id} required />
-      <Text as="p" color="colorTextWeak" id={help} marginTop="space20">
+      <HelpText id={help}>
         Enter a date above.{" "}
         <Anchor
           href="https://nmaahc.si.edu/blog-post/historical-legacy-juneteenth"
@@ -24,7 +24,7 @@ export default function RequiredFieldIndicator() {
         >
           Read more about Juneteenth
         </Anchor>
-      </Text>
+      </HelpText>
     </Box>
   );
 }

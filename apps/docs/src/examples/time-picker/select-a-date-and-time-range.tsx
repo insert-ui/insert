@@ -1,4 +1,4 @@
-import { Box, DatePicker, Icon, Input, Label, Stack, Text, TimePicker } from "@insert-ui/react";
+import { Box, DatePicker, HelpText, Icon, Input, Label, Stack, TimePicker } from "@insert-ui/react";
 import IconCalendar from "@tabler/icons-react/icons/IconCalendar";
 import { useId, useState, useSyncExternalStore } from "react";
 
@@ -41,9 +41,7 @@ export default function DateTimeRange() {
       </Box>
       {range === "Custom" && (
         <>
-          <Text as="p" id={id + "-help"}>
-            Use your local time zone for both dates and times.
-          </Text>
+          <HelpText id={id + "-help"}>Use your local time zone for both dates and times.</HelpText>
           {["Start", "End"].map((label) => (
             <Stack gap="space80" key={label} orientation={["vertical", "horizontal"]}>
               <Box>

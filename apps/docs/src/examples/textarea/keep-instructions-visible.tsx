@@ -1,4 +1,4 @@
-import { Box, Label, Text, TextArea } from "@insert-ui/react";
+import { Box, HelpText, Label, Text, TextArea } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function Example() {
@@ -12,9 +12,9 @@ export default function Example() {
         </Text>
         <Label htmlFor={id}>Enter the correct phrase</Label>
         <TextArea aria-describedby={id + "-help"} id={id} name="phrase" />
-        <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
+        <HelpText id={id + "-help"}>
           Type in “Paste is open source and contributions are welcome.”
-        </Text>
+        </HelpText>
       </Box>
       <Box>
         <Text as="p" fontWeight="fontWeightBold">

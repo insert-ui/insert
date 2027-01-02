@@ -1,4 +1,4 @@
-import { Label, Option, Select, Text } from "@insert-ui/react";
+import { HelpText, Label, Option, Select } from "@insert-ui/react";
 import { useId, useState } from "react";
 
 export default function ApiExample() {
@@ -21,9 +21,7 @@ export default function ApiExample() {
         <Option value="foo-bar">Foo Bar</Option>
         <Option value="bar-foo">Bar Foo</Option>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-        Select one. The form will send {value}.
-      </Text>
+      <HelpText id={id + "-help0"}>Select one. The form will send {value}.</HelpText>
     </>
   );
 }
