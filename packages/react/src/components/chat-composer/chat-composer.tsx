@@ -115,7 +115,6 @@ export function ChatComposer({
   style,
   ...props
 }: ChatComposerProps): JSX.Element {
-  const context = useContext(ComposerContext);
   const [styles, attributes] = splitCssProps(props);
 
   const initialConfig: InitialConfigType = {
@@ -133,7 +132,7 @@ export function ChatComposer({
   return (
     <Root
       {...styles}
-      aria-disabled={context ? undefined : disabled}
+      aria-disabled={disabled}
       className={className}
       data-paste-element={element}
       hidden={hidden}
