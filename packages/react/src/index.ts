@@ -138,6 +138,8 @@ export * from "./components/footnote/index.ts";
 
 export * from "./components/side-modal/index.ts";
 
+export * from "./components/side-panel/index.ts";
+
 export * from "./components/display-heading/index.ts";
 
 export * from "./components/heading/index.ts";
