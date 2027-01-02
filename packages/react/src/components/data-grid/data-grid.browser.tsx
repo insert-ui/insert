@@ -266,3 +266,113 @@ test("a plain header enters actionable mode and a replaced page restores the fir
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   await expect.element(header).toHaveFocus();
 });
+
+test("one visible entry survives responsive columns and a hidden panel without moving focus", async () => {
+  await page.viewport(1100, 600);
+
+  const root = render(
+    <Box>
+      <Button>Before</Button>
+      <Box role="tabpanel">
+        <DataGrid aria-label="Directory">
+          <DataGridBody>
+            <DataGridRow>
+              <DataGridCell display={["none", "table-cell"]}>Name</DataGridCell>
+              <DataGridCell>Phone</DataGridCell>
+            </DataGridRow>
+          </DataGridBody>
+        </DataGrid>
+      </Box>
+    </Box>,
+  );
+
+  const panel = root.querySelector<HTMLElement>('[role="tabpanel"]')!;
+  const [name, phone] = root.querySelectorAll("td");
+  const before = root.querySelector("button")!;
+  before.focus();
+  expect(name).toHaveAttribute("tabindex", "0");
+  await page.viewport(380, 600);
+  await expect.poll(() => phone!.tabIndex).toBe(0);
+  expect(name!.tabIndex).toBe(-1);
+  panel.hidden = true;
+  await expect.poll(() => phone!.tabIndex).toBe(-1);
+  panel.hidden = false;
+  await expect.poll(() => phone!.tabIndex).toBe(0);
+  await page.viewport(1100, 600);
+  phone!.style.display = "none";
+  await expect.poll(() => name!.tabIndex).toBe(0);
+  expect(before).toHaveFocus();
+  await userEvent.keyboard("{Tab}");
+  expect(name).toHaveFocus();
+});
+
+test("vertical keys use visual columns across row and column spans", async () => {
+  const table = render(
+    <DataGrid aria-label="Contacts" data-target>
+      <DataGridBody>
+        <DataGridRow>
+          <DataGridCell colSpan={2} rowSpan={2}>
+            Team
+          </DataGridCell>
+          <DataGridCell>Ada</DataGridCell>
+          <DataGridCell>Yes</DataGridCell>
+        </DataGridRow>
+        <DataGridRow>
+          <DataGridCell>Jules</DataGridCell>
+          <DataGridCell>No</DataGridCell>
+        </DataGridRow>
+        <DataGridRow>
+          <DataGridCell colSpan={2}>Other</DataGridCell>
+          <DataGridCell>Lee</DataGridCell>
+          <DataGridCell>Yes</DataGridCell>
+        </DataGridRow>
+      </DataGridBody>
+    </DataGrid>,
+  );
+
+  const cells = table.querySelectorAll("td");
+  cells[1]!.focus();
+  await userEvent.keyboard("{ArrowDown}");
+  expect(cells[3]).toHaveFocus();
+  await userEvent.keyboard("{ArrowRight}{ArrowUp}");
+  expect(cells[2]).toHaveFocus();
+  await userEvent.keyboard("{Home}{ArrowDown}");
+  expect(cells[5]).toHaveFocus();
+  await userEvent.keyboard("{ArrowUp}");
+  expect(cells[0]).toHaveFocus();
+});
+
+test.each([false, true])(
+  "page keys use the vertical viewport with a nested scroller %s",
+  async (nested) => {
+    await page.viewport(820, nested ? 600 : 200);
+
+    const root = render(
+      <Box style={nested ? { height: 200, overflowY: "auto" } : undefined}>
+        <DataGrid aria-label="Calls" dir="rtl" scrollHorizontally>
+          <DataGridHead stickyHeader>
+            <DataGridRow>
+              <DataGridHeader style={{ height: 50 }}>Name</DataGridHeader>
+            </DataGridRow>
+          </DataGridHead>
+          <DataGridBody>
+            {Array.from({ length: 10 }, (_, index) => (
+              <DataGridRow key={index}>
+                <DataGridCell paddingBlock="space0" style={{ height: 50 }}>
+                  {index}
+                </DataGridCell>
+              </DataGridRow>
+            ))}
+          </DataGridBody>
+        </DataGrid>
+      </Box>,
+    );
+
+    const cells = root.querySelectorAll("td");
+    cells[0]!.focus();
+    await userEvent.keyboard("{PageDown}");
+    expect(cells[2]).toHaveFocus();
+    await userEvent.keyboard("{PageUp}");
+    expect(cells[0]).toHaveFocus();
+  },
+);

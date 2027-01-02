@@ -47,7 +47,10 @@ function observeTabStops(
 
     restore(false);
 
-    if (!active.current?.checkVisibility() || !root.contains(active.current)) {
+    if (
+      !active.current?.checkVisibility({ visibilityProperty: true }) ||
+      !root.contains(active.current)
+    ) {
       if (active.current) {
         active.current.tabIndex = -1;
       }
@@ -74,14 +77,27 @@ function observeTabStops(
   sync();
   const observer = new MutationObserver(sync);
 
+  const visibility = ["hidden", "style", "class"];
+
+  for (let parent = root.parentElement; parent; parent = parent.parentElement) {
+    observer.observe(parent, { attributeFilter: visibility, attributes: true });
+  }
+
+  const size = new ResizeObserver(sync);
+  size.observe(root);
+  const view = root.ownerDocument.defaultView;
+  view?.addEventListener("resize", sync);
+
   observer.observe(root, {
-    attributeFilter: ["data-actionable", "hidden", "disabled", "href", "tabindex"],
+    attributeFilter: [...visibility, "data-actionable", "disabled", "href", "tabindex"],
     attributes: true,
     childList: true,
     subtree: true,
   });
 
   return () => {
+    view?.removeEventListener("resize", sync);
+    size.disconnect();
     observer.disconnect();
     restore(true);
   };
