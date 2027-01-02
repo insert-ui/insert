@@ -50,6 +50,8 @@ export * from "./components/progress-steps/index.ts";
 
 export * from "./components/spinner/index.ts";
 
+export * from "./components/slider/index.ts";
+
 export * from "./components/keyboard-key/index.ts";
 
 export * from "./components/tooltip/index.ts";

@@ -55,6 +55,12 @@ export function insertConfig(include: Array<string>) {
           "0%": { transform: "translateX(-100%) skew(155deg)" },
           "50%, 100%": { transform: "translateX(100%) skew(155deg)" },
         },
+        insertSliderFocus: {
+          to: {
+            "--insert-slider-outline": "transparent",
+            boxShadow: "token(boxShadows.shadowFocus)",
+          },
+        },
       },
       semanticTokens: createSemanticTokens(lightTheme),
     },
