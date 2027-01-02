@@ -7,7 +7,7 @@ type InputType = "checkbox" | "radio" | "file";
 
 export type SiblingBoxProps<C extends Target = "div"> = BoxProps<C> & { type?: InputType };
 
-const Indicator = /* @__PURE__ */ styled(Box<"div">, {
+export const SiblingIndicator = /* @__PURE__ */ styled(Box<"div">, {
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     alignItems: { base: "center" },
@@ -20,5 +20,5 @@ const Indicator = /* @__PURE__ */ styled(Box<"div">, {
 
 export function SiblingBox<C extends Target = "div">(props: SiblingBoxProps<C>): JSX.Element;
 export function SiblingBox({ type = "checkbox", ...props }: { type?: InputType }) {
-  return <Indicator aria-hidden="true" {...props} data-sibling-input={type} />;
+  return <SiblingIndicator aria-hidden="true" {...props} data-sibling-input={type} />;
 }

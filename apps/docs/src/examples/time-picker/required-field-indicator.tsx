@@ -1,4 +1,4 @@
-import { Box, Label, RequiredDot, Text, TimePicker } from "@insert-ui/react";
+import { Box, HelpText, Label, RequiredDot, Text, TimePicker } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function RequiredFieldIndicator() {
@@ -13,9 +13,7 @@ export default function RequiredFieldIndicator() {
         What time is your workday over?
       </Label>
       <TimePicker aria-describedby={id + "-help"} id={id} required />
-      <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
-        Select a time.
-      </Text>
+      <HelpText id={id + "-help"}>Select a time.</HelpText>
     </Box>
   );
 }

@@ -1,7 +1,14 @@
 import {
+  Callout,
+  CalloutHeading,
+  CalloutText,
+  Blockquote,
+  BlockquoteCitation,
+  BlockquoteContent,
   Box,
   CodeBlock,
   ExampleText,
+  HelpText,
   InlineCode,
   InputBox,
   TBody,
@@ -41,10 +48,12 @@ export default function ChooseAFormat() {
           <Th scope="row">Blockquote</Th>
           <Td>Quote an outside source or share customer feedback.</Td>
           <Td>
-            <Box as="blockquote" margin="space0">
-              This is a Blockquote pulled from an outside source.
-              <footer>Google</footer>
-            </Box>
+            <Blockquote marginBottom="space0">
+              <BlockquoteContent>
+                This is a Blockquote pulled from an outside source.
+              </BlockquoteContent>
+              <BlockquoteCitation author="Google" />
+            </Blockquote>
           </Td>
         </Tr>
         <Tr>
@@ -53,6 +62,9 @@ export default function ChooseAFormat() {
           <Td>
             <CodeBlock
               code="const accountSID = process.env.TWILIO_ACCOUNT_SID"
+              i18nCopyLabelAfter="Copied!"
+              i18nCopyLabelBefore="Copy code block"
+              i18nCopyLabelError="Copy failed. Select and copy the code manually."
               language="javascript"
               variant="single-line"
               wrapLines
@@ -88,16 +100,19 @@ export default function ChooseAFormat() {
                 type="email"
               />
             </InputBox>
-            <span id={id + "-help"}>Use your work email address.</span>
+            <HelpText id={id + "-help"} marginTop="space0">
+              Use your work email address.
+            </HelpText>
           </Td>
         </Tr>
         <Tr>
           <Th scope="row">Callout</Th>
           <Td>Draw attention to other important information.</Td>
           <Td>
-            <Box backgroundColor="colorBackgroundWeak" padding="space40">
-              <strong>Heads up!</strong> This is some information you need to know.
-            </Box>
+            <Callout i18nLabel="Information" variant="neutral">
+              <CalloutHeading as="h4">Heads up!</CalloutHeading>
+              <CalloutText>This is some information you need to know.</CalloutText>
+            </Callout>
           </Td>
         </Tr>
       </TBody>

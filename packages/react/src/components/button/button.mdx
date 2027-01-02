@@ -200,19 +200,10 @@ when the drawing needs to be larger or smaller inside the button.
 
 ### Toggle a setting
 
-The example uses native HTML buttons. Insert's ToggleButton is still planned.
-
-A toggle controls a binary state that persists after you release the button.
-Paste accepted `pressed` on `secondary`, `secondary_icon`, and
-`destructive_secondary`. Insert Button has no persistent `pressed` prop.
-
-Set `aria-pressed` to `true` or `false` and give a visible indication of
-the state as well as a change of color. Keep the label stable. **Follow**
-can switch from a plus to a check mark while its name stays **Follow**.
-Changing it to **Unfollow** would make the meaning of "pressed" unclear.
-Compare the **Bold** icon, the circular **Pause** control that alternates
-play and pause drawings, and the destructive toggle. Each keeps its name
-when the icon or appearance changes.
+Use [ToggleButton](../toggle-button/toggle-button.mdx#toggle-a-setting) for
+a setting that stays on or off after you release the button. Keep the label
+stable. For example, **Follow** can switch from a plus to a check mark
+while its name stays **Follow**.
 
 ### Submit a form
 
@@ -405,6 +396,5 @@ import { Button } from "@insert-ui/react";
 - Replace `element` customization with style props on any variant. Use theme
   tokens for shared changes. For the default, small, and rounded small sizes,
   use `paddingX` and `paddingY` to override the two axes. Use `tabIndex` of 0 or -1 only.
-- Keep existing toggles on Paste until ToggleButton is available. Insert Button
-  gives feedback during a press. It has no persistent `pressed` prop. For
-  binary controls, keep the label stable when the selection changes.
+- Replace `Button pressed` with [ToggleButton](../toggle-button/toggle-button.mdx#migrate-from-paste).
+  Pass the current value to `isSelected` and update it with `onChange`.

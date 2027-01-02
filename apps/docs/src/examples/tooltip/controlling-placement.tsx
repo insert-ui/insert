@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
-import { Box, Button, Tooltip } from "@insert-ui/react";
+import { Box, Button, Tooltip, TooltipTrigger } from "@insert-ui/react";
 
 export default function Placement() {
   const container = useRef<HTMLDivElement>(null);
@@ -8,9 +8,10 @@ export default function Placement() {
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <Tooltip placement="right" text="Welcome to Insert!">
+        <TooltipTrigger>
           <Button variant="primary">Open Tooltip</Button>
-        </Tooltip>
+          <Tooltip placement="right">Welcome to Insert!</Tooltip>
+        </TooltipTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );

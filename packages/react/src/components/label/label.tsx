@@ -35,7 +35,6 @@ const styles = /* @__PURE__ */ cva({
     fontSize: "fontSize30",
     fontWeight: "fontWeightMedium",
     lineHeight: "lineHeight30",
-    marginBottom: { base: "space20" },
     paddingInline: "space0",
     textTransform: "none",
   },
@@ -49,6 +48,10 @@ const styles = /* @__PURE__ */ cva({
       field: { cursor: "pointer" },
       group: { cursor: "default" },
     },
+    spacing: {
+      field: { marginBottom: { base: "space20" } },
+      inline: { marginBottom: { base: "space0" } },
+    },
     variant: {
       default: { color: "colorText" },
       inverse: { color: "colorTextInverse" },
@@ -61,7 +64,11 @@ const Root = /* @__PURE__ */ styled<FC<StyleProps & { children: ReactNode }>, ty
   styles,
 );
 
-export function Label({
+export function Label(props: LabelProps): JSX.Element {
+  return <LabelLayout {...props} spacing="field" />;
+}
+
+export function LabelLayout({
   as = "label",
   children,
   disabled,
@@ -69,14 +76,16 @@ export function Label({
   i18nRequiredLabel,
   optional,
   required,
+  spacing,
   variant = "default",
   ...props
-}: LabelProps): JSX.Element {
+}: LabelProps & { spacing: "field" | "inline" }): JSX.Element {
   return (
     <Root
       {...props}
       as={as}
       interaction={disabled ? "disabled" : as === "label" ? "field" : "group"}
+      spacing={spacing}
       variant={variant}
     >
       <MediaObject>

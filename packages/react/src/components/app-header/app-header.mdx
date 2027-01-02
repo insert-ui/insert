@@ -1,0 +1,45 @@
+# App header
+
+Use a sticky app header for controls people need on every page. Keep actions that apply to one page with that page's content.
+
+## About app headers
+
+Use a [Box](../box/box.mdx) with `as="header"`, `position="sticky"`, and `top="0"`. Give it an opaque background so the content that scrolls behind it stays out of view.
+
+Group related controls in two flex boxes. In a left-to-right layout, the groups start on the left and end on the right.
+
+- At the start, let people switch accounts, check the account type, or upgrade. For example, a badge can identify a subaccount.
+- At the end, put the search [Combobox](../combobox/combobox.mdx), support [Button](../button/button.mdx), product selector, and profile controls.
+
+Let both the header and its groups wrap. At high zoom, a fixed height can cut off the second row.
+
+## Accessibility
+
+Put skip links before the app controls. Give each destination a unique `id`. Match each [Anchor](../anchor/anchor.mdx) fragment to that ID. Set `tabIndex={-1}` on the destination so it can receive focus without adding a Tab stop.
+
+Keep links to navigation and main content in both layouts. If the app has a header, add a link to it. Leave space above each destination so the sticky header does not cover the focus indicator.
+
+## Examples
+
+### Compare headers
+
+Choose a configuration. Change the selected status or account, then try a button to preview its action. Narrow the window to see the groups wrap.
+
+- **Basic** shows availability and time in that state. Support, product selection, and profile controls stay at the end.
+- **Twilio Flex** adds the debugger beside support.
+- **Twilio Console** puts the trial balance and upgrade action beside the account. Search, account settings, and billing join the user controls.
+- **Twilio Segment** starts with the workspace and upgrade action. Search and notifications stay with the user controls.
+
+### Sidebar with and without a header
+
+Scroll the activity list. The header stays in view. Tab to a skip link and press Enter. Focus moves to the named destination. Press Tab again to reach the next control.
+
+Clear **Show app header**. The header and its skip link disappear together. Try the other two links again.
+
+Use `main` for the main content in your app. This example uses a named section because the guide already has a main landmark.
+
+## API
+
+Import the components from `@insert-ui/react`. Pass the ID, ref, and style props directly to Box. Put the controls inside each group as children.
+
+Use `justifyContent="flex-start"`, `"center"`, or `"flex-end"` on each group. Use responsive `display` values to switch between `"flex"` and `"none"` only if people can reach the hidden controls elsewhere.

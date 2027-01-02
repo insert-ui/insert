@@ -1,0 +1,129 @@
+# Side Panel
+
+Keep an assistant or filters beside the page while people work.
+
+## About Side Panel
+
+A Side Panel pushes the main content to the left. Make the page responsive so that
+text wraps and controls stay in view as the panel opens and closes.
+Use it for an AI conversation or when there are too many filters to show on the page.
+
+Open only one Side Panel on a page at a time. If you need more than one,
+[ask the Insert team](https://github.com/insert-ui/insert/issues).
+
+### Side Panel vs. Side Modal
+
+Use Side Panel when people need to move between the panel and the page.
+For example, they can read a suggestion and edit a message without closing the panel.
+A [Side Modal](../side-modal/side-modal.mdx) covers part of the page and keeps focus
+inside. Use it when people must finish or dismiss a task before they return to the page.
+
+Below a container width of 40rem, the Side Panel also becomes modal.
+It covers the full viewport width so that both areas stay usable one at a time.
+Widen the container again to work in both areas. The panel stays open and keeps
+the text you entered.
+
+## Accessibility
+
+Give `SidePanel` a descriptive `label`. Give the close button a translated name
+with `i18nCloseSidePanelTitle` on `SidePanelContainer`. Use the visible trigger
+text as its name. For an icon-only trigger, set `aria-label` on the trigger.
+
+Press Enter on either trigger. Focus moves to the header's close button.
+The trigger and close button expose the open state with `aria-expanded`.
+While the panel is open, `aria-controls` connects them to its ID.
+
+On a wide layout, use Tab and Shift+Tab to move between the panel and page.
+On a narrow layout, the page cannot receive focus. Press Escape there or use
+the close button in either layout to return to the opener.
+If the body scrolls and has no focusable controls, add `tabIndex={0}` to
+`SidePanelBody` so people can scroll it with the arrow keys.
+
+## Examples
+
+### Basic Side Panel
+
+Choose **Toggle Side Panel** to open the assistant. Open **More options** and
+choose **Show a tip**. The page controls and panel share the same React state
+through `isOpen` and `setIsOpen` on the container.
+
+### Side Panel with Footer
+
+Choose **More filters**. Select **Clear all**, then **Apply**.
+The count on the trigger changes from two to zero.
+Use the default footer for actions. Use `variant="chat"` for an AI conversation
+to place the composer next to the messages without a shadow above it.
+
+### Internationalization
+
+Choose **Probar panel lateral**. The panel's accessible name is **Panel lateral**.
+The close button announces **Cerrar panel lateral**.
+Translate children, the panel label and the close button name in your app.
+
+### Using the state hook
+
+Choose **Toggle assistant**. Spread the result of `useSidePanelState()` onto the
+container to start closed. Pass `{ open: true }` to the hook to start open.
+The option sets the initial value only.
+
+## Composition
+
+Put `SidePanel` and `SidePanelPushContentWrapper` directly inside
+`SidePanelContainer`. The container positions the two areas.
+
+- Put the responsive page and its trigger inside `SidePanelPushContentWrapper`.
+  Use `SidePanelButton` for a [Button](../button/button.mdx) or
+  `SidePanelBadgeButton` for a [Badge](../badge/badge.mdx) that toggles the panel.
+- Put the following parts inside `SidePanel`. Start with `SidePanelHeader` for a
+  descriptive heading, optional icon and built-in close button.
+  Use `SidePanelHeaderActions` inside the header for actions such as a menu.
+- Put the main content in `SidePanelBody`. It scrolls independently of the header and footer.
+- Use `SidePanelFooter` for actions that apply to the whole panel or a
+  [Chat Composer](../chat-composer/chat-composer.mdx).
+
+## API
+
+Install `@insert-ui/react` and `react-aria-components` and import the parts you need.
+
+```tsx
+import {
+  SidePanel,
+  SidePanelBadgeButton,
+  SidePanelBody,
+  SidePanelButton,
+  SidePanelContainer,
+  SidePanelContext,
+  SidePanelFooter,
+  SidePanelHeader,
+  SidePanelHeaderActions,
+  SidePanelPushContentWrapper,
+  useSidePanelState,
+} from "@insert-ui/react";
+```
+
+- `SidePanelContainer` requires children, `isOpen` (boolean), `setIsOpen` (React state setter)
+  and `i18nCloseSidePanelTitle` (string). Pass `sidePanelId` to replace the generated ID.
+- `useSidePanelState` returns `SidePanelStateReturn` with `isOpen` and `setIsOpen`.
+  Read `SidePanelContext` inside the container for those values, the resolved ID
+  and close label. Outside a container the context is null.
+- `SidePanel` requires `label` (string). Its ref points to the content div.
+  The panel reserves `size40` in wide layouts. Closing unmounts its contents.
+  Keep drafts in the app if you need them after reopening.
+- `SidePanelButton` accepts Button action props, including `onPress`.
+  `SidePanelBadgeButton` requires a Badge variant and children. Its `onClick` is optional.
+- `SidePanelFooter` accepts `default` or `chat` as its variant. Actions wrap and
+  start at the left in English. Use `justifyContent="flex-end"` to align them
+  at the other end or `space-between` to separate them.
+
+Use style props, `className` and `style` on each visual part.
+Change `element` to set its `data-paste-element` attribute.
+
+### Migrating from Paste
+
+Keep the state hook or controlled state. Replace `i18nOpenSidePanelTitle` with
+the trigger's own text or accessible name. Supply `i18nCloseSidePanelTitle`
+in every language. Insert has no English fallback.
+
+The available container width now determines when the panel covers the page.
+Insert uses a native dialog so it can switch modes without moving the contents
+to a new portal. React Aria locks page scrolling in modal mode.

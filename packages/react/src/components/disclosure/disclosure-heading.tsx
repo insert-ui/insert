@@ -1,17 +1,17 @@
 "use client";
 
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
-import { type JSX, type ReactNode, useMemo } from "react";
-import { mergeProps } from "react-aria/mergeProps";
-import { mergeRefs } from "react-aria/mergeRefs";
-import { useHover } from "react-aria/useHover";
-import { usePress, type PressProps } from "react-aria/usePress";
+import { type JSX, type ReactNode, useContext } from "react";
+import type { ButtonRenderProps } from "react-aria-components/Button";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import { DisclosureStateContext } from "react-aria-components/Disclosure";
+import { TriggerButton, type TriggerProps } from "./disclosure-trigger.tsx";
 import { cva } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
-import { Box, type BoxProps } from "../box/index.ts";
+import { Box } from "../box/index.ts";
 import { Heading, type asTags, type HeadingVariants } from "../heading/index.ts";
 import { Icon } from "../icon/index.ts";
-import { useDisclosureContext } from "./disclosure.tsx";
+import { DisclosureAppearance } from "./disclosure.tsx";
 
 const chevronStyles = /* @__PURE__ */ cva({
   variants: {
@@ -28,21 +28,21 @@ const chevronStyles = /* @__PURE__ */ cva({
 
 const Chevron = /* @__PURE__ */ styled(Icon, chevronStyles);
 
-export type DisclosureHeadingProps = Omit<
-  BoxProps<"button">,
-  "as" | "children" | "type" | "aria-expanded" | "aria-controls"
-> & {
+export type DisclosureHeadingProps = Omit<TriggerProps, "children"> & {
   as: asTags;
-  children: NonNullable<ReactNode>;
-  element?: string;
-  focusable?: boolean;
+  children: NonNullable<TriggerProps["children"]>;
   variant: HeadingVariants;
 };
 
 const styles = /* @__PURE__ */ cva({
   base: {
+    _disabled: {
+      backgroundColor: { base: "colorBackgroundStrong" },
+      color: { base: "colorTextWeaker" },
+      cursor: { base: "not-allowed" },
+    },
     _focus: { boxShadow: { base: "shadowFocus" } },
-    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     alignItems: { base: "center" },
     appearance: { base: "none" },
     borderRadius: { base: "borderRadius20" },
@@ -78,11 +78,6 @@ const styles = /* @__PURE__ */ cva({
         _hover: { backgroundColor: { base: "colorBackground" } },
         backgroundColor: { base: "colorBackgroundBody" },
       },
-      disabled: {
-        backgroundColor: { base: "colorBackgroundStrong" },
-        color: { base: "colorTextWeaker" },
-        cursor: { base: "not-allowed" },
-      },
       open: {
         _hover: { backgroundColor: { base: "colorBackground" } },
         backgroundColor: { base: "colorBackgroundWeak" },
@@ -91,62 +86,57 @@ const styles = /* @__PURE__ */ cva({
   },
 });
 
-const Trigger = /* @__PURE__ */ styled(Box<"button">, styles);
+const Trigger = /* @__PURE__ */ styled(Box<typeof TriggerButton>, styles);
 
 export function DisclosureHeading({
   as,
   children,
-  disabled = false,
+  className,
   element = "DISCLOSURE_HEADING",
-  focusable,
-  onClick,
-  ref,
+  onHoverChange,
   variant,
   ...props
 }: DisclosureHeadingProps): JSX.Element {
-  const { contained, hovered, setHovered, state, trigger } = useDisclosureContext();
-  const buttonRef = useMemo(() => mergeRefs(trigger, ref), [trigger, ref]);
-
-  const { pressProps } = usePress({
-    isDisabled: disabled,
-    // SAFETY: The trigger is always a button. React Aria accepts any focusable element.
-    onClick: disabled ? undefined : (onClick as PressProps["onClick"]),
-    onPress: state.toggle,
-    ref: trigger,
-  });
-
-  const { hoverProps } = useHover({ isDisabled: disabled, onHoverChange: setHovered });
+  const { contained, hovered, setHovered } = useContext(DisclosureAppearance);
+  const expanded = useContext(DisclosureStateContext)?.isExpanded;
 
   return (
     <Heading as={as} marginBottom="space0" variant={variant}>
       <Trigger
         borderColor={hovered ? "colorBorderWeak" : "colorBorderWeaker"}
-        {...mergeProps(props, pressProps, hoverProps)}
-        aria-controls={state.baseId}
-        aria-disabled={disabled || undefined}
-        aria-expanded={state.visible}
-        as="button"
+        {...props}
+        as={TriggerButton}
+        buttonClassName={className}
         contained={contained}
         data-paste-element={element}
-        disabled={disabled && !focusable}
-        joined={contained && state.visible}
-        ref={buttonRef}
-        surface={disabled ? "disabled" : state.visible ? "open" : "closed"}
-        type="button"
+        joined={contained && expanded}
+        onHoverChange={(value) => {
+          setHovered(value);
+          onHoverChange?.(value);
+        }}
+        surface={expanded ? "open" : "closed"}
       >
-        <Chevron
-          color={disabled ? "colorTextWeaker" : "colorTextIcon"}
-          data-paste-element={element + "_ICON"}
-          decorative
-          headingSize={variant}
-          icon={IconChevronRight}
-          transform={state.visible ? "rotate(90deg)" : "rotate(0deg)"}
-          transition="transform 170ms ease, translate 170ms ease"
-          translate={hovered ? "2px" : "0"}
-        />
-        <Box as="span" flexGrow={1} minWidth="size0">
-          {children}
-        </Box>
+        {composeRenderProps<
+          ReactNode,
+          ButtonRenderProps & { defaultChildren: ReactNode },
+          ReactNode
+        >(children, (content, button) => (
+          <>
+            <Chevron
+              color={button.isDisabled ? "colorTextWeaker" : "colorTextIcon"}
+              data-paste-element={element + "_ICON"}
+              decorative
+              headingSize={variant}
+              icon={IconChevronRight}
+              transform={expanded ? "rotate(90deg)" : "rotate(0deg)"}
+              transition="transform 170ms ease, translate 170ms ease"
+              translate={button.isHovered ? "2px" : "0"}
+            />
+            <Box as="span" flexGrow={1} minWidth="size0">
+              {content}
+            </Box>
+          </>
+        ))}
       </Trigger>
     </Heading>
   );

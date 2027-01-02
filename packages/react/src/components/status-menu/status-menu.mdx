@@ -1,0 +1,78 @@
+# Status Menu
+
+Show a process or connection and let people change its status.
+Use a [Status Badge](../status-badge/status-badge.mdx) for a read-only value.
+
+## About Status Menu
+
+Open the arrow beside **Complete** and choose **In review**.
+The label, icon and color change together. The menu uses the
+[Object status pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/object-status/index.mdx)
+to pair each process or connection with its icon.
+
+## Accessibility
+
+Give the arrow a translated action name with `i18nButtonLabel`. Supply the
+current value as visible text. The [Menu](../menu/menu.mdx) takes its name
+from the button. Set each item's `textValue` to its translated label for typeahead.
+
+Tab to the button. Press Enter or Space to open the menu. Use Up and Down
+or type the start of a label. Press Enter to select or Escape to cancel.
+Focus returns to the button.
+
+## Examples
+
+Use a single selection when only one status can apply at a time.
+
+### Process menu
+
+Choose **Needs attention**. Reopen the menu and check that the check mark
+moved from **Complete** to **Needs attention**. Choose **Paused** to stop work.
+The paused state is a choice, so the item stays enabled.
+
+### Connectivity menu
+
+Change your availability from **Available** to **Busy**. The badge now
+shows when you cannot take another request. Choose **Offline** when disconnected.
+
+## Composition
+
+Put `StatusMenuBadge` and a [Popover](../popover/popover.mdx) in `MenuTrigger`.
+Put `Menu` in the popover. The examples use React Aria’s portal provider to
+keep the open menu inside the example theme.
+
+### Status Menu Item Child
+
+Put `StatusMenuItemChild` inside each `MenuItem`. Its required `variant`
+chooses the icon and icon color. Use the same [status variants](../status-badge/status-badge.mdx#examples)
+on the trigger and the choices. Supply each visible label as children.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup instructions](../../../README.md).
+Open **View TSX** for the imports and state in each example.
+
+`StatusMenuBadge` requires `variant`, `children` and a string `i18nButtonLabel`.
+It accepts [MenuBadge](../menu/menu.mdx#open-and-position-a-menu) button props
+such as `disabled` and `onPress`. The ref and button events go to the arrow.
+Style props, `className` and `style` apply to the badge.
+
+`StatusMenuItemChild` accepts div attributes, a div ref and
+[Box style props](../box/box.mdx). Both parts accept an optional `element`
+for `data-paste-element`. The defaults are `STATUS_MENU_BADGE` and
+`MENU_ITEM_STATUS`. Use `StatusMenuBadgeProps` and `StatusMenuItemChildProps`
+for their types.
+
+### Process actions
+
+Use commands when choosing a status runs an action without a check mark.
+Choose **Rejected**. The menu passes the item ID to `onAction`, updates the
+badge and closes.
+
+### Migrate from Paste
+
+- Replace `useStatusMenuState`, its state types and spreads with React Aria’s `MenuTrigger`. Use `defaultOpen` or control `isOpen` with `onOpenChange`.
+- Replace `StatusMenu` with `Popover` and `Menu`. Set placement and offset on Popover. React Aria manages focus and closes the menu after a single choice. Remove manual `hide()` calls.
+- Replace `StatusMenuItem` with `MenuItem`. Use `onAction` for commands and `isDisabled` for unavailable items.
+- Replace `StatusMenuItemRadio` and `StatusMenuItemCheckbox` with `MenuItem` and set `selectionMode` on Menu to `single` or `multiple`. Use stable item IDs in place of names, values and label comparisons.
+- Use `defaultSelectedKeys` for an initial choice. To retain the selection when the menu closes, store it in the app with `selectedKeys` and `onSelectionChange`. Set `disallowEmptySelection` when a status is required.

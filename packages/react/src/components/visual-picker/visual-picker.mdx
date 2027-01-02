@@ -1,0 +1,154 @@
+# Visual Picker
+
+Use Visual Picker when people need to compare details such as prices, availability
+or recipient counts before they choose.
+
+## About Visual Picker
+
+Each card pairs a radio or checkbox with the details of one option.
+Use [Radio Group](../radio-group/radio-group.mdx) for one choice or
+[Checkbox](../checkbox/checkbox.mdx) for several if short labels are enough.
+
+## Accessibility
+
+Give each group a visible `legend` that describes the decision. Even when the
+layout makes the group clear on screen, people who use assistive technology
+need to hear which question the choices answer.
+
+Give each choice a descriptive `labelText` string. Include the visible name so
+people can select it by voice. The native input uses this label as its name.
+The card content supplies the description. Keep links and buttons outside the
+card because the whole card selects the input.
+
+Press Tab to reach a radio group. Use the arrow keys to move and select.
+For checkboxes, press Tab to move between choices and Space to toggle each one.
+Check that the focus outline follows the current choice.
+
+## Examples
+
+### Vertical radio
+
+Choose one data source. Compare website status and team members, then select a
+different site. Only one site can send data to the client. Cards stack vertically
+by default.
+
+### Horizontal radio
+
+Compare the monthly cost per user and choose a plan. Use a row when it helps
+people compare complex details side by side. Limit the row to three options.
+The cards wrap when space is limited.
+
+### Vertical checkbox
+
+Select SMS and Voice to send the message to both sets of recipients. Each service
+has an independent checkbox. Vertical is the default layout.
+
+### Horizontal checkbox
+
+Compare the test recipient counts. Select more than one channel to test.
+Use a row for complex comparisons with up to three or four choices.
+
+### Internationalization
+
+Translate the legend, card content, `labelText` and any help or error messages.
+For both types of required group, supply the translated marker in
+`i18nRequiredLabel`. Hover over the dot beside “Días de la semana” to see
+“(obligatorio)”. The same text is part of the accessible group name.
+
+## States
+
+### Checked
+
+The first website is selected when the form opens. Put a preselected choice
+first. Use a default only when all three conditions apply.
+
+- An accidental selection cannot cause harm.
+- You can accept biased data. A default can change how people answer.
+- Safety, security and legal requirements allow a choice without explicit action.
+
+### Disabled
+
+Try to change the services for the scheduled message. The disabled group keeps
+the choices visible and prevents changes. Use `colorTextWeak` for all text and
+gray out the other visuals to show that the choices are unavailable.
+
+### Individual error
+
+The Basic plan is selected. Only the Pro plan has an error. Set `hasError` on
+the affected choice. Explain how to fix the problem in text so people can act
+without relying on color.
+
+### Group error
+
+If the selection fails validation, set `errorText` to show inline
+[Help Text](../help-text/help-text.mdx) below the group. Select a test channel
+to clear the error. Clear the last selection to see the error again.
+
+- If the options are nouns, use the noun from the group label. For example,
+  “Select a channel.”
+- Otherwise, use “Select an option.”
+
+See the [Paste error state pattern](https://paste.twilio.design/patterns/error-state)
+for help writing error messages.
+
+## Composition notes
+
+Follow the composition guidance for
+[Radio Group](../radio-group/radio-group.mdx#composition-notes) and
+[Checkbox](../checkbox/checkbox.mdx#composition-notes). Keep descriptions to
+two sentences or fewer. Content determines card size. Give each card children
+of equal size to align details across the group.
+
+## API
+
+Follow the [installation guide](../../../README.md#install).
+
+```tsx
+import {
+  VisualPickerRadioGroup,
+  VisualPickerRadio,
+  VisualPickerCheckboxGroup,
+  VisualPickerCheckbox,
+} from "@insert-ui/react";
+```
+
+Each component exports a matching props type with the suffix `Props`.
+
+### Groups
+
+Supply a string `name`, a `legend` and the matching choices as children.
+The group name takes precedence over individual names. The ref points to the
+fieldset. Set `orientation` to `"vertical"` (default) or `"horizontal"`.
+Use React nodes for `helpText` and `errorText`.
+
+Both `disabled` and `required` default to false. Supply `i18nRequiredLabel`
+whenever `required` can be true. Required radios use native form validation.
+For checkboxes, validate the minimum selection in your app. Requiring each
+checkbox would force people to select every choice.
+
+### VisualPickerRadioGroup and VisualPickerRadio
+
+Pass a string `value` and an `onChange` handler to the group. Start with
+an empty string for no selection. Give each radio a distinct string `value`.
+The group handler receives the selected value. A radio with its own `onChange`
+receives the input event and takes precedence over the group handler.
+
+### VisualPickerCheckboxGroup and VisualPickerCheckbox
+
+Give each checkbox a boolean `checked` and an `onChange` handler. Read
+`event.currentTarget.checked` to update the selection. Set `indeterminate`
+to show a mixed state. Only enabled, checked boxes submit their `value`
+(default `"on"`). Reset controlled values in the form’s `onReset` handler.
+
+### Choices and migration from Paste
+
+Keep `labelText` and supply the visible content as children. Native input
+attributes, events, `id` and the input ref reach the control. Insert generates
+an ID when needed. Use `disabled` for one unavailable choice. Set `hasError`
+to override the group error state for one choice.
+
+Supply your own required marker translation. A disabled fieldset disables
+every choice, including children with `disabled={false}`. Leave the group
+enabled to keep some choices available. Use [Box](../box/box.mdx) style props,
+responsive values, states, `className` and `style` on the fieldset or card.
+Use `element` to change the `data-paste-element` name.

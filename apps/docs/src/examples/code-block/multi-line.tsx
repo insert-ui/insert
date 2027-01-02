@@ -28,6 +28,10 @@ $client->messages->create(
     )
 );`}
         externalLink="https://github.com/TwilioDevEd/api-snippets/blob/fcbd8c3c53e91bd8e1eddad1e6427d41d87b4d66/quickstart/php/sms/send_sms/send_sms.5.x.php"
+        i18nCopyLabelAfter="Copied!"
+        i18nCopyLabelBefore="Copy code block"
+        i18nCopyLabelError="Copy failed. Select and copy the code manually."
+        i18nLinkLabel="Open code block in new page"
         language="php"
         maxLines={10}
       />

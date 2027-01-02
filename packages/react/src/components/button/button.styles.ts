@@ -1,14 +1,52 @@
 import { cva } from "../../../styled-system/css/index.js";
 
+const squareStart = {
+  borderEndStartRadius: "borderRadius0",
+  borderStartStartRadius: "borderRadius0",
+} as const;
+
+const squareEnd = {
+  borderEndEndRadius: "borderRadius0",
+  borderStartEndRadius: "borderRadius0",
+} as const;
+
+export const attachedCorners = {
+  lg: {
+    '&:has(~ [data-insert-button~="lg"])': squareEnd,
+    '&:is([data-insert-button~="lg"] ~ *)': squareStart,
+  },
+  mdOnly: {
+    '&:has(~ [data-insert-button~="md"])': squareEnd,
+    '&:is([data-insert-button~="md"] ~ *)': squareStart,
+  },
+  smDown: {
+    '&:has(~ [data-insert-button~="base"])': squareEnd,
+    '&:is([data-insert-button~="base"] ~ *)': squareStart,
+  },
+  smOnly: {
+    '&:has(~ [data-insert-button~="sm"])': squareEnd,
+    '&:is([data-insert-button~="sm"] ~ *)': squareStart,
+  },
+} as const;
+
 export const buttonStyles = /* @__PURE__ */ cva({
   base: {
     _active: { textDecoration: "none" },
     _focus: { boxShadow: "shadowFocus", textDecoration: "none" },
     _hover: { textDecoration: "none" },
+    "@layer button": {
+      "[data-insert-attached] > &": {
+        "&:disabled": { zIndex: "zIndex0" },
+        "&:focus": { zIndex: "zIndex30" },
+        '&:not(:disabled, :focus):is(:hover, [aria-pressed="true"])': { zIndex: "zIndex20" },
+        ...attachedCorners,
+        zIndex: "zIndex10",
+      },
+      borderRadius: "borderRadius20",
+    },
     appearance: "none",
     background: "none",
     border: "none",
-    borderRadius: "borderRadius20",
     display: "inline-block",
     fontFamily: "inherit",
     fontWeight: "fontWeightSemibold",
@@ -19,6 +57,72 @@ export const buttonStyles = /* @__PURE__ */ cva({
     transition: "background-color 100ms ease-in, box-shadow 100ms ease-in, color 100ms ease-in",
   },
   compoundVariants: [
+    {
+      css: {
+        _pressed: {
+          backgroundColor: "colorBackgroundErrorWeakest",
+          boxShadow: "shadowBorderError",
+          color: "colorTextError",
+        },
+        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
+      },
+      state: ["toggle", "toggleLoading"],
+      variant: "destructive_secondary",
+    },
+    {
+      css: {
+        _pressed: {
+          backgroundColor: "colorBackgroundPrimaryWeakest",
+          boxShadow: "shadowBorderPrimary",
+          color: "colorTextPrimaryStrong",
+        },
+        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
+      },
+      state: ["toggle", "toggleLoading"],
+      variant: ["secondary", "secondary_icon"],
+    },
+    {
+      css: {
+        _active: { boxShadow: "shadowBorderPrimaryStrongest", color: "colorTextPrimaryStrongest" },
+        _hover: { boxShadow: "shadowBorderPrimary", color: "colorTextPrimary" },
+        _pressed_active: {
+          boxShadow: "shadowBorderPrimaryStrongest",
+          color: "colorTextPrimaryStrongest",
+        },
+        _pressed_hover: {
+          boxShadow: "shadowBorderPrimaryStronger",
+          color: "colorTextPrimaryStronger",
+        },
+        boxShadow: "shadowBorderWeak",
+        color: "colorText",
+      },
+      state: "toggle",
+      variant: ["secondary", "secondary_icon"],
+    },
+    {
+      css: {
+        _active: { boxShadow: "none" },
+        _focus: { boxShadow: "none" },
+        _focusVisible: { boxShadow: "shadowFocusShadowBorder" },
+        _hover: { boxShadow: "none", color: "colorTextPrimaryStronger" },
+        boxShadow: "none",
+        color: "colorTextIcon",
+      },
+      state: "toggle",
+      variant: "secondary_icon",
+    },
+    {
+      css: {
+        _active: { boxShadow: "shadowBorderErrorStrongest", color: "colorTextErrorStrongest" },
+        _hover: { boxShadow: "shadowBorderError", color: "colorTextError" },
+        _pressed_active: { boxShadow: "shadowBorderError", color: "colorTextError" },
+        _pressed_hover: { boxShadow: "shadowBorderErrorStronger", color: "colorTextErrorStronger" },
+        boxShadow: "shadowBorderWeak",
+        color: "colorTextError",
+      },
+      state: "toggle",
+      variant: "destructive_secondary",
+    },
     {
       css: {
         _active: {
@@ -200,7 +304,7 @@ export const buttonStyles = /* @__PURE__ */ cva({
         backgroundColor: "colorBackgroundBody",
         boxShadow: "shadowBorderWeaker",
       },
-      state: "loading",
+      state: ["loading", "toggleLoading"],
       variant: ["primary", "destructive", "secondary", "destructive_secondary"],
     },
     {
@@ -246,34 +350,34 @@ export const buttonStyles = /* @__PURE__ */ cva({
       variant: "reset",
     },
     {
-      css: { borderRadius: "borderRadius20", textAlign: "left" },
+      css: { "@layer button": { borderRadius: "borderRadius20" }, textAlign: "left" },
       variant: ["link", "destructive_link", "inverse_link"],
     },
   ],
   variants: {
     fullWidth: { true: { width: "[100%]" } },
     size: {
-      circle: { borderRadius: "borderRadiusCircle", padding: "space30" },
-      circle_small: { borderRadius: "borderRadiusCircle", padding: "space20" },
+      circle: { "@layer button": { borderRadius: "borderRadiusCircle" }, padding: "space30" },
+      circle_small: { "@layer button": { borderRadius: "borderRadiusCircle" }, padding: "space20" },
       default: {
-        borderRadius: "borderRadius30",
+        "@layer button": { borderRadius: "borderRadius30" },
         fontSize: "fontSize30",
         lineHeight: "lineHeight20",
         paddingX: "space40",
         paddingY: "space30",
       },
-      icon: { borderRadius: "borderRadius30", padding: "space30" },
-      icon_small: { borderRadius: "borderRadius30", padding: "space20" },
+      icon: { "@layer button": { borderRadius: "borderRadius30" }, padding: "space30" },
+      icon_small: { "@layer button": { borderRadius: "borderRadius30" }, padding: "space20" },
       reset: { borderWidth: "borderWidth0", fontSize: "inherit", padding: "space0" },
       rounded_small: {
-        borderRadius: "borderRadiusPill",
+        "@layer button": { borderRadius: "borderRadiusPill" },
         fontSize: "fontSize30",
         lineHeight: "lineHeight20",
         paddingX: "space30",
         paddingY: "space20",
       },
       small: {
-        borderRadius: "borderRadius30",
+        "@layer button": { borderRadius: "borderRadius30" },
         fontSize: "fontSize30",
         lineHeight: "lineHeight20",
         paddingX: "space30",
@@ -284,6 +388,17 @@ export const buttonStyles = /* @__PURE__ */ cva({
       default: { _active: { boxShadow: "none" }, cursor: "pointer" },
       disabled: { cursor: "not-allowed" },
       loading: { color: "colorTextIcon", cursor: "wait" },
+      toggle: {
+        _focus: { boxShadow: "shadowFocusShadowBorder" },
+        backgroundColor: "colorBackgroundBody",
+        cursor: "pointer",
+        transition: "background-color 150ms ease-in, box-shadow 150ms ease-in, color 150ms ease-in",
+      },
+      toggleLoading: {
+        backgroundColor: "colorBackgroundBody",
+        color: "colorTextIcon",
+        cursor: "wait",
+      },
     },
     variant: {
       destructive: {},

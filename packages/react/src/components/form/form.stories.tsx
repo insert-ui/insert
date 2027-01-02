@@ -11,6 +11,8 @@ import {
   Label,
   Heading,
   Paragraph,
+  Radio,
+  RadioGroup,
   Separator,
   Text,
   InputBox,
@@ -240,22 +242,13 @@ function ProfileSettings({ fixed = false }: { fixed?: boolean }) {
       <ShippingAddress />
       {fixed && (
         <FormControl>
-          <fieldset>
-            <Label as="legend">Select payment method</Label>
+          <RadioGroup legend="Select payment method" name="payment">
             {["Credit card", "PayPal", "Direct deposit"].map((method) => (
-              <Box alignItems="center" display="flex" gap="space20" key={method}>
-                <input
-                  id={id + method.replaceAll(" ", "-")}
-                  name="payment"
-                  type="radio"
-                  value={method}
-                />
-                <Label htmlFor={id + method.replaceAll(" ", "-")} marginBottom="space0">
-                  {method}
-                </Label>
-              </Box>
+              <Radio key={method} value={method}>
+                {method}
+              </Radio>
             ))}
-          </fieldset>
+          </RadioGroup>
         </FormControl>
       )}
       <FormActions>

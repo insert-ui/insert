@@ -11,6 +11,12 @@ import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Code Block" });
 
+const copyLabels = {
+  i18nCopyLabelAfter: "Copied!",
+  i18nCopyLabelBefore: "Copy code block",
+  i18nCopyLabelError: "Copy failed. Select and copy the code manually.",
+};
+
 const command =
   "$ curl -G https://api.twilio.com/2010-04-01/Accounts -u '[YOUR ACCOUNT SID]:[YOUR AUTH TOKEN]'";
 
@@ -25,24 +31,38 @@ client.messages.create({
 });`;
 
 export const SingleLine = meta.story({
-  render: () => <CodeBlock code={command} language="shell" variant="single-line" />,
+  render: () => <CodeBlock {...copyLabels} code={command} language="shell" variant="single-line" />,
 });
 
 export const SingleLineWithLink = meta.story({
   render: () => (
-    <CodeBlock code={command} externalLink={source} language="shell" variant="single-line" />
+    <CodeBlock
+      i18nLinkLabel="Open code block in new page"
+      {...copyLabels}
+      code={command}
+      externalLink={source}
+      language="shell"
+      variant="single-line"
+    />
   ),
 });
 
 export const Headerless = meta.story({
-  render: () => <CodeBlock code={code} language="javascript" />,
+  render: () => <CodeBlock {...copyLabels} code={code} language="javascript" />,
 });
 
-function Sample(props: Partial<CodeBlockProps>) {
+function Sample({
+  link,
+  ...props
+}: Pick<CodeBlockProps, "maxLines" | "showLineNumbers" | "wrapLines"> & { link?: boolean }) {
+  const destination = link
+    ? { externalLink: source, i18nLinkLabel: "Open the API guide in a new tab" }
+    : {};
+
   return (
     <CodeBlockWrapper maxWidth="size40">
       <CodeBlockHeader>send.js</CodeBlockHeader>
-      <CodeBlock code={code} language="javascript" {...props} />
+      <CodeBlock {...copyLabels} code={code} language="javascript" {...destination} {...props} />
     </CodeBlockWrapper>
   );
 }
@@ -56,7 +76,7 @@ export const Wrapped = meta.story({ render: () => <Sample showLineNumbers wrapLi
 export const Limited = meta.story({ render: () => <Sample maxLines={3} /> });
 
 export const WithLink = meta.story({
-  render: () => <Sample externalLink={source} i18nLinkLabel="Open the API guide in a new tab" />,
+  render: () => <Sample link />,
 });
 
 export const Formatted = meta.story({
@@ -111,7 +131,12 @@ function Languages({
       </CodeBlockTabList>
       {languages.map((language) => (
         <CodeBlockTabPanel id={language} key={language} paddingTop="space20">
-          <CodeBlock code={snippets[language]} language={language} maxLines={maxLines} />
+          <CodeBlock
+            {...copyLabels}
+            code={snippets[language]}
+            language={language}
+            maxLines={maxLines}
+          />
         </CodeBlockTabPanel>
       ))}
     </CodeBlockWrapper>

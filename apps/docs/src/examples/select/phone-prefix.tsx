@@ -1,4 +1,4 @@
-import { Label, Option, Select, Text } from "@insert-ui/react";
+import { HelpText, Label, Option, Select, Text } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function PhonePrefixExample() {
@@ -20,9 +20,7 @@ export default function PhonePrefixExample() {
         <Option value="dogs">(415) 555-DOGS</Option>
         <Option value="mice">(415) 555-MICE</Option>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-        All numbers use the US country code +1.
-      </Text>
+      <HelpText id={id + "-help0"}>All numbers use the US country code +1.</HelpText>
     </>
   );
 }

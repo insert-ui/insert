@@ -1,0 +1,69 @@
+# Button Group
+
+Use Button Group for two to six related actions that people can use independently.
+
+## About Button Group
+
+Add, Edit, Export and Delete all apply to the same file. Each button performs its own action. Activating one button should not change the state of another.
+
+A button that opens a popover, a modal or a minimizable dialog can also belong to the group.
+
+### Button Group vs Radio Button Group
+
+Use a radio button group when people must select one option from a set of mutually exclusive choices. Keep radio buttons out of a Button Group.
+
+## Accessibility
+
+Button Group gives its container the `group` role. Use `aria-labelledby` to point to a visible heading or `aria-label` to describe what the actions apply to. Give each button its own accessible name.
+
+Press Tab and Shift+Tab to move between buttons. Check that you can see the entire focus ring, including the edges between buttons. Press Enter or Space to activate the focused button. The group adds no tab stop or arrow key controls.
+
+## Examples
+
+Choose the layout that fits the available width.
+
+### Default
+
+Buttons sit in a horizontal row with space between them. Narrow the window to see them wrap. Use `justifyContent` to align each row when the group has extra width.
+
+### Attached
+
+Set `attached` to connect adjacent buttons. The group stays on one line. If the buttons do not fit, use the default layout or move less common actions into a menu.
+
+### Icon
+
+When space is limited, use familiar icons, such as symbols for different graph types. Pair each icon with a [Tooltip](../tooltip/tooltip.mdx) so people can check its meaning. Give the button a name even when the tooltip is hidden.
+
+Turn on Bold and Italic, then turn off Bold. Italic stays on. Each button keeps its label and reports its own state with `aria-pressed`. A double border marks the active formats.
+
+### With Menu
+
+When space is limited or you have more than six actions, keep frequent actions visible. Open **Additional actions** to find Export, Share and Duplicate. Press Escape to return to the menu button.
+
+## States
+
+### Disabled
+
+Disable each unavailable action on its [Button](../button/button.mdx). All four actions here are disabled. Tab skips them. A loading button stays focusable and blocks activation until the action finishes.
+
+## Composition
+
+Use sentence case for labels. Keep two to six independent actions together. In an attached group, each Button needs to render directly inside the group so it can keep the outer corners round. A trigger that adds no wrapper, such as TooltipTrigger, works here.
+
+## API
+
+Follow the [installation instructions](../../../README.md#install) to set up React and Panda CSS. Install `@insert-ui/react` once and import `ButtonGroup` and `Button` from it.
+
+### ButtonGroup props
+
+- `children` (required, `ReactNode`) supplies the buttons in reading order.
+- `attached` (boolean) defaults to `false`. Separate buttons wrap with `space40` between rows and columns. Attached buttons stay one pixel apart in a single row.
+- `justifyContent` defaults to `flex-start`. Use `center`, `flex-end` or `space-between` to position separate buttons. Attached groups always start at the inline start edge.
+
+The group accepts a ref, HTML attributes, [Box style props](../box/box.mdx), `className` and `style`. Set styles for individual actions on each Button.
+
+### Migrate from Paste
+
+Insert renders a `div` and forwards the ref to that `HTMLDivElement`. The group still uses `inline-flex`. Move the group outside any paragraph. A browser ends the paragraph when it encounters a `div`, which can cause a hydration error.
+
+Remove Paste's `element` prop. Use Insert style props for appearance. Replace selectors that depend on `span` or `data-paste-element` with a class or data attribute that you set on the group. For example, set `className="file-actions"` and select `.file-actions`, or set `data-actions="files"` and select `[data-actions="files"]`.

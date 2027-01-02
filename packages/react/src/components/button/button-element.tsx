@@ -33,6 +33,10 @@ function blockClick(event: MouseEvent): void {
   event.stopPropagation();
 }
 
+function descriptions(existing?: string, generated?: string): string | undefined {
+  return [existing, generated].filter(Boolean).join(" ") || undefined;
+}
+
 interface ActionElementProps extends ComponentPropsWithRef<"button">, PressEvents {
   isPending: boolean;
 }
@@ -115,6 +119,7 @@ export function ActionElement({ isPending, ...props }: ActionElementProps): JSX.
 
   return (
     <AriaButton
+      aria-label={native["aria-label"]}
       className={className}
       id={id}
       isDisabled={disabled}
@@ -132,6 +137,7 @@ export function ActionElement({ isPending, ...props }: ActionElementProps): JSX.
       render={(aria) => (
         <button
           {...mergeProps(native, useAriaClick ? {} : { onClick: nativeClick }, aria)}
+          aria-describedby={descriptions(native["aria-describedby"], aria["aria-describedby"])}
           tabIndex={tabIndex ?? aria.tabIndex}
           // oxlint-disable-next-line react/button-has-type -- The default is "button".
           type={type}
@@ -176,7 +182,13 @@ export function AnchorElement({
       onPressStart={onPressStart}
       onPressUp={onPressUp}
       ref={ref}
-      render={(aria) => <a {...mergeProps(native, aria)} tabIndex={tabIndex ?? aria.tabIndex} />}
+      render={(aria) => (
+        <a
+          {...mergeProps(native, aria)}
+          aria-describedby={descriptions(native["aria-describedby"], aria["aria-describedby"])}
+          tabIndex={tabIndex ?? aria.tabIndex}
+        />
+      )}
       slot={slot}
       style={style}
     >

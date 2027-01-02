@@ -1,31 +1,26 @@
-import {
-  Disclosure,
-  DisclosureContent,
-  DisclosureHeading,
-  useDisclosureState,
-} from "@insert-ui/react";
+import { Disclosure, DisclosurePanel, DisclosureHeading } from "@insert-ui/react";
 import { useState } from "react";
 
 export default function WaitForAResponse() {
-  const disclosure = useDisclosureState();
+  const [expanded, setExpanded] = useState(false);
   const [waiting, setWaiting] = useState(false);
 
-  function toggle() {
+  function requestChange(next: boolean) {
     setWaiting(true);
     setTimeout(() => {
-      disclosure.toggle();
+      setExpanded(next);
       setWaiting(false);
     }, 500);
   }
 
-  const label = disclosure.visible ? "Hide with delay" : "Show with delay";
+  const label = expanded ? "Hide with delay" : "Show with delay";
 
   return (
-    <Disclosure state={{ ...disclosure, toggle }} variant="contained">
-      <DisclosureHeading as="h2" disabled={waiting} focusable variant="heading20">
+    <Disclosure isExpanded={expanded} onExpandedChange={requestChange} variant="contained">
+      <DisclosureHeading as="h2" isPending={waiting} variant="heading20">
         {waiting ? "Please wait..." : label}
       </DisclosureHeading>
-      <DisclosureContent>Disclosure content</DisclosureContent>
+      <DisclosurePanel>Disclosure content</DisclosurePanel>
     </Disclosure>
   );
 }

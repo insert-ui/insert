@@ -1,4 +1,4 @@
-import { Box, Label, Option, Select, Text } from "@insert-ui/react";
+import { Box, HelpText, Label, Option, Select, Text } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function KeepHelpShortExample() {
@@ -20,9 +20,7 @@ export default function KeepHelpShortExample() {
           <Option value="post">POST</Option>
           <Option value="put">PUT</Option>
         </Select>
-        <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-          HTTP action for voice webhook.
-        </Text>
+        <HelpText id={id + "-help0"}>HTTP action for voice webhook.</HelpText>
       </Box>
       <Box>
         <Text as="p" fontWeight="fontWeightBold" marginBottom="space30">
@@ -38,10 +36,10 @@ export default function KeepHelpShortExample() {
           <Option value="post">POST</Option>
           <Option value="put">PUT</Option>
         </Select>
-        <Text as="p" color="colorTextWeak" id={id + "-help1"} marginTop="space20">
+        <HelpText id={id + "-help1"}>
           HTTP action for voice webhook. This will be used to manage an incoming call. Please also
           configure your fallback url and method in case the primary handler fails.
-        </Text>
+        </HelpText>
       </Box>
     </Box>
   );

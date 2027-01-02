@@ -81,12 +81,12 @@ Pass the source as text. The component does not execute it.
 - `showLineNumbers` and `wrapLines` default to false. Wrapped lines keep one
   number per source line. Omit `maxLines` to show all lines or pass a positive integer.
 - Set `externalLink` to a URL to add a link that opens in a new tab.
-  The default `i18nLinkLabel` is “Open code block in new page”.
+  Supply `i18nLinkLabel` to name the link and explain that it opens a new tab.
 - `copyTextFormatter(code)` returns a string. By default, Copy writes the
   original string. Clipboard access requires a secure context and browser permission.
-- Set `i18nCopyLabelBefore` and `i18nCopyLabelAfter` to translate “Copy code block”
-  and “Copied!”. If the write fails, `i18nCopyLabelError` defaults to
-  “Copy failed. Select and copy the code manually.” The tooltip and screen
+- Supply all three translated copy labels. Use `i18nCopyLabelBefore` for the action,
+  `i18nCopyLabelAfter` for success and `i18nCopyLabelError` to explain how to copy
+  manually if the write fails. The tooltip and screen
   reader text return to the initial label after 1.5 seconds.
 
 ### Parts

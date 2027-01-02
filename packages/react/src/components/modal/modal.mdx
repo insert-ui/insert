@@ -1,0 +1,135 @@
+# Modal
+
+Use a modal to collect information or show details while people stay on the current page.
+
+## About Modals
+
+A modal opens over the page and blocks interaction with it. Use one when a task needs
+someone's full attention but they still need the context of the page.
+
+Open the modal and choose an author. Try each way to close it. Press Escape, use the
+close button in the header, select Cancel, click outside the dialog or select Done.
+
+## Accessibility
+
+Give the dialog an accessible name. Set `aria-labelledby` to the ID of the visible
+`ModalHeading`. You can also pass that ID as `ariaLabelledby`. If there is no visible
+heading, set `aria-label` on Modal.
+
+Keep every control needed to complete, cancel or acknowledge the task inside the dialog.
+Focus moves to the first tabbable control, usually the close button. Tab and Shift+Tab
+cycle through the controls in page order. Escape closes the top dialog. Focus returns
+to the previous control, including a control in a dialog underneath.
+
+## Examples
+
+### Default modal
+
+Use a header, a body and a footer.
+
+- Put a close button and a short heading in the header. Describe the action or information in two to four words on one line.
+- Use the body for supporting text, form controls or other content. Give each field a label.
+- Put the actions in the footer. Align them to the right so people can see how to continue on this page, on a new page or in the next step.
+
+The default width is 608 px at the default text size. This fits about 70 to 75 characters
+per line of [Paragraph](../paragraph/paragraph.mdx) text at 100% zoom.
+Below 608 px, the dialog fills the width and sits at the bottom of the screen.
+It grows with its content. At 90% of the viewport height, the body scrolls.
+Resize the window and check that the heading and actions stay visible.
+
+### Wide modal
+
+Use `size="wide"` for a two-column layout or a video player.
+Compare the document fields with the upload area. Below 816 px, the dialog
+returns to the default width of 608 px. All other sizing rules stay the same.
+
+### Setting initial focus
+
+Open the project dialog. Focus goes to Project Name so you can type immediately.
+Pass the same ref to `initialFocusRef` and to the focusable control inside the dialog.
+
+### Internationalization
+
+Translate the children of each part. Pass the translated close button name to
+`i18nDismissLabel` on ModalHeader. Open the Spanish example and check that
+the close button has the accessible name “Cerrar modal”.
+
+## Composition notes
+
+Start the heading with a verb. Expand on the heading in the body.
+For multiple sections, use [Heading](../heading/heading.mdx) with `variant="heading40"`.
+Put one or two actions in the footer. Place the primary action last on the right
+to show how to proceed.
+
+### Footer actions alignment
+
+Use the default end alignment for most tasks. ModalFooterActions uses
+`justify-content` to place Cancel and Save on the right in a left-to-right layout.
+
+### Footer actions left alignment
+
+Set `justify="start"` when the actions need to sit on the left.
+
+### Footer actions directional alignment
+
+Use two groups to separate Back from Cancel and Save. Align Back to the start
+and leave the other actions at the end.
+
+### When to use Modal
+
+Request information that people need to enter before they can continue.
+For a complex workflow, guide them through steps while they keep the original task in view.
+
+Use an alert dialog for critical warnings that require acknowledgement. People can
+dismiss a modal without reading the warning. For errors, follow the
+[error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx#L404).
+
+- State the purpose in the heading. Put details in the body.
+- Keep close, confirm and submit actions out of the body. Use a primary or destructive
+  [Button](../button/button.mdx) for the main footer action. If people only need to close
+  the dialog, use a secondary button or the header close button.
+- Use at most one primary and one secondary action. Offer Cancel to let people decline,
+  especially before a destructive action. People expect the secondary button to close
+  or cancel. For another action, add a third button or place it elsewhere.
+
+## API
+
+### Usage
+
+Install `@insert-ui/react` and import the parts you need. Open New Project and press
+Cancel. The application controls `isOpen`. Set it to false in `onDismiss` and in
+any footer action that completes the task.
+
+### Modal props
+
+- `Modal` takes children, `isOpen`, `onDismiss` and an accessible name. Escape, the
+  header close button and an outside press call `onDismiss`.
+- `size` accepts `default` or `wide`. Set `initialFocusRef` to change the first focus target.
+- `ModalHeader` requires `i18nDismissLabel` for the close button. `ModalHeading`
+  uses an h2 with `heading30` styles. Choose h1 through h6 with `as`.
+- `ModalBody` scrolls. Put `ModalFooterActions` inside `ModalFooter`.
+  Set `justify` to `start` or `end`. The default is `end`.
+- Use Insert style props, `className` or `style` on each visual part in place of Paste's
+  `element` names. Modal forwards its ref and styles to the dialog.
+
+### Custom dialogs
+
+Use `ModalDialogOverlay` for the backdrop and `ModalDialogContent` for the named dialog.
+Pass `isOpen` and `onDismiss` to the overlay. Without a dismiss handler, provide an
+explicit action inside the dialog to close it. Modal supplies `ModalContext` with
+`onDismiss` for the header and custom close controls.
+
+For unstyled dialogs, import `ModalOverlay` and `Modal` from `react-aria-components/Modal`
+and `Dialog` from `react-aria-components/Dialog`. React Aria manages the portal, scroll lock,
+focus containment and focus return. Its Dialog focuses the container unless a child
+already has focus. Insert moves focus to the first control or your chosen target.
+
+The portal opens under the document body by default. If a theme applies to only part
+of the page, use React Aria's `UNSAFE_PortalProvider` as in the examples to keep the
+dialog inside that theme.
+
+### Migrating from Paste
+
+Remove `allowPinchZoom`. Pinch zoom stays enabled while React Aria locks page scrolling.
+Pass `i18nDismissLabel` to every `ModalHeader`. Insert has no default English label.
+Use your app's translation for “Close modal”.
