@@ -1,4 +1,4 @@
-import { Box, InlineControlGroup } from "@insert-ui/react";
+import { Box, Checkbox, InlineControlGroup } from "@insert-ui/react";
 
 export default function HorizontalAllOptions() {
   return (
@@ -11,15 +11,9 @@ export default function HorizontalAllOptions() {
         orientation="horizontal"
         required
       >
-        <label>
-          <input type="checkbox" /> Voice
-        </label>
-        <label>
-          <input type="checkbox" /> SMS
-        </label>
-        <label>
-          <input type="checkbox" /> Fax
-        </label>
+        <Checkbox>Voice</Checkbox>
+        <Checkbox>SMS</Checkbox>
+        <Checkbox>Fax</Checkbox>
       </InlineControlGroup>
     </Box>
   );

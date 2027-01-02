@@ -23,7 +23,7 @@ function withInput(selector: string, state: string) {
 }
 
 const hoverGuard = {
-  "&:where(:not(:disabled, [aria-disabled=true], [data-rac]:not([data-hovered])))":
+  "&:where(:not(:disabled, [aria-disabled=true], [data-rac]:not([data-hovered]), [data-insert-input-state]:has(> input:disabled)))":
     "@slot" as const,
 };
 
@@ -78,7 +78,10 @@ export const states = {
   _hover: { "&:hover, &[data-hovered]": hoverGuard },
   _invalid: withInput("&:invalid, &[aria-invalid=true]", ":is(:invalid, [aria-invalid=true])"),
   _last: "&:last-of-type",
-  _mixed: "&:indeterminate, &[aria-checked=mixed]",
+  _mixed: withInput(
+    "&:indeterminate, &[aria-checked=mixed]",
+    "[type=checkbox]:is(:indeterminate, [aria-checked=mixed])",
+  ),
   _notFirst: "&:not(:first-of-type)",
   _notLast: "&:not(:last-of-type)",
   _odd: "&:nth-of-type(odd)",
