@@ -1,0 +1,193 @@
+# Badge
+
+Use a Badge to highlight an attribute or count so people can identify it quickly.
+
+## Overview
+
+Compare the labels and counts. The shape distinguishes a count from a text label.
+
+## About Badge
+
+Mark a feature as **Beta**, distinguish **Inbound** from **Outbound** calls or show
+the number of new messages. Keep the label to one to three words. You can add
+an [Icon](../icon/icon.mdx) before the text.
+
+## Accessibility
+
+Read the label without its color. Can you tell what happened? Use clear text
+and reinforce a status with a matching icon. Make the icon decorative when
+the text already gives its meaning. Give a count context, such as “Invitations”.
+If the context is only visual, add [screen reader text](../screen-reader-only/screen-reader-only.mdx).
+
+Use a static label for a fact. Use a link for navigation and a button for an
+action. To let people select a status, use a Status Menu. Badge alone provides
+no choices or selection behavior.
+
+## Examples
+
+### Neutral
+
+Use `neutral` for a fact that needs no judgment. An information icon is optional.
+
+### Warning
+
+Use `warning` to draw attention to something people need to know to prevent
+an error. Put a warning triangle before the label.
+
+### Error Badge
+
+Use `error` for a broken state. Put an error icon before the text.
+Only use this label if the page also explains how to fix the problem.
+For example, pair “Token missing” with “Create a token in Settings”.
+See the [error state pattern](https://paste.twilio.design/patterns/error-state) for help writing the message.
+
+### Success Badge
+
+Use `success` for a completed task or a good state. A check mark helps people
+recognize success.
+
+### New Badge
+
+Use `new` for new, beta, pilot or experimental features. Add a sparkles icon
+to draw attention to the release.
+
+### Migrate a subaccount label
+
+Paste reserved `subaccount` for the Twilio Console. Insert has no equivalent.
+Keep the account type in the text. Choose `neutral` for a fact or a decorative
+variant to distinguish account types. If the label describes a problem,
+choose the variant that describes its severity.
+
+### Decorative
+
+Use `decorative10`, `decorative20`, `decorative30` and `decorative40` to
+distinguish categories without implying a warning, error or success.
+If you add a capability icon, put it first.
+
+### Brand
+
+Use `brand10`, `brand20` and `brand30` sparingly to promote a related product
+or pricing plan. For example, show Communications, SendGrid or Segment
+to customers who already use another platform such as Flex.
+
+### Counter
+
+Use `neutral_counter` for totals such as pending invitations.
+Use `error_counter` for errors. Badge adds the error icon automatically.
+Use `notification_counter` for new or unread messages, notifications or updates.
+
+### Badge with anchor functionality
+
+Set `as="a"` and supply `href`. Tab to **Info** and press Enter to open
+Twilio documentation in a new tab.
+
+### Badge with button functionality
+
+Set `as="button"` and supply `onClick` for an in-page action.
+Press Enter or Space on the first **Beta** button to open a modal dialog.
+Choose **Got it** to close it. The second **Beta** button opens a popover
+with the same details. Press Escape to dismiss it.
+
+### Small Badges
+
+Use `size="small"` only when vertical space is limited. Choose the variant
+as you would for the default size.
+
+## Composition notes
+
+Keep labels on one line. Aim for one to three words and fewer than 20
+characters. Numbers also work. Use sentence case and the same grammar
+across a set. For example, use adjectives for all statuses.
+
+## Use cases
+
+### Call attention to attributes of table items
+
+Scan the Direction column to find inbound calls without reading each call ID.
+
+### Identify an item as a beta release
+
+Choose **Beta** beside Emergency Calling to learn what the release means.
+
+### Highlight products
+
+Choose **Always** or **Never**. The labels tell you which products the
+recording setting affects.
+
+### Show an invitation count
+
+The Invitations tab shows the count before you open it. Use the arrow keys
+to move between tabs.
+
+## Do and don't
+
+### Choose a Badge
+
+Use Badge for a feature attribute such as Beta. Display Pill and Form Pill
+serve other purposes, such as listing values.
+
+### Keep labels short
+
+A short sentence-case label is easy to scan. Put longer explanations outside the Badge.
+
+### Use one line
+
+Keep the children inline. Line breaks make a label harder to read alongside its neighbors.
+
+### Reserve status colors
+
+Use warning for an expiring token and error for a missing token. Call direction
+has no severity. Use decorative variants for inbound and outbound calls.
+
+### Match the icon
+
+Use a warning triangle for a warning. An information icon suggests a different
+meaning. Decorative variants can use any icon that describes the category.
+
+### Put the icon first
+
+A leading icon lets people scan a set of labels by shape. Keep it before the text.
+
+### Explain the problem
+
+“Token missing” explains the problem. “Token” leaves people guessing what the red color means.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup instructions](https://insert-ui.dev).
+
+```tsx
+import { Badge } from "@insert-ui/react";
+
+<Badge as="span" variant="neutral">
+  Default Badge
+</Badge>;
+```
+
+### Badge props
+
+- `children` is required. Supply translated text or a count. Badge resizes
+  direct Insert icons beside the text to `sizeIcon10`.
+- `variant` is required. Choose a value from the examples. The exported
+  `BadgeVariants` array also includes the legacy values `default` (body colors)
+  and `info` (neutral colors).
+- `size` defaults to `default`. Use `small` for less padding.
+- `as` is required. Use `span` for text, `a` with a required `href` string
+  for a link or `button` with a required `onClick` handler for an action.
+  Only links accept `href`. Only buttons accept `onClick`.
+- HTTP and HTTPS links default to `target="_blank"` and `rel="noreferrer noopener"`.
+  You can override both. Buttons default to `type="button"`.
+- `element` sets `data-paste-element` and defaults to `BADGE`. The automatic
+  error icon adds `_ICON` to that name.
+- `ref` points to the span, anchor or button. Pass native attributes, ARIA
+  attributes, [Box style props](../box/box.mdx), responsive values, states,
+  `className` and `style` directly to Badge.
+
+### Types and helpers
+
+Use `BadgeProps` for the full union. Insert also exports `BadgeBaseProps`,
+`BadgeButtonProps`, `BadgeSpanProps` and `BadgeSizes`.
+For custom compositions, `useResizeChildIcons(children)` sizes icons beside text.
+Use `badgeBaseStyles` for layout, `badgeVariantStyles[variant]` for colors
+and `badgeButtonStyles[variant]` for the bottom edge.
+`getBadgeButtonStyles(variant)` includes the edge, pointer, hover and focus styles.
