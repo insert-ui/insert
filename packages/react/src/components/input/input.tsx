@@ -28,8 +28,11 @@ const FieldDisplay = /* @__PURE__ */ styled(Box<"div">, {
   base: { display: { base: "contents" } },
 });
 
-export function Input({
+export const Input: (props: InputProps) => JSX.Element = InputField;
+
+export function InputField({
   display,
+  frameElement,
   i18nStepDownLabel,
   i18nStepUpLabel,
   insertAfter,
@@ -38,13 +41,14 @@ export function Input({
   type = "text",
   variant = "default",
   ...props
-}: InputProps): JSX.Element {
+}: InputProps & { frameElement?: string }): JSX.Element {
   const input = useObjectRef(ref);
   const { disabled, hasError, hidden, readOnly, step } = props;
 
   return (
     <FieldDisplay display={type === "hidden" || hidden ? "none" : display}>
       <InputBox
+        data-paste-element={frameElement}
         disabled={disabled}
         hasError={hasError}
         insertAfter={insertAfter}
