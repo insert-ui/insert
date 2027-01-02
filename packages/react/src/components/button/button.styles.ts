@@ -1,14 +1,48 @@
 import { cva } from "../../../styled-system/css/index.js";
 
+const squareStart = {
+  borderEndStartRadius: "borderRadius0",
+  borderStartStartRadius: "borderRadius0",
+} as const;
+
+const squareEnd = {
+  borderEndEndRadius: "borderRadius0",
+  borderStartEndRadius: "borderRadius0",
+} as const;
+
 export const buttonStyles = /* @__PURE__ */ cva({
   base: {
     _active: { textDecoration: "none" },
     _focus: { boxShadow: "shadowFocus", textDecoration: "none" },
     _hover: { textDecoration: "none" },
+    "@layer button": {
+      "[data-insert-attached] > &": {
+        "&:disabled": { zIndex: "zIndex0" },
+        "&:focus": { zIndex: "zIndex30" },
+        '&:not(:disabled, :focus):is(:hover, [aria-pressed="true"])': { zIndex: "zIndex20" },
+        lg: {
+          '&:has(~ [data-insert-button~="lg"])': squareEnd,
+          '&:is([data-insert-button~="lg"] ~ *)': squareStart,
+        },
+        mdOnly: {
+          '&:has(~ [data-insert-button~="md"])': squareEnd,
+          '&:is([data-insert-button~="md"] ~ *)': squareStart,
+        },
+        smDown: {
+          '&:has(~ [data-insert-button~="base"])': squareEnd,
+          '&:is([data-insert-button~="base"] ~ *)': squareStart,
+        },
+        smOnly: {
+          '&:has(~ [data-insert-button~="sm"])': squareEnd,
+          '&:is([data-insert-button~="sm"] ~ *)': squareStart,
+        },
+        zIndex: "zIndex10",
+      },
+      borderRadius: "borderRadius20",
+    },
     appearance: "none",
     background: "none",
     border: "none",
-    borderRadius: "borderRadius20",
     display: "inline-block",
     fontFamily: "inherit",
     fontWeight: "fontWeightSemibold",
@@ -312,34 +346,34 @@ export const buttonStyles = /* @__PURE__ */ cva({
       variant: "reset",
     },
     {
-      css: { borderRadius: "borderRadius20", textAlign: "left" },
+      css: { "@layer button": { borderRadius: "borderRadius20" }, textAlign: "left" },
       variant: ["link", "destructive_link", "inverse_link"],
     },
   ],
   variants: {
     fullWidth: { true: { width: "[100%]" } },
     size: {
-      circle: { borderRadius: "borderRadiusCircle", padding: "space30" },
-      circle_small: { borderRadius: "borderRadiusCircle", padding: "space20" },
+      circle: { "@layer button": { borderRadius: "borderRadiusCircle" }, padding: "space30" },
+      circle_small: { "@layer button": { borderRadius: "borderRadiusCircle" }, padding: "space20" },
       default: {
-        borderRadius: "borderRadius30",
+        "@layer button": { borderRadius: "borderRadius30" },
         fontSize: "fontSize30",
         lineHeight: "lineHeight20",
         paddingX: "space40",
         paddingY: "space30",
       },
-      icon: { borderRadius: "borderRadius30", padding: "space30" },
-      icon_small: { borderRadius: "borderRadius30", padding: "space20" },
+      icon: { "@layer button": { borderRadius: "borderRadius30" }, padding: "space30" },
+      icon_small: { "@layer button": { borderRadius: "borderRadius30" }, padding: "space20" },
       reset: { borderWidth: "borderWidth0", fontSize: "inherit", padding: "space0" },
       rounded_small: {
-        borderRadius: "borderRadiusPill",
+        "@layer button": { borderRadius: "borderRadiusPill" },
         fontSize: "fontSize30",
         lineHeight: "lineHeight20",
         paddingX: "space30",
         paddingY: "space20",
       },
       small: {
-        borderRadius: "borderRadius30",
+        "@layer button": { borderRadius: "borderRadius30" },
         fontSize: "fontSize30",
         lineHeight: "lineHeight20",
         paddingX: "space30",

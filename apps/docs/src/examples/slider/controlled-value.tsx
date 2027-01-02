@@ -1,4 +1,4 @@
-import { Form, FormControl, Label, Slider, Text } from "@insert-ui/react";
+import { Form, FormControl, HelpText, Label, Slider, Text } from "@insert-ui/react";
 import { useId, useState } from "react";
 
 const percent = new Intl.NumberFormat("en-US", { style: "percent" });
@@ -23,7 +23,7 @@ export default function ControlledValue() {
           step={0.01}
           value={value}
         />
-        <Text id={id + "-help"}>Increase opacity to make the image less transparent.</Text>
+        <HelpText id={id + "-help"}>Increase opacity to make the image less transparent.</HelpText>
         <Text as="output" htmlFor={id}>
           {percent.format(value)}
         </Text>

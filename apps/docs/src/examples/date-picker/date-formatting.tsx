@@ -1,4 +1,12 @@
-import { Anchor, Box, DatePicker, Input, Label, Text, formatReturnDate } from "@insert-ui/react";
+import {
+  Anchor,
+  Box,
+  DatePicker,
+  HelpText,
+  Input,
+  Label,
+  formatReturnDate,
+} from "@insert-ui/react";
 import { useId, useState } from "react";
 
 export default function DateFormatting() {
@@ -39,7 +47,7 @@ export default function DateFormatting() {
           }
         }}
       />
-      <Text as="p" color="colorTextWeak" id={help} marginTop="space20">
+      <HelpText id={help}>
         Enter a date above.{" "}
         <Anchor
           href="https://www.sahistory.org.za/article/history-apartheid-south-africa"
@@ -48,7 +56,7 @@ export default function DateFormatting() {
         >
           Read more about Apartheid in South Africa
         </Anchor>
-      </Text>
+      </HelpText>
       <Box as="output" display="block" marginTop="space60">
         Return value when you change the date: {value}
       </Box>

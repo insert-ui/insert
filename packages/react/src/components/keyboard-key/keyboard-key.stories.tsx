@@ -3,11 +3,19 @@ import {
   Button,
   KeyboardKey,
   KeyboardKeyGroup,
+  Modal,
+  ModalHeader,
+  ModalHeading,
+  ModalBody,
+  ModalFooter,
+  ModalFooterActions,
+  Paragraph,
   Stack,
   useKeyCombination,
   useKeyCombinations,
 } from "@insert-ui/react";
-import { useRef, useState } from "react";
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
+import { useId, useRef, useState } from "react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Keyboard Key" });
@@ -102,10 +110,12 @@ function Commands() {
 export const MultipleCombinations = meta.story({ render: () => <Commands /> });
 
 function AuthorDialog() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const container = useRef<HTMLDivElement>(null);
+  const [isOpen, setOpen] = useState(false);
+  const id = useId();
 
   function open() {
-    dialog.current?.showModal();
+    setOpen(true);
   }
 
   const state = useKeyCombination({
@@ -123,16 +133,28 @@ function AuthorDialog() {
         <KeyboardKey keyEvent="Control">Control</KeyboardKey>
         <KeyboardKey keyEvent="k">K</KeyboardKey>
       </KeyboardKeyGroup>
-      <dialog aria-labelledby="author" ref={dialog}>
-        <h2 id="author">Choose an author</h2>
-        <p>
-          “If there’s a book that you want to read, but it hasn’t been written yet, then you must
-          write it.” — Toni Morrison
-        </p>
-        <Button onPress={() => dialog.current?.close()} variant="secondary">
-          Cancel
-        </Button>
-      </dialog>
+      <Box ref={container}>
+        <UNSAFE_PortalProvider getContainer={() => container.current}>
+          <Modal aria-labelledby={id} isOpen={isOpen} onDismiss={() => setOpen(false)}>
+            <ModalHeader i18nDismissLabel="Close modal">
+              <ModalHeading id={id}>Choose an author</ModalHeading>
+            </ModalHeader>
+            <ModalBody>
+              <Paragraph>
+                “If there’s a book that you want to read, but it hasn’t been written yet, then you
+                must write it.” — Toni Morrison
+              </Paragraph>
+            </ModalBody>
+            <ModalFooter>
+              <ModalFooterActions>
+                <Button onPress={() => setOpen(false)} variant="secondary">
+                  Cancel
+                </Button>
+              </ModalFooterActions>
+            </ModalFooter>
+          </Modal>
+        </UNSAFE_PortalProvider>
+      </Box>
     </Stack>
   );
 }

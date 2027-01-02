@@ -51,6 +51,8 @@ export function insertConfig(include: Array<string>) {
     theme: {
       breakpoints: { lg: "1232px", md: "1024px", sm: "400px" },
       keyframes: {
+        insertModalFade: { from: { opacity: 0 }, to: { opacity: 1 } },
+        insertModalScale: { from: { transform: "scale(0.675)" }, to: { transform: "scale(1)" } },
         insertSkeletonLoader: {
           "0%": { transform: "translateX(-100%) skew(155deg)" },
           "50%, 100%": { transform: "translateX(100%) skew(155deg)" },

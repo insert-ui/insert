@@ -24,6 +24,8 @@ export * from "./components/pagination/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/button-group/index.ts";
+
 export * from "./components/disclosure/index.ts";
 
 export * from "./components/toggle-button/index.ts";
@@ -72,6 +74,8 @@ export * from "./components/text/index.ts";
 
 export * from "./components/detail-text/index.ts";
 
+export * from "./components/help-text/index.ts";
+
 export * from "./components/textarea/index.ts";
 
 export * from "./components/time-picker/index.ts";
@@ -94,6 +98,8 @@ export * from "./components/chat-composer/index.ts";
 
 export * from "./components/media-object/index.ts";
 
+export * from "./components/modal/index.ts";
+
 export * from "./components/form/index.ts";
 
 export * from "./components/flex/index.ts";
@@ -107,6 +113,8 @@ export * from "./components/display-heading/index.ts";
 export * from "./components/heading/index.ts";
 
 export * from "./components/code-block/index.ts";
+
+export * from "./components/editable-code-block/index.ts";
 
 export * from "./components/table/index.ts";
 

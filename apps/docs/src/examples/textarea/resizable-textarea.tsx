@@ -1,4 +1,4 @@
-import { Box, Label, Text, TextArea } from "@insert-ui/react";
+import { Box, HelpText, Label, TextArea } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function Example() {
@@ -18,9 +18,7 @@ export default function Example() {
         required
         resize="vertical"
       />
-      <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
-        Enter at least 120 characters.
-      </Text>
+      <HelpText id={id + "-help"}>Enter at least 120 characters.</HelpText>
     </Box>
   );
 }

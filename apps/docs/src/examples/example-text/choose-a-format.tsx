@@ -2,6 +2,7 @@ import {
   Box,
   CodeBlock,
   ExampleText,
+  HelpText,
   InlineCode,
   InputBox,
   TBody,
@@ -88,7 +89,9 @@ export default function ChooseAFormat() {
                 type="email"
               />
             </InputBox>
-            <span id={id + "-help"}>Use your work email address.</span>
+            <HelpText id={id + "-help"} marginTop="space0">
+              Use your work email address.
+            </HelpText>
           </Td>
         </Tr>
         <Tr>
