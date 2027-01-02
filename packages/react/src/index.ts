@@ -76,6 +76,8 @@ export * from "./components/truncate/index.ts";
 
 export * from "./components/paragraph/index.ts";
 
+export * from "./components/page-header/index.ts";
+
 export * from "./components/example-text/index.ts";
 
 export * from "./components/blockquote/index.ts";
@@ -83,6 +85,8 @@ export * from "./components/blockquote/index.ts";
 export * from "./components/stack/index.ts";
 
 export * from "./components/chat-log/index.ts";
+
+export * from "./components/chat-composer/index.ts";
 
 export * from "./components/media-object/index.ts";
 
