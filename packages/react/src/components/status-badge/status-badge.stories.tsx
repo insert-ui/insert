@@ -60,7 +60,7 @@ export const Overrides = meta.story({
   render: () => (
     <StatusBadge
       color={{ md: "colorText" }}
-      display={{ md: "inline-flex" }}
+      display={{ md: "flex" }}
       paddingX={{ md: "space60" }}
       variant="ProcessDraft"
     >

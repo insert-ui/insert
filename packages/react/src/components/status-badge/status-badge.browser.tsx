@@ -56,6 +56,24 @@ for (const size of ["default", "small", "borderless"] as const) {
   });
 }
 
+test("a status stays on the same line as the surrounding paragraph text", () => {
+  render(
+    <p>
+      <span>Invoice marked</span> <StatusBadge variant="ProcessDraft">Draft</StatusBadge>{" "}
+      <span>today</span>
+    </p>,
+  );
+
+  const before = page.getByText("Invoice marked").element().getBoundingClientRect();
+  const badge = page.getByText("Draft").element().getBoundingClientRect();
+  const after = page.getByText("today").element().getBoundingClientRect();
+
+  expect(badge.left).toBeGreaterThan(before.right);
+  expect(badge.right).toBeLessThan(after.left);
+  expect(badge.top).toBeLessThan(before.bottom);
+  expect(badge.bottom).toBeGreaterThan(after.top);
+});
+
 test("a narrow badge keeps its base styles and accepts responsive, state and inline styles", async () => {
   await page.viewport(360, 640);
   const ref = createRef<HTMLSpanElement>();
@@ -66,7 +84,7 @@ test("a narrow badge keeps its base styles and accepts responsive, state and inl
         _hover={{ backgroundColor: "colorBackgroundWeak" }}
         className="custom"
         color={{ md: "colorTextSuccess" }}
-        display={{ md: "inline-flex" }}
+        display={{ md: "flex" }}
         element="TAREA"
         paddingX={{ md: "space60" }}
         ref={ref}
@@ -84,13 +102,13 @@ test("a narrow badge keeps its base styles and accepts responsive, state and inl
   expect(ref.current).toBe(badge);
   expect(badge).toHaveClass("custom");
   expect(badge).toHaveAttribute("data-paste-element", "TAREA");
-  expect(computed(badge, "display")).toBe("flex");
+  expect(computed(badge, "display")).toBe("inline-flex");
   expect(computed(badge, "padding-left")).toBe("8px");
   expect(computed(badge, "color")).toBe(resolve("color", textColors.colorTextNeutral));
   expect(computed(badge, "font-weight")).toBe("500");
   await expect.element(page.getByText("Oculto")).not.toBeVisible();
   await page.viewport(1024, 768);
-  expect(computed(badge, "display")).toBe("inline-flex");
+  expect(computed(badge, "display")).toBe("flex");
   expect(computed(badge, "padding-left")).toBe("20px");
   expect(computed(badge, "color")).toBe(resolve("color", textColors.colorTextSuccess));
   await userEvent.hover(badge);

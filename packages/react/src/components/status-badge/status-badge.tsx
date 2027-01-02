@@ -19,7 +19,7 @@ export type StatusBadgeProps = Omit<BadgeSpanProps, "as"> & {
 };
 
 const styles = /* @__PURE__ */ cva({
-  base: { "@layer badge": { ...badgeBaseStyles, display: "flex" } },
+  base: { "@layer badge": badgeBaseStyles },
   variants: {
     badgeSize: {
       borderless: { "@layer badge": { paddingX: "space0", paddingY: "space0" } },
