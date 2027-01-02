@@ -116,6 +116,8 @@ export * from "./components/media-object/index.ts";
 
 export * from "./components/modal/index.ts";
 
+export * from "./components/alert-dialog/index.ts";
+
 export * from "./components/form/index.ts";
 
 export * from "./components/flex/index.ts";

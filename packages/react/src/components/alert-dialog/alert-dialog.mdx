@@ -1,0 +1,69 @@
+# Alert Dialog
+
+Use an alert dialog when someone must acknowledge a message or confirm a decision before they can continue.
+
+## About Alert Dialogs
+
+An alert dialog blocks the page until the person responds. Use it to confirm a
+[permanent deletion](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/delete/index.mdx) or announce a maintenance
+window that will interrupt work. Use a [regular alert](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/alert/index.mdx) when the message can wait.
+Use a [Modal](../modal/modal.mdx) for a task such as filling in a form.
+
+Keep error messages near the problem. If people must close a dialog to fix an error,
+they lose the instructions they need. See how to
+[choose an error message](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx#L404).
+
+Open the dialog. Click outside it. The dialog stays open until you cancel or submit.
+
+## Accessibility
+
+Keep every control needed to respond inside the dialog. The visible heading names
+the `alertdialog`. The body supplies its accessible description. State the consequence
+before asking for a decision. Use an action label such as “Delete” that says what will happen.
+
+React Aria moves focus to the dialog. Press Tab to reach Cancel in this example.
+Tab and Shift+Tab cycle through the controls in page order. Cancel or Escape closes
+the dialog without confirmation. Focus returns to the control that opened it.
+
+## Examples
+
+### Default alert dialog
+
+Check the application before you submit it. You cannot change it afterwards.
+Select Cancel to go back or Submit to confirm. These examples close the dialog
+without sending or deleting data.
+
+### Destructive alert dialog
+
+Use the destructive style for a permanent change. Open Delete user data.
+Read the warning and check that only Delete has the destructive style inside the dialog.
+
+### Open an alert dialog from a modal
+
+Open the modal and select Submit. Press Escape once to return to Submit in
+the modal. Press it again to return to Open modal on the page.
+
+## API
+
+Install `@insert-ui/react` and `react-aria-components`. Import `AlertDialog` and
+`Button` from `@insert-ui/react` and `DialogTrigger` from `react-aria-components/Dialog`.
+Put the trigger button and alert dialog inside `DialogTrigger`.
+
+- Supply a `heading` string and `children` for the message. Children can also be a function that receives `{ close }`.
+- Supply translated strings for `i18nDismissLabel` and `i18nConfirmLabel`. The button text also names each action for assistive technology.
+- Supply `onConfirm(close, event)`. It receives the React Aria close function and press event. Call `close()` after success. Keep the dialog open if the person needs to correct an entry.
+- Set `destructive` to give confirmation the destructive Button style. Set `isConfirmDisabled` while a required step is incomplete. Both default to false.
+- Pass Dialog attributes, `render`, a ref, Insert style props, `className` and `style` to the dialog section. Use `overlayProps` for React Aria ModalOverlay options such as `isKeyboardDismissDisabled` or `restoreFocus`. Outside clicks do not dismiss it by default.
+- For a theme on part of a page, use `UNSAFE_PortalProvider` as in the examples to keep the overlay inside that theme.
+
+### Migrate from Paste
+
+Move `isOpen` and dismissal state to `DialogTrigger` with `onOpenChange`.
+For uncontrolled use, omit both or set `defaultOpen`. Without a trigger, pass
+state through `overlayProps`. Replace `onDismiss` with the close transition in
+`onOpenChange`, which also runs after successful confirmation.
+
+Replace `onConfirmLabel` and `onDismissLabel` with the two translated labels.
+Replace the deprecated `onConfirmDisabled` with `isConfirmDisabled`. It works for
+both button styles. Replace `element` customization with style props. React Aria
+handles the keyboard, focus and portal without a separate dialog state hook.
