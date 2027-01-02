@@ -1,0 +1,205 @@
+# Form Pill Group
+
+Use a Form Pill Group to let people select or remove items while they edit a collection.
+
+## About Form Pill Group
+
+Use pills for multiple selections. Show filters that apply across several
+fields, or put the group beside one input, such as a combobox, to show its
+selected values. These product pills show options before you add selection or removal.
+
+## Accessibility
+
+Give the group a descriptive `aria-label`. Use `i18nKeyboardControls` to
+explain the actions the group supports. Screen readers announce these
+instructions with the group.
+
+### Keyboard navigation
+
+Tab moves to one pill in the group. Press Tab again to leave the group.
+The close icon accepts clicks and has no separate tab stop.
+
+| Key                 | Action                                       |
+| ------------------- | -------------------------------------------- |
+| Left or Right Arrow | Move between pills. Focus wraps at each end. |
+| Home or End         | Move to the first or last pill.              |
+| Enter               | Run the action supplied through `onAction`.  |
+| Space               | Toggle a selectable pill.                    |
+| Delete or Backspace | Remove a dismissible pill.                   |
+
+React Aria moves focus to a remaining option after removal. If you remove
+the final pill beside an input, focus that input in the removal handler.
+The Dismissible example shows how. For right-to-left navigation, set
+the page direction and use React Aria's `I18nProvider` with the app locale.
+
+[Watch the silent keyboard demonstration](https://www.loom.com/share/2a35ee0a056345f6bab712359dbcf7b0).
+
+## Form Pill vs. Display Pill
+
+Choose a [Display Pill Group](../display-pill-group/display-pill-group.mdx)
+for a read-only list. Choose a Form Pill Group to edit the collection.
+
+| Feature                                  | Display Pill | Form Pill |
+| ---------------------------------------- | ------------ | --------- |
+| View saved data                          | Yes          | No        |
+| List and list item semantics             | Yes          | No        |
+| Link to a page                           | Yes          | No        |
+| Edit data in a form                      | No           | Yes       |
+| Listbox and option semantics             | No           | Yes       |
+| Move focus between items with arrow keys | No           | Yes       |
+| Select a pill                            | No           | Yes       |
+| Perform an action                        | No           | Yes       |
+| Remove a pill                            | No           | Yes       |
+
+## Examples
+
+### Basic
+
+Give each option a stable `id`. These pills are static. Compare Voice with
+Video and Verify. You can put an icon or avatar before the text. Set
+`textValue` for rich content so people can type a name to find it.
+
+### Large
+
+Use `size="large"` only for approved uses such as [filters](https://paste.twilio.design/patterns/filter).
+Compare the height, text and gaps with the basic example.
+
+### Selectable
+
+Use `selectionMode="multiple"` to let people select and deselect options.
+Keep a set of item IDs in your app. Pass the set to `selectedKeys` and
+update it through `onSelectionChange`. Click MMS or press Space to
+deselect it. Select Fax and check the new set.
+
+### Dismissible
+
+Supply `onDismiss` to show a close icon. Click the icon or focus Phone
+Numbers and press Delete or Backspace. The handler removes the value from
+the app's list. The pill stays out of the group until the app adds it again.
+
+### Selectable and dismissible
+
+Keep the list and the selected values in sync. Remove Interconnect and
+check that the app also removes it from the selection. This example has no undo.
+
+#### Mouse navigation
+
+Click the pill to change the selection. Click the close icon to call only `onDismiss`.
+
+#### Select and remove with the keyboard
+
+Press Space to select or deselect. Press Delete or Backspace to remove.
+
+### Tree variant for filters
+
+Reserve these triggers for approved uses such as filters that reveal more
+options. Paste used a tree and tree items for this example. In Insert,
+use listbox options and handle `onAction` on the group. Click Video or press
+Enter to reveal a field for that filter. Tab to the field to edit it.
+Use React Aria Tree directly for hierarchical data.
+
+### Internationalization
+
+Translate the group name and the pill children. Supply the hidden instructions
+through `i18nKeyboardControls`. Supply `i18nErrorLabel` for each error pill.
+In this French example, a screen reader announces “Erreur” before tennis and skiing.
+
+## States
+
+### Default or unselected
+
+A pill starts unselected. It can be static or ready for selection.
+
+### Selected
+
+Pass item IDs to `selectedKeys` to show which options apply. All three products are selected here.
+
+### Error
+
+Use `variant="error"` when someone must correct an item. An error icon
+appears before the content. Compare Voice with the selected Video pill.
+For a form field, add a message below the field that explains how to fix
+the problem. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### Disabled
+
+Use `isDisabled` on one item or `disabledKeys` on the group for unavailable options.
+By default, navigation skips disabled options. People cannot select or remove them.
+
+## Composition notes
+
+### Truncating text
+
+Keep each label on one line. Narrow the container to move whole pills
+onto the next row. If a label is still too long, limit its width and use
+[Truncate](../truncate/truncate.mdx). Hover to see the full name.
+
+### Adding an avatar
+
+Use at most one [Avatar](../avatar/avatar.mdx) before or after the text.
+Prefer the start. Use a photo like Customer or an icon like Agent.
+Wide initials can get cut off at this size.
+
+### Adding an icon
+
+Use at most one [Icon](../icon/icon.mdx) before or after the text.
+Prefer the start so the labels line up. Mark the icon as decorative
+when it repeats the text.
+
+### When to use a Form Pill Group
+
+- Use Form Pills in a form or editor. Show selections across filters or
+  from one combobox. Use Display Pills on read-only pages.
+- Put only `FormPill` elements directly inside `FormPillGroup`. Do not
+  wrap a pill in another component or HTML element.
+
+## API
+
+Run `npm install @insert-ui/react` and follow the
+[installation instructions](../../../README.md#install) to set up Panda CSS.
+See [Basic](#basic) for a complete form.
+
+```tsx
+import { FormPill, FormPillGroup } from "@insert-ui/react";
+```
+
+### Migrate from Paste
+
+Remove `useFormPillState`, its state types and the spreads from the group
+and items. React Aria now manages the collection, focus and keyboard input.
+Replace `selected` and `onSelect` with selection by ID on the group.
+Replace `disabled` with `isDisabled`. Replace the tree variant with
+[filter actions](#tree-variant-for-filters). Supply translations for keyboard
+instructions and errors. Insert has no English defaults.
+
+### FormPillGroup props
+
+`FormPillGroupProps<T>` accepts the [React Aria ListBox API](https://react-aria.adobe.com/ListBox).
+The ref points to the listbox div.
+
+- Supply `aria-label` or `aria-labelledby` and `i18nKeyboardControls`.
+  The instructions supplement any `aria-describedby` references.
+- Pass static children or use `items` with a function that renders a pill for each record.
+- `selectionMode` defaults to `none`. Choose `single` or `multiple` to enable selection.
+  Use `defaultSelectedKeys` for initial selection or control `selectedKeys` with
+  `onSelectionChange`. React Aria can return a set of keys or `"all"`.
+- `orientation` defaults to `horizontal`. Set `shouldFocusWrap={false}` to stop at each end.
+- `display` defaults to `flex`. Use `inline-flex` for an inline group.
+- `size` defaults to `default` with `space20` between pills and rows.
+  Use `large` for taller pills with `space30` gaps.
+- `element` sets `data-paste-element` and defaults to `FORM_PILL_GROUP`.
+
+### FormPill props
+
+`FormPillProps<T>` accepts React Aria ListBoxItem props, including
+`onPress`, `onAction`, `isDisabled` and render functions.
+
+- Use `id` for the collection key. The ref points to the option div or
+  the anchor when you supply `href`.
+- String children truncate automatically. Supply `textValue` for other content.
+- `variant` defaults to `default`. The `error` variant requires `i18nErrorLabel`.
+- `onDismiss` enables removal. Remove the item from the collection in your handler.
+- `element` defaults to `FORM_PILL`. The close icon adds the suffix `_CLOSE`.
+
+Both parts accept [Box](../box/box.mdx) style props, responsive values,
+states and React Aria's `className` and `style` callbacks.

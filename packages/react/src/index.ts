@@ -16,6 +16,8 @@ export * from "./components/input/index.ts";
 
 export * from "./components/display-pill-group/index.ts";
 
+export * from "./components/form-pill-group/index.ts";
+
 export * from "./components/label/index.ts";
 
 export * from "./components/meter/index.ts";
@@ -72,7 +74,11 @@ export * from "./components/spinner/index.ts";
 
 export * from "./components/slider/index.ts";
 
+export * from "./components/switch/index.ts";
+
 export * from "./components/keyboard-key/index.ts";
+
+export * from "./components/minimizable-dialog/index.ts";
 
 export * from "./components/tooltip/index.ts";
 
@@ -115,6 +121,8 @@ export * from "./components/flex/index.ts";
 export * from "./components/tabs/index.ts";
 
 export * from "./components/footnote/index.ts";
+
+export * from "./components/side-modal/index.ts";
 
 export * from "./components/display-heading/index.ts";
 

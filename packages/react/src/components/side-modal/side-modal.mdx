@@ -1,0 +1,124 @@
+# Side Modal
+
+Use a Side Modal to preview a record without leaving the table that lists it.
+
+## About Side Modal
+
+A Side Modal covers the right side of the page. The page stays in view on wide screens,
+but you must close the dialog before you can work on the page again.
+
+Open only one Side Modal at a time. If your task needs more than one,
+[ask the Insert team](https://github.com/insert-ui/insert/issues).
+
+### Side Panel vs. Side Modal
+
+Choose a Side Panel when people need to keep extra information in view
+while they work on the main page. They can tab through the panel and back to the page.
+
+Choose a Side Modal when people need to finish a task or dismiss the preview first.
+Tab stays inside the dialog. On a narrow screen, the dialog can cover the full page.
+
+## Accessibility
+
+Open the dialog in response to an explicit action, such as pressing a button.
+Use `aria-labelledby` to reference the visible heading. You can also give the dialog
+an `aria-label` that identifies its purpose.
+Include at least one focusable control. The header provides a close button.
+Translate its `i18nDismissLabel` so screen reader users can find the action by name.
+
+Open the dialog with Enter. Focus moves to the dialog unless a child takes focus.
+Use Tab and Shift+Tab to move between its controls.
+Clicking outside leaves the dialog open. Press Escape or use the close button
+to return focus to the control that opened it.
+
+## Examples
+
+### Basic Side Modal
+
+Select **Open dialog**. The header stays in place while you scroll through the body.
+Use paragraphs for information or add form fields for a task.
+
+### Side Modal with a footer
+
+Put actions in `SideModalFooterActions` inside `SideModalFooter`.
+Buttons align at the start of the row. Set `justifyContent` to
+`flex-end` to move them to the other end or `space-between` to separate them.
+Both actions close this example.
+
+### SideModalButton
+
+Try the primary button, the small plus icon and the reset button.
+Each opens its own dialog. The icon title gives the second button its name.
+Use [Button](../button/button.mdx) props to change the trigger's appearance.
+
+### Using state hooks
+
+Use React's `useState` when a separate button needs to open the same dialog.
+Pass `isOpen` and `onOpenChange` to `DialogTrigger` so both buttons use the same state.
+
+Try **Open dialog**, then **Close dialog** inside the dialog.
+Choose **Open with state** to set `isOpen` to true from a separate button.
+The close button uses `slot="close"` to ask React Aria to close the dialog.
+Focus returns to the button you used to open it.
+
+## API
+
+Install `@insert-ui/react` and `react-aria-components`. Import `DialogTrigger`
+from `react-aria-components/Dialog`. Use Insert's `Button` and Side Modal parts.
+These examples use the portal provider from `react-aria` to keep the selected theme.
+By default, the portal opens under the document body.
+
+### Usage
+
+Put a `Button` and `SideModal` inside `DialogTrigger`. Select **Open dialog**
+and check the heading and body of **My Dialog**.
+
+### State
+
+`DialogTrigger` starts closed. Use `defaultOpen` to start open.
+For a controlled dialog, pass `isOpen` and `onOpenChange` instead.
+Update the state when React Aria requests a change.
+
+If you open the dialog without a trigger, put these props directly on `SideModal`.
+Choose one place to manage state. State props on `SideModal` override the trigger.
+
+When you hide an open `SideModal` with `hidden`, it asks `DialogTrigger` to close.
+For a controlled trigger, handle `onOpenChange(false)` by setting `isOpen` to false.
+Otherwise the trigger still reports that the dialog is open. Disable the trigger
+while the dialog is unavailable.
+
+For server rendering, leave `defaultOpen` off a trigger whose dialog starts hidden.
+The server renders the trigger as expanded if you set `defaultOpen`. The dialog
+can only request closure after React attaches to the page.
+
+### Parts
+
+- `SideModal` needs an accessible name. It opens on the right at `size80`,
+  up to the viewport width. Set `isKeyboardDismissDisabled` to disable Escape.
+  Keep a close button available. Set `isDismissable` to allow outside clicks to close it.
+  Use `shouldCloseOnInteractOutside` to exclude specific targets.
+  Use `restoreFocus` to choose a return target if the opener disappears.
+- `SideModalHeader` takes a translated `i18nDismissLabel` and optional children.
+- `SideModalHeading` requires children. It uses `heading30` and an `h2` by default.
+  Set `as` to a heading from `h1` through `h6` to fit the page structure.
+- `SideModalBody` scrolls when its content exceeds the available height.
+- `SideModalFooter` and `SideModalFooterActions` require children.
+  Actions wrap and default to `justifyContent="flex-start"`.
+
+Use style props, `className` or `style` on each visual part.
+Set `element` to change its `data-paste-element` attribute.
+
+### Migrating from Paste
+
+Pass your app's translation of “Close dialog” to `i18nDismissLabel` on every
+`SideModalHeader`. Insert has no default English label.
+
+Replace `SideModalContainer` and `SideModalButton` with `DialogTrigger` and `Button`.
+Use `defaultOpen` in place of the initial `visible` value.
+Replace `useSideModalState`, `show()` and `hide()` with controlled state as shown
+in [Using state hooks](#using-state-hooks). Replace `hideOnEsc={false}` with
+`isKeyboardDismissDisabled`.
+
+Move close actions inside the dialog. The page stays visible but cannot receive
+input while the dialog is open. React Aria locks page scrolling. People can still
+scroll the dialog body and pinch to zoom.

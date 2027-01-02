@@ -1,0 +1,109 @@
+# Minimizable Dialog
+
+Keep a chat or another task available while people work elsewhere on the page.
+
+## About Minimizable Dialog
+
+A Minimizable Dialog opens at the bottom right of the window. In a right-to-left
+layout, it opens at the bottom left. People can still scroll and use the page.
+They can minimize the dialog to its header and return to their draft later.
+
+**Open only one Minimizable Dialog at a time.** Two dialogs would cover each
+other. [Ask about other use cases on GitHub](https://github.com/insert-ui/insert/issues/new).
+
+Open Chat and enter a question. Minimize the dialog, then use the same button
+to restore it. Your question stays in the field.
+
+## Accessibility
+
+Open the dialog in response to an explicit action, such as pressing a button.
+Give it an accessible name that matches the visible heading. Include a focusable
+control and a named Close button so screen reader users can find the close action.
+
+Focus moves into the dialog when it opens. Tab and Shift+Tab move between
+the dialog and the page. Clicking outside leaves the dialog open.
+The Minimize button keeps focus when the content disappears or returns.
+Its pressed state tells screen reader users when the dialog is minimized.
+Keep the same name in both states.
+
+Press Escape inside the dialog or use Close to return to the opener.
+If a [Tooltip](../tooltip/tooltip.mdx) is open on a control, press Escape once
+to dismiss the tooltip. Press it again to close the dialog. Use a tooltip
+for an optional explanation. Put interactive content in the dialog.
+
+## Examples
+
+### Basic Minimizable Dialog
+
+Use a circular Chat button to start a support conversation. Ask for a name,
+an email address and a question before starting the chat. The example shows
+the form without connecting to a chat service.
+
+### MinimizableDialogButton
+
+Insert uses Button in place of Paste’s MinimizableDialogButton.
+Use the [Button](../button/button.mdx) props to change the trigger.
+Try the primary button, the small secondary plus icon and the reset button.
+Close each dialog before opening the next. Give an icon-only button a name
+that describes the action.
+
+### Using state hooks
+
+Use two React state hooks when other controls need to change the dialog.
+Pass `isOpen` and `onOpenChange` to React Aria’s `DialogTrigger`. Pass
+`isMinimized` and `onMinimizedChange` to `MinimizableDialog`.
+
+Try Open dialog, Minimize dialog, Expand dialog and Close dialog.
+The trigger and the external controls update the same state. When you
+control a value, set its initial value in your hook.
+
+## API
+
+Run `bun add @insert-ui/react react-aria-components`.
+Import `DialogTrigger` from `react-aria-components/Dialog` and the styled parts from `@insert-ui/react`.
+
+### Usage
+
+Wrap an Insert Button and MinimizableDialog in DialogTrigger. Put the header
+outside the content so the controls stay available when the dialog is minimized.
+
+### DialogTrigger and MinimizableDialog
+
+By default the dialog is closed and opens expanded. Use `defaultOpen` on
+DialogTrigger and `defaultMinimized` on MinimizableDialog to set initial values.
+For controlled values, see [Using state hooks](#using-state-hooks).
+With server rendering, the trigger appears first. The overlay mounts after
+hydration, even with `defaultOpen`.
+
+### Dialog parts
+
+- [Button](../button/button.mdx) is the trigger. React Aria connects it to the dialog.
+- `MinimizableDialog` accepts React Aria Dialog props. Supply an accessible
+  name with `aria-label` or `aria-labelledby`. Use children or a function
+  that receives `{ close }` to add your own close action. The panel uses
+  `size40` for its width and shrinks to fit small windows.
+- `MinimizableDialogHeader` renders its children in a level 2 heading. Supply
+  translated names with `i18nDismissLabel` and `i18nMinimizeLabel`.
+- `MinimizableDialogContent` holds the task. The dialog scrolls when space is limited. Minimizing hides
+  the content without unmounting it. Closing unmounts the dialog. Keep a draft
+  in your app if it must survive closing.
+
+Each visual part accepts a ref, style props, `className`, `style` and an
+`element` name for `data-paste-element`.
+
+### Migrating from Paste
+
+Paste supplied English button names. Insert requires both `i18nMinimizeLabel`
+and `i18nDismissLabel` on every header. Pass translations from your app.
+Keep the minimize label when the icon changes to Restore. The pressed state
+identifies the minimized dialog.
+
+Replace `MinimizableDialogContainer` with React Aria’s `DialogTrigger` and
+`MinimizableDialogButton` with Insert’s `Button`. Replace initial `visible`
+with `defaultOpen` and `minimized` with `defaultMinimized`.
+Remove `useMinimizableDialogState` and the `state` prop. Replace `show` and
+`hide` with updates to `isOpen`. Replace `minimize`, `expand` and
+`toggleMinimized` with updates to `isMinimized`.
+
+The dialog stays at the window edge, so it needs no trigger placement or
+gutter. Focus can leave the dialog while it stays open.

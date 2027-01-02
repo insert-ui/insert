@@ -1,0 +1,138 @@
+# Switch
+
+Use a Switch for an on or off setting that takes effect immediately.
+
+## About Switch
+
+A Switch gives people a yes or no choice. When someone turns on Notifications,
+start sending notifications immediately. Let them turn the setting off just as
+easily. People expect the same response from a digital switch as from a light
+switch. See Nielsen Norman Group’s [Toggle-Switch Guidelines](https://www.nngroup.com/articles/toggle-switch-guidelines/).
+
+Use a checkbox for a choice that takes effect when someone saves or submits a form.
+
+## Accessibility
+
+Put a visible label beside each control. Use the label to describe what happens
+when the setting is on. Tab to the switch and press Space. The knob moves and a
+check mark appears when the switch is on. The native checkbox has the
+`switch` role, so assistive technology can announce the label and state.
+
+Give each SwitchGroup a `legend` that describes the choices. If the group
+requires a choice, set `required` on the group and explain the rule in the
+legend. If one switch must be on, set `required` on that switch and explain
+the requirement in its label.
+
+Show an inline error below the switch that needs attention. Explain how to
+correct it. Put any content that appears when someone turns on a switch after
+that switch so people who use assistive technology can find it next.
+
+## Controlled and uncontrolled switches
+
+### Uncontrolled
+
+Let the switch manage its state. Omit `checked` and `onChange`. Use the input
+ref to read the current setting or focus the switch.
+
+### Controlled
+
+Pass the current boolean in `checked`. Update it in `onChange`. Try toggling
+Notifications with the label and with Space.
+
+## Examples
+
+### Default
+
+Turn Notifications on and off. Keep the label the same in both states.
+
+### With help text
+
+Use `helpText` to keep the label short. Switch aligns [Help Text](../help-text/help-text.mdx)
+under the label and connects it to the input. Follow the privacy link without
+changing enrollment.
+
+### Required
+
+The dot marks a required setting. The newsletter label explains that you must
+turn the switch on to continue.
+
+### Disabled
+
+Disable a switch when people cannot change it. Explain what they need to do
+first. Here, they must verify their email address.
+
+### Switch group
+
+Use one legend for related settings. SwitchGroup places it first, before help
+or controls. Change Marketing emails and check that the other settings stay
+the same.
+
+### Internationalization
+
+Supply translated labels, help and errors. When a switch or group can be
+required, pass `i18nRequiredLabel` for the dot’s title and screen reader text.
+The French legend includes “(requis)” in its accessible name.
+
+## States
+
+### On
+
+A switch starts off by default. Here, SMS notifications start on. Turn them off
+and check that the mark disappears.
+
+### Disabled on
+
+Paperless notifications are on and cannot be turned off. Explain the email
+verification step that unlocks the setting.
+
+## Composition notes
+
+Put the most important words first. Keep labels short. Avoid questions and
+state words such as “enabled” or “disabled”. Use help text to explain important
+consequences of turning a setting on.
+
+## API
+
+Follow the [installation guide](../../../README.md#install). Import `Switch`,
+`SwitchGroup`, `SwitchProps` and `SwitchGroupProps` from `@insert-ui/react`.
+
+### Usage
+
+This required group has three disabled switches. Each has its own value and help.
+
+### Switch props
+
+- Supply a visible label as `children`. The ref points to the checkbox. It accepts
+  input attributes such as `id`, `name`, `value`, `form` and `aria-describedby`.
+  Switch generates an ID if you omit it. Only enabled, checked switches with a
+  name submit a value.
+- Choose `checked` for a controlled switch or `defaultChecked` for the initial
+  uncontrolled value. Both accept booleans. A switch has no mixed state.
+  For a controlled switch, `onChange` receives the input change event.
+  Read `event.currentTarget.checked` for the new value.
+- `disabled` skips keyboard focus. `readOnly` keeps focus available.
+  `required` uses native form validation. These booleans default to false.
+- Set `hasError` to true to mark the input invalid. Use `helpText` for a React
+  node that describes the error or provides extra context.
+- [Box](../box/box.mdx) style props, `className` and `style` apply to the
+  wrapper. Use `controlProps` for the track and `knobProps` for the knob.
+
+### SwitchGroup props
+
+- Supply a string `name`, a `legend` and switches as `children`. The ref and
+  style props apply to the fieldset. Set `orientation` to `"horizontal"`
+  for a wrapping row. The default is `"vertical"`.
+- Use React nodes for `helpText` and `errorText`. An error marks the switches
+  invalid. A switch can override the group’s `name`, `disabled` or error state.
+- Group `onChange` receives a boolean when a controlled switch has no change
+  handler of its own. Uncontrolled switches manage changes internally.
+- Group `required` marks the legend. Validate the group rule in your app.
+  Supply a string `i18nRequiredLabel` wherever `required` can be true.
+
+### Migrate from Paste
+
+Keep the input ref and change event. Insert uses React Aria for toggle state
+and native label activation. Use style props in place of the Customization
+Provider. The `element` string sets the `data-paste-element` prefix and defaults
+to `SWITCH` or `SWITCH_GROUP`. Supply the required marker text in your app.
+For earlier releases, see the [Paste changelog](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/switch/CHANGELOG.md).
