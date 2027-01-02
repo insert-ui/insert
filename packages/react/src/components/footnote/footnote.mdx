@@ -1,0 +1,59 @@
+# Footnote
+
+Use Footnote to mark a reference next to the text it supports.
+
+## About Footnote
+
+In a chat reply, put a number after each claim. Match each number to a
+source below the reply. Keep the links in the source list so people can
+open them with a keyboard or touch screen.
+
+For a note below a paragraph, use [Detail Text](../detail-text/detail-text.mdx).
+
+## Accessibility
+
+A plain marker is a superscript. It adds no tab stop. If you supply
+`tooltipText`, the marker becomes a [Button](../button/button.mdx).
+Its visible text gives the button its name. While the [Tooltip](../tooltip/tooltip.mdx)
+is open, its text describes the button.
+
+Keep the explanation optional. People who use touch screens can miss it.
+Keep essential details and links visible. At 200% zoom, check that the
+full marker, the focus ring and the explanation fit on screen.
+
+## Examples
+
+### Static marker
+
+Use a plain number when the note is already visible. Press Tab to check
+that focus skips the number.
+
+### Marker with a tooltip
+
+Hover over 12 or press Tab to focus it. Press Escape to close the explanation.
+Keyboard focus stays on 12. Move the pointer away or tab away to dismiss it.
+
+### Customize a marker
+
+Use style props to change the text color and weight. The `element` name
+lets you identify the marker in the page.
+
+## API
+
+[Set up Insert and Panda CSS](../../../README.md#install). Include files
+that use Footnote in Panda’s scan.
+
+```tsx
+import { Footnote, type FootnoteProps } from "@insert-ui/react";
+```
+
+- `children` (required, `string`) sets the marker text.
+- `tooltipText` (optional, `string`) sets the explanation. An empty or omitted
+  string gives you a static marker.
+- `element` (optional, `string`) sets `data-paste-element`. It defaults to
+  `FOOTNOTE`. The tooltip and button append `_TOOLTIP` and `_TOOLTIP_BUTTON`.
+
+Both forms render a `sup`. It receives the ref (`HTMLElement`), events,
+HTML and ARIA attributes, [Box](../box/box.mdx) style props, `className`
+and `style`. The marker has a minimum width and height of `sizeIcon40`.
+Long text wraps so the marker can grow.
