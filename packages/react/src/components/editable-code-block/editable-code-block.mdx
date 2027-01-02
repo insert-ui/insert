@@ -1,0 +1,167 @@
+# Editable Code Block
+
+Use Editable Code Block when people need to enter or change several lines of code.
+This component is in alpha. Its API can change.
+
+## About Editable Code Block
+
+Line numbers, folding controls and indentation guides distinguish this editor
+from a static [Code Block](../code-block/code-block.mdx). Try changing the user
+name in the TypeScript example.
+
+Insert loads [Monaco](https://microsoft.github.io/monaco-editor/), the editor
+behind Visual Studio Code, through [Monaco React](https://github.com/suren-atoyan/monaco-react).
+Use Monaco React directly for tools such as a comparison of two files.
+The editor uses Sarah Drasner's [Night Owl](https://github.com/sdras/night-owl-vscode-theme)
+theme, designed for people with color blindness or low vision.
+
+## Accessibility
+
+Give every editor a label. Choose one of these methods.
+
+- Prefer [EditableCodeBlockHeader](#editablecodeblockheader-props) inside the same wrapper.
+  Choose the heading level that fits the page.
+- Set `aria-labelledby` to the ID of a visible heading.
+- Set [Label](../label/label.mdx) `htmlFor` to the editor's `id`.
+- Supply `aria-label` when the context already makes the purpose clear.
+
+Editors can fill the screen. Put instructions and errors before the field so
+people see them before they start. Use a [Paragraph](../paragraph/paragraph.mdx)
+or an [error callout](#generic-errors). Connect help with `aria-describedby`.
+
+### Keyboard interaction
+
+Focus the code and try these commands. Shortcuts vary by operating system.
+See the [Monaco accessibility guide](https://github.com/microsoft/monaco-editor/wiki/Monaco-Editor-Accessibility-Guide).
+
+- Press F1 to open the command palette. Search for any command without a mouse.
+- Press Tab to insert a tab or spaces, depending on the indentation settings.
+- Press Ctrl+M to let Tab move focus out of the editor. On macOS, use Control+Shift+M.
+  Repeat the command to restore indentation.
+- Press F8 for the next error or warning. Press Shift+F8 for the previous one.
+- Press Alt+F1 or Option+F1 for accessibility help. Some keymaps use Ctrl+F1.
+  Check your position and accessibility settings here. You can optimize the
+  editor for screen readers from this dialog.
+
+## Examples
+
+### Default
+
+Use the header to describe the input or name the language. Keep line numbers
+for more than five lines. They help people find errors and compare the code
+with a reference. Follow an indentation guide or fold the class to see how
+the sections fit together when you troubleshoot long files.
+
+### Simple Editable Code Block
+
+Remove line numbers, folding and indentation guides only when the layout
+clearly signals that the code is editable and you expect simple input, such
+as a short JSON snippet. Try changing the TypeScript below without those aids.
+
+### Editable Code Block with minimap
+
+For large files, set `showMinimap`. Use the overview on the right to jump
+to another part of the file.
+
+### Edit several files
+
+Select a file, edit it and switch away. Select it again to see your changes.
+Each path identifies a Monaco model that holds the text and undo history.
+
+## States
+
+### Syntax errors
+
+Monaco checks syntax for supported languages. On line four, replace `===`
+with `=`. The error should disappear after the TypeScript worker checks the edit.
+
+### Custom line-specific errors
+
+Point to the smallest range the person can fix. Explain the problem and
+the correction in text. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+Hover over `number` on line three or its gutter icon. Change the ID type to
+`string` to clear the custom error. Update the class and constructor to
+match. Pass a string such as `"1"` to the constructor.
+
+### Generic errors
+
+When an error applies to the request as a whole, put an error callout above
+the editor. Explain how to recover, as in this unauthorized request.
+See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+This example uses an alert built with Box, Heading and Paragraph.
+
+### Read only
+
+Use `readOnly` when the person lacks permission to edit. Try selecting and
+copying text. Typing should leave the sample unchanged. For static examples,
+prefer [Code Block](../code-block/code-block.mdx).
+
+## Composition
+
+State the expected language and any input constraints. Put supporting content
+before or beside the editor in a Paragraph, a callout or a [Card](../card/card.mdx).
+
+## When to use Editable Code Block
+
+- Choose this editor for multiline code. In a plain text area, people lose
+  the line numbers and monospaced layout that help them check their input.
+- Pair it with a visible header, heading or label. Give people context and
+  links to documentation. Show immediate feedback or a preview when possible.
+
+## API
+
+[Install Insert and configure Panda](../../../README.md#install). Import
+`EditableCodeBlockWrapper`, `EditableCodeBlockHeader` and `EditableCodeBlock`
+from `@insert-ui/react`. See [Default](#default) for the complete setup.
+
+All three parts take Insert style props, `className`, `style` and an `element`
+name for `data-element`. Use [themes](../../../README.md#themes) for shared values.
+The wrapper and editor refs point to their outer divs.
+
+### EditableCodeBlockWrapper props
+
+[EditableCodeBlockWrapper](./editable-code-block-wrapper.tsx) groups one header
+and editor. An explicit editor name takes precedence over the header.
+
+### EditableCodeBlockHeader props
+
+[EditableCodeBlockHeader](./editable-code-block-header.tsx) takes a string.
+It renders an `h3` by default. Use `as` to select a [Heading](../heading/heading.mdx#api)
+tag. The ref points to that element.
+
+### EditableCodeBlock props
+
+[EditableCodeBlock](./editable-code-block.tsx) uses `Loading code...` by default. Set `i18nLoadingLabel`
+for a translated loading message. Set `height` and `width` in pixels or CSS units. Both
+default to 100% of the parent. Give the editor a height if its parent has none.
+
+- Use `defaultValue`, `defaultLanguage` and `defaultPath` for a new model.
+  Use `value`, `language` and `path` for updates. Set `line` to reveal a line.
+- Use `onChange` for edits and `onValidate` for Monaco diagnostics.
+  Use `beforeMount`, `onMount` and `overrideServices` for Monaco integration.
+  `saveViewState` defaults to true. Set `keepCurrentModel` to retain the
+  current model after unmount. Dispose of retained models when finished.
+- `lineNumbers` defaults to `"on"`. Set it to `"off"` to hide numbers.
+  `folding` and `indentationGuide` default to true. `readOnly`, `showMinimap`
+  and `scrollBeyondLastLine` default to false.
+- Set `inlineErrorRange` with one-based start and end lines and columns.
+  The end column is exclusive. Set `inlineErrorIsWholeLine` to false to
+  highlight only the range. The default is true. Supply a Monaco Markdown
+  message or array in `inlineErrorHoverMessage`. Use null to clear the
+  message. Remove the range to clear the highlight and gutter marker.
+
+### Client loading
+
+Server rendering shows the loading status. The browser loads Monaco and
+its workers locally. Use a bundler that supports module workers, such as
+Vite. If your app sets `MonacoEnvironment.getWorker` or `getWorkerUrl`,
+it must supply the editor and language workers. Monaco shares its theme
+across editors on the page.
+
+### Attribution
+
+Adapted from Twilio Paste's [guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/editable-code-block/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/editable-code-block/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/editable-code-block/CHANGELOG.md).

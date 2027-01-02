@@ -100,6 +100,8 @@ export * from "./components/heading/index.ts";
 
 export * from "./components/code-block/index.ts";
 
+export * from "./components/editable-code-block/index.ts";
+
 export * from "./components/table/index.ts";
 
 export type { StyleProps } from "./styling/style-props.ts";
