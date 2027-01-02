@@ -305,6 +305,42 @@ test("unmounting a disabled editor releases the container and editor ref", async
 });
 
 for (const mode of ["standalone", "contained"]) {
+  test(mode + " editor clears invalid styles and textbox semantics together", async () => {
+    const root = createRef<HTMLDivElement>();
+
+    function Example() {
+      const [invalid, setInvalid] = useState(true);
+      const editor = (
+        <ChatComposer
+          _invalid={{ backgroundColor: "colorBackgroundError" }}
+          aria-invalid={invalid}
+          aria-label="Draft"
+          config={config}
+          ref={root}
+        />
+      );
+
+      return (
+        <>
+          {mode === "contained" ? <ChatComposerContainer>{editor}</ChatComposerContainer> : editor}
+          <button onClick={() => setInvalid(false)} type="button">
+            Clear error
+          </button>
+        </>
+      );
+    }
+
+    render(<Example />);
+    const background = () => computed(root.current!, "background-color");
+    expect(field().getAttribute("aria-invalid")).toBe("true");
+    expect(background()).toBe(
+      resolve("background-color", lightTheme.backgroundColors.colorBackgroundError),
+    );
+    await page.getByRole("button", { name: "Clear error" }).click();
+    expect(field().getAttribute("aria-invalid")).toBe("false");
+    await expect.poll(background).toBe("rgba(0, 0, 0, 0)");
+  });
+
   test.each(["default", "custom"])(
     mode + " editor applies %s disabled styles until enabled",
     async (appearance) => {
