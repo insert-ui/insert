@@ -1,12 +1,11 @@
-import { Box, Label, Text, TextArea, Icon } from "@insert-ui/react";
-import IconAlertCircle from "@tabler/icons-react/icons/IconAlertCircle";
+import { Box, HelpText, Label, Text, TextArea } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function Example() {
   const id = useId();
 
   return (
-    <Box display="grid" gap="space40">
+    <Box backgroundColor="colorBackgroundBody" display="grid" gap="space40" padding="space50">
       <Box>
         <Text as="p" fontWeight="fontWeightBold">
           Do
@@ -15,18 +14,9 @@ export default function Example() {
           Header
         </Label>
         <TextArea aria-describedby={id + "-help"} hasError id={id} name="header" required />
-        <Text
-          alignItems="center"
-          as="p"
-          color="colorTextErrorStronger"
-          display="flex"
-          gap="space20"
-          id={id + "-help"}
-          marginTop="space20"
-        >
-          <Icon decorative icon={IconAlertCircle} size="sizeIcon20" />
+        <HelpText id={id + "-help"} variant="error">
           This is a required field. Enter some text.
-        </Text>
+        </HelpText>
       </Box>
       <Box>
         <Text as="p" fontWeight="fontWeightBold">
@@ -42,20 +32,11 @@ export default function Example() {
           name="phone"
           required
         />
-        <Text
-          alignItems="center"
-          as="p"
-          color="colorTextErrorStronger"
-          display="flex"
-          gap="space20"
-          id={id + "-other-help"}
-          marginTop="space20"
-        >
-          <Icon decorative icon={IconAlertCircle} size="sizeIcon20" />
+        <HelpText id={id + "-other-help"} variant="error">
           This field is needed to submit your document. If you do not enter any text, your
           submission will fail. Please enter some text into the field. This will make the field
           valid.
-        </Text>
+        </HelpText>
       </Box>
     </Box>
   );

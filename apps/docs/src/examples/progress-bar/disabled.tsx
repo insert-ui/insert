@@ -1,4 +1,4 @@
-import { DetailText, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
+import { HelpText, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function Registration() {
@@ -11,10 +11,10 @@ export default function Registration() {
         Campaign registration
       </ProgressBarLabel>
       <ProgressBar aria-describedby={help} disabled id={id} value={80} />
-      <DetailText id={help}>
+      <HelpText id={help}>
         Your profile is in review. You will receive an email about your application status in 3 to 5
         business days.
-      </DetailText>
+      </HelpText>
     </>
   );
 }

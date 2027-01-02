@@ -68,6 +68,8 @@ export * from "./components/text/index.ts";
 
 export * from "./components/detail-text/index.ts";
 
+export * from "./components/help-text/index.ts";
+
 export * from "./components/textarea/index.ts";
 
 export * from "./components/time-picker/index.ts";

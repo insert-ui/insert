@@ -1,0 +1,122 @@
+# Help Text
+
+Put Help Text below a field to explain what makes an entry valid or how to correct it.
+
+## About Help Text
+
+Give people the information they need before they type. In this form, an example
+shows the email format. The instruction stays visible after you start typing.
+
+In a compact interface such as a [Chat Log](../chat-log/chat-log.mdx), use Help Text
+for feedback about a specific item. For important information that applies more
+widely, consider a Callout or Alert. [Choose a message by its scope](#alert-vs-callout-vs-toast-vs-help-text).
+
+## Accessibility
+
+Give every field a visible [Label](../label/label.mdx). Give its Help Text a unique
+`id` and set the control’s `aria-describedby` to that ID. This lets screen readers
+read the instruction when the field receives focus. Keep the same link when the
+message changes to an error.
+
+Describe the outcome in words. The icons are decorative and screen readers skip
+them. Set `hasError` on an invalid control. The message variant alone does not
+change the control’s state.
+
+## Examples
+
+### Help Text with Input
+
+Type your address in the required [Input](../input/input.mdx). The placeholder
+disappears and the work address requirement stays visible.
+
+### Help Text with Select
+
+Choose a product in the required [Select](../select/select.mdx). The instruction
+applies to all three options.
+
+### Help Text with Textarea
+
+Read the minimum length before you write a message in the
+[Textarea](../textarea/textarea.mdx). Keep that limit visible while people type.
+
+## Variants
+
+### Default Help Text
+
+Keep instructions focused on validation. For example, list password requirements
+before someone enters a password. The optional email field below still needs a work address.
+
+Keep the label short. Replace “Enter the date you wish to receive your bill below”
+with “Billing date”. Put “We’ll automatically bill your account on this date” in Help Text.
+
+### Error Help Text
+
+Show the correction below the invalid field. If an instruction already exists,
+switch to `variant="error"` and put the correction first. Read the email example
+in that order. If you show only an error, still connect it with `aria-describedby`
+and mark the field invalid. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### Warning Help Text
+
+Warn people before an action has an unwanted effect. Explain the risk, what
+to do and what can happen if they continue. Here an external address is valid
+but the recipient could miss updates.
+
+### Success Help Text
+
+Confirm a completed action or tell people a process has started or is still
+running. Skip “successfully”. “Valid work email address” already confirms the result.
+
+### Inverse Help Text
+
+On an inverse background, use `inverse` for instructions and `error_inverse`
+for errors. Enter more than 60 characters, then shorten the job title. The
+correction disappears and the original instruction stays in place.
+
+## Alert vs. Callout vs. Toast vs. Help Text
+
+- Use an Alert for system-wide information. Avoid Alerts for responses to user actions.
+- Use a Callout for a section or a whole page. It can stay on the page or appear after an action. Group related items, such as an error summary, in a Callout.
+- Use a Toast for a brief, easy-to-understand message, usually after an action. For feedback tied to part of the page, choose Help Text or a Callout. Switch to a Callout if you need more than two sentences (about 140 characters) or more than one link or button.
+- Use Help Text for a specific field or item. It can appear before or after an action.
+
+## When to use Help Text
+
+### Pair help with a field
+
+Use Help Text when someone needs more information to complete a field. Compare
+the email instruction with the standalone message. For standalone copy, use
+[Text](../text/text.mdx) with design tokens.
+
+### Keep instructions visible
+
+Type in both phone fields. A placeholder can show an example, but a validation
+instruction in a placeholder disappears when someone needs it.
+
+### Explain character limits
+
+Add a counter and explain why the limit matters. Type a job title and watch
+the remaining count. Remove restrictions you cannot explain, such as the
+unexplained limit on the country abbreviation.
+
+### Keep messages short
+
+Compare the phone format with the email directions. Limit instructions and
+errors to two short sentences. For longer explanations, link to documentation
+or open a popover.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install). Import
+`HelpText`, `Input` and `Label` from `@insert-ui/react`. Focus the required
+Foo field to hear its description with a screen reader.
+
+### Props
+
+`HelpTextProps` accepts children, HTML attributes, a div ref and
+[Box style props](../box/box.mdx). Use style props to change one message
+and theme tokens to change shared values.
+
+- `variant` accepts the `HelpTextVariants` values `default` (the default), `error`, `success`, `warning`, `inverse` and `error_inverse`. Use the last two for instructions and errors on `colorBackgroundBodyInverse`.
+- `marginTop` defaults to `space30`. Set it to `space0` when the parent supplies the gap.
+- `element` sets `data-paste-element` on the div. It defaults to `HELP_TEXT`.

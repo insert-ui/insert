@@ -1,4 +1,4 @@
-import { Label, Option, Select, Text } from "@insert-ui/react";
+import { HelpText, Label, Option, Select } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function DisabledSelectExample() {
@@ -14,9 +14,7 @@ export default function DisabledSelectExample() {
         <Option value="voice">Voice</Option>
         <Option value="sms">SMS</Option>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-        This select is currently disabled.
-      </Text>
+      <HelpText id={id + "-help0"}>This select is currently disabled.</HelpText>
     </>
   );
 }

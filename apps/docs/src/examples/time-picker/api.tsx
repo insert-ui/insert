@@ -1,4 +1,12 @@
-import { Box, Label, RequiredDot, Text, TimePicker, formatReturnTime } from "@insert-ui/react";
+import {
+  Box,
+  HelpText,
+  Label,
+  RequiredDot,
+  Text,
+  TimePicker,
+  formatReturnTime,
+} from "@insert-ui/react";
 import { useId, useState } from "react";
 
 export default function StartTime() {
@@ -23,9 +31,7 @@ export default function StartTime() {
         }}
         required
       />
-      <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
-        Select a time.
-      </Text>
+      <HelpText id={id + "-help"}>Select a time.</HelpText>
       <output htmlFor={id}>{result}</output>
     </Box>
   );

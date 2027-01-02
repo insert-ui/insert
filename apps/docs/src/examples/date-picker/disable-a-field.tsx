@@ -1,4 +1,4 @@
-import { Anchor, Box, DatePicker, Label, Text } from "@insert-ui/react";
+import { Anchor, Box, DatePicker, HelpText, Label } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function DisableAField() {
@@ -11,7 +11,7 @@ export default function DisableAField() {
         When did the Supreme Court ban anti-miscegenation laws (in Loving v. Virginia)?
       </Label>
       <DatePicker aria-describedby={help} defaultValue="1967-06-12" disabled id={id} />
-      <Text as="p" color="colorTextWeak" id={help} marginTop="space20">
+      <HelpText id={help}>
         <Anchor
           href="https://www.oyez.org/cases/1966/395"
           i18nExternalLinkLabel="(external link)"
@@ -19,7 +19,7 @@ export default function DisableAField() {
         >
           Read more about Loving Day
         </Anchor>
-      </Text>
+      </HelpText>
     </Box>
   );
 }
