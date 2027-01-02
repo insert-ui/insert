@@ -1,4 +1,4 @@
-import { Box, Button, Text } from "@insert-ui/react";
+import { Box, Button, Input, Option, Select, Text } from "@insert-ui/react";
 import { createTheme, darkTheme, lightTheme, type Theme } from "@insert-ui/react/theme";
 import { useHydrated } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
@@ -22,21 +22,6 @@ const guidance: Partial<Record<keyof Theme, string>> = {
   spacings: "Bars show the distance. Negative margins pull elements closer together.",
   zIndices: "Compare the primary color layer with the layer at zIndex50.",
 };
-
-const field = {
-  _focusVisible: { boxShadow: "shadowFocus" },
-  backgroundColor: "colorBackgroundBody",
-  borderColor: "colorBorder",
-  borderRadius: "borderRadius20",
-  borderStyle: "solid",
-  borderWidth: "borderWidth10",
-  color: "colorText",
-  fontFamily: "fontFamilyText",
-  fontSize: "fontSize40",
-  height: "sizeSquare110",
-  minWidth: "size0",
-  paddingX: "space30",
-} as const;
 
 export function TokenExplorer() {
   const hydrated = useHydrated();
@@ -91,26 +76,27 @@ export function TokenExplorer() {
         <Box
           display="grid"
           gap="space30"
-          gridTemplateColumns={["minmax(0, 1fr) 6rem", "minmax(0, 1fr) minmax(0, 12rem) 6rem"]}
+          gridTemplateColumns={[
+            "minmax(0, 1fr) 6rem",
+            null,
+            "minmax(0, 1fr) minmax(0, 12rem) 6rem",
+          ]}
         >
-          <Box
-            as="input"
-            {...field}
-            aria-label="Search tokens"
-            disabled={!hydrated}
-            gridColumn={["1 / -1", "auto"]}
-            onChange={(event) => {
-              setQuery(event.currentTarget.value);
-              showResults();
-            }}
-            placeholder="Search names or values"
-            ref={search}
-            type="search"
-            value={query}
-          />
-          <Box
-            as="select"
-            {...field}
+          <Box gridColumn={["1 / -1", null, "auto"]}>
+            <Input
+              aria-label="Search tokens"
+              disabled={!hydrated}
+              onChange={(event) => {
+                setQuery(event.currentTarget.value);
+                showResults();
+              }}
+              placeholder="Search names or values"
+              ref={search}
+              type="search"
+              value={query}
+            />
+          </Box>
+          <Select
             aria-label="Token group"
             disabled={!hydrated}
             onChange={(event) => {
@@ -118,16 +104,14 @@ export function TokenExplorer() {
             }}
             value={category}
           >
-            <option value="">All groups</option>
+            <Option value="">All groups</Option>
             {groups.map(({ key }) => (
-              <option key={key} value={key}>
+              <Option key={key} value={key}>
                 {groupLabels[key]}
-              </option>
+              </Option>
             ))}
-          </Box>
-          <Box
-            as="select"
-            {...field}
+          </Select>
+          <Select
             aria-label="Token theme"
             disabled={!hydrated}
             onChange={(event) => {
@@ -140,10 +124,10 @@ export function TokenExplorer() {
             }}
             value={theme}
           >
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-            <option value="forest">Forest</option>
-          </Box>
+            <Option value="light">Light</Option>
+            <Option value="dark">Dark</Option>
+            <Option value="forest">Forest</Option>
+          </Select>
         </Box>
         <Box
           alignItems="center"
