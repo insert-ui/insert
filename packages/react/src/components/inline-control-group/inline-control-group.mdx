@@ -85,7 +85,7 @@ Try to select a capability. Disabled native inputs skip the tab order and do not
 
 ### Picker layout
 
-Compare full-width options in the column with equal-width options in the row. The shorter option fills the height of the longer one.
+Compare full-width options in the column with equal-width options in the row. Each field uses a grid so the shorter option fills the height of the longer one. The row uses a wider gap than the column.
 
 ## API
 
@@ -98,10 +98,15 @@ Follow the [installation guide](../../../README.md#install). Import
   supply `i18nRequiredLabel` as a string for the dot's title and hidden text.
 - `helpText` and `errorText` accept React nodes. The group adds their
   [Help Text](../help-text/help-text.mdx) IDs to `aria-describedby`.
-- `fieldStyleProps` enables the Visual Picker layout. Use `marginTop`
-  to set the gap between stacked fields or the space above a row. Use a
-  spacing token or a responsive array. A horizontal picker keeps one
-  row with a `space30` gap.
+- `fieldStyleProps` enables the Visual Picker layout. It applies Box style
+  props to each field wrapper, including responsive values and states.
+  Use nonnegative spacing tokens for the gaps.
+  - In a column, the first field starts `space40` below the legend or help.
+    Set `marginTop` for the gap between fields. It defaults to `space40`.
+  - In a row, `marginTop` sets the space above the row. It defaults to
+    `space40`. The fields share the width without wrapping. Set `marginRight`
+    for the single gap between fields in either reading direction. It defaults
+    to `space30` and adds no space after the last field.
 - `element` defaults to `"INLINE_CONTROL_GROUP"`. The set, field and error
   wrapper append `_SET`, `_FIELD` and `_ERROR_TEXT_WRAPPER` to this name
   in `data-paste-element`.

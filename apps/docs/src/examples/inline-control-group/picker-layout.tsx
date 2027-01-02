@@ -5,9 +5,9 @@ export default function PickerLayout() {
     <Box display="grid" gap="space60">
       {(["vertical", "horizontal"] as const).map((orientation) => (
         <InlineControlGroup
-          {...{ '& [data-paste-element="INLINE_CONTROL_GROUP_FIELD"]': { display: "grid" } }}
           fieldStyleProps={{
-            marginRight: orientation === "horizontal" ? "space30" : undefined,
+            display: "grid",
+            marginRight: orientation === "horizontal" ? "space50" : undefined,
             marginTop: orientation === "vertical" ? "space30" : "space40",
           }}
           key={orientation}

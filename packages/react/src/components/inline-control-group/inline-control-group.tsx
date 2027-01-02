@@ -1,8 +1,6 @@
 import { Children, Fragment, isValidElement, type JSX, type ReactNode, useId } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
-import { token } from "../../../styled-system/tokens/index.js";
 import type { StyleProps } from "../../styling/style-props.ts";
-import type { SpacingToken } from "../../tokens/types.ts";
 import { Box, type BoxProps } from "../box/index.ts";
 import { HelpText } from "../help-text/index.ts";
 import { Label } from "../label/index.ts";
@@ -39,56 +37,34 @@ const Field = /* @__PURE__ */ styled(Box<"div">, {
 
 const Fields = /* @__PURE__ */ styled(Box<"div">, {
   base: {
-    "--insert-field-spacing": {
-      base: "var(--insert-field-base)",
-      lg: "var(--insert-field-lg)",
-      md: "var(--insert-field-md)",
-      sm: "var(--insert-field-sm)",
-    },
+    columnGap: { base: "space30" },
+    display: "flex",
+    marginTop: { base: "space40" },
+    rowGap: { base: "space40" },
   },
 });
 
-function isSpacingToken(value: StyleProps["marginTop"] | null): value is SpacingToken {
-  return typeof value === "string";
-}
-
-function spacingValue(value: StyleProps["marginTop"] | null, fallback: string): string {
-  return isSpacingToken(value) ? token.var(`spacings.${value}`) : fallback;
-}
-
-function pickerSpacing(spacing: StyleProps["marginTop"], horizontal: boolean) {
-  if (!spacing) {
-    return;
-  }
-
-  const [base, sm, md, lg] = isSpacingToken(spacing)
-    ? [spacing]
-    : Array.isArray(spacing)
-      ? spacing
-      : [spacing.base, spacing.sm, spacing.md, spacing.lg];
-
-  return {
-    "--insert-field-base": spacingValue(base, token.var("spacings.space40")),
-    "--insert-field-lg": spacingValue(lg, "var(--insert-field-md)"),
-    "--insert-field-md": spacingValue(md, "var(--insert-field-sm)"),
-    "--insert-field-sm": spacingValue(sm, "var(--insert-field-base)"),
-    marginTop: horizontal ? "var(--insert-field-spacing)" : undefined,
-    rowGap: horizontal ? undefined : "var(--insert-field-spacing)",
-  };
-}
-
-function fields(children: ReactNode, element: string, equalWidth: boolean): ReactNode {
+function fields(
+  children: ReactNode,
+  element: string,
+  styles: StyleProps,
+  equalWidth: boolean,
+): ReactNode {
   return Children.map(children, (child) => {
     if (!isValidElement<{ children?: ReactNode }>(child)) {
       return child;
     }
 
     if (child.type === Fragment) {
-      return fields(child.props.children, element, equalWidth);
+      return fields(child.props.children, element, styles, equalWidth);
     }
 
     return (
-      <Field data-paste-element={element + "_FIELD"} flexBasis={equalWidth ? "50%" : undefined}>
+      <Field
+        flexBasis={equalWidth ? "50%" : undefined}
+        {...styles}
+        data-paste-element={element + "_FIELD"}
+      >
         {child}
       </Field>
     );
@@ -114,7 +90,8 @@ export function InlineControlGroup({
   const errorId = errorText ? id + "-error" : undefined;
   const description = [describedBy, helpId, errorId].filter(Boolean).join(" ");
   const horizontal = orientation === "horizontal";
-  const picker = Boolean(fieldStyleProps);
+  const { marginRight, marginTop, ...styles } = fieldStyleProps ?? {};
+  const fieldStyles = horizontal ? styles : { marginRight, ...styles };
 
   return (
     <Root
@@ -139,17 +116,18 @@ export function InlineControlGroup({
           {helpText}
         </HelpText>
       )}
-      <Box data-paste-element={element + "_SET"} marginInlineEnd={picker ? undefined : "space20"}>
+      <Box
+        data-paste-element={element + "_SET"}
+        marginInlineEnd={fieldStyleProps ? undefined : "space20"}
+      >
         <Fields
-          columnGap={picker ? "space30" : "space70"}
-          display="flex"
+          columnGap={fieldStyleProps ? marginRight : "space70"}
           flexDirection={horizontal ? "row" : "column"}
-          flexWrap={horizontal && !picker ? "wrap" : "nowrap"}
-          marginTop="space40"
-          rowGap="space40"
-          style={pickerSpacing(fieldStyleProps?.marginTop, horizontal)}
+          flexWrap={horizontal && !fieldStyleProps ? "wrap" : "nowrap"}
+          marginTop={horizontal ? marginTop : undefined}
+          rowGap={horizontal ? undefined : marginTop}
         >
-          {fields(children, element, horizontal && picker)}
+          {fields(children, element, fieldStyles, horizontal && Boolean(fieldStyleProps))}
         </Fields>
         {errorId && (
           <Box data-paste-element={element + "_ERROR_TEXT_WRAPPER"} marginTop="space40">

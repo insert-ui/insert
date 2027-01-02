@@ -43,6 +43,23 @@ export function insertConfig(include: Array<string>) {
     include,
     jsxFramework: "react",
     jsxMatchTag: [{ tag: "Box" }, { tag: "Text" }],
+    patterns: {
+      inlineControlFields: {
+        jsx: ["InlineControlGroup"],
+        properties: { fieldStyleProps: { type: "string" } },
+        // Separate base scopes let Panda extract the same property on the group and fields.
+        transform: ({ fieldStyleProps, ...props }) => ({
+          ...props,
+          base: {
+            ...fieldStyleProps,
+            base: {
+              columnGap: fieldStyleProps?.marginRight,
+              rowGap: fieldStyleProps?.marginTop,
+            },
+          },
+        }),
+      },
+    },
     preflight: false,
     presets: [themePreset({ dark: darkTheme, light: lightTheme })],
     shorthands: true,

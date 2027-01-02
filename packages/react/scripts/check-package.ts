@@ -51,9 +51,19 @@ const files = {
   `,
   "postcss.config.mjs": `export default { plugins: { "@pandacss/dev/postcss": {} } };`,
   "src/example.tsx": `
-    import { Box, Text } from "@insert-ui/react";
+    import { Box, InlineControlGroup, Text } from "@insert-ui/react";
 
     <Box backgroundColor="colorBackgroundBrand10" padding="space70"><Text>Installed</Text></Box>;
+
+    <InlineControlGroup
+      fieldStyleProps={{ _hover: { padding: "space190" }, marginRight: "space160", padding: ["space170", "space180"] }}
+      legend="Plan"
+      orientation="horizontal"
+      padding="space150"
+    >
+      <span>Basic</span>
+      <span>Plus</span>
+    </InlineControlGroup>;
 
     // @ts-expect-error Text colors are not background colors.
     <Box backgroundColor="colorText" />;
@@ -80,6 +90,11 @@ try {
 
   assert(css.includes("font-size:var(--font-sizes-font-size30)"), "Missing Text default font size");
   assert(css.includes("padding:var(--spacings-space70)"), "Missing consumer Box padding");
+  assert(css.includes("padding:var(--spacings-space150)"), "Missing group padding");
+  assert(css.includes("padding:var(--spacings-space170)"), "Missing field padding");
+  assert(css.includes("padding:var(--spacings-space180)"), "Missing responsive field padding");
+  assert(css.includes("padding:var(--spacings-space190)"), "Missing field hover padding");
+  assert(css.includes("column-gap:var(--spacings-space160)"), "Missing picker gap");
 } finally {
   await rm(consumer, { force: true, recursive: true });
 }

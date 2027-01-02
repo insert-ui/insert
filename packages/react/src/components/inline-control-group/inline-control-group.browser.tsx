@@ -166,3 +166,57 @@ test("stacked picker spacing changes between fields without moving the first fie
   expect(computed(list, "margin-top")).toBe("12px");
   expect(computed(list, "row-gap")).toBe("20px");
 });
+
+test("picker styles reach fragment fields and one responsive gap separates visible choices in RTL", async () => {
+  const group = render(
+    <InlineControlGroup
+      dir="rtl"
+      fieldStyleProps={{
+        _hover: { paddingTop: "space70" },
+        display: "grid",
+        marginRight: ["space50", "space60"],
+        marginTop: "space20",
+        padding: ["space20", "space30"],
+      }}
+      legend="Plan"
+      orientation="horizontal"
+      padding="space40"
+    >
+      <>
+        <span>Free</span>
+        <span hidden>Unavailable</span>
+        <span>Business</span>
+      </>
+    </InlineControlGroup>,
+  );
+
+  const list = group.lastElementChild!.firstElementChild!;
+  const first = list.firstElementChild!;
+  const last = list.lastElementChild!;
+
+  for (const [width, padding, gap] of [
+    [399, "4px", 16],
+    [400, "8px", 20],
+  ] as const) {
+    await page.viewport(width, 600);
+    expect(computed(group, "padding")).toBe("12px");
+    expect(computed(list, "margin-top")).toBe("4px");
+
+    for (const field of [first, last]) {
+      expect(computed(field, "padding")).toBe(padding);
+      expect(computed(field, "display")).toBe("grid");
+      expect(computed(field, "margin-right")).toBe("0px");
+    }
+
+    const a = first.getBoundingClientRect();
+    const b = last.getBoundingClientRect();
+
+    expect(a.width).toBe(b.width);
+    expect(a.left - b.right).toBe(gap);
+    expect(a.right).toBe(list.getBoundingClientRect().right);
+    expect(b.left).toBe(list.getBoundingClientRect().left);
+  }
+
+  await userEvent.hover(last);
+  expect(computed(last, "padding-top")).toBe("24px");
+});
