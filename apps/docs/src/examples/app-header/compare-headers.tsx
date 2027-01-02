@@ -1,18 +1,73 @@
-import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 import {
   Box,
   Button,
   Combobox,
   ComboboxInput,
-  ComboboxPopover,
   ComboboxListbox,
   ComboboxListboxOption,
+  ComboboxPopover,
   Label,
+  Menu,
+  MenuItem,
+  MenuTrigger,
   Option,
+  Popover,
   Select,
+  StatusMenuBadge,
+  StatusMenuItemChild,
   Text,
 } from "@insert-ui/react";
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 import { useRef, useId, useState, useSyncExternalStore } from "react";
+
+const choices = [
+  { id: "ConnectivityAvailable", label: "Available" },
+  { id: "ConnectivityBusy", label: "Busy" },
+  { id: "ConnectivityUnavailable", label: "Unavailable" },
+  { id: "ConnectivityNeutral", label: "Neutral" },
+  { id: "ConnectivityOffline", label: "Offline" },
+] as const;
+
+function Availability({ disabled }: { disabled: boolean }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState<(typeof choices)[number]>(choices[0]);
+
+  return (
+    <Box ref={container}>
+      <UNSAFE_PortalProvider getContainer={() => container.current}>
+        <MenuTrigger>
+          <StatusMenuBadge
+            disabled={disabled}
+            i18nButtonLabel="Change availability"
+            variant={current.id}
+          >
+            {current.label}
+          </StatusMenuBadge>
+          <Popover>
+            <Menu
+              disallowEmptySelection
+              onSelectionChange={(keys) => {
+                const selected = choices.find((choice) => keys !== "all" && keys.has(choice.id));
+
+                if (selected) {
+                  setCurrent(selected);
+                }
+              }}
+              selectedKeys={[current.id]}
+              selectionMode="single"
+            >
+              {choices.map(({ id, label }) => (
+                <MenuItem id={id} key={id} textValue={label}>
+                  <StatusMenuItemChild variant={id}>{label}</StatusMenuItemChild>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Popover>
+        </MenuTrigger>
+      </UNSAFE_PortalProvider>
+    </Box>
+  );
+}
 
 const subscribeToNothing = () => () => {};
 
@@ -102,15 +157,7 @@ export default function CompareHeaders() {
             </>
           ) : (
             <>
-              <Box minWidth="size0">
-                <Select aria-label="Availability" id={id + "-availability"}>
-                  {["Available", "Busy", "Unavailable", "Neutral", "Offline"].map((status) => (
-                    <Option key={status} value={status}>
-                      {status}
-                    </Option>
-                  ))}
-                </Select>
-              </Box>
+              <Availability disabled={!hydrated} />
               <Text as="span">3h 50min</Text>
             </>
           )}

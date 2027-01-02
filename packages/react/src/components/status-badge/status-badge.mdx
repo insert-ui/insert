@@ -1,0 +1,109 @@
+# Status Badge
+
+Show where a process stands or whether a person or service is available.
+Use a [Status Menu](../status-menu/status-menu.mdx) when people can change the status.
+
+## About Status Badge
+
+A Status Badge applies the [Object status pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/object-status/index.mdx).
+Compare the two rows. The first shows stages and outcomes of a process.
+The second shows connections to an application or service.
+
+## Accessibility
+
+Each variant pairs an icon with a color. Supply a short, translated label
+that gives the same information without color. The icon is decorative, so a
+screen reader reads the label once. On one screen, use a different term for
+each state. For example, use “In review” for a process and “Away” for a person.
+
+## Examples
+
+Choose the variant that matches the meaning of the label. Compare the broken
+ring for work in progress with the dotted ring for a draft.
+
+### ProcessSuccess
+
+The work finished successfully.
+
+### ProcessError
+
+The process failed.
+
+### ProcessWarning
+
+The work needs attention.
+
+### ProcessNeutral
+
+Show a state with no positive or negative outcome, such as a review.
+
+### ProcessInProgress
+
+Work has started and continues.
+
+### ProcessDisabled
+
+The process is off or paused.
+
+### ProcessDraft
+
+Work is saved but has not started.
+
+### ConnectivityAvailable
+
+The person or service can accept work.
+
+### ConnectivityUnavailable
+
+The person or service cannot accept work.
+
+### ConnectivityBusy
+
+The person or service is occupied.
+
+### ConnectivityNeutral
+
+The connection has no specific availability signal.
+
+### ConnectivityOffline
+
+The person or service is disconnected.
+
+### Small badges
+
+Use the small size sparingly when vertical space is limited.
+The same variant rules apply.
+
+### Borderless badges
+
+Use a borderless badge in a [table](../table/table.mdx) to show the current
+state of a row. It has no border, padding or background. If people use the
+status to find the next item to work on, put it early in the row. Test the
+column position with people who use the table.
+
+## Composition
+
+Put the badge beside the item it describes. Use one to three words so people
+can scan the labels to find their way through a list.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup instructions](../../../README.md).
+
+```tsx
+import { StatusBadge } from "@insert-ui/react";
+
+<StatusBadge variant="ProcessError">Process Error Badge</StatusBadge>;
+```
+
+Supply `children` and a `variant` from the twelve examples above.
+`size` accepts `default` (the default), `small` or `borderless`.
+The badge renders a span. Pass a span ref, native attributes, `className`,
+`style` or responsive [Box style props](../box/box.mdx). The optional
+`element` sets `data-paste-element` and defaults to `STATUS_BADGE`.
+
+Use `StatusBadgeProps` for the props and `StatusBadgeVariants` for the variant names.
+`StatusObject` maps each name to a decorative `icon`, a text `color` and a
+`badgeVariant` for custom [Badge](../badge/badge.mdx) compositions.
+`StatusBadges` describes that map. Status Badge uses the default surface for
+all framed badges. Insert omits Paste's account-specific `subaccount` variant.

@@ -182,3 +182,26 @@ test("disabled buttons show the disabled cursor and skip activation", async () =
   document.querySelector("button")?.click();
   expect(click).not.toHaveBeenCalled();
 });
+
+test("responsive overrides keep the badge below the breakpoint", async () => {
+  await page.viewport(360, 640);
+
+  const badge = render(
+    <Badge
+      as="span"
+      color={{ md: "colorTextError" }}
+      display={{ md: "block" }}
+      paddingX={{ md: "space0" }}
+      variant="default"
+    >
+      Estado
+    </Badge>,
+  );
+
+  expect(computed(badge, "display")).toBe("inline-flex");
+  expect(computed(badge, "padding-left")).toBe("8px");
+  expect(computed(badge, "color")).toBe(resolve("color", textColors.colorText));
+  await page.viewport(1024, 768);
+  expect(computed(badge, "display")).toBe("block");
+  expect(computed(badge, "padding-left")).toBe("0px");
+});

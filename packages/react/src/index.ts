@@ -6,6 +6,10 @@ export * from "./components/avatar/index.ts";
 
 export * from "./components/badge/index.ts";
 
+export * from "./components/status-badge/index.ts";
+
+export * from "./components/status-menu/index.ts";
+
 export * from "./components/alert/index.ts";
 
 export * from "./components/box/index.ts";
