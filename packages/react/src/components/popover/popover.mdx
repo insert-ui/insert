@@ -1,0 +1,163 @@
+# Popover
+
+Open a small panel beside a control so people can check details or make a quick change without leaving the page.
+
+## About Popover
+
+Choose **Action** to read the message. Choose **Agree** to close it.
+A popover stays open while you read or interact with it. Press Escape,
+use the close button, choose Cancel or click outside to dismiss it.
+An action such as Save can also close it. The first outside click dismisses
+the panel before you can use the page behind it.
+
+## Accessibility
+
+Open a popover only after an explicit action. Use a button so people can
+click, tap or press Enter or Space. Give the dialog a name. Use
+`aria-labelledby` with the ID of a visible heading or supply `aria-label`
+when there is no heading.
+
+React Aria moves focus inside the dialog. Tab and Shift+Tab stay inside
+until it closes. Keep at least one focusable control. The close button
+gives screen reader users a specific way out. Supply its translated name
+in `i18nDismissLabel`. Press Escape and check that focus returns to the
+control you used to open the dialog.
+
+### Popover vs. Tooltip
+
+Use a [Tooltip](../tooltip/tooltip.mdx) for a short description of what
+a control does. It appears on hover or keyboard focus. You can delay
+hover feedback. Keyboard focus shows the description immediately.
+Focus stays on the trigger, so people cannot reach a link or button in
+the tooltip. Escape hides the description.
+
+Use a popover for a heading, a link or an action. It waits for a press
+and moves focus inside. See [Tooltips and toggletips](https://inclusive-components.design/tooltips-toggletips/)
+and [Paste’s video comparison](https://www.loom.com/share/f70204bd8a4f4f21a5b1ded17f4559d1).
+
+### Popover vs. Modal
+
+Keep a popover short, optional and related to its trigger. A
+[Modal](../modal/modal.mdx) covers the page and temporarily changes
+the context so people can concentrate on a task. Use it for longer
+reviews, required input or a form with several steps. Use an
+[Alert Dialog](../alert-dialog/alert-dialog.mdx) for a critical decision.
+
+## Examples
+
+### Basic Popover
+
+Open the message. The separators distinguish the heading, statement
+and action. Tab to the close button or choose **Agree**.
+
+### Popover with interactive content
+
+A panel can include links, images, headings and controls. Choose API key
+permissions and save them. Reopen the panel to check the choices.
+Cancel discards changes. This example focuses Save for a reversible edit.
+
+### Setting initial focus
+
+The close button is the first tab stop. To speed up an edit, set
+`autoFocus` on the field people need first. Open the form and type a phone
+number without pressing Tab. Avoid starting on an irreversible action.
+Someone who presses Enter to leave could agree by mistake.
+
+### Controlling placement
+
+Try each side. The panel can switch sides when there is too little room.
+The width changes from `size20` to `size40` at the medium breakpoint.
+
+### Adjusting size
+
+Compare the same phone form at its natural width and at `size40`.
+Let the panel fit its content or set `width` on Popover. Choose a size
+from `size10` through `size50`, the default maximum for the dialog.
+
+### Button trigger
+
+Use [Button](../button/button.mdx) props to change the trigger.
+Compare a small primary button, a named plus icon and a reset button.
+
+### Badge trigger
+
+Use PopoverBadgeButton to explain a status. Compare a decorative
+[Badge](../badge/badge.mdx) with information, warning and new badges.
+The trigger is always a button. Use React Aria’s `isDisabled` to disable it.
+
+### Form Pill trigger
+
+Reserve this trigger for [filters](https://github.com/twilio-labs/paste/tree/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/filter).
+Focus the [Form Pill](../form-pill-group/form-pill-group.mdx) and press
+Enter to open its panel. With a mouse, click once to select and double-click
+to open. Toggle the selection and press Escape to see
+the result. Space selects the pill directly. Delete removes the filter.
+
+### Controlled state
+
+Use **Open popover on click** to open the panel beside the first button.
+The extra close action is inside the dialog so keyboard users can reach it.
+Keep `isOpen` in the app and update it from `onOpenChange` so Escape and
+outside clicks update the same state. A controlled value takes precedence
+over `defaultOpen`.
+
+### Internationalization
+
+Open **Abrir popover**. Check that the dialog name is “Cita” and the
+close button is “Cerrar popover”. Translate the trigger, content and
+accessible names in your app. Set the locale with React Aria’s I18nProvider
+for its built-in assistive controls.
+
+## Composition notes
+
+Use full sentences and punctuation. A title is optional. You can add an
+[Anchor](../anchor/anchor.mdx) for more detail. Keep information people
+need to complete the task on the page.
+
+## Do and don't
+
+- Use the panel for extra context. Keep required inputs and critical information out of it.
+- Give people a focusable way to close the panel. Moving focus elsewhere after it closes can make keyboard users lose their place.
+- Keep the close action first unless a field is more useful. Wrap a trigger icon in a named button. An icon alone cannot receive keyboard focus.
+- Open the panel from a button. Give the panel at most one primary action.
+- Choose a width that fits the content. If the task needs several steps or a critical decision, choose a dialog designed for that task.
+
+## API
+
+[Install Insert and set up Panda](../../../README.md#install). The examples
+use `UNSAFE_PortalProvider` from `react-aria/PortalProvider` to keep each
+panel in the local theme. The default portal goes to the document body.
+
+Use DialogTrigger with buttons. For a listbox option, control Popover
+directly with `isOpen`, `onOpenChange` and `triggerRef`. When you nest panels, use React Aria for both.
+With a native HTML popover inside, Escape can close both panels at once.
+
+```tsx
+import { Button, DialogTrigger, Popover, PopoverDialog } from "@insert-ui/react";
+
+<DialogTrigger>
+  <Button>Open popover</Button>
+  <Popover>
+    <PopoverDialog aria-label="Details" i18nDismissLabel="Close details">
+      Changes take effect tomorrow.
+    </PopoverDialog>
+  </Popover>
+</DialogTrigger>;
+```
+
+### Trigger and position
+
+- DialogTrigger takes the trigger and panel as children. It starts closed. Use `defaultOpen` for an initial value or `isOpen` and `onOpenChange` for controlled state.
+- Popover accepts [React Aria Popover props](https://react-aria.adobe.com/Popover), including a trigger ref, render functions and a ref to the positioned element. Put a [Menu](../menu/menu.mdx) directly inside Popover for a list of commands.
+- `placement` defaults to `bottom`. Use top or bottom with start, end, left or right. Use left, right, start or end with top or bottom. Separate the words with a space.
+- `offset` sets the gap in pixels (8 by default). `crossOffset` shifts the panel along the other axis (0 by default). `maxHeight` takes pixels. Set `shouldFlip={false}` to keep the requested side.
+- PopoverDialog styles the [React Aria Dialog](https://react-aria.adobe.com/Dialog) and adds the arrow and close button. Supply `i18nDismissLabel` as a string. Pass children or a function that receives `{close}`. Inside DialogTrigger, use `slot="close"` on a Button to dismiss the dialog.
+- Pass [Box styles](../box/box.mdx), responsive values, states, `className`, `style` and refs to the part you want to change. Inline styles take precedence.
+
+### Migrate from Paste
+
+- Replace PopoverContainer with DialogTrigger. Remove `baseId`. Replace `usePopoverState`, the `state` spread and `show`, `hide` and `toggle` with controlled state. React Aria manages IDs, focus and dismissal.
+- Split Paste Popover into Popover for placement and PopoverDialog for content. Move `placement` from the container, change `top-start` to `top start` and replace `gutter` with `offset`. Replace `initialFocusRef` with `autoFocus`. The dismiss label is now required.
+- Replace PopoverButton with Button. Use `onPress` for a press handler. PopoverBadgeButton takes Badge appearance props and connects the button to DialogTrigger.
+- Replace PopoverFormPillButton with a FormPill and its `onAction`. Pass its ref to Popover as `triggerRef`. Keep the panel outside the list of options. DialogTrigger would add a button’s expanded state to the option. The group owns selection.
+- Import unstyled behavior directly from `react-aria-components/Dialog` and `react-aria-components/Popover` if you need it. Use style props in place of Paste element selectors.

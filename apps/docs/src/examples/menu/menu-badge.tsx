@@ -1,5 +1,4 @@
-import { Popover } from "react-aria-components/Popover";
-import { Box, Menu, MenuBadge, MenuItem, MenuTrigger } from "@insert-ui/react";
+import { Popover, Box, Menu, MenuBadge, MenuItem, MenuTrigger } from "@insert-ui/react";
 import { useRef, useState } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 

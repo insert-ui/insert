@@ -49,6 +49,24 @@ const Link = /* @__PURE__ */ styled(Box<"a">, badgeStyles);
 
 const Action = /* @__PURE__ */ styled(Box<"button">, badgeStyles);
 
+export function BadgeContent({ children, element, variant }: BadgeBaseProps): JSX.Element {
+  const resized = useResizeChildIcons(children);
+
+  return (
+    <>
+      {variant === "error_counter" && (
+        <Icon
+          data-paste-element={element + "_ICON"}
+          decorative
+          icon={IconAlertOctagonFilled}
+          size="sizeIcon10"
+        />
+      )}
+      {resized}
+    </>
+  );
+}
+
 export function Badge({
   children,
   element = "BADGE",
@@ -56,24 +74,13 @@ export function Badge({
   variant,
   ...props
 }: BadgeProps): JSX.Element {
-  const resized = useResizeChildIcons(children);
-
   const shared = {
     badgeSize: size,
-    children:
-      variant === "error_counter" ? (
-        <>
-          <Icon
-            data-paste-element={element + "_ICON"}
-            decorative
-            icon={IconAlertOctagonFilled}
-            size="sizeIcon10"
-          />
-          {resized}
-        </>
-      ) : (
-        resized
-      ),
+    children: (
+      <BadgeContent element={element} variant={variant}>
+        {children}
+      </BadgeContent>
+    ),
     "data-paste-element": element,
     variant,
   };

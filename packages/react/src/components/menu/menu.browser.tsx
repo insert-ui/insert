@@ -1,5 +1,5 @@
 import { I18nProvider } from "react-aria/I18nProvider";
-import { Popover } from "react-aria-components/Popover";
+import { Popover } from "../popover/index.ts";
 import type { Selection } from "react-aria-components";
 import { Button } from "../button/index.ts";
 import { createRef, useState } from "react";
@@ -491,4 +491,48 @@ test("partial overrides keep item, header and separator defaults below md", asyn
     resolve("background-color", darkTheme.backgroundColors.colorBackgroundBody),
   );
   expect(computed(disabled, "color")).toBe(resolve("color", darkTheme.textColors.colorText));
+});
+
+test("a positioned menu keeps keyboard focus when more actions arrive", async () => {
+  const result = Promise.withResolvers<string>();
+
+  function Actions() {
+    const [extra, setExtra] = useState("");
+
+    return (
+      <MenuTrigger
+        onOpenChange={(open) => {
+          if (open) {
+            void result.promise.then(setExtra);
+          }
+        }}
+      >
+        <Button>Actions</Button>
+        <Popover offset={32} placement="bottom start">
+          <Menu aria-label="Actions">
+            <MenuItem>Copy</MenuItem>
+            {extra ? <MenuItem>{extra}</MenuItem> : null}
+          </Menu>
+        </Popover>
+      </MenuTrigger>
+    );
+  }
+
+  const button = render(<Actions />);
+  await userEvent.tab();
+  await userEvent.keyboard("{ArrowDown}");
+  const copy = page.getByRole("menuitem", { name: "Copy" });
+  await expect.element(copy).toHaveFocus();
+  const menu = page.getByRole("menu").element();
+  expect(menu.getBoundingClientRect().top - button.getBoundingClientRect().bottom).toBeCloseTo(
+    32,
+    0,
+  );
+  result.resolve("Paste");
+  await expect.element(page.getByRole("menuitem", { name: "Paste" })).toBeVisible();
+  await expect.element(copy).toHaveFocus();
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(page.getByRole("menuitem", { name: "Paste" })).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => document.activeElement).toBe(button);
 });
