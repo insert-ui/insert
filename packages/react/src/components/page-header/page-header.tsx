@@ -15,6 +15,7 @@ const Root = /* @__PURE__ */ styled(Part, {
     containerType: { base: "inline-size" },
     display: { base: "grid" },
     gridTemplateColumns: { base: "minmax(0, 1fr)" },
+    width: { base: "[100%]" },
   },
 });
 

@@ -3,7 +3,7 @@
 import { type JSX, useContext } from "react";
 import { Heading, type HeadingProps } from "../heading/index.ts";
 import { PageHeaderSize } from "./page-header.tsx";
-import { textSpacing } from "./text-spacing.ts";
+import { textLayout } from "./text-layout.ts";
 
 type OptionalHeadingProps<T> = T extends { as: string }
   ? Omit<T, "variant" | "as"> & (T["as"] extends "h1" ? { as?: "h1" } : Pick<T, "as">)
@@ -15,11 +15,14 @@ export type PageHeaderHeadingProps = OptionalHeadingProps<HeadingProps> & {
 };
 
 export function PageHeaderHeading({
+  alignSelf,
   element = "PAGE_HEADER_HEADING",
+  gridArea,
   marginBottom,
   maxW,
   maxWidth,
   mb,
+  overflowWrap,
   variant,
   ...props
 }: PageHeaderHeadingProps): JSX.Element {
@@ -27,14 +30,17 @@ export function PageHeaderHeading({
 
   return (
     <Heading
-      alignSelf="center"
       as="h1"
       data-element={element}
-      gridArea="heading"
-      overflowWrap="anywhere"
       variant={variant ?? (size === "compact" ? "heading30" : "heading10")}
       {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none" } }}
-      {...textSpacing({ marginBottom: marginBottom ?? mb, maxWidth: maxWidth ?? maxW })}
+      {...textLayout("heading", {
+        alignSelf,
+        gridArea,
+        marginBottom: marginBottom ?? mb,
+        maxWidth: maxWidth ?? maxW,
+        overflowWrap,
+      })}
       {...props}
     />
   );

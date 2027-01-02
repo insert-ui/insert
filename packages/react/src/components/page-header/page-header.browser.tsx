@@ -223,3 +223,77 @@ test("compact overrides keep the base spacing below the breakpoint", async () =>
   expect(computed(details, "margin-bottom")).toBe("0px");
   expect(computed(meta, "column-gap")).toBe("4px");
 });
+
+test("desktop layout overrides preserve the text grid areas and alignment on mobile", async () => {
+  await page.viewport(360, 600);
+
+  const heading = createRef<HTMLHeadingElement>();
+  const paragraph = createRef<HTMLParagraphElement>();
+
+  render(
+    <PageHeader>
+      <PageHeaderDetails>
+        <PageHeaderPrefix height="sizeIcon100">AB</PageHeaderPrefix>
+        <PageHeaderHeading
+          alignSelf={{ md: "end" }}
+          gridArea={{ md: "paragraph" }}
+          overflowWrap={{ md: "normal" }}
+          ref={heading}
+        >
+          Account
+        </PageHeaderHeading>
+        <PageHeaderParagraph
+          gridArea={{ md: "heading" }}
+          overflowWrap={{ md: "normal" }}
+          ref={paragraph}
+        >
+          Details
+        </PageHeaderParagraph>
+      </PageHeaderDetails>
+    </PageHeader>,
+  );
+
+  const title = heading.current!;
+  const description = paragraph.current!;
+
+  expect(computed(title, "align-self")).toBe("center");
+  expect(computed(title, "overflow-wrap")).toBe("anywhere");
+  expect(computed(description, "overflow-wrap")).toBe("anywhere");
+  expect(title.getBoundingClientRect().left).toBeGreaterThan(
+    description.getBoundingClientRect().left,
+  );
+  expect(title.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    description.getBoundingClientRect().top,
+  );
+  await page.viewport(1024, 600);
+  expect(computed(title, "align-self")).toBe("end");
+  expect(computed(title, "overflow-wrap")).toBe("normal");
+  expect(computed(description, "overflow-wrap")).toBe("normal");
+  expect(title.getBoundingClientRect().left).toBeLessThan(description.getBoundingClientRect().left);
+  expect(description.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    title.getBoundingClientRect().top,
+  );
+  expect(computed(title, "font-size")).toBe("32px");
+});
+
+test("a header beside a fixed sidebar fills the remaining row without overflow", () => {
+  const row = render(
+    <div style={{ display: "flex", width: 800 }}>
+      <aside style={{ flex: "0 0 200px" }}>Navigation</aside>
+      <PageHeader>
+        <PageHeaderDetails>
+          <PageHeaderHeading>Plans</PageHeaderHeading>
+          <PageHeaderActions>
+            <Button>Compare</Button>
+          </PageHeaderActions>
+        </PageHeaderDetails>
+      </PageHeader>
+    </div>,
+  );
+
+  const header = row.lastElementChild!;
+
+  expect(header.clientWidth).toBe(600);
+  expect(header.scrollWidth).toBe(header.clientWidth);
+  expect(row.scrollWidth).toBe(row.clientWidth);
+});
