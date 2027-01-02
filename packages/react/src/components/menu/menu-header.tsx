@@ -14,7 +14,8 @@ const Label = /* @__PURE__ */ styled(Box<typeof Header>, {
     display: "flex",
     fontSize: "fontSize20",
     fontWeight: "fontWeightBold",
-    paddingX: "space70",
+    paddingInlineEnd: "space70",
+    paddingInlineStart: "space70",
     paddingY: "space30",
   },
 });
