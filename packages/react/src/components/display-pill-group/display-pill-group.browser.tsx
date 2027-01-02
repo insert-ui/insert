@@ -240,3 +240,36 @@ test("native hidden wins over inline display without losing other styles", () =>
     expect(item.clientHeight).toBeGreaterThan(0);
   }
 });
+
+test("inline pills keep separate list rows when a block group expands", async () => {
+  await page.viewport(375, 600);
+
+  const group = render(
+    <DisplayPillGroup aria-label="Products" display="block">
+      <DisplayPill display="inline-flex">SMS</DisplayPill>
+      <DisplayPill href="/chat" style={{ display: "inline-flex" }}>
+        Chat
+      </DisplayPill>
+      <DisplayPill display={{ base: "none", md: "inline-flex" }}>Voice</DisplayPill>
+      <DisplayPill display={["none", null, "inline-flex"]} href="/mms">
+        MMS
+      </DisplayPill>
+    </DisplayPillGroup>,
+  );
+
+  const items = page.getByRole("listitem");
+  expect(items.elements()).toHaveLength(2);
+  await page.viewport(1024, 600);
+  expect(items.elements()).toHaveLength(4);
+
+  for (const item of group.children) {
+    expect(computed(item.firstElementChild!, "display")).toBe("inline-flex");
+    expect(computed(item, "display")).toBe("list-item");
+
+    if (item.previousElementSibling) {
+      expect(item.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        item.previousElementSibling.getBoundingClientRect().bottom,
+      );
+    }
+  }
+});

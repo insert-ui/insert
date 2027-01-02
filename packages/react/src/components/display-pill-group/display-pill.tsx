@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { cva } from "../../../styled-system/css/index.js";
+import { isObject } from "../../../styled-system/helpers.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { secureExternalLink } from "../anchor/index.ts";
 import { Box, type BoxProps } from "../box/index.ts";
@@ -61,8 +62,22 @@ const Label = /* @__PURE__ */ styled(Box<"div">, pillStyles);
 const Link = /* @__PURE__ */ styled(Box<"a">, pillStyles);
 
 export function DisplayPill({ element = "DISPLAY_PILL", ...props }: DisplayPillProps): JSX.Element {
+  const display = props.style?.display || props.display;
+
+  const [base, sm, md, lg] = isObject(display)
+    ? [display.base, display.sm, display.md, display.lg]
+    : [display].flat();
+
   return (
-    <Item as="li" display={props.display} style={{ display: props.style?.display }}>
+    <Item
+      as="li"
+      display={{
+        base: base === "none" ? "none" : undefined,
+        lg: lg == null ? undefined : lg === "none" ? "none" : "list-item",
+        md: md == null ? undefined : md === "none" ? "none" : "list-item",
+        sm: sm == null ? undefined : sm === "none" ? "none" : "list-item",
+      }}
+    >
       {hasDestination(props) ? (
         <Link
           {...secureExternalLink(props.href)}
