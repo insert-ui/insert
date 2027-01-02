@@ -27,23 +27,27 @@ const items = [
   { code: "AQ", label: "Antarctica", phone: "672" },
   { code: "AR", label: "Argentina", phone: "54" },
   { code: "AS", label: "American Samoa", phone: "1-684" },
-  { code: "AT", label: "Austria", phone: "44" },
-  { code: "BS", label: "Bahamas", phone: "43" },
-  { code: "BH", label: "Bahrain", phone: "48" },
-  { code: "BD", label: "Bangladesh", phone: "50" },
-  { code: "BB", label: "Barbados", phone: "52" },
-  { code: "BY", label: "Belarus", phone: "112" },
-  { code: "BE", label: "Belgium", phone: "56" },
-  { code: "BZ", label: "Belize", phone: "84" },
-  { code: "BJ", label: "Benin", phone: "204" },
-  { code: "BM", label: "Bermuda", phone: "60" },
-  { code: "BT", label: "Bhutan", phone: "64" },
-  { code: "BO", label: "Bolivia", phone: "68" },
-  { code: "BW", label: "Botswana", phone: "72" },
-  { code: "BR", label: "Brazil", phone: "76" },
-  { code: "KH", label: "Cambodia", phone: "116" },
-  { code: "CA", label: "Canada", phone: "124" },
+  { code: "AT", label: "Austria", phone: "43" },
+  { code: "BS", label: "Bahamas", phone: "1-242" },
+  { code: "BH", label: "Bahrain", phone: "973" },
+  { code: "BD", label: "Bangladesh", phone: "880" },
+  { code: "BB", label: "Barbados", phone: "1-246" },
+  { code: "BY", label: "Belarus", phone: "375" },
+  { code: "BE", label: "Belgium", phone: "32" },
+  { code: "BZ", label: "Belize", phone: "501" },
+  { code: "BJ", label: "Benin", phone: "229" },
+  { code: "BM", label: "Bermuda", phone: "1-441" },
+  { code: "BT", label: "Bhutan", phone: "975" },
+  { code: "BO", label: "Bolivia", phone: "591" },
+  { code: "BW", label: "Botswana", phone: "267" },
+  { code: "BR", label: "Brazil", phone: "55" },
+  { code: "KH", label: "Cambodia", phone: "855" },
+  { code: "CA", label: "Canada", phone: "1" },
 ];
+
+function matchesCountry(label: string, input: string) {
+  return label.toLowerCase().startsWith(input.toLowerCase());
+}
 
 export default function Example() {
   const [query, setQuery] = useState("");
@@ -51,11 +55,13 @@ export default function Example() {
 
   const container = useRef<HTMLDivElement>(null);
 
+  const matches = items.flatMap(({ label }) => (matchesCountry(label, query) ? [label] : []));
+
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
         <Combobox
-          defaultFilter={(text, input) => text.toLowerCase().startsWith(input.toLowerCase())}
+          defaultFilter={matchesCountry}
           inputValue={query}
           menuTrigger="focus"
           onChange={(key) => {
@@ -73,7 +79,7 @@ export default function Example() {
             <ComboboxListbox>
               {items.map((item) => (
                 <ComboboxListboxOption id={item.label} key={item.label} textValue={item.label}>
-                  {item.code} | {item.label} | {item.phone}
+                  {item.code} | {item.label} | +{item.phone}
                 </ComboboxListboxOption>
               ))}
             </ComboboxListbox>
@@ -90,13 +96,7 @@ export default function Example() {
           Clear country
         </Button>
         <Box as="output">
-          Input: {query}. Selection: {selected}. Matches:{" "}
-          {items
-            .values()
-            .map((item) => item.label)
-            .filter((label) => label.toLowerCase().startsWith(query.toLowerCase()))
-            .toArray()
-            .join(", ")}
+          Input: {query}. Selection: {selected}. Matches: {matches.join(", ")}
         </Box>
       </UNSAFE_PortalProvider>
     </Box>
