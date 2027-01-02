@@ -1,4 +1,4 @@
-import { InlineControlGroup } from "@insert-ui/react";
+import { Checkbox, InlineControlGroup } from "@insert-ui/react";
 
 export default function HorizontalRequired() {
   return (
@@ -8,15 +8,9 @@ export default function HorizontalRequired() {
       orientation="horizontal"
       required
     >
-      <label>
-        <input type="checkbox" /> Voice
-      </label>
-      <label>
-        <input type="checkbox" /> SMS
-      </label>
-      <label>
-        <input type="checkbox" /> Fax
-      </label>
+      <Checkbox>Voice</Checkbox>
+      <Checkbox>SMS</Checkbox>
+      <Checkbox>Fax</Checkbox>
     </InlineControlGroup>
   );
 }

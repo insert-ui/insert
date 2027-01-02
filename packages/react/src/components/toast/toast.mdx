@@ -1,0 +1,254 @@
+# Toast
+
+Use a Toast to give a short, immediate response to a user action.
+
+## About Toast
+
+A Toast appears over the page. Several Toasts stack vertically. Give each one a
+close button so people can reach the content underneath. Try **Deploy function**,
+then close the message.
+
+Choose the variant that describes the result.
+
+- **Neutral** tells people that work has started. Use it for a large download or
+  a request to another service, especially if people must wait before they continue.
+- **Success** confirms that an action finished.
+- **Warning** helps people prevent a problem that their action could cause.
+- **Error** explains what stopped the action.
+
+[Compare feedback components](#alert-vs-callout-vs-toast-vs-help-text) if the message
+applies to a field, a section or the whole system.
+
+## Accessibility
+
+Leave the message on screen if people need time to decide, remember or copy
+something. Never set a timeout for an error or a message with a link or action.
+Allow time to read the message at different levels of vision and literacy.
+
+For a simple confirmation, start with about 500 milliseconds per word. Paste
+suggests 2–4 seconds for a short message of 5–10 words and about 30 seconds for
+55 English words. If you approach the [140-character limit](#composition-notes),
+consider keeping the message on screen. People may need that information later.
+
+### Reading speed
+
+The [Perkins School for the Blind](https://www.perkinselearning.org/technology/blog/reading-rates)
+reports that reading can take 1.5 to 2 times as long for people with low vision.
+At an eighth-grade reading level, that can mean 131 words per minute instead of 197.
+Research from the [University of Alabama at Birmingham](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5557829/)
+and [Microsoft Research](https://www.microsoft.com/en-us/research/uploads/prod/2019/01/readerview_chi2019.pdf)
+suggests similar or slightly higher rates for older adults and adults with dyslexia.
+
+### Announcements and focus
+
+React Aria puts one atomic alert inside a non-modal alert dialog. The message
+names the dialog. The close button sits outside the alert. Do not add a second
+live region. A progress bar or changing message can trigger repeated announcements.
+Show progress on the page, in a non-modal dialog or in a [Modal](../modal/modal.mdx).
+
+Add a message with the keyboard. Focus stays on the control you used. Tab into
+the region and press Enter or Space on the close button. When you close a focused
+Toast, focus moves to a remaining message or back to the control you left.
+Hovering over the region or moving focus inside it pauses active timeouts.
+Move both the pointer and focus away to resume them.
+
+## Examples
+
+Choose a variant to show a quotation. Close individual messages to see how the
+stack changes. The quotations demonstrate emphasis and wrapping.
+
+### Showing, dismissing, and timing out a Toast
+
+Enter a message and choose a variant. Select **Add toast**. Close it from the
+message or use **Dismiss latest** to remove the last one you added by key.
+For a simple success message, try a delay of 7000 milliseconds. Leave the field
+empty or enter zero to keep the message on screen.
+
+#### Add a Toast
+
+Create one queue for the region. Keep it across renders. Call `add` when the
+action finishes. The queue stores the content and gives each message a unique key.
+
+```tsx
+const [queue] = useState(() => new ToastQueue<string>({ maxVisibleToasts: 3 }));
+
+function saveSelection() {
+  return queue.add("Selection saved to your profile.");
+}
+```
+
+#### Remove a Toast
+
+Keep the returned key if another action can dismiss that message. If your app
+has its own identifier, store the key with that record.
+
+```tsx
+const key = saveSelection();
+// When the user leaves the profile editor
+queue.close(key);
+```
+
+#### Automatic dismissal
+
+Only set a timeout if the message confirms completion, has no action and contains
+nothing people need to remember or copy now or later. The queue takes milliseconds.
+Use the queue timer so the region can pause it.
+
+```tsx
+queue.add("Selection saved to your profile.", { timeout: 4000 });
+```
+
+### Neutral Toast
+
+Use neutral feedback when a background process starts. Tell people what they are
+waiting for. Try **Deploy function**. If you use [Text](../text/text.mdx) in any
+variant, choose its matching text token. For example, use `color="colorTextNeutral"`
+for neutral feedback. Plain children inherit the color.
+
+### Success Toast
+
+Confirm each completed step. If people create an object and then edit it, confirm
+both actions separately. Omit “successfully” because the message already says
+what changed. Try **Update email address** and follow the profile link.
+
+Link to a new object if people may want to open it. Offer Undo only when you
+can safely restore the previous state. For example, reopen a short update form
+with its values restored and sensitive fields cleared. You can also let people
+recover deleted information that is not sensitive.
+
+Twilio designers reported that some customers found it tedious to close every
+confirmation. A simple confirmation can disappear automatically. Keep additional
+information, links and actions on screen.
+
+### Warning Toast
+
+Use a warning when an action succeeded but could cause a problem later. Give
+people a way to prevent it now. Try **Delete phone number** and check which
+functions still use the number. Warnings can cause stress. Use neutral feedback
+for less important information.
+
+### Error Toast
+
+Explain what blocked the action and how to fix it on the page or in the message.
+Try **Delete profile**. The error stays until you close it.
+
+Use a [Callout](../callout/callout.mdx) if the problem and solution take more
+than two short sentences or belong next to a particular section. A Toast can
+appear far from the problem. See Paste’s [error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+
+### Responsive Toast
+
+Save a selection and resize the window. The region leaves a gap on both sides
+on small screens. From the `sm` breakpoint, it sits on the right and each Toast
+uses `size40` where space permits. Set `left` on ToastRegion to change placement
+for either a render function or an explicit ToastList. This example uses a list
+so you can change the gap between messages.
+
+### Internationalization
+
+Select **Mostrar notificación**. The app supplies the Spanish message, the region
+name, the icon name and the close button name. Translate the children and pass
+the label for the current variant only. Use the existing message as the dialog
+name. Do not repeat it in a separate label.
+
+## Composition notes
+
+Keep the message specific to the action. Include only the most important
+information. Aim for about 50 characters for success and 100 for other messages.
+Stay within 140 characters. You can omit articles if the meaning stays clear.
+
+- Start with an optional short, bold title that summarizes the issue.
+- Use one or two sentences in the default text style. Avoid repeating the title.
+- End complete sentences with periods. Avoid exclamation points.
+
+Use an [Anchor](../anchor/anchor.mdx) for more information or a task on another
+page. Use a small secondary [Button](../button/button.mdx) only for an action.
+
+### Alert vs. Callout vs. Toast vs. Help Text
+
+- Use an Alert for system information. Choose another component for a direct
+  response to a user action.
+- Use a [Callout](../callout/callout.mdx) for a page, a section or several
+  related facts, such as an error summary. It can be static or follow an action.
+- Use a Toast for one brief response. Switch to a Callout for more than two
+  sentences, about 140 characters or more than one link or action.
+- Use [Help Text](../help-text/help-text.mdx) beside a field for instructions
+  or feedback, before or after an action.
+
+## When to use a Toast
+
+Keep messages until people close them. Only a simple success confirmation
+should disappear automatically. Keep links and actions available.
+
+Show one Toast per action. Avoid more than three at once. Batch related results
+into one message if more could appear.
+
+Give one status update. Show changing progress in a dialog or on the page.
+
+## API
+
+Install `@insert-ui/react` and `react-aria-components`. Follow the
+[installation instructions](../../../README.md#install) for Panda CSS.
+The examples use the portal provider from `react-aria` to keep the selected theme.
+By default the region renders under the document body.
+
+```tsx
+import { Toast, ToastRegion } from "@insert-ui/react";
+import { useState } from "react";
+import { UNSTABLE_ToastQueue as ToastQueue } from "react-aria-components/Toast";
+```
+
+React Aria Components 1.23.0 marks the queue, region, list, Toast and content
+exports as `UNSTABLE_`. Their names and behavior may change. Check imports,
+announcements, focus and timers when you upgrade.
+
+### ToastRegion
+
+Pass a stable `queue`, a translated `i18nLabel` string and children. A render
+function receives each queued Toast. React Aria supplies the ordered list.
+For a custom list, pass `UNSTABLE_ToastList` as a child instead.
+
+```tsx
+<ToastRegion i18nLabel="Notifications" queue={queue}>
+  {({ toast }) => (
+    <Toast
+      i18nDismissLabel="Dismiss notification"
+      i18nLabel="Success"
+      toast={toast}
+      variant="success"
+    >
+      {toast.content}
+    </Toast>
+  )}
+</ToastRegion>
+```
+
+### Toast props
+
+Pass the queued `toast`, its message as children and a `variant` of `neutral`,
+`success`, `warning` or `error`. Supply `i18nLabel` for the icon and
+`i18nDismissLabel` for the close button. Both are strings. If your app provides
+another way to remove the message, set `isDismissible={false}` and omit
+`i18nDismissLabel`. The optional `element` defaults to `TOAST`.
+
+Both components accept Insert style props, React Aria render props and a div ref.
+Use `ToastProps<T>` and `ToastRegionProps<T>` for the queue content type `T`.
+Use `ToastVariants` for the four variant names.
+
+### Migrate from Paste
+
+Replace `ToastContainer` and `Toaster` with ToastRegion. Replace `useToaster`
+and its spread props with a React Aria queue. The app decides when to add or
+remove a message. The region subscribes to the queue and renders the newest first.
+
+- Replace `push` and `pop(id)` with `add` and `close(key)`. Use `visibleToasts`
+  for the visible items. Set `maxVisibleToasts` to limit them. The queue has no
+  limit by default.
+- Replace `dismissAfter` with `timeout` and `onDismiss` with `onClose` in the
+  second argument to `add`. Omit the timeout for persistent messages.
+  Use `pauseAll()` and `resumeAll()` for application pauses.
+- Remove `setFocus`. React Aria manages focus and dismissal through the close slot.
+  CSS slides messages in when motion is allowed. For animated removal, use the
+  queue’s `wrapUpdate` option with a view transition and respect reduced motion.
+- Replace the four variant label props with `i18nLabel` on Toast. Supply the
+  region label separately. Use style props in place of customization rules.

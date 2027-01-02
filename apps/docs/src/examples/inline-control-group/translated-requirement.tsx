@@ -1,4 +1,4 @@
-import { Box, InlineControlGroup } from "@insert-ui/react";
+import { Box, Checkbox, InlineControlGroup } from "@insert-ui/react";
 
 export default function TranslatedRequirement() {
   return (
@@ -11,12 +11,8 @@ export default function TranslatedRequirement() {
         legend="Fonctions"
         required
       >
-        <label>
-          <input type="checkbox" /> Appels
-        </label>
-        <label>
-          <input type="checkbox" /> Messages
-        </label>
+        <Checkbox>Appels</Checkbox>
+        <Checkbox>Messages</Checkbox>
       </InlineControlGroup>
     </Box>
   );
