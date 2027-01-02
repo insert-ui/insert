@@ -165,26 +165,26 @@ test("keeps the dialog open when asynchronous content arrives", async () => {
   await expect.element(page.getByRole("dialog", { name: "Status" })).toHaveTextContent("Ready");
 });
 
+function RevealPopover() {
+  const [hidden, setHidden] = useState(true);
+
+  return (
+    <>
+      <DialogTrigger>
+        <Button>Open</Button>
+        <Popover hidden={hidden}>
+          <PopoverDialog aria-label="Details" i18nDismissLabel="Close">
+            Details
+          </PopoverDialog>
+        </Popover>
+      </DialogTrigger>
+      <Button onPress={() => setHidden(false)}>Reveal</Button>
+    </>
+  );
+}
+
 test("a hidden Popover clears keyboard activation before it becomes visible", async () => {
-  function Example() {
-    const [hidden, setHidden] = useState(true);
-
-    return (
-      <>
-        <DialogTrigger>
-          <Button>Open</Button>
-          <Popover hidden={hidden}>
-            <PopoverDialog aria-label="Details" i18nDismissLabel="Close">
-              Details
-            </PopoverDialog>
-          </Popover>
-        </DialogTrigger>
-        <Button onPress={() => setHidden(false)}>Reveal</Button>
-      </>
-    );
-  }
-
-  render(<Example />);
+  render(<RevealPopover />);
   const trigger = page.getByRole("button", { name: "Open" });
   await userEvent.tab();
   await expect.element(trigger).toHaveFocus();
