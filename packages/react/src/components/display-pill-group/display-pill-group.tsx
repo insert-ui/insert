@@ -10,7 +10,7 @@ export type DisplayPillGroupProps = Omit<BoxProps<"ul">, "as" | "children"> & {
 
 const List = /* @__PURE__ */ styled(Box<"ul">, {
   base: {
-    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     display: { base: "flex" },
     flexWrap: { base: "wrap" },
     gap: { base: "space20" },

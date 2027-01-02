@@ -18,7 +18,7 @@ function hasDestination(props: DisplayPillProps): props is LinkedPillProps {
 const pillStyles = /* @__PURE__ */ cva({
   base: {
     _focus: { boxShadow: "shadowFocus", outline: "2px solid transparent", textDecoration: "none" },
-    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     alignItems: "center",
     backgroundColor: "colorBackgroundWeak",
     borderRadius: "borderRadiusPill",
@@ -50,7 +50,7 @@ const pillStyles = /* @__PURE__ */ cva({
 
 const Item = /* @__PURE__ */ styled(Box<"li">, {
   base: {
-    '&:has(> [hidden]:not([hidden="until-found" i]))': { display: "none" },
+    '&:has(> [hidden]:not([hidden="until-found" i]))': { display: "none!" },
     listStyleType: "none",
     minWidth: "size0",
   },
@@ -62,11 +62,11 @@ const Link = /* @__PURE__ */ styled(Box<"a">, pillStyles);
 
 export function DisplayPill({ element = "DISPLAY_PILL", ...props }: DisplayPillProps): JSX.Element {
   return (
-    <Item as="li">
+    <Item as="li" display={props.display} style={{ display: props.style?.display }}>
       {hasDestination(props) ? (
         <Link
-          {...props}
           {...secureExternalLink(props.href)}
+          {...props}
           as="a"
           data-paste-element={element}
           linked

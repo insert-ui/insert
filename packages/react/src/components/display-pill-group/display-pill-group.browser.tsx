@@ -63,6 +63,24 @@ test("only links take a tab stop and Enter follows the focused link", async () =
   expect(soccer.element().getAttribute("rel")).toBe("noreferrer noopener");
 });
 
+test.each([
+  { props: { target: "_self" }, rel: "noreferrer noopener", target: "_self" },
+  { props: { rel: "nofollow" }, rel: "nofollow", target: "_blank" },
+  { props: { rel: "nofollow", target: "_self" }, rel: "nofollow", target: "_self" },
+])("external links respect $props and default omitted attributes", ({ props, rel, target }) => {
+  render(
+    <DisplayPillGroup aria-label="Sports">
+      <DisplayPill href="https://example.com" {...props}>
+        Soccer
+      </DisplayPill>
+    </DisplayPillGroup>,
+  );
+
+  const link = page.getByRole("link", { name: "Soccer" }).element();
+  expect(link.getAttribute("target")).toBe(target);
+  expect(link.getAttribute("rel")).toBe(rel);
+});
+
 test("link hover and consumer styles keep their own defaults", async () => {
   const group = render(
     <DisplayPillGroup aria-label="Products" element="PRODUCTS" gap={["space30", "space40"]}>
@@ -149,10 +167,76 @@ test("hidden groups and pills take no space even with display overrides", () => 
 
   for (const item of group.children) {
     const pill = item.firstElementChild!;
-    expect(computed(pill, "display")).toBe("none");
     expect(computed(item, "display")).toBe("none");
+    expect(computed(pill, "display")).toBe("none");
     pill.setAttribute("hidden", "until-found");
     expect(computed(pill, "content-visibility")).toBe("hidden");
     expect(item.clientWidth).toBeGreaterThan(0);
+  }
+});
+
+test("only visible list items contribute gaps across breakpoints", async () => {
+  await page.viewport(375, 600);
+
+  const group = render(
+    <DisplayPillGroup aria-label="Products">
+      <DisplayPill>Voice</DisplayPill>
+      <DisplayPill style={{ display: "none" }}>Email</DisplayPill>
+      <DisplayPill display="none">Studio</DisplayPill>
+      <DisplayPill display="none" href="/verify">
+        Verify
+      </DisplayPill>
+      <DisplayPill display={{ base: "none", md: "flex" }}>SMS</DisplayPill>
+      <DisplayPill display={{ base: "none", md: "flex" }} href="/mms">
+        MMS
+      </DisplayPill>
+      <DisplayPill href="/chat">Chat</DisplayPill>
+    </DisplayPillGroup>,
+  );
+
+  const items = page.getByRole("listitem");
+  const gap = Number.parseFloat(resolve("column-gap", spacings.space20));
+
+  expect(items.elements()).toHaveLength(2);
+  expect(
+    group.lastElementChild!.getBoundingClientRect().left -
+      group.firstElementChild!.getBoundingClientRect().right,
+  ).toBeCloseTo(gap);
+  await page.viewport(1024, 600);
+  expect(items.elements()).toHaveLength(4);
+  await expect.element(page.getByText("SMS")).toBeVisible();
+  await expect.element(page.getByRole("link", { name: "MMS" })).toBeVisible();
+});
+
+test("native hidden wins over inline display without losing other styles", () => {
+  const group = render(
+    <DisplayPillGroup
+      aria-label="Products"
+      hidden
+      style={{ display: "flex", letterSpacing: "2px" }}
+    >
+      <DisplayPill hidden style={{ display: "flex" }}>
+        Voice
+      </DisplayPill>
+      <DisplayPill hidden href="/chat" style={{ display: "block" }}>
+        Chat
+      </DisplayPill>
+    </DisplayPillGroup>,
+  );
+
+  expect(computed(group, "display")).toBe("none");
+  expect(group.clientHeight).toBe(0);
+  group.setAttribute("hidden", "until-found");
+  expect(computed(group, "display")).toBe("flex");
+  expect(computed(group, "content-visibility")).toBe("hidden");
+  group.removeAttribute("hidden");
+  expect(computed(group, "letter-spacing")).toBe("2px");
+
+  for (const item of group.children) {
+    const pill = item.firstElementChild!;
+    expect(computed(item, "display")).toBe("none");
+    expect(computed(pill, "display")).toBe("none");
+    pill.removeAttribute("hidden");
+    expect(item.clientHeight).toBeGreaterThan(0);
   }
 });

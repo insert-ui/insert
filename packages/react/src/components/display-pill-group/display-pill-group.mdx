@@ -112,8 +112,10 @@ See the [products example](#about-display-pill-group) for the complete TSX.
 - `children` supplies the label and optional visual.
 - Omit `href` or pass an empty string for a static `div`. Supply a URL for an `a`. Each
   sits inside a list item. The ref points to the div or anchor.
-- HTTP and HTTPS links open in a new tab with `rel="noreferrer noopener"`.
-  Relative links keep native `target` and `rel` behavior.
+- HTTP and HTTPS links default to `target="_blank"` and
+  `rel="noreferrer noopener"`. Set `target="_self"` to open a link in the
+  same tab. Set `rel` to replace the default value. You can override either
+  attribute independently. Relative links have no default `target` or `rel`.
 - `element` sets `data-paste-element` and defaults to `DISPLAY_PILL`.
 
 Both parts accept native attributes and events for their elements, ARIA
