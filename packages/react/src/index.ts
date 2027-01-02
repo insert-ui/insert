@@ -58,6 +58,8 @@ export * from "./components/sibling-box/index.ts";
 
 export * from "./components/file-picker/index.ts";
 
+export * from "./components/file-uploader/index.ts";
+
 export * from "./components/inline-control-group/index.ts";
 
 export * from "./components/icon/index.ts";

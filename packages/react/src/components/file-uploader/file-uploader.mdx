@@ -1,0 +1,171 @@
+# File Uploader
+
+Let people choose several attachments, check each upload and remove individual files.
+
+## About File Uploader
+
+People can browse for files or drag them onto a dropzone. Give the field a label,
+explain the limits in help text and show one card per attachment. Your app handles
+the files and reports progress. The examples use local files and send nothing.
+
+### File Uploader vs. File Picker
+
+Use [File Picker](../file-picker/file-picker.mdx) for a compact field, such as a
+single profile photo. Choosing again replaces the selection. There is no separate
+remove action. File Uploader takes more space in both directions. Choose it when
+people need to manage multiple attachments or when a mistake could be costly.
+They can see progress and errors as they happen and remove just the affected file.
+
+## Accessibility
+
+Always use FileUploaderLabel. Click it to check that it opens the chooser.
+Tab to the dropzone. The transparent native file input is its only tab stop.
+Enter and Space open the same chooser. Tab again to reach each removal button.
+Include the file name in its accessible name.
+
+Keep a live region on the page. Announce the file names when an upload starts,
+finishes or fails. Report removal too. Keep keyboard focus in the field after
+removing a card.
+
+### Drag and drop functionality
+
+Drag events alone exclude people who cannot use a mouse. Keep the file chooser
+available for keyboard and screen reader users. Check the accessibility of any
+library you add. For example, see the [React DnD keyboard discussion](https://github.com/react-dnd/react-dnd/issues/3310),
+[React Aria drag and drop](https://react-spectrum.adobe.com/react-aria/dnd.html)
+and [WCAG guidance on dragging](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html).
+
+The dropzone shows when a file is over it. Your app reads the dropped files.
+This example uses browser events. Drop two images or choose them with the
+keyboard. Watch the spinner change to a file icon after three seconds.
+Try leaving the zone before dropping, cancelling the chooser, choosing the
+same file twice and removing one copy. Clear files resets the list.
+
+## Examples
+
+These examples show sample attachment states. Use the drag and drop example
+to try a complete upload sequence.
+
+### Default File Uploader
+
+Allow any number of files. Compare the size on the first card with the
+upload in progress on the second.
+
+### Required File Uploader
+
+The dot marks a required field. Explain the dot at the start of your form.
+The browser checks the input. Sample cards do not satisfy that check.
+
+## States
+
+### Disabled File Uploader
+
+Use this state when the field is unavailable. Tab skips the dropzone.
+
+### Loading File Uploader
+
+Keep the third card in the loading state until the upload finishes.
+Ask people to wait before continuing because the transfer can still fail.
+
+### Error File Uploader
+
+Keep the chooser available after a failure. The message below it draws attention
+to the problem. The second card explains the size limit. Remove that file to
+clear both messages.
+
+## Composition notes
+
+### File Uploader Label
+
+Name the files in a few words. Leave out articles, punctuation and instructions.
+Use “SIM registration code” instead of “The SIM registration code”.
+Replace “Upload an image in the form of a JPEG or PNG” with the label
+“Profile photo” and the help text “Upload an image file.”
+
+### File Uploader Help Text
+
+State each limit before selection so people can avoid errors. Use one positive
+sentence for each limit.
+
+- You can upload JPEG, PNG and PDF files.
+- Files can be up to 50 MB.
+- You can upload up to 5 files.
+
+### File Uploader Item
+
+Add a card immediately. If you shorten a long name, cut the middle so the
+start and extension stay visible. Keep the full name available to assistive
+technology. Show “Uploading…” during transfer and the size, such as “15 MB”,
+on success. If removal permanently deletes data, explain the consequences
+and ask for confirmation. See the [Delete pattern](https://paste.twilio.design/patterns/delete).
+
+Give the failed card the error variant. Explain the reason and how to recover.
+
+- **Format** — This file is not an accepted format. You can upload JPEG, PNG and PDF files.
+- **Size** — This file is too big. You can upload files up to 50 MB.
+- **Lost connection, timeout or unavailable service** — Check your network connection and try again.
+- **Too many uploads at once** — Upload fewer files at a time or try again later.
+- **Unknown cause** — Something went wrong. Try uploading your files again.
+
+Set `aria-invalid` on the dropzone and show FileUploaderErrorText below it.
+A failed card can be out of view at the end of a long list.
+See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### When to use File Uploader
+
+- Choose it for multiple files. Use File Picker when one file must fit in a small space.
+- Always include a visible label. Instructions inside the dropzone cannot replace it.
+- Show pending uploads. Warn before destructive removal.
+- List accepted formats in help and error messages. Flag failures at both the field and the card.
+
+## API
+
+[Set up Insert](../../../README.md#install). Import the parts from `@insert-ui/react`.
+Each exports a matching props type. Use responsive [Box](../box/box.mdx) style
+props, states, `className` and `style` on each part. Use `element` to set
+`data-paste-element`.
+
+### FileUploader
+
+Supply a string `name`. The optional `id` defaults to a generated input ID.
+`required` and `disabled` default to false. The ref points to the container.
+FileUploaderLabel takes the label as children. FileUploaderHelpText and
+FileUploaderErrorText describe the input automatically.
+
+### FileUploaderDropzone
+
+Pass `acceptedMimeTypes` as a string array. Use an empty array for any type.
+The browser suggests these types. Validate files on the server too.
+Set `multiple` to allow more than one selection at a time. Put instructions
+in FileUploaderDropzoneText. The ref, ARIA attributes and input events reach
+the native file input. Styles and `hidden` apply to the visible label.
+
+Read `event.currentTarget.files` in `onInputChange`. Native form submission
+uses the latest selection. Reset clears it. For immediate uploads, copy the files
+and clear the value to allow another selection of the same file. In that case,
+validate the app list because the native input is empty.
+
+Removing a card does not remove the file from the input. If your app lets
+people remove individual files, keep the files in app state. Clear the input
+after each choice. On submit, use `FormData.delete` with the field name, then
+append only the files that remain. Clear the list on form reset.
+
+The label handles `onDragStart`, `onDragEnd`, `onDragEnter`, `onDragLeave`,
+`onDragOver` and `onDrop`. Copy `event.dataTransfer.files` during the drop.
+Dropped files do not change the native form value.
+
+### FileUploaderItemsList
+
+Put a FileUploaderItem in the list for each attachment. Pass the file name to
+FileUploaderItemTitle and a status string to FileUploaderItemDescription.
+Supply `fileIcon` for the default variant. The loading and error variants
+replace it with a spinner and an error icon. Use `onButtonClick` to cancel
+or remove that attachment in your app.
+
+### Migrate from Paste
+
+Supply `i18nButtonText` for every item, `i18nLoadingText` for `loading` and
+`i18nErrorText` for `error`. Insert has no English defaults. The input keeps
+its focus and selection instead of remounting after each change. Clear the
+value as in the drag and drop example for repeated uploads. Use Insert style
+props for customization. The dropzone instruction now uses a span inside the label.
