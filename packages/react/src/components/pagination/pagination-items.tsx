@@ -13,6 +13,7 @@ const List = /* @__PURE__ */ styled(
   cva({
     base: {
       '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+      '& > li:has(> [hidden]:not([hidden="until-found" i]))': { display: "none" },
       display: { base: "inline-flex" },
       flexWrap: { base: "wrap" },
       margin: { base: "space0" },
@@ -48,10 +49,12 @@ export function PaginationList({
   return (
     <List {...props} as="ul" data-paste-element={element} layout={layout}>
       {Children.map(children, (child) =>
-        isValidElement(child) ? (
+        isValidElement<Pick<BoxProps, "display">>(child) ? (
           <Box
             as="li"
             data-paste-element={element + "_ITEM"}
+            display={child.props.display}
+            flexDirection="column"
             listStyleType="none"
             margin="space0"
             minWidth="size0"

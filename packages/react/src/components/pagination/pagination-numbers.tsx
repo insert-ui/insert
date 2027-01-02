@@ -12,7 +12,15 @@ export function PaginationNumbers({
   return (
     <>
       <PaginationList element={element} layout="numbers" {...props} />
-      {pageLabel && <PaginationLabel hidden={props.hidden}>{pageLabel}</PaginationLabel>}
+      {pageLabel && (
+        <PaginationLabel
+          display={props.hidden === true ? "none" : props.display}
+          hidden={props.hidden}
+          justifyContent="center"
+        >
+          {pageLabel}
+        </PaginationLabel>
+      )}
     </>
   );
 }

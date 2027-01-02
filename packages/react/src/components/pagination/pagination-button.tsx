@@ -55,8 +55,7 @@ const styles = /* @__PURE__ */ cva({
         display: "flex",
         gap: "space30",
         padding: "space0",
-        transition:
-          "box-shadow 100ms ease-in, color 100ms ease-in, opacity 150ms ease-in, visibility 150ms ease-in",
+        transition: "box-shadow 100ms ease-in, color 100ms ease-in, opacity 150ms ease-in",
       },
       number: {
         _focus: { borderColor: "[transparent]", color: "colorTextLink" },

@@ -2,7 +2,7 @@
 
 import IconArrowLeft from "@tabler/icons-react/icons/IconArrowLeft";
 import IconArrowRight from "@tabler/icons-react/icons/IconArrowRight";
-import { type JSX, useState } from "react";
+import { type FocusEvent, type JSX, useState } from "react";
 import { mergeProps } from "react-aria/mergeProps";
 import { Box } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
@@ -29,16 +29,43 @@ export function PaginationArrow({
   const [hovered, setHovered] = useState(isHovered);
   const [focused, setFocused] = useState(isFocused);
 
+  function handleFocus(event: FocusEvent<HTMLElement>) {
+    setFocused(true);
+    const arrow = event.currentTarget;
+
+    // React can skip onBlur when it disables the focused button during a commit.
+    arrow.addEventListener(
+      "blur",
+      () => {
+        setFocused(false);
+        queueMicrotask(() => {
+          const { activeElement, body } = arrow.ownerDocument;
+
+          if (activeElement !== body || arrow.getAttribute("aria-hidden") !== "true") {
+            return;
+          }
+
+          const nav = arrow.closest("nav");
+
+          const opposite = nav?.querySelector<HTMLElement>(
+            '[data-pagination-arrow]:not([aria-hidden="true"])',
+          );
+
+          opposite?.focus();
+        });
+      },
+      { once: true },
+    );
+  }
+
   const events = mergeProps(
     {
-      onBlur: props.onBlur,
       onFocus: props.onFocus,
       onMouseEnter: props.onMouseEnter,
       onMouseLeave: props.onMouseLeave,
     },
     {
-      onBlur: () => setFocused(false),
-      onFocus: () => setFocused(true),
+      onFocus: handleFocus,
       onMouseEnter: () => setHovered(true),
       onMouseLeave: () => setHovered(false),
     },
@@ -77,6 +104,7 @@ export function PaginationArrow({
       {...events}
       aria-hidden={props.disabled}
       aria-label={label}
+      data-pagination-arrow={variant}
       data-paste-element={element + "_BUTTON"}
     >
       {variant === "back" && icon}

@@ -1,4 +1,4 @@
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
@@ -231,4 +231,114 @@ test("hover and focus update the arrow frame without losing consumer events", as
   expect(computed(frame, "box-shadow")).toBe(shadow);
   await userEvent.unhover(arrow);
   expect(leave).toHaveBeenCalledOnce();
+});
+
+function TwoPages() {
+  const [last, setLast] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setLast(true)} type="button">
+        Jump
+      </button>
+      <Pagination label="Log">
+        <PaginationItems>
+          <PaginationArrow
+            disabled={!last}
+            label="Previous"
+            onClick={() => setLast(false)}
+            variant="back"
+          />
+          <PaginationLabel>{last ? "Page 2" : "Page 1"}</PaginationLabel>
+          <PaginationArrow
+            disabled={last}
+            label="Next"
+            onClick={() => setLast(true)}
+            variant="forward"
+          />
+        </PaginationItems>
+      </Pagination>
+    </>
+  );
+}
+
+test("reaching either end keeps keyboard focus in the same navigation", async () => {
+  render(<TwoPages />);
+  await userEvent.tab();
+  await userEvent.tab();
+  const next = page.getByRole("button", { name: "Next" });
+  const previous = page.getByRole("button", { name: "Previous" });
+  await expect.element(next).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(previous).toHaveFocus();
+  await userEvent.keyboard("[Space]");
+  await expect.element(next).toHaveFocus();
+  await userEvent.tab({ shift: true });
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByRole("button", { name: "Jump" })).toHaveFocus();
+});
+
+test("hidden labels and numbers leave only one gap between visible controls", () => {
+  const nav = render(
+    <Pagination label="Results">
+      <PaginationItems>
+        <PaginationArrow label="Back" variant="back" />
+        <PaginationLabel hidden>Page 2</PaginationLabel>
+        <PaginationArrow label="Next" variant="forward" />
+      </PaginationItems>
+      <PaginationNumbers>
+        <PaginationNumber label="First">1</PaginationNumber>
+        <PaginationNumber hidden label="Second">
+          2
+        </PaginationNumber>
+        <PaginationNumber label="Third">3</PaginationNumber>
+      </PaginationNumbers>
+    </Pagination>,
+  );
+
+  for (const list of nav.querySelectorAll("ul")) {
+    const first = list.querySelector("button")!;
+    const last = list.querySelector("li:last-child button")!;
+    expect(last.getBoundingClientRect().left - first.getBoundingClientRect().right).toBe(
+      Number.parseFloat(computed(list, "column-gap")),
+    );
+  }
+});
+
+test("the range and list slot follow responsive number visibility", async () => {
+  const nav = render(
+    <Pagination label="Orders">
+      <PaginationItems>
+        <PaginationArrow label="Back" variant="back" />
+        <PaginationNumbers display={["none", "inline-flex"]} pageLabel="Page 2 of 3">
+          <PaginationNumber label="Two">2</PaginationNumber>
+        </PaginationNumbers>
+        <PaginationArrow label="Next" variant="forward" />
+      </PaginationItems>
+    </Pagination>,
+  );
+
+  const label = page.getByText("Page 2 of 3");
+  const item = nav.querySelector("li:nth-child(2)")!;
+  await page.viewport(399, 600);
+  await expect.element(label).not.toBeVisible();
+  expect(item.getClientRects()).toHaveLength(0);
+  await page.viewport(700, 600);
+  await expect.element(label).toBeVisible();
+  expect(item.getClientRects()).toHaveLength(1);
+});
+
+test("standalone page labels stay hidden with their number list", () => {
+  const nav = render(
+    <Pagination label="Results">
+      <PaginationNumbers display="none" pageLabel="First">
+        <PaginationNumber label="One">1</PaginationNumber>
+      </PaginationNumbers>
+      <PaginationNumbers display="flex" hidden pageLabel="Second">
+        <PaginationNumber label="Two">2</PaginationNumber>
+      </PaginationNumbers>
+    </Pagination>,
+  );
+
+  expect(nav.getBoundingClientRect().height).toBe(0);
 });
