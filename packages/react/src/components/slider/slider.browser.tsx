@@ -21,7 +21,7 @@ import {
 const colors = lightTheme.backgroundColors;
 
 function focusRing(thumb: Element) {
-  return getComputedStyle(thumb.parentElement!, "::after");
+  return getComputedStyle(thumb, "::after");
 }
 
 test("visible or potentially visible endpoints require both translated labels", () => {
@@ -291,8 +291,11 @@ test("custom parts keep token categories, one input and right-to-left interactio
 });
 
 test("Tab paints the theme ring outside clipped thumbs with and without custom shadows", async () => {
+  const thumbRef = createRef<HTMLDivElement>();
+
   const root = render(
     <div>
+      <style>{".square { border-radius: 0 }"}</style>
       <Slider
         aria-label="Volume"
         hideRangeLabels
@@ -305,10 +308,10 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
         id="scale"
         thumb={
           <SliderThumb
-            borderRadius="borderRadius0"
             className="square"
             height="sizeBase80"
             overflow="hidden"
+            ref={thumbRef}
             style={{ boxShadow: "0 1px 2px red" }}
             width="sizeBase80"
           />
@@ -340,15 +343,18 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
   expect(focusRing(round).boxShadow).toBe(ring);
   expect(focusRing(round).borderRadius).toBe(computed(round, "border-radius"));
   expect(focusRing(round).width).toBe(computed(round, "width"));
-  expect(computed(round.parentElement!, "overflow")).toBe("visible");
+  expect(computed(round, "position")).toBe("static");
   expect(computed(round, "box-shadow")).toBe(border);
   await userEvent.tab();
   await expect.element(page.getByRole("slider", { name: "Scale" })).toHaveFocus();
   expect(focusRing(round).boxShadow).toBe("none");
+  expect(root.querySelectorAll(".square")).toHaveLength(1);
+  expect(thumbRef.current).toBe(square);
+  expect(computed(square, "border-radius")).toBe("0px");
   expect(focusRing(square).boxShadow).toBe(ring);
   expect(focusRing(square).borderRadius).toBe(computed(square, "border-radius"));
   expect(focusRing(square).width).toBe(computed(square, "width"));
-  expect(computed(square.parentElement!, "overflow")).toBe("visible");
+  expect(computed(square, "overflow")).toBe("hidden");
   expect(computed(square, "box-shadow")).toBe(inline);
   await userEvent.tab();
   expect(focusRing(plain).boxShadow).toBe(ring);

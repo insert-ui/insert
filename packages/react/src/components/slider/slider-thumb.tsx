@@ -2,11 +2,12 @@
 
 import { useContext, type JSX } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
-import { Box, type BoxProps } from "../box/index.ts";
+import type { BoxProps } from "../box/index.ts";
 import { Indicator, SliderContext } from "./slider-context.ts";
 
-const FocusLayer = /* @__PURE__ */ styled(Box<"div">, {
+const Root = /* @__PURE__ */ styled(Indicator, {
   base: {
+    // The positioned parent anchors the ring outside the static thumb’s overflow clip.
     "&[data-focused]::after": {
       borderRadius: "inherit",
       boxShadow: "shadowFocus",
@@ -17,13 +18,6 @@ const FocusLayer = /* @__PURE__ */ styled(Box<"div">, {
       pointerEvents: "none",
       position: "absolute",
     },
-    borderRadius: { base: "borderRadiusCircle" },
-    position: "relative",
-  },
-});
-
-const Root = /* @__PURE__ */ styled(Indicator, {
-  base: {
     borderRadius: { base: "borderRadiusCircle" },
     height: { base: "sizeBase50" },
     width: { base: "sizeBase50" },
@@ -36,12 +30,11 @@ export function SliderThumb(props: SliderThumbProps): JSX.Element {
   const { element, focused, sliderState } = useContext(SliderContext);
 
   return (
-    <FocusLayer
-      borderRadius={props.borderRadius ?? props.rounded}
+    <Root
       data-focused={focused || undefined}
-      style={{ borderRadius: props.style?.borderRadius }}
-    >
-      <Root data-paste-element={element + "_THUMB"} sliderState={sliderState} {...props} />
-    </FocusLayer>
+      data-paste-element={element + "_THUMB"}
+      sliderState={sliderState}
+      {...props}
+    />
   );
 }
