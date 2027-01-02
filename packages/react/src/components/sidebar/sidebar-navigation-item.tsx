@@ -35,7 +35,7 @@ export function SidebarNavigationItem({
     <Link
       {...secureExternalLink(href)}
       {...props}
-      aria-current={selected ? "page" : undefined}
+      aria-current={props["aria-current"] ?? (selected ? "page" : undefined)}
       as="a"
       current={selected}
       data-paste-element={element}

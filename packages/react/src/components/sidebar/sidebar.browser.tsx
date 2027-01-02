@@ -273,3 +273,48 @@ test("React Aria group selection uses numeric IDs and panel render props", async
   const panel = page.getByRole("link", { name: "Página 2" }).element().closest(".resting");
   expect(panel).toHaveStyle({ paddingLeft: "0px" });
 });
+
+for (const overlay of [false, true]) {
+  test(
+    (overlay ? "overlay" : "push") + " restores focus only when resizing hides the focused control",
+    async () => {
+      await page.viewport(920, 800);
+      render(<Layout compact overlay={overlay} />);
+      const external = page.getByRole("button", { name: "Alternar" });
+      const open = page.getByRole("button", { name: "Abrir menú" });
+      await page.getByRole("button", { name: "Cerrar menú" }).click();
+      await expect.element(open).toHaveFocus();
+      await page.viewport(800, 800);
+      await expect.element(open).toHaveFocus();
+      await page.viewport(375, 800);
+      await expect.element(external).toHaveFocus();
+      await page.viewport(920, 800);
+      const content = page.getByRole("main");
+      content.element().focus();
+      await page.viewport(375, 800);
+      await expect.element(content).toHaveFocus();
+      await page.viewport(1024, 768);
+    },
+  );
+}
+
+test("aria-current defaults to page only when a selected link has no explicit value", () => {
+  render(
+    <>
+      <SidebarNavigationItem aria-current="location" href="#one">
+        Uno
+      </SidebarNavigationItem>
+      <SidebarNavigationItem aria-current={false} href="#two" selected>
+        Dos
+      </SidebarNavigationItem>
+      <SidebarNavigationItem href="#three" selected>
+        Tres
+      </SidebarNavigationItem>
+      <SidebarNavigationItem href="#four">Cuatro</SidebarNavigationItem>
+    </>,
+  );
+  expect(page.getByText("Uno").element()).toHaveAttribute("aria-current", "location");
+  expect(page.getByText("Dos").element()).toHaveAttribute("aria-current", "false");
+  expect(page.getByText("Tres").element()).toHaveAttribute("aria-current", "page");
+  expect(page.getByText("Cuatro").element()).not.toHaveAttribute("aria-current");
+});

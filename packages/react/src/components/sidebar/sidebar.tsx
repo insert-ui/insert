@@ -65,14 +65,8 @@ const Links = /* @__PURE__ */ styled(Box<"div">, {
   },
 });
 
-function returnFocus(rail: HTMLElement | null): void {
-  if (!rail?.contains(rail.ownerDocument.activeElement)) {
-    return;
-  }
-
-  const active = rail.ownerDocument.activeElement;
-
-  if (active?.getClientRects().length) {
+function returnFocus(rail: HTMLElement | null, active = rail?.ownerDocument.activeElement): void {
+  if (!rail || !active || !rail.contains(active) || active.getClientRects().length) {
     return;
   }
 
@@ -100,6 +94,7 @@ export function Sidebar({
   i18nTopbarSkipLinkText,
   id,
   mainContentSkipLinkID,
+  onBlurCapture,
   ref,
   sidebarNavigationSkipLinkID,
   topbarSkipLinkID,
@@ -138,6 +133,13 @@ export function Sidebar({
         hidden={hidden}
         id={sidebarId}
         mode={mode}
+        onBlurCapture={(event) => {
+          onBlurCapture?.(event);
+
+          if (mode === "compact" && !event.relatedTarget) {
+            returnFocus(event.currentTarget, event.target);
+          }
+        }}
         ref={railRef}
       />
     </SidebarContext>
