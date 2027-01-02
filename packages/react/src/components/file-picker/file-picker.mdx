@@ -1,0 +1,153 @@
+# File Picker
+
+Use File Picker to let someone choose a document to upload as part of a form.
+
+## About File Picker
+
+Choose a profile picture. The file name replaces the empty message. Choose another
+image to replace the first one. Your app sends the file when the form is submitted.
+
+File Picker accepts any file by default. Use `accept` to suggest a file type.
+The [native file input](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file)
+stays in the page so that people can use the keyboard and assistive technology.
+Insert hides it visually so you can style the field and translate the action.
+
+### File Uploader vs. File Picker
+
+File Picker fits in a compact form. It takes less height and width than File Uploader.
+By default, people choose one file at a time. They can replace it, but the field
+has no separate remove button. Set `multiple` to choose several files together.
+Browsers can also accept files dropped on the native input. File Picker has no
+separate drop zone.
+
+Choose File Uploader for complex uploads or when a mistake would be costly.
+It lets people remove individual attachments and shows loading and errors as
+they happen. With File Picker, your app must report upload progress and errors.
+Use a live status message to distinguish a selection from a completed upload.
+
+## Accessibility
+
+Give every field a short, visible [Label](../label/label.mdx).
+Match its `htmlFor` to the File Picker `id`.
+
+- Identify required fields in each label or at the start of the form.
+  If you use a dot, explain it at the start. Set `required` on File Picker
+  so the browser can announce and enforce the requirement.
+- Put an icon beside each inline error so people can see which field changed.
+  Set `aria-describedby` to the ID of the help or error text. Screen readers
+  can then announce it along with the file selection.
+
+## Examples
+
+Use the label to name the document. When at most half the fields are required,
+mark those fields with the required indicator. Put help below the field to
+explain how to avoid an error. If you set `accept`, list the allowed formats there.
+
+Check both connections. Click the label to open the picker. Tab to the field
+and check that the screen reader announces the help. If it skips the help,
+check the ID in `aria-describedby`.
+
+### Default File Picker
+
+Press Space or Enter to choose a profile picture. Check that the name appears
+beside the action.
+
+### Disabled File Picker
+
+This field accepts PDF receipts. Tab skips the disabled field and the form
+excludes its value.
+
+### Required File Picker
+
+The dot marks a required field. Choose one of the documents listed below
+the field to supply proof of employment.
+
+### Internationalization
+
+Pass the required empty message in the user’s language to `i18nNoSelectionText`. Supply the action
+as children of FilePickerButton. Check the Spanish label, action and empty
+message before you select a photo.
+
+## Composition notes
+
+### Labels and help text
+
+Name the object in the label. Put instructions in the help text.
+
+- Replace “Upload an image in the form of a JPEG or PNG” with the label
+  “Profile photo” and the help text “Upload an image file.”
+- Omit articles and punctuation. Shorten “The SIM registration code” to
+  “SIM registration code”.
+
+State the limits before people choose a file so they can avoid incompatible
+formats and oversized files. Use one positive sentence per limit.
+
+| Requirement | Suggested text                          |
+| ----------- | --------------------------------------- |
+| File type   | You can upload PNG, JPEG and GIF files. |
+| File size   | Files can be up to 5 MB.                |
+
+### Validation
+
+Validate fields on submission. Checking a field on blur can catch syntax
+errors early. It can also interrupt people who use Tab to move through a page.
+Screen reader users can miss an error after focus moves away.
+
+Keep the submit button enabled. People who use a keyboard or assistive
+technology can miss a disabled button. Let them submit and explain what
+they need to add or correct.
+
+### Errors
+
+Show how to fix the problem next to the field. If the field already has
+help text, switch it to the error style and put the error before the original
+instructions. In the profile picture example, the message explains why the
+file failed and which formats to try.
+
+| Problem                                    | Suggested text                                                                            |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Unsupported type                           | This file is not an accepted format. You can upload PNG, JPEG and GIF files.              |
+| File too large                             | This file is too large. You can upload files up to 5 MB.                                  |
+| Lost connection, timeout or service outage | Something went wrong with the network. Check your internet connection, then try again.    |
+| Too many uploads in a short time           | We couldn’t upload so many files so quickly. Upload files more slowly or try again later. |
+| Internal error                             | Something went wrong. Try uploading your files again.                                     |
+
+## API
+
+[Set up Insert](../../../README.md#install). Import `FilePicker` and
+`FilePickerButton` from `@insert-ui/react`. The package also exports
+`FilePickerProps` and `FilePickerButtonProps`.
+
+### FilePicker
+
+Supply one FilePickerButton as the child.
+
+- `id` defaults to a generated ID. Supply your own to connect a visible label.
+- `accept` takes a comma-separated string of file extensions or media types.
+  Verify the file on the server because the picker only suggests formats.
+- `disabled`, `required` and `multiple` default to `false`.
+- `name`, `form`, ARIA attributes, events and the ref reach the file input.
+  Read `event.currentTarget.files` in `onChange`. With `multiple`, the form
+  sends each file under the same name. Reset the form to clear the selection.
+- `i18nNoSelectionText` is a required string. The app supplies the message when the field is empty.
+- Style props, `className` and `style` apply to the visible field.
+  Set `hidden` to hide the whole picker.
+
+### FilePickerButton
+
+Supply the action text as children. The action uses the default
+[Button](../button/button.mdx) size. Its `variant` defaults to `primary`.
+The examples use `secondary` to keep the form’s submit action prominent.
+The action is a span inside the label. The file input is the only tab stop.
+
+Both parts accept responsive [Box](../box/box.mdx) style props and states.
+Use `element` to change the default `data-paste-element` name, `FILEPICKER`.
+The action and file text add `_BUTTON` and `_TEXT` to that name.
+
+### Migrate from Paste
+
+Pass `i18nNoSelectionText="No file uploaded"` to keep Paste’s English message.
+Insert has no fallback. Change the FilePickerButton ref from `HTMLButtonElement`
+to `HTMLSpanElement`. Remove button-only props such as `type`. Set `disabled`
+on FilePicker. To focus the field or read its files, use the FilePicker ref
+to access the native `HTMLInputElement`.
