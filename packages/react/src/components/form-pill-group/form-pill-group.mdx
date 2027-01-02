@@ -1,0 +1,194 @@
+# Form Pill Group
+
+Use a Form Pill Group to let people select or remove items while they edit a collection.
+
+## About Form Pill Group
+
+Use pills for multiple selections. Show filters that apply across several
+fields, or put the group beside one input, such as a combobox, to show its
+selected values. These product pills show options before you add selection or removal.
+
+## Accessibility
+
+Give the group a descriptive `aria-label`. Use `i18nKeyboardControls` to
+explain the actions the group supports. Screen readers announce these
+instructions with the group.
+
+### Keyboard navigation
+
+Tab moves to one pill in the group. Press Tab again to leave the group.
+The close icon accepts clicks and has no separate tab stop.
+
+| Key                 | Action                                       |
+| ------------------- | -------------------------------------------- |
+| Left or Right Arrow | Move between pills. Focus wraps at each end. |
+| Home or End         | Move to the first or last pill.              |
+| Enter               | Run the action supplied through `onClick`.   |
+| Space or Enter      | Toggle a selectable pill.                    |
+| Delete or Backspace | Remove a dismissible pill.                   |
+
+After removal, focus moves to the next pill. If you remove the last pill
+in the list, focus wraps to the first remaining pill. If the group is
+empty, focus stays on the group so you can Tab to the next control.
+
+[Watch the silent keyboard demonstration](https://www.loom.com/share/2a35ee0a056345f6bab712359dbcf7b0).
+
+## Form Pill vs. Display Pill
+
+Choose a [Display Pill Group](../display-pill-group/display-pill-group.mdx)
+for a read-only list. Choose a Form Pill Group to edit the collection.
+
+| Feature                                  | Display Pill | Form Pill |
+| ---------------------------------------- | ------------ | --------- |
+| View saved data                          | Yes          | No        |
+| List and list item semantics             | Yes          | No        |
+| Link to a page                           | Yes          | No        |
+| Edit data in a form                      | No           | Yes       |
+| Listbox and option semantics             | No           | Yes       |
+| Move focus between items with arrow keys | No           | Yes       |
+| Select a pill                            | No           | Yes       |
+| Perform an action                        | No           | Yes       |
+| Remove a pill                            | No           | Yes       |
+
+## Examples
+
+### Basic
+
+Call `useFormPillState` once per group. Spread the result onto the group
+and each pill to share keyboard navigation. These pills are static.
+Compare Voice with Video and Verify. You can put an icon or avatar before the text.
+
+### Large
+
+Use `size="large"` only for approved uses such as [filters](https://paste.twilio.design/patterns/filter).
+Compare the height, text and gaps with the basic example.
+
+### Selectable
+
+Use selectable pills when people can select and deselect options. Keep a
+separate set of selected values in your app. For each pill, set `selected`
+if its value is in the set. A click, Space or Enter calls `onSelect`.
+Update the set in that handler. Try deselecting MMS and selecting Fax.
+
+### Dismissible
+
+Supply `onDismiss` to show a close icon. Click the icon or focus Phone
+Numbers and press Delete or Backspace. The handler removes the value from
+the app's list. The pill stays out of the group until the app adds it again.
+
+### Selectable and dismissible
+
+Keep the list and the selected values in sync. Remove Interconnect and
+check that the app also removes it from the selection. This example has no undo.
+
+#### Mouse navigation
+
+Click the pill to call `onSelect`. Click the close icon to call only `onDismiss`.
+
+#### Select and remove with the keyboard
+
+Press Space or Enter to select or deselect. Press Delete or Backspace to remove.
+
+### Tree variant for filters
+
+Use `variant="tree"` only for approved uses such as filters that reveal more
+options. The group becomes a tree. Each pill becomes a `div` with the
+`treeitem` role so it can trigger a dialog. The same keys move focus.
+The example shows the roles. Your app supplies the action and expanded content.
+
+### Internationalization
+
+Translate the group name and the pill children. Supply the hidden instructions
+through `i18nKeyboardControls`. Supply `i18nErrorLabel` for each error pill.
+In this French example, a screen reader announces “Erreur” before tennis and skiing.
+
+## States
+
+### Default or unselected
+
+A pill starts unselected. It can be static or ready for selection.
+
+### Selected
+
+Set `selected` to show which options apply. All three products are selected here.
+
+### Error
+
+Use `variant="error"` when someone must correct an item. An error icon
+appears before the content. Compare Voice with the selected Video pill.
+For a form field, add a message below the field that explains how to fix
+the problem. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### Disabled
+
+Set `disabled` when an option is unavailable or safe to ignore. People can
+focus the pill to read it. They cannot select or remove it. Clear the
+selection before you disable a pill.
+
+## Composition notes
+
+### Truncating text
+
+Keep each label on one line. Narrow the container to move whole pills
+onto the next row. If a label is still too long, limit its width and use
+[Truncate](../truncate/truncate.mdx). Hover to see the full name.
+
+### Adding an avatar
+
+Use at most one [Avatar](../avatar/avatar.mdx) before or after the text.
+Prefer the start. Use a photo like Customer or an icon like Agent.
+Wide initials can get cut off at this size.
+
+### Adding an icon
+
+Use at most one [Icon](../icon/icon.mdx) before or after the text.
+Prefer the start so the labels line up. Mark the icon as decorative
+when it repeats the text.
+
+### When to use a Form Pill Group
+
+- Use Form Pills in a form or editor. Show selections across filters or
+  from one combobox. Use Display Pills on read-only pages.
+- Put only `FormPill` elements directly inside `FormPillGroup`. Do not
+  wrap a pill in another component or HTML element.
+
+## API
+
+Run `npm install @insert-ui/react` and follow the
+[installation instructions](../../../README.md#install) to set up Panda CSS.
+See [Basic](#basic) for a complete form.
+
+```tsx
+import { FormPill, FormPillGroup, useFormPillState } from "@insert-ui/react";
+```
+
+### useFormPillState
+
+Pass an optional initial `baseId`, `currentId` or `rtl`. By default the hook
+generates an ID, starts with the first available pill and follows the text
+direction. Use `first()`, `last()`, `next()`, `previous()` or `move(id)` to move
+focus. Use `setCurrentId` to change the tab stop without moving focus.
+
+### FormPillGroup props
+
+- Supply the hook result, `children`, `aria-label` and `i18nKeyboardControls`.
+- `variant` defaults to `listbox`. Use `tree` for filter triggers. The ref points to the group div.
+- `display` defaults to `flex`. Use `inline-flex` for an inline group.
+- `size` defaults to `default` with `space20` between pills and rows. Use
+  `large` for taller pills with `space30` gaps.
+- `element` sets `data-paste-element` and defaults to `FORM_PILL_GROUP`.
+
+### FormPill props
+
+- Supply the hook result and `children`. String labels truncate automatically.
+- `variant` defaults to `default`. The `error` variant requires `i18nErrorLabel`.
+- `selected` and `disabled` default to false. Setting both to true throws an error.
+- `onSelect` and `onDismiss` enable selection and removal. Your app owns both changes.
+- `onFocus`, `onBlur` and the ref reach the option button or tree item div.
+- `element` defaults to `FORM_PILL`. The close icon adds the suffix `_CLOSE`.
+
+Both parts accept native events, ARIA attributes, [Box](../box/box.mdx)
+style props, responsive values, states, `className` and `style`.
+Import `FormPillGroupProps`, `FormPillProps`, `FormPillInitialState` and
+`FormPillStateReturn` from the package. The state types also have the
+aliases `FormPillInitialStateProps` and `FormPillStateReturnProps`.

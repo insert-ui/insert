@@ -14,6 +14,8 @@ export * from "./components/input/index.ts";
 
 export * from "./components/display-pill-group/index.ts";
 
+export * from "./components/form-pill-group/index.ts";
+
 export * from "./components/label/index.ts";
 
 export * from "./components/meter/index.ts";
