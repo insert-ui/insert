@@ -181,3 +181,57 @@ test("attached styles stay on direct actions and leave standalone buttons unchan
   );
   expect(computed(standalone, "z-index")).toBe("auto");
 });
+
+test.each(["ltr", "rtl"])("attached links and buttons share the same edges in %s", async (dir) => {
+  const group = render(
+    <ButtonGroup aria-label="File" attached dir={dir}>
+      <Button display="none">Hidden start</Button>
+      <span hidden>File options</span>
+      <Button variant="secondary">Save</Button>
+      <span hidden>Details</span>
+      <Button as="a" href="/details" variant="secondary">
+        View
+      </Button>
+      <Button variant="secondary">Edit</Button>
+      <Button as="a" href="/history" variant="secondary">
+        History
+      </Button>
+      <span hidden>End</span>
+      <Button as="a" display="none" href="/hidden">
+        Hidden end
+      </Button>
+    </ButtonGroup>,
+  );
+
+  const [hiddenStart, first, link, button, last, hiddenEnd] = group.querySelectorAll("button, a");
+  expect(computed(hiddenStart!, "display")).toBe("none");
+  expect(computed(hiddenEnd!, "display")).toBe("none");
+  expect(computed(first!, "border-start-end-radius")).toBe("0px");
+  expect(computed(first!, "border-start-start-radius")).toBe("8px");
+  expect(computed(link!, "border-radius")).toBe("0px");
+  expect(computed(button!, "border-radius")).toBe("0px");
+  expect(computed(last!, "border-end-start-radius")).toBe("0px");
+  expect(computed(last!, "border-end-end-radius")).toBe("8px");
+  await userEvent.hover(link!);
+  expect(layer(link!)).toBeGreaterThan(layer(button!));
+  await userEvent.tab();
+  await userEvent.tab();
+  await userEvent.hover(button!);
+  expect(document.activeElement).toBe(link);
+  expect(layer(link!)).toBeGreaterThan(layer(button!));
+});
+
+test("attached action styles allow consumer radius and layer overrides", () => {
+  const group = render(
+    <ButtonGroup aria-label="File" attached>
+      <Button borderEndEndRadius="borderRadius20">Save</Button>
+      <Button as="a" borderStartStartRadius="borderRadius40" href="/details" zIndex="zIndex70">
+        Details
+      </Button>
+    </ButtonGroup>,
+  );
+
+  expect(computed(group.children[0]!, "border-end-end-radius")).toBe("4px");
+  expect(computed(group.children[1]!, "border-start-start-radius")).toBe("12px");
+  expect(layer(group.children[1]!)).toBe(70);
+});

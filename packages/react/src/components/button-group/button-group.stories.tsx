@@ -163,3 +163,21 @@ export const Customized = meta.story({
     </ButtonGroup>
   ),
 });
+
+export const MixedActions = meta.story({
+  render: () => (
+    <ButtonGroup aria-label="File actions" attached>
+      <Button variant="secondary">Save</Button>
+      <Button
+        _focus={{ zIndex: "zIndex40" }}
+        as="a"
+        borderStartStartRadius="borderRadius40"
+        href="#history"
+        variant="secondary"
+      >
+        History
+      </Button>
+      <Button variant="secondary">Share</Button>
+    </ButtonGroup>
+  ),
+});

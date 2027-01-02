@@ -245,5 +245,12 @@ function AnchorButton({
 }
 
 export function Button(props: ButtonProps): JSX.Element {
-  return props.as === "a" ? <AnchorButton {...props} /> : <ActionButton {...props} />;
+  const display = props.style?.display ?? props.display;
+  const marker = display === "none" ? undefined : "";
+
+  return props.as === "a" ? (
+    <AnchorButton {...props} data-insert-button={marker} />
+  ) : (
+    <ActionButton {...props} data-insert-button={marker} />
+  );
 }
