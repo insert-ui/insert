@@ -1,15 +1,15 @@
 import { createRef } from "react";
-import { expect, test, vi } from "vitest";
+import { expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
-import { Breadcrumb, BreadcrumbItem } from "./index.ts";
+import { Breadcrumb, BreadcrumbItem, type BreadcrumbProps } from "./index.ts";
 
 test("both parent links stay in keyboard order and the last one activates", async () => {
   const click = vi.fn();
   const ref = createRef<HTMLAnchorElement>();
 
   const nav = render(
-    <Breadcrumb>
+    <Breadcrumb aria-label="Phone number hierarchy">
       <BreadcrumbItem href="#numbers">Phone Numbers</BreadcrumbItem>
       <BreadcrumbItem href="#active" onClick={click} ref={ref}>
         Active Numbers
@@ -18,7 +18,9 @@ test("both parent links stay in keyboard order and the last one activates", asyn
     </Breadcrumb>,
   );
 
-  await expect.element(page.getByRole("navigation", { name: "breadcrumb" })).toBeVisible();
+  await expect
+    .element(page.getByRole("navigation", { name: "Phone number hierarchy" }))
+    .toBeVisible();
   expect(nav.querySelectorAll("ol > li")).toHaveLength(2);
   expect(nav.querySelector("[aria-current]")).toBeNull();
   expect(nav.querySelector("ol")!.innerText.replaceAll("\n", "")).toBe(
@@ -31,6 +33,29 @@ test("both parent links stay in keyboard order and the last one activates", asyn
   expect(computed(ref.current!, "box-shadow")).not.toBe("none");
   await userEvent.keyboard("{Enter}");
   expect(click).toHaveBeenCalledOnce();
+});
+
+test("a heading names the navigation and the translated text names each link", async () => {
+  expectTypeOf<{ children: string }>().not.toExtend<BreadcrumbProps>();
+
+  render(
+    <div lang="fr">
+      <h2 id="phones">Mes numéros</h2>
+      <Breadcrumb aria-labelledby="phones">
+        <BreadcrumbItem href="#home">Accueil</BreadcrumbItem>
+        <BreadcrumbItem href="#active">Numéros actifs</BreadcrumbItem>
+      </Breadcrumb>
+    </div>,
+  );
+
+  const nav = page.getByRole("navigation", { exact: true, name: "Mes numéros" });
+  await expect.element(nav).not.toHaveAttribute("aria-label");
+  await expect
+    .element(nav.getByRole("link", { exact: true, name: "Accueil" }))
+    .toHaveAttribute("href", "#home");
+  await expect
+    .element(nav.getByRole("link", { exact: true, name: "Numéros actifs" }))
+    .toHaveAttribute("href", "#active");
 });
 
 test("translated trail keeps source order in RTL and wraps long labels", async () => {
@@ -71,7 +96,7 @@ test("translated trail keeps source order in RTL and wraps long labels", async (
 
 test("hidden items take no space and leave no trailing slash", async () => {
   const nav = render(
-    <Breadcrumb display="flex" hidden>
+    <Breadcrumb aria-label="Account" display="flex" hidden>
       <BreadcrumbItem href="#home">Home</BreadcrumbItem>
       <BreadcrumbItem hidden>Private</BreadcrumbItem>
     </Breadcrumb>,
@@ -92,7 +117,7 @@ test("hidden items take no space and leave no trailing slash", async () => {
 
 test("last suppresses a separator and link styles can change on hover", async () => {
   const nav = render(
-    <Breadcrumb padding="space20">
+    <Breadcrumb aria-label="Phone numbers" padding="space20">
       <BreadcrumbItem _hover={{ textDecoration: "overline" }} href="#home" last>
         Home
       </BreadcrumbItem>

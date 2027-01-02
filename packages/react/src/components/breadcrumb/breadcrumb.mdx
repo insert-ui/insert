@@ -21,10 +21,13 @@ provide breadcrumbs through the Console navigation framework.
 
 ## Accessibility
 
-The navigation landmark has `aria-label="breadcrumb"` by default. Translate
-the label for your app. Give each trail a distinct name if a page has more
-than one. Set each `href` to the corresponding parent page. Press Tab to
-move through the links in order. Press Enter to follow a link.
+Name the navigation on Breadcrumb. If a visible heading describes the trail,
+set `aria-labelledby` to the heading’s ID. Otherwise, use `aria-label` with
+a translated name. Give each trail a distinct name if a page has more than one.
+
+Put each translated item name in BreadcrumbItem once. The link takes its
+name from that text. Set `href` to the corresponding parent page. Press Tab
+to move through the links in order. Press Enter to follow a link.
 
 An [unlinked item](#breadcrumb-with-unlinked-page) has `aria-current="page"`
 by default. Set `aria-current="false"` if the item is an unavailable parent.
@@ -57,7 +60,8 @@ ellipsis. Its accessible name still contains the full text.
 ### Breadcrumb with Page Heading
 
 Put the [Heading](../heading/heading.mdx) after Breadcrumb. **My phone number**
-identifies the current page. The trail only needs **Phone Numbers**.
+identifies the current page. Reference the heading with `aria-labelledby`
+to name the navigation. The trail only needs **Phone Numbers**.
 
 ### Breadcrumb with a router
 
@@ -104,7 +108,10 @@ files that render the trail in Panda’s scan.
 ### Breadcrumb props
 
 - `children` (required, `NonNullable<ReactNode>`) supplies BreadcrumbItem elements in order.
-- `aria-label` (string) defaults to `breadcrumb`. Use a translated name or reference a heading with `aria-labelledby`.
+- `aria-labelledby` or `aria-label` (string, one required) names the navigation.
+
+When you migrate from Paste, add a name to each Breadcrumb. Insert has no
+default English label. Keep the item text and links unchanged.
 
 The ref points to the `nav`. Its ordered list wraps onto more lines when
 space is limited. Set `dir="rtl"` on the page or the navigation to start

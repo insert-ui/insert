@@ -5,7 +5,7 @@ const meta = preview.meta({ title: "Breadcrumb" });
 
 export const Anchors = meta.story({
   render: () => (
-    <Breadcrumb>
+    <Breadcrumb aria-label="Phone number hierarchy">
       <BreadcrumbItem href="#numbers">Phone Numbers</BreadcrumbItem>
       <BreadcrumbItem href="#active">Active Numbers</BreadcrumbItem>
     </Breadcrumb>
@@ -24,7 +24,7 @@ export const CurrentPage = meta.story({
 
 export const Truncation = meta.story({
   render: () => (
-    <Breadcrumb>
+    <Breadcrumb aria-label="Phone number hierarchy">
       <BreadcrumbItem href="#numbers">Phone Numbers</BreadcrumbItem>
       <BreadcrumbItem href="#active">
         <Box as="span" display="inline-flex" maxWidth="size10">
@@ -40,7 +40,7 @@ export const Truncation = meta.story({
 
 export const Customized = meta.story({
   render: () => (
-    <Breadcrumb fontVariantNumeric="slashed-zero" maxWidth="size30">
+    <Breadcrumb aria-label="Family hierarchy" fontVariantNumeric="slashed-zero" maxWidth="size30">
       <BreadcrumbItem fontWeight="fontWeightMedium" href="#root">
         0 Great grandparent
       </BreadcrumbItem>
