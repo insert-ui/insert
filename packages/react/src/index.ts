@@ -74,6 +74,8 @@ export * from "./components/time-picker/index.ts";
 
 export * from "./components/truncate/index.ts";
 
+export * from "./components/data-grid/index.ts";
+
 export * from "./components/paragraph/index.ts";
 
 export * from "./components/page-header/index.ts";
