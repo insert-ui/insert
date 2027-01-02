@@ -242,3 +242,80 @@ test("hover and focus keep the native ref attached and the mixed mark visible", 
   expect(input.indeterminate).toBe(true);
   expect(input.checked).toBe(true);
 });
+
+function Availability() {
+  const [disabled, setDisabled] = useState(true);
+
+  return (
+    <form>
+      <CheckboxGroup disabled={disabled} legend="Channels" name="channel">
+        <Checkbox defaultChecked disabled={false} value="sms">
+          SMS
+        </Checkbox>
+        <Checkbox defaultChecked disabled value="fax">
+          Fax
+        </Checkbox>
+        <Checkbox value="email">Email</Checkbox>
+      </CheckboxGroup>
+      <button onClick={() => setDisabled(false)} type="button">
+        Enable
+      </button>
+    </form>
+  );
+}
+
+test("the fieldset disables every choice until the group is enabled again", async () => {
+  render(<Availability />);
+  const sms = page.getByRole("checkbox", { name: "SMS" });
+  const email = page.getByRole("checkbox", { name: "Email" });
+  const enable = page.getByRole("button", { name: "Enable" });
+  await expect.element(sms).toBeDisabled();
+  await expect.element(email).toBeDisabled();
+  page.getByText("SMS").element().closest("label")!.click();
+  await expect.element(sms).toBeChecked();
+  await userEvent.tab();
+  await expect.element(enable).toHaveFocus();
+  expect([...new FormData(document.forms[0]!)]).toEqual([]);
+  await userEvent.keyboard("[Enter]");
+  await expect.element(sms).toBeEnabled();
+  await expect.element(page.getByRole("checkbox", { name: "Fax" })).toBeDisabled();
+  expect([...new FormData(document.forms[0]!)]).toEqual([["channel", "sms"]]);
+  await userEvent.tab({ shift: true });
+  await expect.element(email).toHaveFocus();
+  await userEvent.keyboard("[Space]");
+  await userEvent.tab({ shift: true });
+  await expect.element(sms).toHaveFocus();
+  await userEvent.click(page.getByText("SMS"));
+  expect([...new FormData(document.forms[0]!)]).toEqual([["channel", "email"]]);
+});
+
+test("visible option styles follow the native field through focus, selection and reset", async () => {
+  const form = render(
+    <form>
+      <Checkbox
+        _checked={{ paddingTop: "space20" }}
+        _focus={{ paddingRight: "space30" }}
+        _focusVisible={{ paddingBottom: "space40" }}
+        _invalid={{ paddingLeft: "space50" }}
+        hasError
+      >
+        Updates
+      </Checkbox>
+      <Checkbox _disabled={{ paddingTop: "space60" }} disabled>
+        Unavailable
+      </Checkbox>
+    </form>,
+  );
+
+  const [option, disabled] = form.children;
+  expect(computed(disabled!, "padding-top")).toBe("20px");
+  expect(computed(option!, "padding-left")).toBe("16px");
+  expect(computed(option!, "padding-top")).toBe("0px");
+  await userEvent.tab();
+  expect(computed(option!, "padding-right")).toBe("8px");
+  expect(computed(option!, "padding-bottom")).toBe("12px");
+  await userEvent.keyboard("[Space]");
+  expect(computed(option!, "padding-top")).toBe("4px");
+  document.forms[0]!.reset();
+  expect(computed(option!, "padding-top")).toBe("0px");
+});

@@ -89,6 +89,7 @@ export function Checkbox({
       paddingInline={isSelectAll || isSelectAllChild ? "space30" : undefined}
       {...styles}
       className={className}
+      data-insert-input-state=""
       data-paste-element={element}
       hidden={hidden}
       style={style}
