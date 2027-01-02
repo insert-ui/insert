@@ -364,6 +364,11 @@ Insert adapts tokens, interaction selectors, components, icons, examples and gui
 at revision `080ab853ecbe94008f8337c68d917d4e1f637d85`. Copyright (c) 2019 Twilio Inc.
 The React package includes [Paste's MIT license](packages/react/tokens/LICENSE).
 
+Editable Code Block uses the pinned [Error SVG](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-icons/svg/Error.svg)
+with the red fill from Paste's gutter indicator. Its [Night Owl theme](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-libraries/code-editor/src/PasteTheme.ts)
+comes from [Monaco Themes](https://github.com/brijeshb42/monaco-themes).
+The React package includes [its MIT license](packages/react/LICENSE.monaco-themes).
+
 Insert uses [Tabler Icons for React 3.64.0](https://github.com/tabler/tabler-icons/tree/e5a9efbccc476fb83f452c45afd5e40da2a77fdc)
 for interface icons. Copyright (c) 2020-2026 Paweł Kuna.
 The React package includes [Tabler's MIT license](packages/react/LICENSE.tabler).
