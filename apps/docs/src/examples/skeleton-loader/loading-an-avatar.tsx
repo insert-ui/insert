@@ -10,7 +10,7 @@ export default function LoadingAnAvatar() {
         {loaded ? "Avatar loaded" : "Loading avatar"}
       </ScreenReaderOnly>
       {loaded ? (
-        <Avatar name="Paste Engineer" size="sizeIcon70" />
+        <Avatar aria-label="Paste Engineer" name="Paste Engineer" role="img" size="sizeIcon70" />
       ) : (
         <SkeletonLoader aria-hidden borderRadius="borderRadiusCircle" size="sizeIcon70" />
       )}
