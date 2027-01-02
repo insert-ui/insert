@@ -78,6 +78,8 @@ export * from "./components/blockquote/index.ts";
 
 export * from "./components/stack/index.ts";
 
+export * from "./components/chat-log/index.ts";
+
 export * from "./components/media-object/index.ts";
 
 export * from "./components/form/index.ts";
