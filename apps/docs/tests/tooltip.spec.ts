@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 async function expectPausedFade(tooltip: Locator) {
   await expect
@@ -58,7 +59,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 for (const theme of ["light", "dark", "forest"]) {
   test("shortcut tooltips stay in the " + theme + " preview", async ({ page }) => {
     await page.goto("/keyboard-key");
-    await page.getByRole("radio", { name: theme }).check();
+    await selectExampleTheme(page, theme);
     const example = page.getByRole("region", { name: "Keyboard Key within Tooltip" });
     const buttons = example.getByRole("button", { name: "Search" });
     const tooltip = example.locator('[data-panda-theme="' + theme + '"]').getByRole("tooltip");

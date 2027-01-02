@@ -1,5 +1,6 @@
 import { astToJSX, parser, RuleType, type MarkdownToJSX } from "markdown-to-jsx/react";
-import { Fragment, Suspense, type ReactNode } from "react";
+import { Fragment, Suspense, type ComponentType, type ReactNode } from "react";
+import { type ThemeName, useExampleTheme } from "../example-theme.ts";
 import { examplePath } from "../guides.ts";
 import { useGuides } from "../pages.ts";
 import { reactPackageUrl } from "../repository.ts";
@@ -42,6 +43,22 @@ function GuideLink({ children, href, slug }: { children: ReactNode; href: string
   );
 }
 
+function GuideExample({
+  Example,
+  section,
+}: {
+  Example: ComponentType<{ section: string; theme: ThemeName }>;
+  section: string;
+}) {
+  const { theme } = useExampleTheme();
+
+  return (
+    <Suspense>
+      <Example section={section} theme={theme} />
+    </Suspense>
+  );
+}
+
 function createOptions(slug: string, body: Array<MarkdownToJSX.ASTNode>) {
   function exampleFor(node: MarkdownToJSX.ASTNode) {
     if (node.type === RuleType.heading && (node.level === 2 || node.level === 3)) {
@@ -78,9 +95,7 @@ function createOptions(slug: string, body: Array<MarkdownToJSX.ASTNode>) {
             <Fragment key={state.key}>
               {next()}
               {node === firstExample && <ExampleThemePicker as="p" label="Example theme" />}
-              <Suspense>
-                <Example section={node.id} />
-              </Suspense>
+              <GuideExample Example={Example} section={node.id} />
             </Fragment>
           );
         }

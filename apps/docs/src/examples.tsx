@@ -1,5 +1,6 @@
 import { lazy, type ComponentType } from "react";
 import { ExampleFrame } from "./components/example-frame.tsx";
+import type { ThemeName } from "./example-theme.ts";
 
 const demos = import.meta.glob<ComponentType>("./examples/*/*.tsx", { import: "default" });
 
@@ -20,9 +21,9 @@ export const examples = new Map(
       const [Demo, source] = await Promise.all([loadDemo(), loadSource()]);
 
       return {
-        default: function GuideExample({ section }: { section: string }) {
+        default: function GuideExample({ section, theme }: { section: string; theme: ThemeName }) {
           return (
-            <ExampleFrame section={section} source={source}>
+            <ExampleFrame section={section} source={source} theme={theme}>
               <Demo />
             </ExampleFrame>
           );

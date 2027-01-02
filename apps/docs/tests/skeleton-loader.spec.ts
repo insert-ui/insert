@@ -1,4 +1,5 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 test("a paragraph has one status for all five placeholders", async ({ page }) => {
   await page.goto("/skeleton-loader");
@@ -7,7 +8,7 @@ test("a paragraph has one status for all five placeholders", async ({ page }) =>
   const status = demo.getByRole("status");
   const load = demo.getByRole("button", { name: "Load content" });
 
-  await page.getByRole("radio", { name: "Dark" }).check();
+  await selectExampleTheme(page, "Dark");
   await expect(demo.locator('[data-panda-theme="dark"]')).toBeVisible();
   await expect(status).toHaveText("Loading paragraph");
   await expect(demo.locator('[aria-hidden="true"] [aria-busy="true"]')).toHaveCount(5);

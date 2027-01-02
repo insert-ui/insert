@@ -1,14 +1,15 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 for (const theme of ["light", "dark", "forest"]) {
   test("Edit retains the " + theme + " theme and skips disabled Save", async ({ page }) => {
     await page.goto("/keyboard-key");
 
     if (theme === "light") {
-      await page.getByRole("radio", { name: "dark" }).check();
+      await selectExampleTheme(page, "dark");
     }
 
-    await page.getByRole("radio", { name: theme }).check();
+    await selectExampleTheme(page, theme);
     const example = page.getByRole("region", { exact: true, name: "Disabled Keyboard Key" });
     const button = example.getByRole("button", { name: "Edit" });
     await button.press("Enter");
@@ -31,7 +32,7 @@ for (const theme of ["light", "dark", "forest"]) {
 test("keyboard focus remains visible when forced colors remove shadows", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/keyboard-key");
-  await page.getByRole("radio", { name: "Dark" }).check();
+  await selectExampleTheme(page, "Dark");
   await page.getByRole("button", { exact: true, name: "Edit" }).press("Enter");
   const item = page.getByRole("menuitem", { name: /Cut/ });
   await expect(item).toBeFocused();
