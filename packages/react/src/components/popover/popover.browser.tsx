@@ -5,21 +5,44 @@ import { computed, render } from "../../../browser-setup/render.ts";
 import { Button } from "../button/index.ts";
 import { DialogTrigger, Popover, PopoverBadgeButton, PopoverDialog } from "./index.ts";
 
-test("positions the layer and keeps translated actions and focus inside the dialog", async () => {
+test("positions the layer relative to a stationary trigger", async () => {
+  const trigger = render(
+    <DialogTrigger>
+      <Button>Open</Button>
+      <Popover crossOffset={20} offset={25} placement="bottom start">
+        <PopoverDialog aria-label="Details" i18nDismissLabel="Close">
+          Details
+        </PopoverDialog>
+      </Popover>
+    </DialogTrigger>,
+  );
+
+  await userEvent.tab();
+  await userEvent.keyboard("{Enter}");
+  const panel = page.getByRole("dialog", { name: "Details" });
+  await expect.element(panel).toBeVisible();
+  const surface = panel.element().parentElement!.getBoundingClientRect();
+  const anchor = trigger.getBoundingClientRect();
+
+  expect(surface.top - anchor.bottom).toBe(25);
+  expect(surface.left - anchor.left).toBe(20);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => document.activeElement).toBe(trigger);
+});
+
+test("opens a hovered Badge by keyboard and returns focus after saving", async () => {
   const layer = createRef<HTMLElement>();
   const dialog = createRef<HTMLElement>();
   const press = vi.fn();
 
   const trigger = render(
     <DialogTrigger>
-      <PopoverBadgeButton _focus={{ top: "0" }} onPress={press} variant="new">
+      <PopoverBadgeButton onPress={press} variant="new">
         Abrir
       </PopoverBadgeButton>
       <Popover
         className={({ placement }) => "layer-" + placement}
-        crossOffset={20}
         maxHeight={160}
-        offset={25}
         placement="bottom start"
         ref={layer}
         style={() => ({ opacity: 0.95 })}
@@ -37,6 +60,7 @@ test("positions the layer and keeps translated actions and focus inside the dial
     </DialogTrigger>,
   );
 
+  await page.getByRole("button", { name: "Abrir" }).hover();
   await userEvent.tab();
   await userEvent.keyboard("{Enter}");
   const panel = page.getByRole("dialog", { name: "Permisos" });
@@ -49,12 +73,6 @@ test("positions the layer and keeps translated actions and focus inside the dial
   expect(surface).toHaveClass("layer-bottom");
   expect(computed(surface, "opacity")).toBe("0.95");
   expect(computed(surface, "max-height")).toBe("160px");
-  await expect
-    .poll(() => surface.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom)
-    .toBeCloseTo(25, 0);
-  await expect
-    .poll(() => surface.getBoundingClientRect().left - trigger.getBoundingClientRect().left)
-    .toBeCloseTo(20, 0);
   await userEvent.tab();
   const dismiss = page.getByRole("button", { name: "Cerrar" });
   await expect.element(dismiss).toHaveFocus();
