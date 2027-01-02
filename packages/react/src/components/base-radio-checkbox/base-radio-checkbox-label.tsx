@@ -1,5 +1,5 @@
 import { Box } from "../box/index.ts";
-import { Label, type LabelProps } from "../label/index.ts";
+import { LabelLayout, type LabelProps } from "../label/label.tsx";
 
 export type BaseRadioCheckboxLabelProps = LabelProps & { element?: string };
 
@@ -9,10 +9,10 @@ export function BaseRadioCheckboxLabel({
   ...props
 }: BaseRadioCheckboxLabelProps) {
   return (
-    <Label marginBottom="space0" {...props} data-paste-element={element}>
+    <LabelLayout {...props} data-paste-element={element} spacing="inline">
       <Box as="span" display="flex">
         {children}
       </Box>
-    </Label>
+    </LabelLayout>
   );
 }

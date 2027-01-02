@@ -10,6 +10,14 @@ const invalid = "[aria-invalid=true]";
 
 const hover = ":hover:not(:disabled)";
 
+// SiblingBox keeps Paste’s checked-only error states unless a control opts in to mixed errors.
+function checkedInvalid(state = "") {
+  return [
+    sibling(`:checked${invalid}${state}`),
+    `input[type=checkbox][aria-checked=mixed]${invalid}${state} + label &[data-sibling-input=checkbox]:where([data-mixed-invalid])`,
+  ].join(", ");
+}
+
 export const states = {
   __moz_focus_inner: "&::-moz-focus-inner",
   __webkit_calendar_picker_indicator_hover: "&::-webkit-calendar-picker-indicator:hover",
@@ -27,9 +35,9 @@ export const states = {
   _checkedAndDisabledSibling: sibling(`${checked}:disabled`),
   _checkedAndFocusSibling: sibling(`${checked}:focus`),
   _checkedAndHoverSibling: sibling(`${checked}${hover}`),
-  _checkedAndInvalidAndDisabledSibling: sibling(`:checked${invalid}:disabled`),
-  _checkedAndInvalidAndHoverSibling: sibling(`:checked${invalid}${hover}`),
-  _checkedAndInvalidSibling: sibling(`:checked${invalid}`),
+  _checkedAndInvalidAndDisabledSibling: checkedInvalid(":disabled"),
+  _checkedAndInvalidAndHoverSibling: checkedInvalid(hover),
+  _checkedAndInvalidSibling: checkedInvalid(),
   _checkedSibling: sibling(checked),
   _checkedSiblingAndBoxChild: sibling(checked, " > *"),
   _disabled:

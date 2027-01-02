@@ -99,6 +99,10 @@ for (const [name, theme] of Object.entries({ dark: darkTheme, light: lightTheme 
     input.indeterminate = true;
     input.ariaChecked = "mixed";
     background("colorBackgroundPrimary");
+    input.ariaInvalid = "true";
+    background("colorBackgroundError");
+    await userEvent.hover(mark);
+    background("colorBackgroundErrorStronger");
     input.disabled = true;
     background("colorBackground");
   });
@@ -118,6 +122,7 @@ test("React Aria supplies focus and selection through the enclosing label", asyn
     </Checkbox>,
   );
 
+  await userEvent.unhover(mark);
   await userEvent.tab();
   expect(computed(mark, "box-shadow")).not.toBe("none");
   await userEvent.keyboard("[Space]");
@@ -185,6 +190,12 @@ test("custom hooks, style overrides and hidden reach each part", () => {
   expect(part("fi")).toHaveClass("custom");
   expect(computed(part("fi"), "background-color")).toBe(
     resolve("background-color", lightTheme.backgroundColors.colorBackgroundError),
+  );
+  expect(computed(part("fi"), "border-top-color")).toBe(
+    resolve("border-color", lightTheme.borderColors.colorBorderPrimary),
+  );
+  expect(computed(part("fi"), "color")).toBe(
+    resolve("color", lightTheme.textColors.colorTextInverse),
   );
   expect(computed(part("fo"), "color")).toBe(
     resolve("color", lightTheme.textColors.colorTextSuccess),
@@ -296,3 +307,49 @@ test.each(["checkbox", "radio"] as const)(
     );
   },
 );
+
+test("breakpoint overrides keep the defaults of all four parts below the breakpoint", async () => {
+  await page.viewport(320, 600);
+
+  const root = render(
+    <div>
+      <input defaultChecked id="updates" type="checkbox" />
+      <BaseRadioCheckboxLabel htmlFor="updates" marginBottom={{ md: "space30" }}>
+        <BaseRadioCheckboxControl
+          _checkedSibling={{ backgroundColor: { md: "colorBackgroundError" } }}
+          transition="none"
+          width={{ md: "sizeSquare60" }}
+        >
+          <span>✓</span>
+        </BaseRadioCheckboxControl>
+        <BaseRadioCheckboxLabelText marginInlineStart={{ md: "space30" }}>
+          Updates
+        </BaseRadioCheckboxLabelText>
+      </BaseRadioCheckboxLabel>
+      <BaseRadioCheckboxHelpText helpTextId="details" marginInlineStart={{ md: "space90" }}>
+        Weekly
+      </BaseRadioCheckboxHelpText>
+    </div>,
+  );
+
+  const label = root.querySelector("label")!;
+  const control = root.querySelector("[data-sibling-input]")!;
+  const text = control.nextElementSibling!;
+  const help = label.nextElementSibling!;
+  await userEvent.unhover(root);
+  expect(computed(label, "margin-bottom")).toBe("0px");
+  expect(computed(control, "width")).toBe("16px");
+  expect(computed(control, "background-color")).toBe(
+    resolve("background-color", lightTheme.backgroundColors.colorBackgroundPrimary),
+  );
+  expect(computed(text, "margin-inline-start")).toBe("4px");
+  expect(computed(help, "margin-inline-start")).toBe("24px");
+  await page.viewport(1024, 600);
+  expect(computed(label, "margin-bottom")).toBe("8px");
+  expect(computed(control, "width")).toBe("20px");
+  expect(computed(control, "background-color")).toBe(
+    resolve("background-color", lightTheme.backgroundColors.colorBackgroundError),
+  );
+  expect(computed(text, "margin-inline-start")).toBe("8px");
+  expect(computed(help, "margin-inline-start")).toBe("32px");
+});
