@@ -118,6 +118,8 @@ for shared values. The `element` prop sets `data-paste-element` for existing sel
 
 - [DisclosureProps](./disclosure.tsx) applies to the outer div. Use
   `variant="default"` or `variant="contained"`. The default is `default`.
+  To control the panel, pass `isExpanded` and `onExpandedChange` to `Disclosure`.
+  The callback receives the requested expanded state.
   A function child receives `isExpanded`, `isDisabled`, `isFocusVisibleWithin`
   and `state`. For example, call `state.collapse()` from an action in the panel.
   In a React Aria `DisclosureGroup`, `id` identifies the item.
@@ -125,7 +127,7 @@ for shared values. The `element` prop sets `data-paste-element` for existing sel
   `variant`. Use `h1` through `h6` for heading navigation. Use `heading10`
   through `heading60` for size. The ref, events, attributes and styles apply
   to the React Aria Button. It uses `slot="trigger"` by default. Use
-  `onPress` to handle a press and `onExpandedChange` to respond to expansion.
+  `onPress` to handle a press on the heading button.
 - [DisclosurePanelProps](./disclosure-panel.tsx) applies to the panel div.
   Its role is `group` by default. Use `role="region"` for a landmark.
   The panel keeps its children mounted. Its default padding is `space50`.

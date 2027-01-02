@@ -37,7 +37,8 @@ The button takes its name from the call type and date.
 
 ### State hook
 
-Use React’s `useState` in the parent. Pass `isExpanded` to `SummaryDetail`.
+Use React’s `useState` in the parent. Pass `isExpanded` and `onExpandedChange`
+to `SummaryDetail`.
 In `onExpandedChange`, wait for the response before you set the requested
 value. Use `isPending` to keep focus on the toggle during the request.
 Select the chevron. The label changes to “Please wait...” for half a second
