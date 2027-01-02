@@ -1,8 +1,12 @@
 import { expect, test } from "playwright/test";
 
 test("profile commands leave the selected language unchanged", async ({ page }) => {
+  await page.setViewportSize({ height: 568, width: 320 });
   await page.goto("/app-header");
-  await page.getByRole("radio", { name: "Forest" }).check();
+  const forest = page.getByRole("radio", { name: "Forest" });
+  await expect(forest).toBeEnabled();
+  await forest.press("Space");
+  await expect(forest).toBeChecked();
   await page.getByRole("link", { exact: true, name: "profile menu" }).click();
   const example = page.getByRole("region", { exact: true, name: "About profile menus" });
   const trigger = example.getByRole("button", { name: "Profile for Alex Chen" });
@@ -23,7 +27,11 @@ test("profile commands leave the selected language unchanged", async ({ page }) 
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await trigger.press("Space");
-  await menu.getByRole("menuitem", { name: "Log out" }).click();
+  await page.keyboard.press("End");
+  const logout = menu.getByRole("menuitem", { name: "Log out" });
+  await expect(logout).toBeFocused();
+  await expect(logout).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Enter");
   await expect(example.getByRole("status")).toContainText("Log out selected");
   await trigger.press("Enter");
   await expect(spanish).toBeChecked();

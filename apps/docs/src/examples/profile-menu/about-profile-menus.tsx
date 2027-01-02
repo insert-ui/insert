@@ -36,7 +36,7 @@ export default function ProfileMenu() {
             <Icon decorative icon={IconChevronDown} />
           </Button>
           <Popover>
-            <Menu aria-label="Profile actions">
+            <Menu aria-label="Profile actions" style={{ maxHeight: "inherit" }}>
               <MenuSection>
                 <MenuHeader>
                   <Avatar aria-hidden="true" icon={IconUser} name="Alex Chen" size="sizeIcon80" />

@@ -256,7 +256,7 @@ export default function CompareHeaders() {
                   <Avatar aria-hidden="true" name="Alex Chen" size="sizeIcon40" />
                 </Button>
                 <Popover placement="bottom end">
-                  <Menu aria-label="Profile actions">
+                  <Menu aria-label="Profile actions" style={{ maxHeight: "inherit" }}>
                     <MenuItem
                       id="settings"
                       onAction={() => setMessage("Manage your name and email address.")}

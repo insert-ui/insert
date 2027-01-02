@@ -31,6 +31,8 @@ Click **Dark** and reopen the menu. The photo identifies the same person on the 
 
 Put Button and Popover inside MenuTrigger. Put Menu inside Popover. The examples use React Aria's portal provider to keep the open menu in the example theme. See [Menu setup](../menu/menu.mdx#api) for imports and dependencies.
 
+Set `style={{ maxHeight: "inherit" }}` on Menu so it scrolls within the space Popover has available. Press End to check that **Log out** comes fully into view.
+
 Use MenuSeparator to separate groups of related actions. Give each MenuItem a stable `id`. Use `href` for links and `onAction` for commands. Supply `textValue` when an item includes an icon or badge so people can type its label to find it.
 
 Set `selectionMode="single"` and `disallowEmptySelection` on the MenuSection that requires one choice. Keep the selected ID in React state with `selectedKeys` and `onSelectionChange`. The choice survives when the menu closes. Links and commands outside that section leave it unchanged.
