@@ -132,8 +132,11 @@ tag. The ref points to that element.
 
 ### EditableCodeBlock props
 
-[EditableCodeBlock](./editable-code-block.tsx) uses `Loading code...` by default. Set `i18nLoadingLabel`
-for a translated loading message. Set `height` and `width` in pixels or CSS units. Both
+[EditableCodeBlock](./editable-code-block.tsx) requires `i18nLoadingLabel`.
+If you used Paste’s default message, add `i18nLoadingLabel="Loading code..."` to
+each editor. Translate this status message for your users.
+
+Set `height` and `width` in pixels or CSS units. Both
 default to 100% of the parent. Give the editor a height if its parent has none.
 
 - Use `defaultValue`, `defaultLanguage` and `defaultPath` for a new model.

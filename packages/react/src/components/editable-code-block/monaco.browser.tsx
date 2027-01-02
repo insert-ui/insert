@@ -19,6 +19,7 @@ test("Night Owl and app callbacks use the editor already loaded by the app", asy
       aria-label="Code"
       beforeMount={beforeMount}
       height={240}
+      i18nLoadingLabel="Preparing"
       onMount={onMount}
     />,
   );

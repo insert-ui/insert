@@ -13,6 +13,10 @@ import { HeaderId } from "./editable-code-block-wrapper.tsx";
 
 const Editor = /* @__PURE__ */ lazy(async () => (await import("./monaco.ts")).loadEditor());
 
+const EditorContainer = /* @__PURE__ */ styled(Box<"div">, {
+  base: { height: "[100%]", width: "[100%]" },
+});
+
 const Loading = /* @__PURE__ */ styled(Box<"div">, {
   base: {
     alignItems: "center",
@@ -32,7 +36,7 @@ export type EditableCodeBlockProps = EditorInput &
   Omit<BoxProps, keyof EditorInput | "as" | "children" | "dangerouslySetInnerHTML"> & {
     element?: string;
     folding?: boolean;
-    i18nLoadingLabel?: string;
+    i18nLoadingLabel: string;
     indentationGuide?: boolean;
     inlineErrorHoverMessage?: IMarkdownString | Array<IMarkdownString> | null;
     inlineErrorIsWholeLine?: boolean;
@@ -56,8 +60,8 @@ export function EditableCodeBlock({
   defaultValue,
   element = "EDITABLE_CODE_BLOCK",
   folding = true,
-  height = "100%",
-  i18nLoadingLabel = "Loading code...",
+  height,
+  i18nLoadingLabel,
   id,
   indentationGuide = true,
   inlineErrorHoverMessage,
@@ -78,7 +82,7 @@ export function EditableCodeBlock({
   showMinimap = false,
   style,
   value,
-  width = "100%",
+  width,
   ...props
 }: EditableCodeBlockProps): JSX.Element {
   const headerId = useContext(HeaderId);
@@ -178,7 +182,7 @@ export function EditableCodeBlock({
     : [inlineErrorHoverMessage];
 
   return (
-    <Box
+    <EditorContainer
       _focusWithin={{
         outline: "2px solid token(borderColors.colorBorderInverse)",
         outlineOffset: "-2px",
@@ -244,6 +248,6 @@ export function EditableCodeBlock({
           />
         </Suspense>
       )}
-    </Box>
+    </EditorContainer>
   );
 }

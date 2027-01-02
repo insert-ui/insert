@@ -1,9 +1,14 @@
 import type { editor } from "monaco-editor";
 import { createRef, useState } from "react";
-import { expect, test, vi } from "vitest";
+import { expect, expectTypeOf, test, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
-import { EditableCodeBlock, EditableCodeBlockHeader, EditableCodeBlockWrapper } from "./index.ts";
+import {
+  EditableCodeBlock,
+  EditableCodeBlockHeader,
+  type EditableCodeBlockProps,
+  EditableCodeBlockWrapper,
+} from "./index.ts";
 
 test("the header names the editable input and edits can be undone", async () => {
   const change = vi.fn();
@@ -141,11 +146,11 @@ test("explicit labels, read-only input, style overrides and hidden parts", async
 test("display overrides respect the hidden attribute", () => {
   const root = render(
     <EditableCodeBlockWrapper display="grid" hidden>
-      <EditableCodeBlock aria-label="Code" display="flex" hidden />
+      <EditableCodeBlock aria-label="Code" display="flex" hidden i18nLoadingLabel="Preparing" />
     </EditableCodeBlockWrapper>,
   );
 
-  expect(root.textContent).toContain("Loading code...");
+  expect(root.textContent).toContain("Preparing");
   expect(computed(root, "display")).toBe("none");
   expect(computed(root.firstElementChild!, "display")).toBe("none");
 });
@@ -227,6 +232,7 @@ test.each([
         <EditableCodeBlock
           aria-label="Source"
           height={height}
+          i18nLoadingLabel="Cargando código"
           onMount={(instance) => mounted(instance.getLayoutInfo())}
           width={width}
         />
@@ -235,6 +241,7 @@ test.each([
 
     const loading = parent.querySelector('[role="status"]:has(svg)')!;
 
+    expect(loading.textContent).toBe("Cargando código");
     expect(loading.clientHeight).toBe(expectedHeight);
     expect(loading.clientWidth).toBe(expectedWidth);
     await expect.element(page.getByRole("textbox", { name: "Source" })).toBeVisible();
@@ -247,3 +254,65 @@ test.each([
     expect(editorRoot.clientWidth).toBe(expectedWidth);
   },
 );
+
+test("style shorthands size the loading status and editor unless dimensions override them", async () => {
+  const root = render(
+    <div style={{ height: 240, width: 400 }}>
+      <EditableCodeBlock aria-label="Tokens" h="size20" i18nLoadingLabel="Preparing" w="size30" />
+      <EditableCodeBlock
+        aria-label="Dimensions"
+        h="size20"
+        height={140}
+        i18nLoadingLabel="Preparing"
+        style={{ width: 280 }}
+        w="size30"
+        width={320}
+      />
+    </div>,
+  );
+
+  const [tokens, dimensions] = root.querySelectorAll('[role="status"]:has(svg)');
+
+  expect(tokens?.getBoundingClientRect()).toMatchObject({ height: 192, width: 296 });
+  expect(dimensions?.getBoundingClientRect()).toMatchObject({ height: 140, width: 280 });
+
+  const editors = root.getElementsByClassName("monaco-editor");
+
+  await expect
+    .poll(() => editors[0]?.getBoundingClientRect())
+    .toMatchObject({ height: 192, width: 296 });
+  await expect
+    .poll(() => editors[1]?.getBoundingClientRect())
+    .toMatchObject({ height: 140, width: 280 });
+});
+
+test("breakpoint-only size keeps the default below the breakpoint", async () => {
+  await page.viewport(399, 600);
+
+  const root = render(
+    <div style={{ height: 240, width: 400 }}>
+      <EditableCodeBlock
+        aria-label="Responsive"
+        i18nLoadingLabel="Preparing"
+        size={{ sm: "size20" }}
+      />
+    </div>,
+  );
+
+  await expect.element(page.getByRole("textbox", { name: "Responsive" })).toBeVisible();
+  const editorRoot = root.querySelector(".monaco-editor")!;
+
+  await expect
+    .poll(() => editorRoot.getBoundingClientRect())
+    .toMatchObject({ height: 240, width: 400 });
+  await page.viewport(400, 600);
+  await expect
+    .poll(() => editorRoot.getBoundingClientRect())
+    .toMatchObject({ height: 192, width: 192 });
+});
+
+test("apps must supply the loading label", () => {
+  expectTypeOf<Pick<EditableCodeBlockProps, "i18nLoadingLabel">>().toEqualTypeOf<{
+    i18nLoadingLabel: string;
+  }>();
+});
