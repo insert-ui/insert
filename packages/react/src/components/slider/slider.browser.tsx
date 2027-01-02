@@ -295,7 +295,7 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
 
   const root = render(
     <div>
-      <style>{".square { border-radius: 0 }"}</style>
+      <style>{".square { border-radius: 0; border: 2px solid transparent }"}</style>
       <Slider
         aria-label="Volume"
         hideRangeLabels
@@ -311,6 +311,7 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
             className="square"
             height="sizeBase80"
             overflow="hidden"
+            position="relative"
             ref={thumbRef}
             style={{ boxShadow: "0 1px 2px red" }}
             width="sizeBase80"
@@ -354,6 +355,7 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
   expect(focusRing(square).boxShadow).toBe(ring);
   expect(focusRing(square).borderRadius).toBe(computed(square, "border-radius"));
   expect(focusRing(square).width).toBe(computed(square, "width"));
+  expect(computed(square, "position")).toBe("relative");
   expect(computed(square, "overflow")).toBe("hidden");
   expect(computed(square, "box-shadow")).toBe(inline);
   await userEvent.tab();

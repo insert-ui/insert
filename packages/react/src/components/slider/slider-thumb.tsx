@@ -7,7 +7,7 @@ import { Indicator, SliderContext } from "./slider-context.ts";
 
 const Root = /* @__PURE__ */ styled(Indicator, {
   base: {
-    // The positioned parent anchors the ring outside the static thumb’s overflow clip.
+    // React Aria’s transformed wrapper anchors the fixed ring outside the thumb’s overflow clip.
     "&[data-focused]::after": {
       borderRadius: "inherit",
       boxShadow: "shadowFocus",
@@ -16,7 +16,7 @@ const Root = /* @__PURE__ */ styled(Indicator, {
       outline: "2px solid transparent",
       outlineOffset: "2px",
       pointerEvents: "none",
-      position: "absolute",
+      position: "fixed",
     },
     borderRadius: { base: "borderRadiusCircle" },
     height: { base: "sizeBase50" },
