@@ -6,7 +6,8 @@ import {
   FormControl,
   Heading,
   Label,
-  Text,
+  Radio,
+  RadioGroup,
 } from "@insert-ui/react";
 import { useId } from "react";
 
@@ -44,45 +45,17 @@ export default function FixedWidth() {
         />
       </FormControl>
       <FormControl display="grid" gridTemplateColumns="minmax(0, 1fr)">
-        <Box as="fieldset" border="none" margin="space0" minWidth="size0" padding="space0">
-          <Label as="legend">Address implementation</Label>
-          <Box display="flex" flexDirection="column" flexWrap="wrap" gap="space40">
-            <Box>
-              <Box alignItems="center" display="flex" gap="space20">
-                <input
-                  aria-describedby={id + "-conversations-help"}
-                  id={id + "-conversations"}
-                  name="address-implementation"
-                  type="radio"
-                  value="conversations"
-                />
-                <Label htmlFor={id + "-conversations"} marginBottom="space0">
-                  Conversations
-                </Label>
-              </Box>
-              <Text as="div" color="colorTextWeak" id={id + "-conversations-help"}>
-                Supports inbound and outbound SMS and attachments.
-              </Text>
-            </Box>
-            <Box>
-              <Box alignItems="center" display="flex" gap="space20">
-                <input
-                  aria-describedby={id + "-legacy-help"}
-                  id={id + "-legacy"}
-                  name="address-implementation"
-                  type="radio"
-                  value="legacy"
-                />
-                <Label htmlFor={id + "-legacy"} marginBottom="space0">
-                  Legacy
-                </Label>
-              </Box>
-              <Text as="div" color="colorTextWeak" id={id + "-legacy-help"}>
-                Supports inbound SMS.
-              </Text>
-            </Box>
-          </Box>
-        </Box>
+        <RadioGroup legend="Address implementation" name="address-implementation">
+          <Radio
+            helpText="Supports inbound and outbound SMS and attachments."
+            value="conversations"
+          >
+            Conversations
+          </Radio>
+          <Radio helpText="Supports inbound SMS." value="legacy">
+            Legacy
+          </Radio>
+        </RadioGroup>
       </FormControl>
       <FormActions>
         <Button type="submit" variant="primary">

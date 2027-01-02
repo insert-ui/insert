@@ -1,0 +1,176 @@
+# Radio Group
+
+Use a radio group to let people choose one of two to six options.
+
+## About Radio Group
+
+Choose a network profile. Only one option can stay selected.
+Put the choices in an order that makes sense for the task.
+If the list could grow beyond six options, use [Select](../select/select.mdx).
+
+Keep each choice separate. Do not nest radios. If you strongly recommend
+an option, add “(Recommended)” to its label so people see it as they scan
+the list. Keep it out of the help text.
+
+Give each group a different name. All radios in a group share that name
+so that a selection in one group leaves other groups unchanged.
+Even in an optional group, selecting the same option again cannot clear it.
+If people need to undo the choice, provide a Clear button or use another field.
+
+## Accessibility
+
+Keep a visible legend close to the choices. Mark required groups with a dot
+before the legend. Each native radio in a required group has the `required`
+attribute. One selection satisfies the requirement. Put a clear correction
+below the choices if validation fails.
+
+Tab into the group. It takes one tab stop. Use the arrow keys to select
+another available radio. Press Space to select the focused option.
+
+## Examples
+
+Choose where to keep the selection. The browser can manage it, or your app
+can set the value on each render.
+
+### Uncontrolled
+
+Omit `value` and `onChange` on the group. Set `defaultChecked` on one radio
+to start with “Create new network access profile”. Choose a different profile
+to change the selection.
+
+### Controlled
+
+Pass `value` and `onChange` to the group. Select a profile. The handler
+receives its string value and updates the state that determines which radio
+is checked.
+
+### Vertically stacked radio group
+
+Compare the two campaign schedules. A column is easiest to scan, especially
+when labels have more than three words. Use a column if a row would wrap.
+
+### Pre-selected value
+
+Groups start with no selection. If you choose a default, put it first,
+as with Account SID. A default can bias the answers you collect.
+Use one only if you accept that bias and the choice is safe, secure and
+reversible. Leave all choices open when safety, security or legal reasons
+require an explicit decision. See [Nielsen Norman Group’s guidance on defaults](https://www.nngroup.com/articles/radio-buttons-default-selection/).
+
+### With help text
+
+Use `helpText` on the group to explain how the profile affects access and
+billing. The group places it between the legend and the first option.
+Avoid instructions such as “Select an option.” The control already shows
+how to answer.
+
+### With suffix
+
+Select Custom. The Premium [Badge](../badge/badge.mdx) adds information to
+the label. Use a noninteractive element for a suffix so it has no competing action.
+
+### Required usage
+
+Hover over the dot before the certificate validation question. Its title
+explains that a selection is required.
+
+### Horizontal alignment
+
+Use a row sparingly. The payment methods fit side by side with space between
+them. Rows are harder to scan. Keep labels to three words or fewer, or under
+20 characters. Switch to a column before the choices wrap.
+
+### Internationalization
+
+Supply the translated legend and radio children. Set `i18nRequiredLabel`
+to the translated marker text. Check that the French group name includes
+“(requis)” once.
+
+## Variants and states
+
+Disable a choice when it is unavailable. Use an error when people must
+correct their answer.
+
+### Disabled
+
+Option 1 cannot receive focus or be selected.
+
+### Checked and disabled
+
+Option 2 keeps its mark. A disabled radio contributes no value on submission.
+
+### Disabled group
+
+Try to change the exit criterion. All choices stay disabled and the first
+one stays selected.
+
+### Group error
+
+Use `errorText` to show [Help Text](../help-text/help-text.mdx) below the
+group. Select an exit criterion to clear the message.
+
+For a missing answer, use “Select an option.” If the legend names what to
+select, use that noun, as in “Select an exit criterion.”
+See the [Paste error state pattern](https://paste.twilio.design/patterns/error-state).
+
+### Individual error
+
+The selected exit criterion shows the error color. Use a group message
+to explain how to correct the choice.
+
+## Composition notes
+
+Start each option with a capital letter. Leave off the final period, even
+for a sentence. If one option needs help text, give each option help text.
+
+### Validation
+
+On form submission, validate the group as a whole. A single answer determines
+whether the group is valid.
+
+## API
+
+Follow the [installation guide](../../../README.md#install).
+Import `RadioGroup`, `Radio` and `HiddenRadio` from `@insert-ui/react`.
+
+### RadioGroup
+
+Supply a string `name`, a visible `legend` and radio children.
+The ref points to the [Inline Control Group](../inline-control-group/inline-control-group.mdx)
+fieldset. Set `orientation` to `"vertical"` (default) or `"horizontal"`.
+Use `helpText` and `errorText` for shared descriptions. An error marks
+the options invalid. Both messages accept React nodes.
+
+`disabled` and `required` default to false. Supply a string
+`i18nRequiredLabel` whenever `required` can be true.
+A controlled `value` takes precedence over option defaults.
+`onChange` receives the selected string.
+
+### Radio
+
+Supply the option label as children and a distinct string `value` for each
+choice. The group supplies `name` unless you set it on the radio.
+Use `checked` for a controlled radio or `defaultChecked` for an initial
+selection. Use only one. Set `disabled`, `hasError` or `helpText` for one
+option. The ref, `id`, ARIA attributes and input events reach the native
+radio. An option’s `onChange` receives the event and takes precedence over
+the group handler.
+
+### HiddenRadio
+
+This visually clipped radio accepts native input props and an input ref.
+Supply a label and a visible indicator with a focus ring. See
+[Base Radio Checkbox](../base-radio-checkbox/base-radio-checkbox.mdx)
+for the order of the parts.
+
+### Styling and migration from Paste
+
+Use [Box](../box/box.mdx) style props, responsive values, states, `className`
+and `style` on the fieldset, visible Radio wrapper or HiddenRadio input.
+`element` defaults to `RADIO_GROUP` or `RADIO`. Radio appends `_CONTROL`,
+`_CONTROL_CIRCLE`, `_LABEL_TEXT` and `_HELP_TEXT_WRAPPER` to its element name.
+
+Import `RadioGroupProps`, `RadioProps`, `HiddenRadioProps` and `HiddenRadioState`
+from the same package. Replace Paste’s default required text with your
+translation. Required groups now use native form validation. If your app
+handles validation, set `noValidate` on the form and supply the error message.
