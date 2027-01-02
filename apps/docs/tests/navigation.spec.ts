@@ -71,3 +71,66 @@ for (const slug of ["box", "menu"]) {
     await expect(page.locator('main section > [data-panda-theme="forest"]')).toHaveCount(count);
   });
 }
+
+test("the last guide is reachable without scrolling the Box article", async ({ page }) => {
+  await page.setViewportSize({ height: 800, width: 1140 });
+  await page.goto("/box");
+  const navigation = page.getByRole("navigation", { name: "Documentation" });
+  const guides = navigation.getByRole("link");
+  const last = guides.last();
+  await expect(navigation.locator('[aria-current="page"]')).toHaveText("Box");
+
+  await guides.first().hover();
+  await page.mouse.wheel(0, await navigation.evaluate((nav) => nav.scrollHeight));
+  await expect(last).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  await guides.first().focus();
+  const count = await guides.count();
+
+  for (let index = 1; index < count; index++) {
+    await page.keyboard.press("Tab");
+  }
+
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.keyboard.press("Enter");
+  await expect(last).toHaveAttribute("aria-current", "page");
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("skip, section and guide links have native destinations", async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: 1440 });
+    await page.goto("/box");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+
+    const sections = page.getByRole("navigation", { name: "On this page" });
+    await sections.getByRole("link", { name: "API" }).click();
+    await expect(page.locator("#api")).toBeInViewport();
+    await page.getByRole("link", { exact: true, name: "Text props" }).click();
+    await expect(page).toHaveURL(/\/text#props$/);
+    await expect(page.locator("#props")).toBeInViewport();
+  });
+});
+
+test("mobile guide navigation preserves the account example theme", async ({ page }) => {
+  await page.setViewportSize({ height: 800, width: 375 });
+  await page.goto("/box");
+  await selectExampleTheme(page, "Dark");
+  const navigation = page.getByRole("navigation", { name: "Documentation" });
+  await navigation.getByRole("link", { name: "Tokens" }).click();
+  const email = page.getByRole("link", { name: "Email Jordan" });
+  await expect(email).toHaveAttribute("href", "mailto:jordan@example.com");
+  const dark = page.getByRole("radio", { name: "Dark" });
+  await expect(dark).toBeChecked();
+  await dark.press("Tab");
+  await expect(email).toBeFocused();
+  await expect(email).toBeInViewport();
+  await expect(page.getByRole("navigation", { name: "On this page" })).toBeHidden();
+});

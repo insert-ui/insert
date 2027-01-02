@@ -26,7 +26,15 @@ function createGuideUrl(slug: string) {
   return `${reactPackageUrl}/src/components/${slug}/${slug}.mdx`;
 }
 
-function GuideLink({ children, href, slug }: { children: ReactNode; href: string; slug: string }) {
+function GuideLink({
+  children,
+  href,
+  slug,
+}: {
+  children: NonNullable<ReactNode>;
+  href: string;
+  slug: string;
+}) {
   const guides = useGuides();
   const url = new URL(href, createGuideUrl(slug));
 

@@ -1,4 +1,4 @@
-import { Box, Text } from "@insert-ui/react";
+import { Anchor, Box, Text } from "@insert-ui/react";
 
 export function AccountPanel() {
   return (
@@ -44,20 +44,9 @@ export function AccountPanel() {
         borderTopWidth="borderWidth10"
         paddingTop={["space40", "space50"]}
       >
-        <Text
-          _focusVisible={{ boxShadow: "shadowFocus" }}
-          _hover={{ color: "colorTextLinkStrong" }}
-          as="a"
-          borderRadius="borderRadius10"
-          color="colorTextLink"
-          fontSize="fontSize40"
-          href="mailto:jordan@example.com"
-          lineHeight="lineHeight40"
-          outline="2px solid transparent"
-          textDecoration="underline"
-        >
+        <Anchor fontSize="fontSize40" href="mailto:jordan@example.com" lineHeight="lineHeight40">
           Email Jordan
-        </Text>
+        </Anchor>
       </Box>
     </Box>
   );
