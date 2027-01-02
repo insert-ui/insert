@@ -1,11 +1,11 @@
 import {
-  Box,
   Button,
+  Card,
+  Heading,
   Paragraph,
   ScreenReaderOnly,
   SkeletonLoader,
   Stack,
-  Text,
 } from "@insert-ui/react";
 import { useState } from "react";
 
@@ -15,23 +15,12 @@ export default function LoadingACard() {
   return (
     <Stack gap="space60" orientation="vertical">
       <ScreenReaderOnly role="status">{loaded ? "Card loaded" : "Loading card"}</ScreenReaderOnly>
-      <Box
-        backgroundColor="colorBackgroundBody"
-        borderRadius="borderRadius30"
-        boxShadow="shadowBorder"
-        maxWidth="size50"
-        padding="space60"
-      >
+      <Card borderWidth="borderWidth0" boxShadow="shadowBorder" maxWidth="size50" padding="space60">
         {loaded ? (
           <Stack gap="space80" orientation="vertical">
-            <Text
-              as="h3"
-              fontSize="fontSize90"
-              fontWeight="fontWeightBold"
-              lineHeight="lineHeight90"
-            >
+            <Heading as="h3" marginBottom="space0" variant="heading10">
               Impossible
-            </Text>
+            </Heading>
             <Paragraph>
               Impossible is just a big word thrown around by small men who find it easier to live in
               the world they’ve been given than to explore the power they have to change it.
@@ -51,7 +40,7 @@ export default function LoadingACard() {
             </Stack>
           </Stack>
         )}
-      </Box>
+      </Card>
       <Stack gap="space60" orientation="horizontal">
         <Button onPress={() => setLoaded(true)} size="small" variant="secondary">
           Load content

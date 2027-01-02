@@ -1,4 +1,4 @@
-import { Button, ScreenReaderOnly, SkeletonLoader, Stack, Text } from "@insert-ui/react";
+import { Avatar, Button, ScreenReaderOnly, SkeletonLoader, Stack } from "@insert-ui/react";
 import { useState } from "react";
 
 export default function LoadingAnAvatar() {
@@ -10,17 +10,7 @@ export default function LoadingAnAvatar() {
         {loaded ? "Avatar loaded" : "Loading avatar"}
       </ScreenReaderOnly>
       {loaded ? (
-        <Text
-          aria-label="Paste Engineer"
-          backgroundColor="colorBackgroundStrong"
-          borderRadius="borderRadiusCircle"
-          display="grid"
-          placeItems="center"
-          role="img"
-          size="sizeIcon70"
-        >
-          PE
-        </Text>
+        <Avatar name="Paste Engineer" size="sizeIcon70" />
       ) : (
         <SkeletonLoader aria-hidden borderRadius="borderRadiusCircle" size="sizeIcon70" />
       )}

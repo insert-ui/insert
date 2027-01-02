@@ -1,4 +1,15 @@
-import { Box, Button, ScreenReaderOnly, SkeletonLoader, Stack } from "@insert-ui/react";
+import {
+  Button,
+  ScreenReaderOnly,
+  SkeletonLoader,
+  Stack,
+  Table,
+  TBody,
+  Td,
+  Th,
+  THead,
+  Tr,
+} from "@insert-ui/react";
 import { useState } from "react";
 
 const contacts = [
@@ -16,38 +27,42 @@ export default function LoadingATable() {
       <ScreenReaderOnly role="status">
         {loaded ? "Contacts loaded" : "Loading contacts"}
       </ScreenReaderOnly>
-      <Box overflowX="auto">
-        <Box
-          aria-busy={!loaded}
-          as="table"
-          borderSpacing="0.5rem"
-          minWidth="size60"
-          tableLayout="fixed"
-        >
-          <thead>
-            <tr>
-              <Box as="th" scope="col" textAlign="start" width="size30">
-                Contacts
-              </Box>
-              <Box as="th" scope="col" textAlign="start">
-                Date added
-              </Box>
-              <Box as="th" scope="col" textAlign="start">
-                Last opened
-              </Box>
-            </tr>
-          </thead>
-          <tbody>
-            {contacts.map(({ added, name, opened, width }) => (
-              <tr key={name}>
-                <td>{loaded ? name : <SkeletonLoader aria-hidden style={{ width }} />}</td>
-                <td>{loaded ? added : <SkeletonLoader aria-hidden style={{ width: "35%" }} />}</td>
-                <td>{loaded ? opened : <SkeletonLoader aria-hidden style={{ width: "35%" }} />}</td>
-              </tr>
-            ))}
-          </tbody>
-        </Box>
-      </Box>
+      <Table
+        aria-busy={!loaded}
+        aria-label="Contacts"
+        scrollHorizontally
+        tableLayout="fixed"
+        width="size60"
+      >
+        <THead>
+          <Tr>
+            <Th paddingBlock="space30" paddingInline="space30" scope="col" width="size30">
+              Contacts
+            </Th>
+            <Th paddingBlock="space30" paddingInline="space30" scope="col">
+              Date added
+            </Th>
+            <Th paddingBlock="space30" paddingInline="space30" scope="col">
+              Last opened
+            </Th>
+          </Tr>
+        </THead>
+        <TBody>
+          {contacts.map(({ added, name, opened, width }) => (
+            <Tr key={name}>
+              <Td paddingBlock="space20" paddingInline="space30">
+                {loaded ? name : <SkeletonLoader aria-hidden style={{ width }} />}
+              </Td>
+              <Td paddingBlock="space20" paddingInline="space30">
+                {loaded ? added : <SkeletonLoader aria-hidden style={{ width: "35%" }} />}
+              </Td>
+              <Td paddingBlock="space20" paddingInline="space30">
+                {loaded ? opened : <SkeletonLoader aria-hidden style={{ width: "35%" }} />}
+              </Td>
+            </Tr>
+          ))}
+        </TBody>
+      </Table>
       <Stack gap="space60" orientation="horizontal">
         <Button onPress={() => setLoaded(true)} size="small" variant="secondary">
           Load content
