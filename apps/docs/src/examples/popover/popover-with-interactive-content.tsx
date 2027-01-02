@@ -8,7 +8,8 @@ import {
   Heading,
   Paragraph,
   Form,
-  Label,
+  Checkbox,
+  CheckboxGroup,
 } from "@insert-ui/react";
 import { useRef, useId, useState } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
@@ -37,20 +38,17 @@ export default function Example() {
                     Update API key permissions
                   </Heading>
                   <Paragraph>It is important to update your permissions.</Paragraph>
-                  <Box as="fieldset" border="none" margin="space0" padding="space0">
-                    <Label as="legend">API key permissions</Label>
+                  <CheckboxGroup legend="API key permissions" name="permission">
                     {["Full access", "Restricted access"].map((permission) => (
-                      <Box as="label" display="flex" gap="space30" key={permission}>
-                        <input
-                          defaultChecked={saved.includes(permission)}
-                          name="permission"
-                          type="checkbox"
-                          value={permission}
-                        />
+                      <Checkbox
+                        defaultChecked={saved.includes(permission)}
+                        key={permission}
+                        value={permission}
+                      >
                         {permission}
-                      </Box>
+                      </Checkbox>
                     ))}
-                  </Box>
+                  </CheckboxGroup>
                   <ButtonGroup>
                     <Button autoFocus type="submit">
                       Save

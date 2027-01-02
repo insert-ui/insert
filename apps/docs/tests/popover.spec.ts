@@ -32,3 +32,36 @@ test("lazy navigation preserves the theme and Spanish dialog names", async ({ pa
   await dialog.getByRole("button", { name: "Cerrar popover" }).click();
   await expect(trigger).toBeFocused();
 });
+
+test("Save commits permissions and Cancel discards changes", async ({ page }) => {
+  await page.goto("/popover");
+  const example = page.getByRole("region", { name: "Popover with interactive content" });
+  await page.getByRole("radio", { name: "Dark" }).check();
+  await expect(example.locator("[data-panda-theme=dark]")).toBeVisible();
+  const trigger = example.getByRole("button", { name: "Open popover" });
+  const dialog = page.getByRole("dialog", { name: "Update API key permissions" });
+  const group = dialog.getByRole("group", { name: "API key permissions" });
+  const full = group.getByRole("checkbox", { name: "Full access" });
+  const restricted = group.getByRole("checkbox", { name: "Restricted access" });
+  const save = dialog.getByRole("button", { name: "Save" });
+
+  await trigger.press("Enter");
+  await expect(save).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(restricted).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(restricted).toBeChecked();
+  await save.press("Enter");
+  await expect(trigger).toBeFocused();
+
+  await trigger.press("Enter");
+  await expect(restricted).toBeChecked();
+  await full.press("Space");
+  await expect(full).toBeChecked();
+  await dialog.getByRole("button", { name: "Cancel" }).press("Enter");
+  await expect(trigger).toBeFocused();
+
+  await trigger.press("Enter");
+  await expect(full).not.toBeChecked();
+  await expect(restricted).toBeChecked();
+});
