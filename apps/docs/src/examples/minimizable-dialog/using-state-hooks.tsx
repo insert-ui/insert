@@ -1,25 +1,27 @@
+import { useState } from "react";
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   MinimizableDialog,
-  MinimizableDialogButton,
-  MinimizableDialogContainer,
   MinimizableDialogHeader,
   MinimizableDialogContent,
   Box,
   Button,
-  useMinimizableDialogState,
 } from "@insert-ui/react";
 
 export default function Example() {
-  const dialog = useMinimizableDialogState();
+  const [open, setOpen] = useState(false);
+  const [minimized, setMinimized] = useState(false);
 
   return (
     <Box display="flex" flexDirection="column" rowGap="space70">
       <Box>
-        <MinimizableDialogContainer state={dialog}>
-          <MinimizableDialogButton variant="primary">
-            Minimizable Dialog Button
-          </MinimizableDialogButton>
-          <MinimizableDialog aria-label="Dialog">
+        <DialogTrigger isOpen={open} onOpenChange={setOpen}>
+          <Button variant="primary">Minimizable Dialog Button</Button>
+          <MinimizableDialog
+            aria-label="Dialog"
+            isMinimized={minimized}
+            onMinimizedChange={setMinimized}
+          >
             <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
               Dialog
             </MinimizableDialogHeader>
@@ -27,25 +29,25 @@ export default function Example() {
               <Box padding="space70">Use this Insert dialog in any application.</Box>
             </MinimizableDialogContent>
           </MinimizableDialog>
-        </MinimizableDialogContainer>
+        </DialogTrigger>
       </Box>
       <Box>
-        <Button onPress={() => dialog.show()} variant="primary">
+        <Button onPress={() => setOpen(true)} variant="primary">
           Open dialog
         </Button>
       </Box>
       <Box>
-        <Button onPress={() => dialog.hide()} variant="primary">
+        <Button onPress={() => setOpen(false)} variant="primary">
           Close dialog
         </Button>
       </Box>
       <Box>
-        <Button onPress={() => dialog.minimize()} variant="primary">
+        <Button onPress={() => setMinimized(true)} variant="primary">
           Minimize dialog
         </Button>
       </Box>
       <Box>
-        <Button onPress={() => dialog.expand()} variant="primary">
+        <Button onPress={() => setMinimized(false)} variant="primary">
           Expand dialog
         </Button>
       </Box>

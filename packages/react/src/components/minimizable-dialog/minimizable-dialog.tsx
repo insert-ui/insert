@@ -1,21 +1,35 @@
 "use client";
 
-import { styled } from "../../../styled-system/jsx/index.js";
-import { useRef, type ReactNode } from "react";
+import { createContext, useContext, useState } from "react";
 import { FocusScope } from "react-aria/FocusScope";
-import { mergeProps } from "react-aria/mergeProps";
-import { mergeRefs } from "react-aria/mergeRefs";
-import { useDialog } from "react-aria/useDialog";
+import { Overlay } from "react-aria/Overlay";
+import { useObjectRef } from "react-aria/useObjectRef";
+import { useOverlay } from "react-aria/useOverlay";
+import { Dialog, OverlayTriggerStateContext } from "react-aria-components/Dialog";
+import { useToggleState, type ToggleState } from "react-stately/useToggleState";
+import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
-import { useDialogContext } from "./minimizable-dialog-container.tsx";
 
-export type MinimizableDialogProps = Omit<BoxProps, "as" | "role" | "tabIndex" | "aria-modal"> & {
-  "aria-label": string;
-  children: ReactNode;
+export type MinimizableDialogProps = Omit<BoxProps<typeof Dialog>, "as"> & {
+  defaultMinimized?: boolean;
   element?: string;
+  isMinimized?: boolean;
+  onMinimizedChange?: (minimized: boolean) => void;
 };
 
-const Frame = /* @__PURE__ */ styled(Box<"div">, {
+const Minimized = createContext<ToggleState | null>(null);
+
+export function useMinimized() {
+  const state = useContext(Minimized);
+
+  if (!state) {
+    throw new Error("Place the header and content inside MinimizableDialog.");
+  }
+
+  return state;
+}
+
+const Frame = /* @__PURE__ */ styled(Box<typeof Dialog>, {
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     maxHeight: "[calc(100% - 3rem)]",
@@ -23,59 +37,77 @@ const Frame = /* @__PURE__ */ styled(Box<"div">, {
   },
 });
 
-function Surface({
+export function MinimizableDialog({
+  defaultMinimized,
   element = "MINIMIZABLE_DIALOG",
-  onKeyDown,
-  ref,
+  isMinimized,
+  onMinimizedChange,
   ...props
 }: MinimizableDialogProps) {
-  const state = useDialogContext();
-  const node = useRef<HTMLDivElement>(null);
-  const { dialogProps } = useDialog({ "aria-label": props["aria-label"] }, node);
+  const trigger = useContext(OverlayTriggerStateContext);
+
+  const minimized = useToggleState({
+    defaultSelected: defaultMinimized,
+    isSelected: isMinimized,
+    onChange: onMinimizedChange,
+  });
+
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
+  const boundary = useObjectRef<HTMLDivElement>(setHost);
+
+  const { overlayProps } = useOverlay(
+    { isOpen: trigger?.isOpen ?? false, onClose: trigger?.close },
+    boundary,
+  );
+
+  if (!trigger) {
+    throw new Error("Place MinimizableDialog inside DialogTrigger.");
+  }
+
+  if (!trigger.isOpen) {
+    return null;
+  }
 
   return (
-    <Frame
-      backgroundColor="colorBackgroundWeaker"
-      borderRadius="borderRadius20"
-      bottom="0"
-      boxShadow="shadowElevationTop20"
-      display="flex"
-      flexDirection="column"
-      insetInlineEnd="0"
-      marginBottom={state.minimized ? "space0" : "space70"}
-      marginInlineEnd="space70"
-      overflowY="auto"
-      position="fixed"
-      width="size40"
-      zIndex="zIndex80"
-      {...mergeProps(dialogProps, props)}
-      data-paste-element={element}
+    <Box
+      display="contents"
       onKeyDown={(event) => {
-        onKeyDown?.(event);
-
         if (
-          event.key === "Escape" &&
           !event.defaultPrevented &&
-          !event.nativeEvent.isComposing &&
-          event.nativeEvent.composedPath().includes(event.currentTarget) &&
-          !event.currentTarget.querySelector(':is(:popover-open):not([popover="manual" i])')
+          (event.key !== "Escape" ||
+            !event.currentTarget.querySelector(':is(:popover-open):not([popover="manual" i])'))
         ) {
-          event.stopPropagation();
-          event.preventDefault();
-          state.hide();
+          overlayProps.onKeyDown?.(event);
         }
       }}
-      ref={mergeRefs(node, ref)}
-    />
+      ref={boundary}
+    >
+      {host && (
+        <Overlay disableFocusManagement portalContainer={host}>
+          <FocusScope restoreFocus>
+            <Minimized value={minimized}>
+              <Frame
+                backgroundColor="colorBackgroundWeaker"
+                borderRadius="borderRadius20"
+                bottom="0"
+                boxShadow="shadowElevationTop20"
+                display="flex"
+                flexDirection="column"
+                insetInlineEnd="0"
+                marginBottom={minimized.isSelected ? "space0" : "space70"}
+                marginInlineEnd="space70"
+                overflowY="auto"
+                position="fixed"
+                width="size40"
+                zIndex="zIndex80"
+                {...props}
+                as={Dialog}
+                data-paste-element={element}
+              />
+            </Minimized>
+          </FocusScope>
+        </Overlay>
+      )}
+    </Box>
   );
-}
-
-export function MinimizableDialog(props: MinimizableDialogProps) {
-  const state = useDialogContext();
-
-  return state.isOpen ? (
-    <FocusScope restoreFocus>
-      <Surface {...props} />
-    </FocusScope>
-  ) : null;
 }

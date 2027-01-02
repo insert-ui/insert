@@ -1,9 +1,8 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import IconMessageCircle from "@tabler/icons-react/icons/IconMessageCircle";
 import { useId } from "react";
 import {
   MinimizableDialog,
-  MinimizableDialogButton,
-  MinimizableDialogContainer,
   MinimizableDialogHeader,
   MinimizableDialogContent,
   Box,
@@ -21,10 +20,10 @@ export default function Example() {
 
   return (
     <Box>
-      <MinimizableDialogContainer>
-        <MinimizableDialogButton aria-label="Chat" size="circle" variant="primary">
+      <DialogTrigger>
+        <Button aria-label="Chat" size="circle" variant="primary">
           <Icon decorative icon={IconMessageCircle} />
-        </MinimizableDialogButton>
+        </Button>
         <MinimizableDialog aria-label="Live chat">
           <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
             Live chat
@@ -55,7 +54,7 @@ export default function Example() {
             </Box>
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
+      </DialogTrigger>
     </Box>
   );
 }

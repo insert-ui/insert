@@ -1,8 +1,8 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import IconPlus from "@tabler/icons-react/icons/IconPlus";
 import {
   MinimizableDialog,
-  MinimizableDialogButton,
-  MinimizableDialogContainer,
+  Button,
   MinimizableDialogHeader,
   MinimizableDialogContent,
   Box,
@@ -13,8 +13,8 @@ import {
 export default function Example() {
   return (
     <ButtonGroup aria-label="Dialog triggers" columnGap="space70">
-      <MinimizableDialogContainer>
-        <MinimizableDialogButton variant="primary">Open dialog</MinimizableDialogButton>
+      <DialogTrigger>
+        <Button variant="primary">Open dialog</Button>
         <MinimizableDialog aria-label="Dialog">
           <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
             Dialog
@@ -23,15 +23,11 @@ export default function Example() {
             <Box padding="space70">Use this Insert dialog in any application.</Box>
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
-      <MinimizableDialogContainer>
-        <MinimizableDialogButton
-          aria-label="Open dialog"
-          size="icon_small"
-          variant="secondary_icon"
-        >
+      </DialogTrigger>
+      <DialogTrigger>
+        <Button aria-label="Open dialog" size="icon_small" variant="secondary_icon">
           <Icon decorative icon={IconPlus} />
-        </MinimizableDialogButton>
+        </Button>
         <MinimizableDialog aria-label="Dialog">
           <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
             Dialog
@@ -40,11 +36,11 @@ export default function Example() {
             <Box padding="space70">Use this Insert dialog in any application.</Box>
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
-      <MinimizableDialogContainer>
-        <MinimizableDialogButton size="reset" variant="reset">
+      </DialogTrigger>
+      <DialogTrigger>
+        <Button size="reset" variant="reset">
           Open dialog
-        </MinimizableDialogButton>
+        </Button>
         <MinimizableDialog aria-label="Dialog">
           <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
             Dialog
@@ -53,7 +49,7 @@ export default function Example() {
             <Box padding="space70">Use this Insert dialog in any application.</Box>
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
+      </DialogTrigger>
     </ButtonGroup>
   );
 }

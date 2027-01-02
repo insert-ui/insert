@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, type BoxProps } from "../box/index.ts";
-import { useDialogContext } from "./minimizable-dialog-container.tsx";
+import { useMinimized } from "./minimizable-dialog.tsx";
 
 export type MinimizableDialogContentProps = Omit<BoxProps, "as"> & { element?: string };
 
@@ -11,8 +11,8 @@ export function MinimizableDialogContent({
   style,
   ...props
 }: MinimizableDialogContentProps) {
-  const state = useDialogContext();
-  const collapsed = state.minimized || hidden;
+  const state = useMinimized();
+  const collapsed = state.isSelected || hidden;
 
   return (
     <Box

@@ -1,16 +1,12 @@
+import { useState } from "react";
+import { Button } from "../button/index.ts";
+import { DialogTrigger } from "react-aria-components/Dialog";
 import { createRef } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render } from "../../../browser-setup/render.ts";
 import { Tooltip } from "../tooltip/index.ts";
-import {
-  MinimizableDialog,
-  MinimizableDialogButton,
-  MinimizableDialogContainer,
-  MinimizableDialogHeader,
-  MinimizableDialogContent,
-  useMinimizableDialogState,
-} from "./index.ts";
+import { MinimizableDialog, MinimizableDialogHeader, MinimizableDialogContent } from "./index.ts";
 
 const dialog = page.getByRole("dialog", { name: "Chat" });
 
@@ -26,22 +22,22 @@ const header = (
 
 test("minimize keeps the draft and keyboard focus, Tab reaches the page and dismiss returns to the opener", async () => {
   const button = createRef<HTMLButtonElement>();
-  const frame = createRef<HTMLDivElement>();
+  const frame = createRef<HTMLElement>();
   const content = createRef<HTMLDivElement>();
   const press = vi.fn();
   render(
     <div>
-      <MinimizableDialogContainer>
-        <MinimizableDialogButton onPress={press} ref={button}>
+      <DialogTrigger>
+        <Button onPress={press} ref={button}>
           Open
-        </MinimizableDialogButton>
+        </Button>
         <MinimizableDialog aria-label="Chat" ref={frame}>
           {header}
           <MinimizableDialogContent display="flex" ref={content} style={{ display: "grid" }}>
             <input aria-label="Draft" />
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
+      </DialogTrigger>
       <button type="button">Next</button>
     </div>,
   );
@@ -85,8 +81,8 @@ test("minimize keeps the draft and keyboard focus, Tab reaches the page and dism
 
 test("Escape closes the tooltip before the dialog", async () => {
   render(
-    <MinimizableDialogContainer>
-      <MinimizableDialogButton>Open</MinimizableDialogButton>
+    <DialogTrigger>
+      <Button>Open</Button>
       <MinimizableDialog aria-label="Chat">
         {header}
         <MinimizableDialogContent>
@@ -95,7 +91,7 @@ test("Escape closes the tooltip before the dialog", async () => {
           </Tooltip>
         </MinimizableDialogContent>
       </MinimizableDialog>
-    </MinimizableDialogContainer>,
+    </DialogTrigger>,
   );
   const open = page.getByRole("button", { name: "Open" });
   await open.click();
@@ -113,17 +109,22 @@ test("Escape closes the tooltip before the dialog", async () => {
   await expect.element(open).toHaveFocus();
 });
 
-test("external state wins, RTL places the panel on the left and app styles reach each part", async () => {
+test("controlled minimization works, RTL places the panel on the left and app styles reach each part", async () => {
   const title = createRef<HTMLDivElement>();
 
   function External() {
-    const state = useMinimizableDialogState({ defaultOpen: true, minimized: true });
+    const [minimized, setMinimized] = useState(true);
 
     return (
       <div dir="rtl">
-        <MinimizableDialogContainer state={state}>
-          <MinimizableDialogButton display="grid">Open</MinimizableDialogButton>
-          <MinimizableDialog aria-label="Chat" width="size30">
+        <DialogTrigger defaultOpen>
+          <Button display="grid">Open</Button>
+          <MinimizableDialog
+            aria-label="Chat"
+            isMinimized={minimized}
+            onMinimizedChange={setMinimized}
+            width="size30"
+          >
             <MinimizableDialogHeader
               display="grid"
               i18nDismissLabel="Fermer"
@@ -134,11 +135,11 @@ test("external state wins, RTL places the panel on the left and app styles reach
             </MinimizableDialogHeader>
             <MinimizableDialogContent display="flex">Draft</MinimizableDialogContent>
           </MinimizableDialog>
-        </MinimizableDialogContainer>
-        <button onClick={state.expand} type="button">
+        </DialogTrigger>
+        <button onClick={() => setMinimized(false)} type="button">
           Restore
         </button>
-        <button onClick={state.minimize} type="button">
+        <button onClick={() => setMinimized(true)} type="button">
           Collapse
         </button>
       </div>
@@ -161,18 +162,20 @@ test("external state wins, RTL places the panel on the left and app styles reach
 test("a controlled opener requests changes and honors a cancelled Escape", async () => {
   const change = vi.fn();
   render(
-    <MinimizableDialogContainer isOpen onOpenChange={change}>
-      <MinimizableDialogButton>Toggle</MinimizableDialogButton>
-      <MinimizableDialog aria-label="Chat" onKeyDown={(event) => event.preventDefault()}>
+    <DialogTrigger isOpen onOpenChange={change}>
+      <Button>Toggle</Button>
+      <MinimizableDialog aria-label="Chat">
         {header}
+        <input aria-label="Search" onKeyDown={(event) => event.preventDefault()} />
         <MinimizableDialogContent display="flex" hidden>
           Details
         </MinimizableDialogContent>
       </MinimizableDialog>
-    </MinimizableDialogContainer>,
+    </DialogTrigger>,
   );
   await expect.element(dialog).toHaveFocus();
   await expect.element(page.getByText("Details")).not.toBeVisible();
+  await page.getByRole("textbox").click();
   await userEvent.keyboard("{Escape}");
   expect(change).not.toHaveBeenCalled();
   await close.click();
@@ -182,7 +185,8 @@ test("a controlled opener requests changes and honors a cancelled Escape", async
 
 test("Escape dismisses a nested native popover before the chat", async () => {
   render(
-    <MinimizableDialogContainer defaultOpen>
+    <DialogTrigger defaultOpen>
+      <Button>Open</Button>
       <MinimizableDialog aria-label="Chat">
         {header}
         <MinimizableDialogContent>
@@ -194,7 +198,7 @@ test("Escape dismisses a nested native popover before the chat", async () => {
           </div>
         </MinimizableDialogContent>
       </MinimizableDialog>
-    </MinimizableDialogContainer>,
+    </DialogTrigger>,
   );
   await page.getByText("Choices").click();
   await userEvent.tab();
@@ -204,4 +208,33 @@ test("Escape dismisses a nested native popover before the chat", async () => {
   await expect.element(dialog).toBeVisible();
   await userEvent.keyboard("{Escape}");
   await expect.element(dialog).not.toBeInTheDocument();
+});
+
+test("dialog actions stay independent of the trigger and the render prop closes it", async () => {
+  const send = vi.fn();
+  render(
+    <DialogTrigger>
+      <Button>Open</Button>
+      <MinimizableDialog aria-label="Chat">
+        {({ close: dismiss }) => (
+          <>
+            {header}
+            <MinimizableDialogContent>
+              <Button onPress={send}>Send</Button>
+              <Button onPress={dismiss}>Done</Button>
+            </MinimizableDialogContent>
+          </>
+        )}
+      </MinimizableDialog>
+    </DialogTrigger>,
+  );
+  const open = page.getByRole("button", { name: "Open" });
+  await open.click();
+  await expect.element(open).toHaveAttribute("aria-controls", dialog.element().id);
+  await page.getByRole("button", { name: "Send" }).click();
+  expect(send).toHaveBeenCalledOnce();
+  await expect.element(dialog).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.element(open).toHaveFocus();
 });

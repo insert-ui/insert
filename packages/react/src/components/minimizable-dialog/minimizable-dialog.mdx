@@ -41,6 +41,7 @@ the form without connecting to a chat service.
 
 ### MinimizableDialogButton
 
+Insert uses Button in place of Paste’s MinimizableDialogButton.
 Use the [Button](../button/button.mdx) props to change the trigger.
 Try the primary button, the small secondary plus icon and the reset button.
 Close each dialog before opening the next. Give an icon-only button a name
@@ -48,40 +49,39 @@ that describes the action.
 
 ### Using state hooks
 
-Call `useMinimizableDialogState` and pass the result to the container as
-`state`. The supplied state takes precedence over the container's other
-state options. Pass those options to the hook instead.
+Use two React state hooks when other controls need to change the dialog.
+Pass `isOpen` and `onOpenChange` to React Aria’s `DialogTrigger`. Pass
+`isMinimized` and `onMinimizedChange` to `MinimizableDialog`.
 
 Try Open dialog, Minimize dialog, Expand dialog and Close dialog.
-These controls call `show`, `minimize`, `expand` and `hide` on the same
-state as the dialog trigger.
+The trigger and the external controls update the same state. When you
+control a value, set its initial value in your hook.
 
 ## API
 
-Run `bun add @insert-ui/react`.
-Import the parts and hook from `@insert-ui/react`.
+Run `bun add @insert-ui/react react-aria-components`.
+Import `DialogTrigger` from `react-aria-components/Dialog` and the styled parts from `@insert-ui/react`.
 
 ### Usage
 
-Wrap the trigger and dialog in one container. Put the header outside the
-content so the controls stay available when the dialog is minimized.
+Wrap an Insert Button and MinimizableDialog in DialogTrigger. Put the header
+outside the content so the controls stay available when the dialog is minimized.
 
-### MinimizableDialogContainer and useMinimizableDialogState
+### DialogTrigger and MinimizableDialog
 
-The container shares state with its children. By default the dialog is closed
-and opens expanded. Set `defaultOpen` for the initial open state or pass
-`isOpen` and `onOpenChange` to control it. Set `minimized` to start minimized.
-
-The hook returns `isOpen`, `open` (also called `show`), `close` (also called
-`hide`), `toggle` and `setOpen`. Read `minimized` and call `minimize`, `expand`
-or `toggleMinimized` to change the content visibility independently.
+By default the dialog is closed and opens expanded. Use `defaultOpen` on
+DialogTrigger and `defaultMinimized` on MinimizableDialog to set initial values.
+For controlled values, see [Using state hooks](#using-state-hooks).
+With server rendering, the trigger appears first. The overlay mounts after
+hydration, even with `defaultOpen`.
 
 ### Dialog parts
 
-- `MinimizableDialogButton` accepts button actions, including `onPress`, and an
-  optional `id`. Pass `toggle` to replace the default open and close action.
-- `MinimizableDialog` requires children and an `aria-label`. It uses `size40`
-  for its width and shrinks to fit small windows.
+- [Button](../button/button.mdx) is the trigger. React Aria connects it to the dialog.
+- `MinimizableDialog` accepts React Aria Dialog props. Supply an accessible
+  name with `aria-label` or `aria-labelledby`. Use children or a function
+  that receives `{ close }` to add your own close action. The panel uses
+  `size40` for its width and shrinks to fit small windows.
 - `MinimizableDialogHeader` renders its children in a level 2 heading. Supply
   translated names with `i18nDismissLabel` and `i18nMinimizeLabel`.
 - `MinimizableDialogContent` holds the task. The dialog scrolls when space is limited. Minimizing hides
@@ -98,8 +98,12 @@ and `i18nDismissLabel` on every header. Pass translations from your app.
 Keep the minimize label when the icon changes to Restore. The pressed state
 identifies the minimized dialog.
 
-Use React Aria's open state options in place of Reakit settings.
-Replace initial `visible` with `defaultOpen`. For unstyled behavior, import
-`Dialog` from `react-aria-components/Dialog`. The Insert dialog stays at
-the window edge, so it needs no trigger placement or gutter. Focus can
-leave the dialog while it stays open.
+Replace `MinimizableDialogContainer` with React Aria’s `DialogTrigger` and
+`MinimizableDialogButton` with Insert’s `Button`. Replace initial `visible`
+with `defaultOpen` and `minimized` with `defaultMinimized`.
+Remove `useMinimizableDialogState` and the `state` prop. Replace `show` and
+`hide` with updates to `isOpen`. Replace `minimize`, `expand` and
+`toggleMinimized` with updates to `isMinimized`.
+
+The dialog stays at the window edge, so it needs no trigger placement or
+gutter. Focus can leave the dialog while it stays open.

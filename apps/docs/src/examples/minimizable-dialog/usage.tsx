@@ -1,8 +1,8 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   Box,
   MinimizableDialog,
-  MinimizableDialogButton,
-  MinimizableDialogContainer,
+  Button,
   MinimizableDialogHeader,
   MinimizableDialogContent,
 } from "@insert-ui/react";
@@ -10,15 +10,15 @@ import {
 export default function Example() {
   return (
     <Box>
-      <MinimizableDialogContainer>
-        <MinimizableDialogButton variant="primary">Open dialog</MinimizableDialogButton>
+      <DialogTrigger>
+        <Button variant="primary">Open dialog</Button>
         <MinimizableDialog aria-label="My Dialog">
           <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
             Dialog header
           </MinimizableDialogHeader>
           <MinimizableDialogContent>Dialog content</MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
+      </DialogTrigger>
     </Box>
   );
 }

@@ -1,7 +1,7 @@
+import { useState } from "react";
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   MinimizableDialog,
-  MinimizableDialogButton,
-  MinimizableDialogContainer,
   MinimizableDialogHeader,
   MinimizableDialogContent,
   Box,
@@ -9,7 +9,6 @@ import {
   Input,
   Label,
   Tooltip,
-  useMinimizableDialogState,
 } from "@insert-ui/react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
@@ -18,9 +17,9 @@ const meta = preview.meta({ title: "Minimizable Dialog" });
 function Chat({ minimized = false, open = false }: { minimized?: boolean; open?: boolean }) {
   return (
     <Box display="flex" flexWrap="wrap" gap="space40">
-      <MinimizableDialogContainer defaultOpen={open} minimized={minimized}>
-        <MinimizableDialogButton>Chat</MinimizableDialogButton>
-        <MinimizableDialog aria-label="Live chat">
+      <DialogTrigger defaultOpen={open}>
+        <Button>Chat</Button>
+        <MinimizableDialog aria-label="Live chat" defaultMinimized={minimized}>
           <MinimizableDialogHeader i18nDismissLabel="Close" i18nMinimizeLabel="Minimize">
             Live chat
           </MinimizableDialogHeader>
@@ -34,7 +33,7 @@ function Chat({ minimized = false, open = false }: { minimized?: boolean; open?:
             </Box>
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
+      </DialogTrigger>
       <Button variant="secondary">Continue browsing</Button>
     </Box>
   );
@@ -47,13 +46,18 @@ export const Expanded = meta.story({ render: () => <Chat open /> });
 export const Minimized = meta.story({ render: () => <Chat minimized open /> });
 
 function External() {
-  const state = useMinimizableDialogState({ defaultOpen: true });
+  const [minimized, setMinimized] = useState(false);
 
   return (
     <Box dir="rtl" lang="ar">
-      <MinimizableDialogContainer state={state}>
-        <MinimizableDialogButton variant="secondary">محادثة</MinimizableDialogButton>
-        <MinimizableDialog aria-label="محادثة" width="size30">
+      <DialogTrigger defaultOpen>
+        <Button variant="secondary">محادثة</Button>
+        <MinimizableDialog
+          aria-label="محادثة"
+          isMinimized={minimized}
+          onMinimizedChange={setMinimized}
+          width="size30"
+        >
           <MinimizableDialogHeader
             color="colorText"
             i18nDismissLabel="إغلاق"
@@ -62,10 +66,10 @@ function External() {
             محادثة
           </MinimizableDialogHeader>
           <MinimizableDialogContent display="flex" padding="space50">
-            <Button onPress={state.minimize}>تصغير النافذة</Button>
+            <Button onPress={() => setMinimized(true)}>تصغير النافذة</Button>
           </MinimizableDialogContent>
         </MinimizableDialog>
-      </MinimizableDialogContainer>
+      </DialogTrigger>
     </Box>
   );
 }
