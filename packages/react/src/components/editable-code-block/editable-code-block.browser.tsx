@@ -164,6 +164,7 @@ test("a native label focuses the matching input", async () => {
 });
 
 function Files() {
+  const [errorId, setErrorId] = useState<string | undefined>("code-error");
   const [path, setPath] = useState("first.js");
 
   return (
@@ -171,13 +172,23 @@ function Files() {
       <button onClick={() => setPath("next.js")} type="button">
         Next
       </button>
+      <button onClick={() => setErrorId("new-error")} type="button">
+        Change
+      </button>
+      <button onClick={() => setErrorId(undefined)} type="button">
+        Remove
+      </button>
+      <span id="new-error">Expected a string</span>
       <span id="hint">Use JavaScript</span>
+      <span id="code-error">Check this line</span>
       <EditableCodeBlockHeader>{path}</EditableCodeBlockHeader>
       <EditableCodeBlock
         aria-describedby="hint"
+        aria-errormessage={errorId}
         height="160px"
         i18nLoadingLabel="Preparing"
         id="source"
+        inlineErrorRange={{ endColumn: 2, endLineNumber: 1, startColumn: 1, startLineNumber: 1 }}
         path={path}
       />
     </EditableCodeBlockWrapper>
@@ -191,5 +202,48 @@ test("switching models keeps the label, description and native input id", async 
   const field = page.getByRole("textbox", { name: "next.js" });
 
   await expect.element(field).toHaveAttribute("id", "source");
+  await expect.element(field).toHaveAttribute("aria-invalid", "true");
+  await expect.element(field).toHaveAttribute("aria-errormessage", "code-error");
+  await expect.element(field).toHaveAccessibleDescription("Use JavaScript");
+  await page.getByRole("button", { name: "Change" }).click();
+  await expect.element(field).toHaveAttribute("aria-errormessage", "new-error");
+  await page.getByRole("button", { name: "Remove" }).click();
+  await expect.element(field).not.toHaveAttribute("aria-errormessage");
   await expect.element(field).toHaveAccessibleDescription("Use JavaScript");
 });
+
+test.each([
+  [undefined, undefined, 240, 400],
+  ["100%", "100%", 240, 400],
+  ["50%", "75%", 120, 300],
+  [180, 320, 180, 320],
+] as const)(
+  "size %s by %s stays fixed through loading and mount",
+  async (height, width, expectedHeight, expectedWidth) => {
+    const mounted = vi.fn();
+
+    const parent = render(
+      <div style={{ height: 240, width: 400 }}>
+        <EditableCodeBlock
+          aria-label="Source"
+          height={height}
+          onMount={(instance) => mounted(instance.getLayoutInfo())}
+          width={width}
+        />
+      </div>,
+    );
+
+    const loading = parent.querySelector('[role="status"]:has(svg)')!;
+
+    expect(loading.clientHeight).toBe(expectedHeight);
+    expect(loading.clientWidth).toBe(expectedWidth);
+    await expect.element(page.getByRole("textbox", { name: "Source" })).toBeVisible();
+    await expect
+      .poll(() => mounted.mock.calls[0]?.[0])
+      .toMatchObject({ height: expectedHeight, width: expectedWidth });
+    const editorRoot = parent.querySelector(".monaco-editor")!;
+
+    expect(editorRoot.clientHeight).toBe(expectedHeight);
+    expect(editorRoot.clientWidth).toBe(expectedWidth);
+  },
+);

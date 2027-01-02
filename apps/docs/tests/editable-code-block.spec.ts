@@ -16,6 +16,9 @@ test("the built guide loads Monaco locally and checks TypeScript after navigatio
   const demo = page.getByRole("region", { exact: true, name: "Syntax errors" });
   const field = demo.getByRole("textbox", { name: "Syntax error example" });
   await expect(field).toBeVisible({ timeout: 15_000 });
+  await expect(
+    page.getByRole("textbox", { name: "Custom inline error example" }),
+  ).toHaveAccessibleDescription("Use a string for the user ID.");
   const error = demo.locator(".squiggly-error");
   await expect(error.first()).toBeVisible({ timeout: 15_000 });
   await field.press("Control+a");

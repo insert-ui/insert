@@ -4,6 +4,7 @@ import type { EditorProps, OnMount } from "@monaco-editor/react";
 import type { editor, IMarkdownString, IRange } from "monaco-editor";
 import { type JSX, useContext, lazy, Suspense, useCallback, useState } from "react";
 import { useIsSSR } from "react-aria/SSRProvider";
+import { styled } from "../../../styled-system/jsx/index.js";
 import { token } from "../../../styled-system/tokens/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
@@ -11,6 +12,16 @@ import { Spinner } from "../spinner/index.ts";
 import { HeaderId } from "./editable-code-block-wrapper.tsx";
 
 const Editor = /* @__PURE__ */ lazy(async () => (await import("./monaco.ts")).loadEditor());
+
+const Loading = /* @__PURE__ */ styled(Box<"div">, {
+  base: {
+    alignItems: "center",
+    display: "flex",
+    height: "[100%]",
+    justifyContent: "center",
+    width: "[100%]",
+  },
+});
 
 type EditorInput = Omit<
   EditorProps,
@@ -34,6 +45,7 @@ export type EditableCodeBlockProps = EditorInput &
 
 export function EditableCodeBlock({
   "aria-describedby": describedBy,
+  "aria-errormessage": errorMessage,
   "aria-invalid": invalid,
   "aria-label": label,
   "aria-labelledby": labelledBy,
@@ -44,7 +56,7 @@ export function EditableCodeBlock({
   defaultValue,
   element = "EDITABLE_CODE_BLOCK",
   folding = true,
-  height,
+  height = "100%",
   i18nLoadingLabel = "Loading code...",
   id,
   indentationGuide = true,
@@ -64,8 +76,9 @@ export function EditableCodeBlock({
   saveViewState,
   scrollBeyondLastLine = false,
   showMinimap = false,
+  style,
   value,
-  width,
+  width = "100%",
   ...props
 }: EditableCodeBlockProps): JSX.Element {
   const headerId = useContext(HeaderId);
@@ -97,6 +110,7 @@ export function EditableCodeBlock({
 
         for (const [key, attr] of Object.entries({
           "aria-describedby": describedBy,
+          "aria-errormessage": errorMessage,
           "aria-invalid": invalid ?? (inlineErrorRange ? true : undefined),
           "aria-labelledby": name,
           id,
@@ -138,6 +152,7 @@ export function EditableCodeBlock({
       id,
       name,
       describedBy,
+      errorMessage,
       invalid,
       inlineErrorRange,
       inlineErrorHoverMessage,
@@ -146,21 +161,16 @@ export function EditableCodeBlock({
   );
 
   const handleMount: OnMount = (instance, monaco) => {
+    instance.layout();
     setMounted({ instance, rightLane: monaco.editor.OverviewRulerLane.Right });
     onMount?.(instance, monaco);
   };
 
   const loading = (
-    <Box
-      alignItems="center"
-      display="flex"
-      justifyContent="center"
-      role="status"
-      style={{ height, width }}
-    >
+    <Loading role="status">
       <Spinner color="colorTextPrimaryWeak" decorative />
       <ScreenReaderOnly>{i18nLoadingLabel}</ScreenReaderOnly>
-    </Box>
+    </Loading>
   );
 
   const messages = Array.isArray(inlineErrorHoverMessage)
@@ -176,6 +186,7 @@ export function EditableCodeBlock({
       borderRadius="borderRadius10"
       data-element={element}
       overflow="hidden"
+      style={{ height, width, ...style }}
       {...{
         "& .insert-editor-error": { backgroundColor: "[rgba(255,0,0,0.3)]" },
         "& .insert-editor-gutter": {
@@ -202,7 +213,6 @@ export function EditableCodeBlock({
               defaultLanguage,
               defaultPath,
               defaultValue,
-              height,
               keepCurrentModel,
               language,
               line,
@@ -212,7 +222,6 @@ export function EditableCodeBlock({
               path,
               saveViewState,
               value,
-              width,
             }}
             loading={loading}
             onMount={handleMount}

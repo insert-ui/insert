@@ -4,7 +4,7 @@ import {
   EditableCodeBlockWrapper,
   Paragraph,
 } from "@insert-ui/react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 const TypeScriptExample = `interface User {
   name: string;
@@ -24,14 +24,16 @@ class UserAccount {
 const user: User = new UserAccount("Murphy", 1);`;
 
 export default function CustomInlineErrorExample() {
+  const hintId = useId();
   const [code, setCode] = useState(TypeScriptExample);
 
   return (
     <>
-      <Paragraph>Use a string for the user ID.</Paragraph>
+      <Paragraph id={hintId}>Use a string for the user ID.</Paragraph>
       <EditableCodeBlockWrapper>
         <EditableCodeBlockHeader as="h4">Custom inline error example</EditableCodeBlockHeader>
         <EditableCodeBlock
+          aria-describedby={hintId}
           defaultLanguage="typescript"
           defaultValue={TypeScriptExample}
           height="45vh"

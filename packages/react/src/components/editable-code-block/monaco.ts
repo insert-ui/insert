@@ -43,7 +43,10 @@ export async function loadEditor() {
   const monaco = await import("monaco-editor");
 
   loader.config({ monaco });
-  monaco.editor.defineTheme("insert-night-owl", nightOwl);
+
+  const activeMonaco = await loader.init();
+
+  activeMonaco.editor.defineTheme("insert-night-owl", nightOwl);
 
   return { default: Editor };
 }
