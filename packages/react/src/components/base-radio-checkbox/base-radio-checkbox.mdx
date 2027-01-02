@@ -1,0 +1,105 @@
+# Base Radio Checkbox
+
+Use these parts to build a custom checkbox or radio when you need to control
+the mark, label and help text separately.
+
+## About Base Radio Checkbox
+
+Use a checkbox for an independent choice. Use radios with the same name when
+people can select only one option. The input owns the value, keyboard interaction
+and form submission. The four parts show its state and explain the choice.
+
+Put the input immediately before BaseRadioCheckboxLabel. Inside the label,
+put BaseRadioCheckboxControl before BaseRadioCheckboxLabelText. Put
+BaseRadioCheckboxHelpText after the label. An intervening element breaks
+the [Sibling Box](../sibling-box/sibling-box.mdx) selectors.
+
+## Accessibility
+
+Give each input a unique `id`. Use that ID for the label’s `htmlFor`.
+Give the help text a different ID. Pass it to `helpTextId` on the help text
+and `aria-describedby` on the input.
+
+Keep the input focusable. Clip it visually so that Tab still reaches it.
+The focus ring appears around the indicator. Its contents are decorative.
+Keep the option name outside the indicator so assistive technology reads it.
+If a picker has no visible name, put a localized name in
+[ScreenReaderOnly](../screen-reader-only/screen-reader-only.mdx) inside the label.
+
+Give each group a fieldset and a legend. Use Tab to visit each checkbox.
+Use the arrow keys to move between radios. Keep long options in a vertical list.
+
+## Examples
+
+### Certificate validation
+
+Select the label or press Space to switch certificate validation off.
+The instruction stays visible. The browser manages the value with
+`defaultChecked`. To control it from React, use `checked` and `onChange` together.
+
+### Campaign schedule
+
+Choose when to run the campaign. The dot moves to the selected radio.
+Use `type="radio"` on the indicator and input. The shared input name keeps
+the choices mutually exclusive.
+
+### Compare options
+
+Choose one website and any number of channels. Move the pointer over a card’s
+padding. The card passes `applyHoverStyles` to highlight its indicator.
+Use the visible name as the label. If the card has more detail outside the
+label, link that content with `aria-describedby`.
+
+### Customize the parts
+
+Select the checkbox to see a red background. The label text stays green
+and the help text starts farther in. This example shows independent style
+overrides. In a form, reserve red for errors and explain how to fix them.
+
+### React Aria
+
+Press Space to select SMS. React Aria’s Checkbox supplies the label and
+native input. Use its render state to show the mark. Put the control and
+label text directly inside that label to avoid nesting two labels.
+
+## States
+
+- For native inputs, put the mark inside a span. Hide it with `_boxChild`
+  and show it with `_checkedSiblingAndBoxChild`. This also works after a form reset.
+- For a partial selection, set the checkbox’s `indeterminate` property and
+  `aria-checked="mixed"`. Show a minus in place of the check. Clear both
+  when the selection changes. Only the checked value determines submission.
+- Disable the input to prevent interaction and submission. Pass `disabled`
+  to the label and control for their appearance.
+- When you show an error, set `aria-invalid="true"` on the input. Describe
+  the correction in the linked help text. Color alone cannot explain the error.
+
+## API
+
+```tsx
+import {
+  BaseRadioCheckboxControl,
+  BaseRadioCheckboxHelpText,
+  BaseRadioCheckboxLabel,
+  BaseRadioCheckboxLabelText,
+} from "@insert-ui/react";
+```
+
+Each part requires children and exports a matching props type with the
+suffix `Props`. Use responsive style props, states, `className` and `style`
+on each part. Inline styles take precedence. Use themes for shared colors.
+Set `element` to change a part’s `data-paste-element` hook.
+
+- **BaseRadioCheckboxControl** renders a decorative span. It accepts
+  SiblingBox props. The input type defaults to `checkbox`. Set the border
+  radius for the shape you need. The square defaults to `sizeSquare50`.
+  `disabled` and `applyHoverStyles` default to false.
+- **BaseRadioCheckboxLabel** accepts [Label props](../label/label.mdx#api).
+  It sets the bottom margin to zero. If you set `optional`, supply
+  `i18nOptionalLabel` in the reader’s language. Use the native required
+  state to avoid a second announcement.
+- **BaseRadioCheckboxLabelText** renders a Text span. It inherits the label
+  color and adds `space20` before the text.
+- **BaseRadioCheckboxHelpText** requires a string `helpTextId`. It sets that
+  ID on [Help Text](../help-text/help-text.mdx), removes its top margin
+  and indents the wrapper by `space70`. The ref and style props target the wrapper.
