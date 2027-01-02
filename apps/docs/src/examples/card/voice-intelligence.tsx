@@ -1,4 +1,4 @@
-import { Box, Button, Card, Paragraph, Text } from "@insert-ui/react";
+import { Box, Button, Card, Heading, Paragraph } from "@insert-ui/react";
 
 export default function VoiceIntelligence() {
   return (
@@ -13,15 +13,16 @@ export default function VoiceIntelligence() {
           width="size20"
         />
         <Box flex="1 1 15rem" minWidth="size0">
-          <Text
+          <Heading
             as="h4"
             fontSize="fontSize50"
             fontWeight="fontWeightBold"
-            lineHeight="lineHeight60"
+            letterSpacing="normal"
             marginBottom="space30"
+            variant="heading30"
           >
             Transform your unstructured voice data into actionable insights
-          </Text>
+          </Heading>
           <Paragraph>Get accurate transcriptions, and use AI-powered language operators.</Paragraph>
           <Button
             as="a"

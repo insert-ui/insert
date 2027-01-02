@@ -1,4 +1,4 @@
-import { Box, Button, Card, Paragraph, Stack, Text } from "@insert-ui/react";
+import { Box, Button, Card, Heading, Paragraph, Stack } from "@insert-ui/react";
 
 export default function UserVerification() {
   return (
@@ -13,15 +13,16 @@ export default function UserVerification() {
           width="size20"
         />
         <Box flex="1 1 15rem" minWidth="size0">
-          <Text
+          <Heading
             as="h4"
             fontSize="fontSize50"
             fontWeight="fontWeightBold"
-            lineHeight="lineHeight60"
+            letterSpacing="normal"
             marginBottom="space30"
+            variant="heading30"
           >
             Multi-channel user verification
-          </Text>
+          </Heading>
           <Paragraph>
             Verify is a fully managed API for multichannel user verification. And it now includes
             guaranteed protection from SMS pumping fraud with Fraud Guard.

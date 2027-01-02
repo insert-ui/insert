@@ -1,4 +1,4 @@
-import { Anchor, Box, Button, Card, Paragraph, Stack, Text } from "@insert-ui/react";
+import { Anchor, Box, Button, Card, Heading, Paragraph, Stack } from "@insert-ui/react";
 
 export default function FillWidth() {
   return (
@@ -24,15 +24,15 @@ export default function FillWidth() {
       ].map(({ description, fill, title }) => (
         <Box display="flex" key={title}>
           <Card fillWidth={fill} padding="space50">
-            <Text
+            <Heading
               as="h4"
-              fontSize="fontSize40"
               fontWeight="fontWeightBold"
+              letterSpacing="normal"
               lineHeight="lineHeight60"
-              marginBottom="space30"
+              variant="heading40"
             >
               {title}
-            </Text>
+            </Heading>
             <Paragraph>{description}</Paragraph>
             <Stack gap="space40" orientation="horizontal">
               <Button as="a" href="#api" variant="secondary">

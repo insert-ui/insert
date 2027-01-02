@@ -1,17 +1,17 @@
-import { Anchor, Card, Paragraph, Text } from "@insert-ui/react";
+import { Anchor, Card, Heading, Paragraph } from "@insert-ui/react";
 
 export default function DefaultCard() {
   return (
     <Card>
-      <Text
+      <Heading
         as="h4"
-        fontSize="fontSize60"
         fontWeight="fontWeightBold"
-        lineHeight="lineHeight60"
+        letterSpacing="normal"
         marginBottom="space30"
+        variant="heading30"
       >
         Parable of the Talents
-      </Text>
+      </Heading>
       <Paragraph>
         Choose your leaders with wisdom and forethought. To be led by a coward is to be controlled
         by all that the coward fears. To be led by a fool is to be led by the opportunists who

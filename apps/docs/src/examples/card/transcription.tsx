@@ -1,4 +1,4 @@
-import { Box, Button, Paragraph, Text } from "@insert-ui/react";
+import { Box, Button, Heading, Paragraph } from "@insert-ui/react";
 
 export default function Transcription() {
   return (
@@ -14,15 +14,16 @@ export default function Transcription() {
         <Box alt="" as="img" minWidth="size0" objectFit="contain" src="/card/marketing4.svg" />
       </Box>
       <Box>
-        <Text
+        <Heading
           as="h4"
-          fontSize="fontSize70"
           fontWeight="fontWeightBold"
+          letterSpacing="normal"
           lineHeight="lineHeight60"
           marginBottom="space30"
+          variant="heading20"
         >
           Turn your recordings into transcriptions
-        </Text>
+        </Heading>
         <Paragraph>
           Next steps: Turn your voice recordings into transcripts and extra insights such as key
           phrases and compliance issues with Voice Intelligence.

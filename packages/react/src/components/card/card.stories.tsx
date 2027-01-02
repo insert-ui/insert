@@ -1,4 +1,4 @@
-import { Box, Card, Paragraph, Stack, Text } from "@insert-ui/react";
+import { Box, Card, Heading, Paragraph, Stack } from "@insert-ui/react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Card" });
@@ -6,9 +6,16 @@ const meta = preview.meta({ title: "Card" });
 export const Default = meta.story({
   render: () => (
     <Card aria-labelledby="notifications">
-      <Text as="h2" fontWeight="fontWeightBold" id="notifications">
+      <Heading
+        as="h2"
+        fontWeight="fontWeightBold"
+        id="notifications"
+        letterSpacing="normal"
+        marginBottom="space0"
+        variant="heading50"
+      >
         Notifications
-      </Text>
+      </Heading>
       <Paragraph marginBottom="space0">
         Proactively inform customers about account activity, purchase confirmations, and shipping
         notifications with the Programmable Messaging API.

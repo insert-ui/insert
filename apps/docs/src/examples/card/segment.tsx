@@ -1,4 +1,4 @@
-import { Box, Button, Card, Icon, Paragraph, Text } from "@insert-ui/react";
+import { Box, Button, Card, Heading, Icon, Paragraph } from "@insert-ui/react";
 import IconChartPie from "@tabler/icons-react/icons/IconChartPie";
 
 export default function Segment() {
@@ -28,15 +28,16 @@ export default function Segment() {
               Twilio Segment CDP
             </Box>
           </Box>
-          <Text
+          <Heading
             as="h4"
-            fontSize="fontSize70"
             fontWeight="fontWeightBold"
+            letterSpacing="normal"
             lineHeight="lineHeight60"
             marginBottom="space30"
+            variant="heading20"
           >
             Know your customers personally with Twilio Segment
-          </Text>
+          </Heading>
           <Paragraph>
             You can now use your Twilio credentials to log in and explore Segment, our customer data
             platform. Combine data across the customer lifecycle into a single, golden profile with
