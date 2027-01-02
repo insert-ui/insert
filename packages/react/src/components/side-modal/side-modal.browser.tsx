@@ -3,7 +3,7 @@ import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
-import { lightTheme } from "../../tokens/index.ts";
+import { darkTheme, lightTheme } from "../../tokens/index.ts";
 import { Button } from "../button/index.ts";
 import {
   SideModal,
@@ -171,7 +171,13 @@ test("part overrides reach their elements and hidden parts stay hidden", async (
   render(
     <DialogTrigger defaultOpen>
       <Button>Chat</Button>
-      <SideModal aria-label="Live chat" className="chat" width="size60">
+      <SideModal
+        aria-label="Live chat"
+        className="chat"
+        color="colorTextWeak"
+        fontSize="fontSize40"
+        width="size60"
+      >
         <SideModalHeader i18nDismissLabel="Fermer" paddingTop="space0">
           <SideModalHeading as="h3" color="colorTextWeak">
             Chat
@@ -191,6 +197,8 @@ test("part overrides reach their elements and hidden parts stay hidden", async (
   await expect.element(dialog).toHaveFocus();
   const panel = dialog.element();
   expect(panel).toHaveClass("chat");
+  expect(computed(panel, "color")).toBe(resolve("color", lightTheme.textColors.colorTextWeak));
+  expect(computed(panel, "font-size")).toBe(resolve("font-size", lightTheme.fontSizes.fontSize40));
   expect(computed(panel, "width")).toBe(resolve("width", lightTheme.sizings.size60));
   const heading = page.getByRole("heading", { level: 3 }).element();
   expect(computed(heading, "color")).toBe(resolve("color", lightTheme.textColors.colorTextWeak));
@@ -218,7 +226,7 @@ test("part overrides reach their elements and hidden parts stay hidden", async (
   }
 });
 
-test("a hidden dialog does not block the page", () => {
+test("a hidden dialog clears defaultOpen and activation without blocking the page", async () => {
   const trigger = render(
     <DialogTrigger defaultOpen>
       <Button>Chat</Button>
@@ -230,6 +238,11 @@ test("a hidden dialog does not block the page", () => {
 
   expect(trigger.closest("[inert]")).toBeNull();
   expect(dialog.query()).toBeNull();
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "Chat" }).click();
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  expect(trigger).not.toHaveAttribute("aria-controls");
+  expect(trigger).toHaveFocus();
 });
 
 test("a standalone controlled dialog uses its heading and requests dismissal", async () => {
@@ -249,4 +262,107 @@ test("a standalone controlled dialog uses its heading and requests dismissal", a
   await close.click();
   expect(onOpenChange).toHaveBeenCalledWith(false);
   await expect.element(record).toBeVisible();
+});
+
+test.each([
+  ["light", lightTheme, lightTheme.textColors.colorText],
+  ["dark", darkTheme, darkTheme.textColors.colorText],
+  ["brand", lightTheme, "rgb(1 2 3)"],
+] as const)(
+  "plain text in the body portal uses %s typography and color",
+  async (name, theme, color) => {
+    render(
+      <div style={{ color: "red", fontFamily: "monospace" }}>
+        <SideModal aria-label="Live chat" data-panda-theme={name} defaultOpen>
+          <SideModalBody>Messages</SideModalBody>
+        </SideModal>
+      </div>,
+    );
+    await expect.element(dialog).toHaveFocus();
+    const body = page.getByText("Messages").element();
+    expect(computed(body, "color")).toBe(resolve("color", color));
+    expect(computed(body, "font-family")).toBe(resolve("font-family", theme.fonts.fontFamilyText));
+    expect(computed(body, "font-size")).toBe(resolve("font-size", theme.fontSizes.fontSize30));
+    expect(computed(body, "line-height")).toBe(
+      resolve("line-height", theme.lineHeights.lineHeight30),
+    );
+  },
+);
+
+test.each(["no header", "hidden header", "no body", "hidden body"])(
+  "footer stays at the bottom with %s",
+  async (mode) => {
+    const footer = createRef<HTMLDivElement>();
+    render(
+      <div>
+        <SideModal aria-label="Live chat" defaultOpen>
+          {mode !== "no header" && (
+            <SideModalHeader hidden={mode === "hidden header"} i18nDismissLabel="Fermer" />
+          )}
+          {mode !== "no body" && (
+            <SideModalBody hidden={mode === "hidden body"}>Messages</SideModalBody>
+          )}
+          <SideModalFooter ref={footer}>
+            <Button slot="close">Done</Button>
+          </SideModalFooter>
+        </SideModal>
+      </div>,
+    );
+    await expect.element(dialog).toHaveFocus();
+    const panel = dialog.element().getBoundingClientRect();
+    expect(footer.current?.getBoundingClientRect().bottom).toBe(panel.bottom);
+    const action = page.getByRole("button", { name: "Done" }).element();
+    const padding = Number.parseFloat(resolve("padding-bottom", lightTheme.spacings.space90));
+    expect(panel.bottom - action.getBoundingClientRect().bottom).toBeCloseTo(padding);
+  },
+);
+
+function HideableChat({ controlled }: { controlled: boolean }) {
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onPress={() => setHidden(false)}>Enable preview</Button>
+      <DialogTrigger {...(controlled ? { isOpen: open, onOpenChange: setOpen } : {})}>
+        <Button>Chat</Button>
+        <SideModal aria-label="Live chat" hidden={hidden}>
+          <SideModalBody>
+            <Button onPress={() => setHidden(true)}>Hide preview</Button>
+          </SideModalBody>
+        </SideModal>
+      </DialogTrigger>
+    </>
+  );
+}
+
+test.each([true, false])(
+  "hiding an open dialog restores focus and clears the trigger (controlled: %s)",
+  async (controlled) => {
+    render(<HideableChat controlled={controlled} />);
+    const trigger = page.getByRole("button", { name: "Chat" });
+    await trigger.click();
+    await page.getByText("Hide preview").click();
+    await expect.element(trigger).toHaveFocus();
+    await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
+    await page.getByText("Enable preview").click();
+    expect(dialog.query()).toBeNull();
+    await trigger.click();
+    await expect.element(dialog).toHaveFocus();
+  },
+);
+
+test("a hidden dialog asks once when a controlled trigger keeps its open state", () => {
+  const onOpenChange = vi.fn();
+
+  const trigger = render(
+    <DialogTrigger isOpen onOpenChange={onOpenChange}>
+      <Button>Chat</Button>
+      <SideModal aria-label="Live chat" hidden />
+    </DialogTrigger>,
+  );
+
+  expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  expect(dialog.query()).toBeNull();
 });

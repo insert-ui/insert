@@ -11,6 +11,7 @@ const Footer = /* @__PURE__ */ styled(Box<"div">, {
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
     display: "flex",
+    gridRow: "3",
     paddingBottom: "space90",
     paddingX: "space90",
   },

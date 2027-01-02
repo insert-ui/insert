@@ -82,6 +82,15 @@ Update the state when React Aria requests a change.
 If you open the dialog without a trigger, put these props directly on `SideModal`.
 Choose one place to manage state. State props on `SideModal` override the trigger.
 
+When you hide an open `SideModal` with `hidden`, it asks `DialogTrigger` to close.
+For a controlled trigger, handle `onOpenChange(false)` by setting `isOpen` to false.
+Otherwise the trigger still reports that the dialog is open. Disable the trigger
+while the dialog is unavailable.
+
+For server rendering, leave `defaultOpen` off a trigger whose dialog starts hidden.
+The server renders the trigger as expanded if you set `defaultOpen`. The dialog
+can only request closure after React attaches to the page.
+
 ### Parts
 
 - `SideModal` needs an accessible name. It opens on the right at `size80`,

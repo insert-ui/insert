@@ -1,7 +1,7 @@
 "use client";
 
-import type { JSX } from "react";
-import { Dialog } from "react-aria-components/Dialog";
+import { type JSX, useContext, useRef } from "react";
+import { Dialog, OverlayTriggerStateContext } from "react-aria-components/Dialog";
 import { Modal, ModalOverlay, type ModalOverlayProps } from "react-aria-components/Modal";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
@@ -29,15 +29,36 @@ const Surface = /* @__PURE__ */ styled(Box<typeof Dialog>, {
     },
     backgroundColor: "colorBackgroundWeaker",
     boxShadow: "shadowElevationLeft20",
+    color: "colorText",
     display: "grid",
+    fontFamily: "fontFamilyText",
+    fontSize: "fontSize30",
     gridTemplateRows: "auto minmax(0, 1fr) auto",
     height: "[100%]",
+    lineHeight: "lineHeight30",
     maxWidth: "[100vw]",
     outline: "none",
     overflowWrap: "anywhere",
     width: "size80",
   },
 });
+
+function CloseHiddenTrigger({ close }: { close: () => void }): JSX.Element {
+  // A controlled trigger can decline the request and stay open.
+  const requested = useRef(false);
+
+  return (
+    <span
+      hidden
+      ref={(node) => {
+        if (node && !requested.current) {
+          requested.current = true;
+          close();
+        }
+      }}
+    />
+  );
+}
 
 export function SideModal({
   defaultOpen,
@@ -51,8 +72,12 @@ export function SideModal({
   shouldCloseOnInteractOutside,
   ...props
 }: SideModalProps): JSX.Element | null {
+  const trigger = useContext(OverlayTriggerStateContext);
+
   if (hidden) {
-    return null;
+    return trigger?.isOpen && isOpen === undefined && defaultOpen === undefined ? (
+      <CloseHiddenTrigger close={trigger.close} />
+    ) : null;
   }
 
   return (
