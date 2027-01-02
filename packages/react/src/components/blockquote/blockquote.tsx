@@ -1,3 +1,5 @@
+"use client";
+
 import IconQuoteOpen from "@tabler/icons-react/icons/IconQuoteOpen";
 import { createContext, type JSX } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";

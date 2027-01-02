@@ -1,7 +1,9 @@
+"use client";
+
 import IconExternalLink from "@tabler/icons-react/icons/IconExternalLink";
 import { type JSX, type ReactNode, useContext } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
-import { Anchor } from "../anchor/index.ts";
+import { Anchor, isExternalUrl } from "../anchor/index.ts";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
 import { BlockquoteUrl } from "./blockquote.tsx";
@@ -30,14 +32,16 @@ export function BlockquoteCitation({
   let title: ReactNode = source;
 
   if (source && url) {
+    const external = isExternalUrl(url);
+
     title = i18nExternalLinkLabel ? (
-      <Anchor href={url} i18nExternalLinkLabel={i18nExternalLinkLabel} showExternal>
+      <Anchor href={url} i18nExternalLinkLabel={i18nExternalLinkLabel} showExternal={external}>
         {source}
       </Anchor>
     ) : (
       <Anchor href={url}>
         {source}
-        <Icon decorative icon={IconExternalLink} />
+        {external && <Icon decorative icon={IconExternalLink} />}
       </Anchor>
     );
   }

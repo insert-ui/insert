@@ -32,7 +32,7 @@ test("only the passage is quoted and the source link receives keyboard focus", a
   expect(quote.getAttribute("cite")).toBe("#source");
   expect(citation.textContent).toBe("— Jo, Survey");
   expect(citation.querySelector("cite a")?.getAttribute("href")).toBe("#source");
-  expect(root.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(2);
+  expect(root.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
   expect(computed(root, "display")).toBe("flex");
   expect(computed(root, "column-gap")).toBe(resolve("column-gap", spacings.space50));
   expect(computed(root, "margin-bottom")).toBe(resolve("margin-bottom", spacings.space70));
@@ -128,4 +128,30 @@ test("long words wrap beside the icon in RTL and each part accepts style overrid
   expect(computed(quote, "font-style")).toBe("normal");
   await page.viewport(1024, 600);
   expect(computed(credit, "margin-top")).toBe(resolve("margin-top", spacings.space50));
+});
+
+test.each(["#source", "/work"])("local credit %s has no external icon or label", async (url) => {
+  const root = render(
+    <Blockquote url={url}>
+      <BlockquoteContent>Easy to use.</BlockquoteContent>
+      <BlockquoteCitation author="Jo" i18nExternalLinkLabel="(new tab)" source="Survey" />
+    </Blockquote>,
+  );
+
+  const link = root.querySelector("a")!;
+  expect(link.getAttribute("href")).toBe(url);
+  expect(link.hasAttribute("target")).toBe(false);
+  expect(link.querySelector("svg")).toBeNull();
+  await expect.element(page.getByRole("link", { exact: true, name: "Survey" })).toBeVisible();
+});
+
+test("external credit without a label keeps the indicator decorative", () => {
+  const root = render(
+    <Blockquote url="https://example.org/">
+      <BlockquoteContent>Easy to use.</BlockquoteContent>
+      <BlockquoteCitation author="Jo" source="Survey" />
+    </Blockquote>,
+  );
+
+  expect(root.querySelector('a[target="_blank"] svg[aria-hidden="true"]')).not.toBeNull();
 });

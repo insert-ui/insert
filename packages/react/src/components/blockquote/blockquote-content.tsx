@@ -1,3 +1,5 @@
+"use client";
+
 import { type JSX, useContext } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
