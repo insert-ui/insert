@@ -1,0 +1,174 @@
+# Page Header
+
+Use Page Header to arrange the title, navigation and actions above the main content of a page.
+
+## About Page Header
+
+Most pages need only a [Breadcrumb](../breadcrumb/breadcrumb.mdx) and a
+[Heading](../heading/heading.mdx). Add a part only if it helps people find their
+way, understand the page or act on the whole page.
+
+1. `PageHeaderSetting` shows where the page sits among parent or sibling pages.
+   Use a breadcrumb, a link back to the previous page or [Progress Steps](../progress-steps/progress-steps.mdx).
+2. `PageHeaderDetails` groups the page title with information and controls.
+   You can add the goal of a wizard, a Beta badge, a description, a group of
+   buttons such as Create, Edit or Cancel, or a [Select](../select/select.mdx).
+   Put links to related material such as documentation here.
+3. `PageHeaderInPageNavigation` holds [In Page Navigation](../in-page-navigation/in-page-navigation.mdx)
+   for the content below the header. If you only need a dividing line, use
+   `PageHeaderSeparator` with a horizontal [Separator](../separator/separator.mdx) instead.
+
+Compare the [layout diagram](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/assets/images/PageHeaderPNG.png)
+with the [live example of all three sections](#usage). The setting comes first.
+The title and its actions share a row when space permits. Navigation comes last.
+
+Place an important alert above the clear space before the header. Keep the alert
+outside Page Header so it stands apart from page information.
+
+Paste took inspiration from the [Primer Page Header](https://primer.style/components/page-header)
+API and documentation.
+
+## Accessibility
+
+Page Header controls layout. Its children supply the headings, links and controls.
+Check the accessibility guidance for each child. Give each navigation region a
+distinct name. Put children in reading order so the visual hierarchy makes sense
+when people read the page or press Tab.
+
+Use the default `h1` for the page title. Choose a lower level with `as` only when
+the page already has an `h1` and the header describes part of that page.
+Change `variant` to adjust the appearance without changing the heading level.
+
+## Examples
+
+### Default Page Header
+
+Leave `space130` above a default header in the surrounding layout.
+In Subscriptions, the Beta badge describes the release. The primary action
+creates a subscription. Narrow the example to move the action below the title.
+Press Tab to follow the billing link, the action and the navigation in order.
+
+### Interrupted flow
+
+A marketing page for another product can interrupt a task. A breadcrumb would
+suggest that the previous page is a parent. Use an [Anchor](../anchor/anchor.mdx)
+with a back arrow and the words “Return to” followed by the page name.
+Here, Return to Flex resumes the task. The help guide belongs with the Segment title.
+
+### Compact Page Header
+
+Choose compact spacing for a narrow container such as a chat log in a minimizable
+or custom dialog. Leave at least `space50` above it. Use small buttons.
+The customer panel has its own `h2`. The avatar identifies the customer and
+the metadata shows when they joined and whether they are online.
+
+### Object details
+
+On the [object details page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/page-templates/object-details/index.mdx),
+the feedback action applies to one call. The links show two views of that call.
+
+### Objects list
+
+On the [objects list page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/page-templates/objects-list/index.mdx),
+use a primary button to add a caller ID. Explain which numbers qualify below the title.
+
+### Settings
+
+On the [settings page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/page-templates/settings/index.mdx),
+keep the billing title above the links to invoicing, service address and tax information.
+Mark the current page so people can tell which settings they can change.
+
+### Wizard
+
+Put Progress Steps in `PageHeaderSetting` on a [wizard page](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/page-templates/wizard/index.mdx).
+Read the goal above the title. The title names the current task, which matches
+the second step in the sequence.
+
+## Composition notes
+
+### Above and before the heading
+
+Use `PageHeaderKeyword` for [detail text](../detail-text/detail-text.mdx) above
+the title only in a wizard. Name the overall goal. A badge above the title
+describes a release stage such as Beta or Experimental. Put status badges and
+other changing values in `PageHeaderMeta`.
+
+Use `PageHeaderPrefix` for a visual such as an [Avatar](../avatar/avatar.mdx).
+Match its height to the adjacent text.
+
+- For the default title, use `sizeIcon90` or `sizeSquare110`.
+- For a compact title with metadata, use `sizeIcon100` or `sizeSquare140` to cover both lines.
+- For a compact title alone, use `sizeIcon60` or `sizeSquare80`.
+
+### The heading
+
+Use `PageHeaderHeading` for the page title. Follow the
+[Heading composition notes](../heading/heading.mdx#composition-notes).
+
+### After and below the heading
+
+Use `PageHeaderActions` for actions important to the whole page.
+At a header width of 30rem or more, actions sit at the end of the title row,
+on the right in English. In a narrower header they follow the title on a new row.
+
+Use at most two text [buttons](../button/button.mdx). For more actions, add a
+menu button with a More icon and an accessible name. Reserve the primary button
+for an action that creates something.
+
+Use `PageHeaderMeta` for short details such as a version number, a documentation
+link, badges, [display pills](../display-pill-group/display-pill-group.mdx) or
+other inline content. Metadata often changes, like a status, or follows a pattern
+across pages, like the name of the source that sends data to a destination.
+
+Use `PageHeaderParagraph` below the metadata for longer text.
+Explain the purpose of the page or how to use it.
+
+## Do and don't
+
+Use one Page Header at the top of the page. Avoid repeated page headers and
+headers in the middle or at the bottom of the page.
+
+## API
+
+Install `@insert-ui/react` and follow the [setup instructions](../../../README.md).
+Import the parts you need from `@insert-ui/react`.
+
+### Usage
+
+Follow the breadcrumb, keyword, prefix, heading, actions, metadata, paragraph
+and navigation in source order. Open **View TSX** to see the imports.
+For a dividing line, replace the navigation region with the following code.
+
+```tsx
+import { PageHeaderSeparator, Separator } from "@insert-ui/react";
+
+<PageHeaderSeparator>
+  <Separator orientation="horizontal" />
+</PageHeaderSeparator>;
+```
+
+### Props
+
+All eleven parts accept optional `children`, HTML attributes, events, a `ref`,
+[class and style props](../box/box.mdx#api), and an optional `element` string.
+The string sets `data-element`. It defaults to the part name in uppercase with
+underscores, such as `PAGE_HEADER_IN_PAGE_NAVIGATION`. Use style props for
+individual changes and themes for shared values. Each part exports a props
+type with the suffix `Props`, such as `PageHeaderDetailsProps`.
+
+- `PageHeader` accepts `size="default"` or `size="compact"`. The default is
+  `default`. Width changes the layout independently of size.
+- `PageHeaderHeading` accepts the [Heading tags and variants](../heading/heading.mdx#api).
+  The default tag is `h1`. The default variant is `heading10` or, for compact
+  headers, `heading30`. An explicit variant overrides the size default.
+- `PageHeaderParagraph` renders a [Paragraph](../paragraph/paragraph.mdx).
+  Its ref points to the `p`. The heading ref points to the selected element.
+- The other parts render `div` elements. Supply the navigation or separator
+  as a child of its layout part. Use each part once in its designated section.
+
+### Attribution
+
+Adapted from Twilio Paste's [Page Header guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/page-header/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/page-header/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/page-header/CHANGELOG.md).

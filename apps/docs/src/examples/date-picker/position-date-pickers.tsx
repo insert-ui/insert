@@ -1,4 +1,4 @@
-import { Anchor, Box, DatePicker, Label, Stack, Text } from "@insert-ui/react";
+import { Anchor, Box, DatePicker, HelpText, Label, Stack } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function PositionDatePickers() {
@@ -12,7 +12,7 @@ export default function PositionDatePickers() {
       <Box>
         <Label htmlFor={idOne}>When was the NAACP Legal Defense Fund (LDF) founded?</Label>
         <DatePicker aria-describedby={helpOne} id={idOne} />
-        <Text as="p" color="colorTextWeak" id={helpOne} marginTop="space20">
+        <HelpText id={helpOne}>
           Enter a date above.{" "}
           <Anchor
             href="https://www.naacpldf.org/about-us/history/"
@@ -21,14 +21,14 @@ export default function PositionDatePickers() {
           >
             Read more about the NAACP LDF
           </Anchor>
-        </Text>
+        </HelpText>
       </Box>
       <Box>
         <Label htmlFor={idTwo}>
           When did Thurgood Marshall become the first African American Supreme Court Justice?
         </Label>
         <DatePicker aria-describedby={helpTwo} id={idTwo} />
-        <Text as="p" color="colorTextWeak" id={helpTwo} marginTop="space20">
+        <HelpText id={helpTwo}>
           Enter a date above.{" "}
           <Anchor
             href="https://constitutioncenter.org/blog/thurgood-marshalls-unique-supreme-court-legacy"
@@ -37,7 +37,7 @@ export default function PositionDatePickers() {
           >
             Read more about Marshall&apos;s legacy
           </Anchor>
-        </Text>
+        </HelpText>
       </Box>
     </Stack>
   );

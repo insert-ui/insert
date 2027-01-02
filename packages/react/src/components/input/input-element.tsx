@@ -49,7 +49,7 @@ const styles = /* @__PURE__ */ cva({
       inverse: {
         _disabled: { color: "colorTextInverseWeakest" },
         _placeholder: { color: "colorTextInverseWeak" },
-        "&[type=date]": { colorScheme: "[dark]" },
+        "&:is([type=date], [type=time])": { colorScheme: "[dark]" },
       },
     },
   },

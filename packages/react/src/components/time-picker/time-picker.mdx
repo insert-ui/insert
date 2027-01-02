@@ -1,0 +1,127 @@
+# Time Picker
+
+Use a Time Picker to ask for a time of day. To ask for a start and an end, use two fields.
+
+## About Time Picker
+
+Select a local time. The browser controls how it looks. The [native time input](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/time) returns a 24-hour string such as `14:52` for 2:52 PM.
+
+Pair the field with a visible [Label](../label/label.mdx). Add help text when people need instructions. The native control gives people familiar ways to enter a time, but its appearance and accessibility vary. Use the component props so your form can keep the same API if the picker changes.
+
+### Browser support
+
+Check the browsers, touch devices and assistive technology your audience uses. These examples from Paste show how desktop controls can differ by browser, version and locale.
+
+- **Chrome and Edge** show `--:-- --` in an empty field. Click the value to edit it. Click the clock to open a scrolling time selector.
+- **Safari** shows 12:30 PM in this example. Click the field to focus the hour. Use the number or arrow keys. This version has no clock or pop-up.
+- **Firefox** shows `--:-- --`. Click to focus the hour. Use the number or arrow keys. This version has no clock or pop-up.
+
+A prompt does not set the submitted value. You can use the same API across these browsers. For tasks the native field cannot handle alone, combine fields as in the range examples. [Report a missing use case](https://github.com/insert-ui/insert/issues/new).
+
+## Accessibility
+
+Give every picker a short, visible label. Prefer a Label whose `htmlFor` matches the input's `id`. Clicking the label should focus the field. If existing text names the field, reference its ID with `aria-labelledby`. You can also set `aria-label` directly. Match the visible wording so voice commands work.
+
+Identify required fields in their labels or at the start of the form. Explain any required indicator before the first field. Set `required` on the input so the browser knows which answers it needs.
+
+Connect help and errors with `aria-describedby`. Use the ID of the text below the field so a screen reader can announce it on focus. Include an icon with an inline error so people can see what changed without relying on color.
+
+## Examples
+
+Give people enough context to enter a valid time. Use separate labels for each part of a range.
+
+### Build a field
+
+Ask when the workday ends. Match the label and field IDs. Put instructions below the field to prevent errors. The key explains the dot and the help text describes the required action.
+
+### Time range picker
+
+One field accepts one time. Place start and end times side by side when space permits. On a narrow screen, stack them in the same order.
+
+### Select a date and time range
+
+Offer common periods first. Choose **Custom** or type it to reveal two [Date Pickers](../date-picker/date-picker.mdx) and two Time Pickers. Enter the start and end of the period. A single native field cannot capture both endpoints.
+
+## Time formatting
+
+The browser uses the user's locale to display a time. You can change how you present the returned value elsewhere. Call `formatReturnTime` in `onChange` or `onBlur` after you check that the value is present.
+
+Pass the time and a [date-fns format](https://date-fns.org/docs/format). For example, `formatReturnTime("14:52", "hh:mm aa")` returns `02:52 PM`. Token order matters. The pattern `mm:hh aa` puts minutes first.
+
+Enter a birth time. Try `hh:mm aa`, `hh:mm a` and `HH:mm`, or type another pattern. Only the return value changes. Clear the time to clear the result.
+
+## Variants and states
+
+Use the default variant on a standard background. Use the inverse variant on an inverse background.
+
+### Show an inline error
+
+If validation fails, set `hasError`. Place the error icon and correction before the original help text. Use the error style and keep the message connected to the field.
+
+### Disable a field
+
+Use `disabled` when the action is unavailable. Tab skips the curfew field and the browser omits it from form data. Use static text or a read-only field when people need to read a fixed value.
+
+### Keep a time readable
+
+Tab to the favorite time. With `readOnly`, people can focus the field but cannot edit it. The form still submits its value if it has a name.
+
+## Composition notes
+
+A label and a Time Picker are enough when the question needs no instructions.
+
+Avoid depending on the native `stepUp()`, `stepDown()` and `select()` methods. Browser support varies and a future picker might not expose them.
+
+### Position Time Pickers
+
+People can scan separate questions more easily in a vertical stack. Use [Stack](../stack/stack.mdx) or [Box](../box/box.mdx) with a `space80` gap. Compare the current time with the time five minutes ago. If fields must share a row, use a grid.
+
+### Labels and help text
+
+Name the value in the label. Move instructions into help text. Replace “Enter the date you wish to receive your bill below” with “Billing date”. Add “Your account will be automatically billed on the date you choose.”
+
+Omit unnecessary articles and punctuation. Use “SIM registration code” instead of “The SIM registration code”.
+
+Word order varies by language. Use “Call log expiration time” or “How long should logs be stored?” Avoid “Remove logs after” followed by a field that completes the sentence.
+
+### Required field indicator
+
+When half or fewer of the fields are required, mark each required field. Set `required` on both the Label and the Time Picker. Check that the key appears before the question.
+
+### Validation
+
+Validate on submission. A syntax check on blur can help, but people who Tab through the form can trigger errors before they answer. Screen reader users can miss a message after focus moves.
+
+Keep the submit button enabled. A disabled button can be hard to find with assistive technology. Explain what is missing or incorrect. Avoid relying on `min` and `max` alone because browser support varies.
+
+### Errors
+
+Use help text to prevent errors. Tell people how to fix each invalid value. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+| Problem        | Message                                    |
+| -------------- | ------------------------------------------ |
+| Missing time   | Select a time.                             |
+| End too early  | The end time occurs before the start time. |
+| Start too late | The start time occurs after the end time.  |
+
+The browser supplies its own prompt, such as `--:-- --` or 12:30 PM in some Safari versions. It ignores `placeholder`. Keep instructions visible below the field.
+
+## API
+
+Install `@insert-ui/react`. Import `TimePicker`, `TimePickerProps` and `formatReturnTime` from the package. Select a start time to see the formatted value.
+
+Time Picker accepts [Input](../input/input.mdx) field props except `type`, `step`, `insertBefore` and `insertAfter`. The type is always `time`. The browser's default step is one minute. There is no preset time.
+
+| Prop                               | Type and default                              | Use                                                                                       |
+| ---------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `value`, `defaultValue`            | Time string                                   | Use `value` with `onChange` for a controlled field or `defaultValue` for an initial time. |
+| `name`, `autoComplete`             | String                                        | Name the submitted value and pass autofill preferences to the browser.                    |
+| `min`, `max`                       | Time string                                   | Set optional native limits.                                                               |
+| `required`, `disabled`, `readOnly` | Boolean, false                                | Apply native form behavior.                                                               |
+| `hasError`                         | Boolean, false                                | Mark the field invalid. This does not add a validation rule.                              |
+| `variant`                          | `default` or `inverse`, defaults to `default` | Match the background.                                                                     |
+| `element`                          | String, `TIMEPICKER`                          | Set the frame's `data-paste-element`. The input adds `_ELEMENT` to the name.              |
+
+The ref, events and ARIA attributes reach the native input. Apply responsive style props, state styles, `className` and `style` to the input. The `display` prop controls the whole field. Native `hidden` takes precedence.
+
+`formatReturnTime(timeValue, timeFormat)` takes two strings and returns a string. Use `HH:mm`, `HH:mm:ss` or `HH:mm:ss.SSS` with one to three fractional digits. Empty values, invalid times and complete timestamps throw an error. The formatter uses June 18, 2021 for tokens that need a date.

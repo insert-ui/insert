@@ -4,6 +4,8 @@ export * from "./components/breadcrumb/index.ts";
 
 export * from "./components/avatar/index.ts";
 
+export * from "./components/badge/index.ts";
+
 export * from "./components/box/index.ts";
 
 export * from "./components/aspect-ratio/index.ts";
@@ -24,7 +26,11 @@ export * from "./components/pagination/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/button-group/index.ts";
+
 export * from "./components/disclosure/index.ts";
+
+export * from "./components/summary-detail/index.ts";
 
 export * from "./components/card/index.ts";
 
@@ -39,6 +45,8 @@ export * from "./components/select/index.ts";
 export * from "./components/date-picker/index.ts";
 
 export * from "./components/sibling-box/index.ts";
+
+export * from "./components/file-picker/index.ts";
 
 export * from "./components/icon/index.ts";
 
@@ -68,11 +76,17 @@ export * from "./components/text/index.ts";
 
 export * from "./components/detail-text/index.ts";
 
+export * from "./components/help-text/index.ts";
+
 export * from "./components/textarea/index.ts";
+
+export * from "./components/time-picker/index.ts";
 
 export * from "./components/truncate/index.ts";
 
 export * from "./components/paragraph/index.ts";
+
+export * from "./components/page-header/index.ts";
 
 export * from "./components/example-text/index.ts";
 
@@ -80,7 +94,13 @@ export * from "./components/blockquote/index.ts";
 
 export * from "./components/stack/index.ts";
 
+export * from "./components/chat-log/index.ts";
+
+export * from "./components/chat-composer/index.ts";
+
 export * from "./components/media-object/index.ts";
+
+export * from "./components/modal/index.ts";
 
 export * from "./components/form/index.ts";
 
@@ -95,6 +115,8 @@ export * from "./components/display-heading/index.ts";
 export * from "./components/heading/index.ts";
 
 export * from "./components/code-block/index.ts";
+
+export * from "./components/editable-code-block/index.ts";
 
 export * from "./components/table/index.ts";
 

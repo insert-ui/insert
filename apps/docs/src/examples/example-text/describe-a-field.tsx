@@ -1,4 +1,4 @@
-import { Box, ExampleText, InputBox } from "@insert-ui/react";
+import { Box, ExampleText, HelpText, InputBox } from "@insert-ui/react";
 import { useId, useState, useSyncExternalStore } from "react";
 
 const subscribeToNothing = () => () => {};
@@ -36,7 +36,9 @@ export default function DescribeAField() {
           type="email"
         />
       </InputBox>
-      <span id={help}>Use the address your employer gave you.</span>
+      <HelpText id={help} marginTop="space0">
+        Use the address your employer gave you.
+      </HelpText>
       {showExample && (
         <span id={example}>
           For example, <ExampleText>alex@example.com</ExampleText>

@@ -1,4 +1,4 @@
-import { Box, Button, DetailText, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
+import { Box, Button, HelpText, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
 import { useId, useState } from "react";
 
 export default function RetryUpload() {
@@ -18,14 +18,14 @@ export default function RetryUpload() {
         isIndeterminate={retrying}
         value={50}
       />
-      <DetailText color={retrying ? "colorTextWeak" : "colorTextError"}>
+      <HelpText variant={retrying ? "default" : "error"}>
         <Box as="span" id={help} role="status">
           {retrying ? "Retrying upload…" : "Upload failed."}
         </Box>{" "}
         <Button loading={retrying} onPress={() => setRetrying(true)} variant="link">
           Retry upload
         </Button>
-      </DetailText>
+      </HelpText>
     </Box>
   );
 }

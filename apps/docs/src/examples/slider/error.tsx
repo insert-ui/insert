@@ -1,4 +1,4 @@
-import { Form, FormControl, Label, Slider, Text } from "@insert-ui/react";
+import { Form, FormControl, HelpText, Label, Slider, Text } from "@insert-ui/react";
 import { useId, useState } from "react";
 
 const percent = new Intl.NumberFormat("en-US", { style: "percent" });
@@ -9,7 +9,7 @@ export default function Error() {
   const hasError = value < 0.3;
 
   return (
-    <Form>
+    <Form backgroundColor="colorBackgroundBody" padding="space50">
       <FormControl>
         <Label htmlFor={id} i18nRequiredLabel="Required" required>
           Delivery alerts
@@ -26,9 +26,9 @@ export default function Error() {
           step={0.01}
           value={value}
         />
-        <Text color={hasError ? "colorTextError" : "colorTextWeak"} id={id + "-help"}>
+        <HelpText id={id + "-help"} variant={hasError ? "error" : "default"}>
           Set the delivery rate threshold to at least 30%.
-        </Text>
+        </HelpText>
         <Text as="output" htmlFor={id}>
           {percent.format(value)}
         </Text>

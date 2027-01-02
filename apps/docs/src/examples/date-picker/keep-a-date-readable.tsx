@@ -1,4 +1,4 @@
-import { Anchor, Box, DatePicker, Label, Text } from "@insert-ui/react";
+import { Anchor, Box, DatePicker, HelpText, Label } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function KeepADateReadable() {
@@ -11,7 +11,7 @@ export default function KeepADateReadable() {
         In what month was the Combahee River Collective (CRC) Statement published?
       </Label>
       <DatePicker aria-describedby={help} defaultValue="1977-04-01" id={id} readOnly />
-      <Text as="p" color="colorTextWeak" id={help} marginTop="space20">
+      <HelpText id={help}>
         <Anchor
           href="https://combaheerivercollective.weebly.com/"
           i18nExternalLinkLabel="(external link)"
@@ -19,7 +19,7 @@ export default function KeepADateReadable() {
         >
           Read more about the CRC
         </Anchor>
-      </Text>
+      </HelpText>
     </Box>
   );
 }

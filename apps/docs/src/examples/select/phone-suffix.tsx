@@ -1,4 +1,4 @@
-import { Button, Icon, Label, Option, Select, Text } from "@insert-ui/react";
+import { Button, HelpText, Icon, Label, Option, Select } from "@insert-ui/react";
 import IconInfoCircle from "@tabler/icons-react/icons/IconInfoCircle";
 import { useId, useState } from "react";
 
@@ -27,11 +27,11 @@ export default function PhoneSuffixExample() {
         <Option value="dogs">(415) 555-DOGS</Option>
         <Option value="mice">(415) 555-MICE</Option>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
+      <HelpText id={id + "-help0"}>
         {open
           ? "Calls to this number use the US country code."
           : "Use the information button for details."}
-      </Text>
+      </HelpText>
     </>
   );
 }

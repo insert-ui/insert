@@ -1,0 +1,153 @@
+# Chat Log
+
+Use Chat Log to show a conversation between two or more people. Chat Log is in alpha. Its API can change.
+
+## About Chat Log
+
+Use ChatMessage to group one person's words, files and delivery details.
+Put each piece of content in a ChatBubble. Use ChatAttachment for a file
+and ChatMessageMeta for details such as the sender and time.
+
+Use ChatEvent for changes in the conversation and ChatBookend for its
+start, end and day boundaries. For a conversation between a person and
+an AI assistant, see [AI Chat Log in Paste](https://paste.twilio.design/components/ai-chat-log).
+
+## Accessibility
+
+Keep the conversation inside one ChatLog. Give it a name with `aria-label`
+or `aria-labelledby`, especially when several conversations share a page.
+The log contains a list. Each message, event and bookend is a list item.
+
+A log is a polite live region. Mount it before new messages arrive so
+assistive technology can announce additions when the reader pauses.
+Append new entries without replacing the log. If someone scrolls back,
+leave their place and keyboard focus alone.
+
+Keep the bubbles and metadata for one message inside the same ChatMessage.
+Give each ChatMessageMeta a readable `aria-label` that summarizes the group.
+Include the sender if alignment is the only visible clue to who spoke.
+
+## Examples
+
+### Inbound message
+
+Use `variant="inbound"` for text from another participant. The bubble
+starts at the leading edge.
+
+### Outbound message
+
+Use `variant="outbound"` for the reader's own message. The bubble moves
+to the opposite edge. Both positions follow the reading direction.
+
+### Inbound metadata
+
+Put the sender's avatar, name and time in a ChatMessageMetaItem.
+The visible name identifies the sender, so hide the avatar from screen readers.
+
+### Outbound metadata
+
+A time can be enough on screen. Include “you” in the group label so
+readers can identify the sender without seeing the bubble's position.
+
+### Inbound attachment
+
+Use the file name as the link text. Add the size so people can decide
+whether to download the file. Replace the sample `#` with the file URL.
+
+### Outbound attachment
+
+Use the same parts for a file the reader sent. The icon, link and
+description take their colors from the message direction.
+
+### Complex inbound message
+
+When someone sends text with a file, put the file in a separate bubble.
+Keep both bubbles above the sender details in one message.
+
+### Complex outbound message
+
+A message can have several metadata groups. Put the read receipt after
+the time so people can distinguish delivery status from the send time.
+
+### Chat event
+
+Use an event when someone joins or the conversation transfers to another
+agent. Include the time so readers can place the change in the conversation.
+
+### Chat bookend
+
+Mark the start and end of the chat. If it spans several days, add a
+bookend when the day changes. Use one ChatBookendItem for each line.
+
+### Example chat log
+
+Scroll through the return request. The agent shares a policy on the first
+day. The next day, the customer asks about a refund. The day marker
+separates the two exchanges without starting a new log.
+
+### Add and remove messages
+
+Use `useChatLogger` with ChatLogger to manage a changing conversation.
+Choose **Push Chat** to append a greeting, **Pop Chat** to remove the last
+entry or **Clear Chat** to empty the log. Try adding a message to the empty log.
+
+## Composition notes
+
+Keep messages short because space in a chat window is limited.
+
+### Error messages
+
+- If a message fails to send, put Help Text inside ChatMessageMeta. Use one
+  sentence to explain how to fix the problem. Offer a [link-style Button](../button/button.mdx)
+  to retry when the reader can repeat the action.
+- If another action fails, such as file validation, show a Toast at the top
+  of that chat window. This keeps the error with the affected conversation.
+- If the error affects the whole page, use a page-level Callout or Alert.
+
+## API
+
+### Basic usage
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Import the parts you use from `@insert-ui/react`. Include the files that
+use them in Panda's scan.
+
+### Conversation parts
+
+Each part accepts [Box style props](../box/box.mdx), `className`, `style`,
+events, ARIA attributes and a ref to its root. The root is a `div` except
+for ChatAttachmentLink, which renders an anchor. Use `element` to set
+`data-paste-element`. The default is the part name in uppercase with
+underscores, such as `CHAT_BUBBLE`. ChatLogger uses `CHAT_LOG`.
+
+- ChatLog accepts messages, events and bookends as children. An empty log is valid.
+- ChatMessage requires a `variant` of `inbound` or `outbound`. ChatBubble inherits
+  that direction and preserves spaces and line breaks.
+- ChatMessageMeta requires an `aria-label` and children. Each ChatMessageMetaItem
+  requires content.
+- ChatEvent accepts the event description. ChatBookend groups ChatBookendItem lines.
+- ChatAttachment requires an `attachmentIcon` and children. ChatAttachmentLink
+  accepts [Anchor props](../anchor/anchor.mdx), including a required `href`.
+  Its text must be a string. The full name remains available when the link
+  truncates. ChatAttachmentDescription takes a string such as the file size.
+- ComposerAttachmentCard shows a file before you send it. Supply its content
+  as children. Pass `onDismiss` to show the removal button. Its name defaults
+  to “Remove attachment”. Set `i18nDismissLabel` to include the file name.
+  In the callback, remove the card and move focus to the next file or the
+  message field.
+
+### Logger state
+
+Pass initial entries as separate arguments to `useChatLogger`. Each
+`PartialIDChat` needs a React element as `content`. You can supply a
+unique string `id` and a `variant` for the direction of motion.
+
+- `chats` contains the ordered Chat entries, each with an ID.
+- `push(entry)` adds an entry and generates an ID if you omit it.
+- `pop()` removes the last entry. Use `pop(id)` to remove a specific entry.
+- `clear()` removes every entry.
+
+Pass the array to `<ChatLogger chats={chats} />`. ChatLogger renders its
+own log and does not accept children. Entries slide in and out from the
+message side. Without a variant, they fade. Reduced motion turns off both
+effects.
