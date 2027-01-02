@@ -58,6 +58,8 @@ export * from "./components/slider/index.ts";
 
 export * from "./components/keyboard-key/index.ts";
 
+export * from "./components/minimizable-dialog/index.ts";
+
 export * from "./components/tooltip/index.ts";
 
 export * from "./components/in-page-navigation/index.ts";
