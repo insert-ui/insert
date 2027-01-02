@@ -1,4 +1,5 @@
-import { createRef } from "react";
+import { DialogTrigger } from "react-aria-components/Dialog";
+import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
@@ -7,26 +8,23 @@ import { Button } from "../button/index.ts";
 import {
   SideModal,
   SideModalBody,
-  SideModalButton,
-  SideModalContainer,
   SideModalFooter,
   SideModalFooterActions,
   SideModalHeader,
   SideModalHeading,
-  useSideModalState,
 } from "./index.ts";
 
 const dialog = page.getByRole("dialog", { name: "Live chat" });
 
 const close = page.getByRole("button", { name: "Fermer" });
 
-test("the trigger names its dialog, confines focus and restores it on Escape", async () => {
+test("the trigger controls the named dialog, confines focus and restores it on Escape", async () => {
   const ref = createRef<HTMLElement>();
   const press = vi.fn();
 
   const trigger = render(
-    <SideModalContainer>
-      <SideModalButton onPress={press}>Chat</SideModalButton>
+    <DialogTrigger>
+      <Button onPress={press}>Chat</Button>
       <SideModal aria-label="Live chat" ref={ref}>
         <SideModalHeader i18nDismissLabel="Fermer">
           <SideModalHeading>Live chat</SideModalHeading>
@@ -35,10 +33,9 @@ test("the trigger names its dialog, confines focus and restores it on Escape", a
           <Button>Reply</Button>
         </SideModalBody>
       </SideModal>
-    </SideModalContainer>,
+    </DialogTrigger>,
   );
 
-  expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
   expect(trigger).toHaveAttribute("aria-expanded", "false");
   await userEvent.tab();
   await userEvent.keyboard("{Enter}");
@@ -64,25 +61,25 @@ test("the trigger names its dialog, confines focus and restores it on Escape", a
 });
 
 function Chat() {
-  const state = useSideModalState();
+  const [isOpen, setOpen] = useState(false);
 
   return (
     <>
-      <Button onPress={state.open}>Start</Button>
-      <SideModalContainer defaultOpen state={state}>
-        <SideModalButton>Chat</SideModalButton>
-        <SideModal aria-label="Live chat" hideOnEsc={false}>
+      <Button onPress={() => setOpen(true)}>Start</Button>
+      <DialogTrigger isOpen={isOpen} onOpenChange={setOpen}>
+        <Button>Chat</Button>
+        <SideModal aria-label="Live chat" isKeyboardDismissDisabled>
           <SideModalHeader i18nDismissLabel="Fermer" />
           <SideModalBody>
-            <Button onPress={state.close}>End</Button>
+            <Button slot="close">End</Button>
           </SideModalBody>
         </SideModal>
-      </SideModalContainer>
+      </DialogTrigger>
     </>
   );
 }
 
-test("hook state takes precedence and restores focus to the actual opener", async () => {
+test("controlled state restores focus to the actual opener", async () => {
   const opener = render(<Chat />);
   expect(dialog.query()).toBeNull();
   await page.getByText("Start").click();
@@ -99,20 +96,20 @@ test("hook state takes precedence and restores focus to the actual opener", asyn
 
 test("Escape dismisses only the top layer", async () => {
   render(
-    <SideModalContainer defaultOpen>
-      <SideModalButton>Chat</SideModalButton>
+    <DialogTrigger defaultOpen>
+      <Button>Chat</Button>
       <SideModal aria-label="Live chat">
         <SideModalHeader i18nDismissLabel="Fermer" />
         <SideModalBody>
-          <SideModalContainer>
-            <SideModalButton>Details</SideModalButton>
+          <DialogTrigger>
+            <Button>Details</Button>
             <SideModal aria-label="Details">
               <SideModalHeader i18nDismissLabel="Back" />
             </SideModal>
-          </SideModalContainer>
+          </DialogTrigger>
         </SideModalBody>
       </SideModal>
-    </SideModalContainer>,
+    </DialogTrigger>,
   );
   const details = page.getByRole("button", { name: "Details" });
   await details.click();
@@ -127,8 +124,8 @@ test("Escape dismisses only the top layer", async () => {
 test("the body scrolls between the header and wrapping footer on the right in RTL", async () => {
   await page.viewport(1100, 700);
   render(
-    <SideModalContainer defaultOpen>
-      <SideModalButton>Chat</SideModalButton>
+    <DialogTrigger defaultOpen>
+      <Button>Chat</Button>
       <SideModal aria-label="Live chat" dir="rtl">
         <SideModalHeader i18nDismissLabel="Fermer">
           <SideModalHeading>Chat</SideModalHeading>
@@ -142,7 +139,7 @@ test("the body scrolls between the header and wrapping footer on the right in RT
           </SideModalFooterActions>
         </SideModalFooter>
       </SideModal>
-    </SideModalContainer>,
+    </DialogTrigger>,
   );
   await expect.element(dialog).toHaveFocus();
   const panel = dialog.element();
@@ -172,8 +169,8 @@ test("the body scrolls between the header and wrapping footer on the right in RT
 test("part overrides reach their elements and hidden parts stay hidden", async () => {
   await page.viewport(1100, 700);
   render(
-    <SideModalContainer defaultOpen>
-      <SideModalButton>Chat</SideModalButton>
+    <DialogTrigger defaultOpen>
+      <Button>Chat</Button>
       <SideModal aria-label="Live chat" className="chat" width="size60">
         <SideModalHeader i18nDismissLabel="Fermer" paddingTop="space0">
           <SideModalHeading as="h3" color="colorTextWeak">
@@ -189,7 +186,7 @@ test("part overrides reach their elements and hidden parts stay hidden", async (
         <SideModalFooter hidden>Hidden</SideModalFooter>
         <SideModalFooterActions hidden>Hidden</SideModalFooterActions>
       </SideModal>
-    </SideModalContainer>,
+    </DialogTrigger>,
   );
   await expect.element(dialog).toHaveFocus();
   const panel = dialog.element();
@@ -221,17 +218,35 @@ test("part overrides reach their elements and hidden parts stay hidden", async (
   }
 });
 
-test("a hidden dialog does not block the page and a hidden button stays hidden", () => {
+test("a hidden dialog does not block the page", () => {
   const trigger = render(
-    <SideModalContainer defaultOpen>
-      <SideModalButton hidden>Chat</SideModalButton>
+    <DialogTrigger defaultOpen>
+      <Button>Chat</Button>
       <SideModal aria-label="Live chat" hidden>
         <SideModalHeader i18nDismissLabel="Fermer" />
       </SideModal>
-    </SideModalContainer>,
+    </DialogTrigger>,
   );
 
-  expect(computed(trigger, "display")).toBe("none");
   expect(trigger.closest("[inert]")).toBeNull();
   expect(dialog.query()).toBeNull();
+});
+
+test("a standalone controlled dialog uses its heading and requests dismissal", async () => {
+  const onOpenChange = vi.fn();
+
+  render(
+    <div>
+      <SideModal aria-labelledby="record" isOpen onOpenChange={onOpenChange}>
+        <SideModalHeader i18nDismissLabel="Fermer">
+          <SideModalHeading id="record">Record</SideModalHeading>
+        </SideModalHeader>
+      </SideModal>
+    </div>,
+  );
+  const record = page.getByRole("dialog", { name: "Record" });
+  await expect.element(record).toHaveFocus();
+  await close.click();
+  expect(onOpenChange).toHaveBeenCalledWith(false);
+  await expect.element(record).toBeVisible();
 });

@@ -1,10 +1,10 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   Box,
+  Button,
   Paragraph,
   SideModal,
   SideModalBody,
-  SideModalButton,
-  SideModalContainer,
   SideModalHeader,
   SideModalHeading,
 } from "@insert-ui/react";
@@ -17,8 +17,8 @@ export default function BasicSideModal() {
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <SideModalContainer>
-          <SideModalButton variant="primary">Open dialog</SideModalButton>
+        <DialogTrigger>
+          <Button variant="primary">Open dialog</Button>
           <SideModal aria-label="Basic Side Modal">
             <SideModalHeader i18nDismissLabel="Close dialog">
               <SideModalHeading>Heading</SideModalHeading>
@@ -34,7 +34,7 @@ export default function BasicSideModal() {
               </Paragraph>
             </SideModalBody>
           </SideModal>
-        </SideModalContainer>
+        </DialogTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );

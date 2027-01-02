@@ -1,11 +1,11 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   Box,
+  Button,
   Icon,
   Paragraph,
   SideModal,
   SideModalBody,
-  SideModalButton,
-  SideModalContainer,
   SideModalHeader,
   SideModalHeading,
 } from "@insert-ui/react";
@@ -39,22 +39,22 @@ export default function Triggers() {
   return (
     <Box alignItems="center" display="flex" flexWrap="wrap" gap="space70" ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <SideModalContainer>
-          <SideModalButton variant="primary">Open dialog</SideModalButton>
+        <DialogTrigger>
+          <Button variant="primary">Open dialog</Button>
           <Preview />
-        </SideModalContainer>
-        <SideModalContainer>
-          <SideModalButton size="icon_small" variant="secondary_icon">
+        </DialogTrigger>
+        <DialogTrigger>
+          <Button size="icon_small" variant="secondary_icon">
             <Icon icon={IconPlus} title="Open side modal" />
-          </SideModalButton>
+          </Button>
           <Preview />
-        </SideModalContainer>
-        <SideModalContainer>
-          <SideModalButton size="reset" variant="reset">
+        </DialogTrigger>
+        <DialogTrigger>
+          <Button size="reset" variant="reset">
             Open dialog
-          </SideModalButton>
+          </Button>
           <Preview />
-        </SideModalContainer>
+        </DialogTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );

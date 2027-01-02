@@ -1,15 +1,5 @@
 export { SideModalBody, type SideModalBodyProps } from "./side-modal-body.tsx";
 
-export { SideModalButton, type SideModalButtonProps } from "./side-modal-button.tsx";
-
-export {
-  SideModalContainer,
-  type SideModalContainerProps,
-  useSideModalState,
-  type SideModalStateReturn,
-  type SideModalStateReturnProps,
-} from "./side-modal-container.tsx";
-
 export {
   SideModalFooterActions,
   type SideModalFooterActionsProps,

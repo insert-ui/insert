@@ -6,7 +6,6 @@ import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Button } from "../button/index.ts";
 import { Icon } from "../icon/index.ts";
-import { useSideModalContext } from "./side-modal-container.tsx";
 
 export type SideModalHeaderProps = Omit<BoxProps, "as"> & {
   element?: string;
@@ -30,8 +29,6 @@ export function SideModalHeader({
   i18nDismissLabel,
   ...props
 }: SideModalHeaderProps): JSX.Element {
-  const { state } = useSideModalContext();
-
   return (
     <Header {...props} data-paste-element={element}>
       <Box display="flex" flexGrow={1}>
@@ -40,8 +37,8 @@ export function SideModalHeader({
       <Button
         aria-label={i18nDismissLabel}
         data-paste-element={element + "_CLOSE_BUTTON"}
-        onPress={state.close}
         size="reset"
+        slot="close"
         variant="secondary_icon"
       >
         <Icon

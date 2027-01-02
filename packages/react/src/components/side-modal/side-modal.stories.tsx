@@ -1,15 +1,13 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   Box,
   Button,
   SideModal,
   SideModalBody,
-  SideModalButton,
-  SideModalContainer,
   SideModalFooter,
   SideModalFooterActions,
   SideModalHeader,
   SideModalHeading,
-  useSideModalState,
 } from "@insert-ui/react";
 import { useState, type ReactNode } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
@@ -40,8 +38,8 @@ const meta = preview.meta({
 
 export const Default = meta.story({
   render: () => (
-    <SideModalContainer defaultOpen>
-      <SideModalButton>Open live chat</SideModalButton>
+    <DialogTrigger defaultOpen>
+      <Button>Open live chat</Button>
       <SideModal aria-label="Live chat">
         <SideModalHeader i18nDismissLabel="Close live chat">
           <SideModalHeading>Live chat</SideModalHeading>
@@ -54,20 +52,20 @@ export const Default = meta.story({
           </SideModalFooterActions>
         </SideModalFooter>
       </SideModal>
-    </SideModalContainer>
+    </DialogTrigger>
   ),
 });
 
 function Conversation() {
-  const state = useSideModalState();
+  const [isOpen, setOpen] = useState(false);
 
   return (
-    <SideModalContainer state={state}>
-      <SideModalButton variant="secondary">View conversation</SideModalButton>
+    <DialogTrigger isOpen={isOpen} onOpenChange={setOpen}>
+      <Button variant="secondary">View conversation</Button>
       <SideModal
         aria-label="Conversation"
         backgroundColor="colorBackgroundBody"
-        hideOnEsc={false}
+        isKeyboardDismissDisabled
         width="size60"
       >
         <SideModalHeader i18nDismissLabel="Close conversation">
@@ -82,11 +80,11 @@ function Conversation() {
         </SideModalBody>
         <SideModalFooter>
           <SideModalFooterActions justifyContent="flex-end">
-            <Button onPress={state.close}>Done</Button>
+            <Button slot="close">Done</Button>
           </SideModalFooterActions>
         </SideModalFooter>
       </SideModal>
-    </SideModalContainer>
+    </DialogTrigger>
   );
 }
 
@@ -94,8 +92,8 @@ export const Customization = meta.story({ render: () => <Conversation /> });
 
 export const RightToLeft = meta.story({
   render: () => (
-    <SideModalContainer defaultOpen>
-      <SideModalButton>فتح المحادثة</SideModalButton>
+    <DialogTrigger defaultOpen>
+      <Button>فتح المحادثة</Button>
       <SideModal aria-label="المحادثة" dir="rtl" lang="ar">
         <SideModalHeader i18nDismissLabel="إغلاق">
           <SideModalHeading>المحادثة</SideModalHeading>
@@ -108,6 +106,6 @@ export const RightToLeft = meta.story({
           </SideModalFooterActions>
         </SideModalFooter>
       </SideModal>
-    </SideModalContainer>
+    </DialogTrigger>
   ),
 });

@@ -1,9 +1,9 @@
+import { DialogTrigger } from "react-aria-components/Dialog";
 import {
   Box,
+  Button,
   SideModal,
   SideModalBody,
-  SideModalButton,
-  SideModalContainer,
   SideModalHeader,
   SideModalHeading,
 } from "@insert-ui/react";
@@ -16,15 +16,15 @@ export default function SideModalExample() {
   return (
     <Box ref={container}>
       <UNSAFE_PortalProvider getContainer={() => container.current}>
-        <SideModalContainer>
-          <SideModalButton variant="primary">Open dialog</SideModalButton>
+        <DialogTrigger>
+          <Button variant="primary">Open dialog</Button>
           <SideModal aria-label="My Dialog">
             <SideModalHeader i18nDismissLabel="Close dialog">
               <SideModalHeading>Dialog header</SideModalHeading>
             </SideModalHeader>
             <SideModalBody>Dialog content</SideModalBody>
           </SideModal>
-        </SideModalContainer>
+        </DialogTrigger>
       </UNSAFE_PortalProvider>
     </Box>
   );
