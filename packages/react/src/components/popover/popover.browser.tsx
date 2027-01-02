@@ -164,3 +164,67 @@ test("keeps the dialog open when asynchronous content arrives", async () => {
   response.resolve("Ready");
   await expect.element(page.getByRole("dialog", { name: "Status" })).toHaveTextContent("Ready");
 });
+
+test("a hidden Popover clears keyboard activation before it becomes visible", async () => {
+  function Example() {
+    const [hidden, setHidden] = useState(true);
+
+    return (
+      <>
+        <DialogTrigger>
+          <Button>Open</Button>
+          <Popover hidden={hidden}>
+            <PopoverDialog aria-label="Details" i18nDismissLabel="Close">
+              Details
+            </PopoverDialog>
+          </Popover>
+        </DialogTrigger>
+        <Button onPress={() => setHidden(false)}>Reveal</Button>
+      </>
+    );
+  }
+
+  render(<Example />);
+  const trigger = page.getByRole("button", { name: "Open" });
+  await userEvent.tab();
+  await expect.element(trigger).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  await expect.element(trigger).toHaveAttribute("aria-expanded", "false");
+  await userEvent.tab();
+  await userEvent.keyboard("{Enter}");
+  expect(page.getByRole("dialog").query()).toBeNull();
+  await userEvent.tab({ shift: true });
+  await userEvent.keyboard("{Enter}");
+  await expect.element(page.getByRole("dialog", { name: "Details" })).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(trigger).toHaveFocus();
+});
+
+test("hidden nested and standalone Popovers leave the parent open", async () => {
+  render(
+    <DialogTrigger>
+      <Button>Open</Button>
+      <Popover>
+        <PopoverDialog aria-label="Parent" i18nDismissLabel="Close">
+          <Popover hidden>Nested</Popover>
+          <Popover hidden isOpen>
+            Standalone
+          </Popover>
+          <DialogTrigger>
+            <Button>Edit</Button>
+            <Popover hidden>Child</Popover>
+          </DialogTrigger>
+        </PopoverDialog>
+      </Popover>
+    </DialogTrigger>,
+  );
+
+  await userEvent.tab();
+  await userEvent.keyboard("{Enter}");
+  const edit = page.getByRole("button", { name: "Edit" });
+  await edit.click();
+  await expect.element(edit).toHaveAttribute("aria-expanded", "false");
+  await expect.element(page.getByRole("dialog", { name: "Parent" })).toBeVisible();
+  await userEvent.keyboard("{Escape}");
+  await expect.element(page.getByRole("button", { name: "Open" })).toHaveFocus();
+});

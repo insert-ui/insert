@@ -3,7 +3,7 @@
 import IconX from "@tabler/icons-react/icons/IconX";
 import type { JSX } from "react";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
-import { Dialog } from "react-aria-components/Dialog";
+import { Dialog, DialogContext } from "react-aria-components/Dialog";
 import { OverlayArrow } from "react-aria-components/Tooltip";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
@@ -66,7 +66,7 @@ export function PopoverDialog({
           >
             <Icon decorative icon={IconX} size="sizeIcon10" />
           </Button>
-          {content}
+          <DialogContext value={null}>{content}</DialogContext>
         </>
       ))}
     </Surface>

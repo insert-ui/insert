@@ -9,6 +9,7 @@ import { cx } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import type { StyleProps } from "../../styling/style-props.ts";
 import { Box } from "../box/index.ts";
+import { HiddenDialog } from "../modal/hidden-dialog.tsx";
 
 type AriaProps = ComponentPropsWithRef<typeof AriaPopover>;
 
@@ -55,9 +56,9 @@ export function Popover({
   maxHeight,
   offset,
   ...props
-}: PopoverProps): JSX.Element | null {
+}: PopoverProps): JSX.Element {
   if (hidden) {
-    return null;
+    return <HiddenDialog defaultOpen={props.defaultOpen} isOpen={props.isOpen} />;
   }
 
   return <Positioned {...props} as={Layer} positioning={{ className, maxHeight, offset }} />;
