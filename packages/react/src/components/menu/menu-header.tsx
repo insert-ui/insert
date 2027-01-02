@@ -8,15 +8,15 @@ export type MenuHeaderProps = Omit<BoxProps<typeof Header>, "as">;
 const Label = /* @__PURE__ */ styled(Box<typeof Header>, {
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
-    alignItems: "center",
-    color: "colorTextWeak",
-    columnGap: "space20",
-    display: "flex",
-    fontSize: "fontSize20",
-    fontWeight: "fontWeightBold",
-    paddingInlineEnd: "space70",
-    paddingInlineStart: "space70",
-    paddingY: "space30",
+    alignItems: { base: "center" },
+    color: { base: "colorTextWeak" },
+    columnGap: { base: "space20" },
+    display: { base: "flex" },
+    fontSize: { base: "fontSize20" },
+    fontWeight: { base: "fontWeightBold" },
+    paddingInlineEnd: { base: "space70" },
+    paddingInlineStart: { base: "space70" },
+    paddingY: { base: "space30" },
   },
 });
 

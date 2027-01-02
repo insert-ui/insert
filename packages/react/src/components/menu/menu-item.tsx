@@ -21,53 +21,57 @@ import { InMenuSection } from "./menu-section.tsx";
 export type MenuItemVariant = "default" | "destructive";
 
 const highlight = {
-  backgroundColor: "colorBackgroundBodyElevationPrimary",
-  color: "colorTextPrimary",
+  backgroundColor: { base: "colorBackgroundBodyElevationPrimary" },
+  color: { base: "colorTextPrimary" },
 } as const;
 
 const standard = {
-  _checked: { backgroundColor: "colorBackgroundBodyElevationPrimary" },
+  _checked: { backgroundColor: { base: "colorBackgroundBodyElevationPrimary" } },
   _focus: highlight,
   _hover: highlight,
-  color: "colorText",
+  color: { base: "colorText" },
 } as const;
 
-const danger = { backgroundColor: "colorBackgroundDestructiveWeakest" } as const;
+const danger = { backgroundColor: { base: "colorBackgroundDestructiveWeakest" } } as const;
 
-const destructive = { _focus: danger, _hover: danger, color: "colorTextDestructive" } as const;
+const destructive = {
+  _focus: danger,
+  _hover: danger,
+  color: { base: "colorTextDestructive" },
+} as const;
 
 const styles = /* @__PURE__ */ cva({
   base: {
     _disabled: {
-      backgroundColor: "colorBackgroundWeaker",
-      color: "colorTextWeaker",
-      cursor: "not-allowed",
+      backgroundColor: { base: "colorBackgroundWeaker" },
+      color: { base: "colorTextWeaker" },
+      cursor: { base: "not-allowed" },
     },
-    _focus: { outline: "none" },
+    _focus: { outline: { base: "none" } },
     _focusVisible: {
-      boxShadow: "shadowFocus",
-      outline: "2px solid transparent",
-      outlineOffset: "-2px",
-      position: "relative",
+      boxShadow: { base: "shadowFocus" },
+      outline: { base: "2px solid transparent" },
+      outlineOffset: { base: "-2px" },
+      position: { base: "relative" },
     },
-    alignItems: "center",
-    borderRadius: "borderRadius30",
-    columnGap: "space50",
-    cursor: "pointer",
-    display: "flex",
-    fontFamily: "inherit",
-    fontSize: "fontSize30",
-    fontWeight: "fontWeightNormal",
-    justifyContent: "space-between",
-    lineHeight: "lineHeight30",
-    marginX: "space20",
-    marginY: "space10",
-    overflowWrap: "anywhere",
-    paddingInlineEnd: "space70",
+    alignItems: { base: "center" },
+    borderRadius: { base: "borderRadius30" },
+    columnGap: { base: "space50" },
+    cursor: { base: "pointer" },
+    display: { base: "flex" },
+    fontFamily: { base: "inherit" },
+    fontSize: { base: "fontSize30" },
+    fontWeight: { base: "fontWeightNormal" },
+    justifyContent: { base: "space-between" },
+    lineHeight: { base: "lineHeight30" },
+    marginX: { base: "space20" },
+    marginY: { base: "space10" },
+    overflowWrap: { base: "anywhere" },
+    paddingInlineEnd: { base: "space70" },
     paddingInlineStart: { base: "space70" },
-    paddingY: "space30",
-    textAlign: "start",
-    textDecoration: "none",
+    paddingY: { base: "space30" },
+    textAlign: { base: "start" },
+    textDecoration: { base: "none" },
   },
   variants: {
     grouped: { true: { paddingInlineStart: { base: "space90" } } },

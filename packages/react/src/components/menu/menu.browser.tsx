@@ -431,3 +431,64 @@ test("partial responsive styles preserve the menu surface below the breakpoint",
     resolve("background-color", darkTheme.backgroundColors.colorBackgroundBody),
   );
 });
+
+test("partial overrides keep item, header and separator defaults below md", async () => {
+  await page.viewport(375, 600);
+  render(
+    <div data-panda-theme="dark">
+      <Menu aria-label="Actions">
+        <MenuSection>
+          <MenuHeader display={{ md: "block" }} paddingY={{ md: "space0" }}>
+            Tools
+          </MenuHeader>
+          <MenuItem
+            _focus={{ backgroundColor: { md: "colorBackgroundBody" } }}
+            color={{ md: "colorText" }}
+            display={{ md: "block" }}
+            paddingY={{ md: "space0" }}
+            variant="destructive"
+          >
+            Delete
+          </MenuItem>
+          <MenuItem _disabled={{ color: { md: "colorText" } }} isDisabled>
+            Save
+          </MenuItem>
+        </MenuSection>
+        <MenuSeparator marginY={{ md: "space0" }} />
+      </Menu>
+    </div>,
+  );
+  const header = page.getByText("Tools").element();
+  const item = page.getByRole("menuitem", { name: "Delete" }).element();
+  const disabled = page.getByRole("menuitem", { name: "Save" }).element();
+  const rule = page.getByRole("separator").element();
+  await userEvent.tab();
+  await expect.element(item).toHaveFocus();
+
+  for (const element of [header, item]) {
+    expect(computed(element, "display")).toBe("flex");
+    expect(computed(element, "padding-block-start")).toBe(
+      resolve("padding-top", darkTheme.spacings.space30),
+    );
+  }
+
+  expect(computed(rule, "margin-top")).toBe(resolve("margin-top", darkTheme.spacings.space40));
+  expect(computed(item, "color")).toBe(resolve("color", darkTheme.textColors.colorTextDestructive));
+  expect(computed(item, "background-color")).toBe(
+    resolve("background-color", darkTheme.backgroundColors.colorBackgroundDestructiveWeakest),
+  );
+  expect(computed(disabled, "color")).toBe(resolve("color", darkTheme.textColors.colorTextWeaker));
+  await page.viewport(1100, 600);
+
+  for (const element of [header, item]) {
+    expect(computed(element, "display")).toBe("block");
+    expect(computed(element, "padding-block-start")).toBe("0px");
+  }
+
+  expect(computed(rule, "margin-top")).toBe("0px");
+  expect(computed(item, "color")).toBe(resolve("color", darkTheme.textColors.colorText));
+  expect(computed(item, "background-color")).toBe(
+    resolve("background-color", darkTheme.backgroundColors.colorBackgroundBody),
+  );
+  expect(computed(disabled, "color")).toBe(resolve("color", darkTheme.textColors.colorText));
+});
