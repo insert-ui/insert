@@ -114,6 +114,8 @@ export * from "./components/callout/index.ts";
 
 export * from "./components/stack/index.ts";
 
+export * from "./components/toast/index.ts";
+
 export * from "./components/chat-log/index.ts";
 
 export * from "./components/chat-composer/index.ts";
