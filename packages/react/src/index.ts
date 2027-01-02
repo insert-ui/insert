@@ -20,6 +20,8 @@ export * from "./components/input-box/index.ts";
 
 export * from "./components/input/index.ts";
 
+export * from "./components/combobox/index.ts";
+
 export * from "./components/display-pill-group/index.ts";
 
 export * from "./components/form-pill-group/index.ts";
@@ -68,9 +70,13 @@ export * from "./components/sibling-box/index.ts";
 
 export * from "./components/file-picker/index.ts";
 
+export * from "./components/file-uploader/index.ts";
+
 export * from "./components/inline-control-group/index.ts";
 
 export * from "./components/radio-group/index.ts";
+
+export * from "./components/visual-picker/index.ts";
 
 export * from "./components/icon/index.ts";
 
