@@ -1,44 +1,56 @@
-import { Badge, Box, Icon, Heading, Paragraph, Button } from "@insert-ui/react";
+import {
+  Badge,
+  Box,
+  Button,
+  Icon,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalFooterActions,
+  ModalHeader,
+  ModalHeading,
+  Paragraph,
+} from "@insert-ui/react";
 import IconSparkles from "@tabler/icons-react/icons/IconSparkles";
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 
 export default function BadgeWithButtonFunctionalityExample() {
   const details = useRef<HTMLDivElement>(null);
   const id = useId();
-  const dialog = useRef<HTMLDialogElement>(null);
+  const container = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
   const heading = useId();
 
   return (
-    <Box display="flex" gap="space80">
-      <Badge
-        aria-haspopup="dialog"
-        as="button"
-        onClick={() => dialog.current?.showModal()}
-        variant="new"
-      >
-        <Icon decorative icon={IconSparkles} />
-        Beta
-      </Badge>
-      <Box
-        aria-labelledby={heading}
-        as="dialog"
-        backgroundColor="colorBackgroundBody"
-        color="colorText"
-        maxWidth="size40"
-        padding="space60"
-        ref={dialog}
-      >
-        <Heading as="h4" id={heading} variant="heading40">
-          Beta mode
-        </Heading>
-        <Paragraph>
-          This product is in beta. We’re still working out the details. Let us know if you find a
-          bug.
-        </Paragraph>
-        <Button onClick={() => dialog.current?.close()} variant="primary">
-          Got it
-        </Button>
-      </Box>
+    <Box display="flex" gap="space80" ref={container}>
+      <UNSAFE_PortalProvider getContainer={() => container.current}>
+        <Badge aria-haspopup="dialog" as="button" onClick={() => setIsOpen(true)} variant="new">
+          <Icon decorative icon={IconSparkles} />
+          Beta
+        </Badge>
+        <Modal aria-labelledby={heading} isOpen={isOpen} onDismiss={close}>
+          <ModalHeader i18nDismissLabel="Close modal">
+            <ModalHeading as="h4" id={heading}>
+              Beta mode
+            </ModalHeading>
+          </ModalHeader>
+          <ModalBody>
+            <Paragraph marginBottom="space0">
+              This product is in beta. We’re still working out the details. Let us know if you find
+              a bug.
+            </Paragraph>
+          </ModalBody>
+          <ModalFooter>
+            <ModalFooterActions>
+              <Button onPress={close} variant="primary">
+                Got it
+              </Button>
+            </ModalFooterActions>
+          </ModalFooter>
+        </Modal>
+      </UNSAFE_PortalProvider>
       <Badge
         aria-controls={id}
         as="button"
