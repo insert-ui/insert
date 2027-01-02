@@ -1,5 +1,5 @@
-import { Box, Button, ButtonGroup } from "@insert-ui/react";
-import { useId, useState } from "react";
+import { Box, Button, ButtonGroup, ToggleButton } from "@insert-ui/react";
+import { useId } from "react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Button Group" });
@@ -96,41 +96,17 @@ function PopoverChoices() {
 
 export const PopoverButtons = meta.story({ render: () => <PopoverChoices /> });
 
-function Toggle({
-  children,
-  disabled,
-  initial = false,
-}: {
-  children: string;
-  disabled?: boolean;
-  initial?: boolean;
-}) {
-  const [pressed, setPressed] = useState(initial);
-
-  return (
-    <Button
-      aria-pressed={pressed}
-      disabled={disabled}
-      onPress={() => setPressed(!pressed)}
-      textDecoration={pressed ? "underline" : "none"}
-      variant="secondary"
-    >
-      {children}
-    </Button>
-  );
-}
-
 export const ToggleButtons = meta.story({
   render: () => (
     <ButtonGroup aria-label="Text formatting" attached>
-      <Toggle>Bold</Toggle>
-      <Toggle>Italic</Toggle>
-      <Toggle initial>Underline</Toggle>
-      <Toggle disabled>Disabled bold</Toggle>
-      <Toggle>Strike</Toggle>
-      <Toggle disabled initial>
+      <ToggleButton>Bold</ToggleButton>
+      <ToggleButton>Italic</ToggleButton>
+      <ToggleButton defaultSelected>Underline</ToggleButton>
+      <ToggleButton disabled>Disabled bold</ToggleButton>
+      <ToggleButton>Strike</ToggleButton>
+      <ToggleButton defaultSelected disabled>
         Disabled italic
-      </Toggle>
+      </ToggleButton>
     </ButtonGroup>
   ),
 });

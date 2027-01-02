@@ -171,6 +171,7 @@ export function ActionButton({
       {...props}
       aria-busy={state === "loading" ? true : (props["aria-busy"] ?? false)}
       as={ActionElement}
+      data-insert-button={visibleAt(props)}
       disabled={state === "disabled"}
       fullWidth={fullWidth}
       isPending={state === "loading"}
@@ -228,6 +229,7 @@ function AnchorButton({
       {...external}
       {...props}
       as={AnchorElement}
+      data-insert-button={visibleAt(props)}
       fullWidth={fullWidth}
       href={href}
       size={size}
@@ -256,7 +258,9 @@ function sameRange(first: BoxProps["display"], second: BoxProps["display"]) {
   return isString(first) && isString(second) && first > second ? first : (second ?? first);
 }
 
-function visibleAt(display: BoxProps["display"] | string): string | undefined {
+function visibleAt(props: Pick<BoxProps, "display" | "style">): string | undefined {
+  const display = props.style?.display || props.display;
+
   if (!display || isString(display)) {
     return display === "none" ? undefined : "base sm md lg";
   }
@@ -281,12 +285,5 @@ function visibleAt(display: BoxProps["display"] | string): string | undefined {
 }
 
 export function Button(props: ButtonProps): JSX.Element {
-  const display = props.style?.display || props.display;
-  const marker = visibleAt(display);
-
-  return props.as === "a" ? (
-    <AnchorButton {...props} data-insert-button={marker} />
-  ) : (
-    <ActionButton {...props} data-insert-button={marker} />
-  );
+  return props.as === "a" ? <AnchorButton {...props} /> : <ActionButton {...props} />;
 }
