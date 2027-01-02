@@ -7,16 +7,12 @@ import { Indicator, SliderContext } from "./slider-context.ts";
 
 const Root = /* @__PURE__ */ styled(Indicator, {
   base: {
-    // React Aria’s transformed wrapper anchors the fixed ring outside the thumb’s overflow clip.
-    "&[data-focused]::after": {
-      borderRadius: "inherit",
-      boxShadow: "shadowFocus",
-      content: '""',
-      inset: "0",
-      outline: "2px solid transparent",
+    "&[data-focused]": {
+      // Add the theme ring to the thumb’s own shadows without moving or replacing them.
+      animation: "insertSliderFocus 0s forwards",
+      animationComposition: "add",
+      outline: "2px solid var(--insert-slider-outline, token(borderColors.colorBorderPrimary))",
       outlineOffset: "2px",
-      pointerEvents: "none",
-      position: "fixed",
     },
     borderRadius: { base: "borderRadiusCircle" },
     height: { base: "sizeBase50" },

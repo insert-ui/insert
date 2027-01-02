@@ -20,10 +20,6 @@ import {
 
 const colors = lightTheme.backgroundColors;
 
-function focusRing(thumb: Element) {
-  return getComputedStyle(thumb, "::after");
-}
-
 test("visible or potentially visible endpoints require both translated labels", () => {
   type Field = { id: string };
 
@@ -164,7 +160,9 @@ test("track clicks move the thumb and focus follows it", async () => {
   await expect.element(field).toHaveFocus();
   await expect.element(field).toHaveValue("50");
   expect(computed(fill, "width")).toBe("88px");
-  expect(focusRing(thumb).boxShadow).toBe(resolve("box-shadow", lightTheme.boxShadows.shadowFocus));
+  expect(computed(thumb, "box-shadow")).toBe(
+    resolve("box-shadow", lightTheme.boxShadows.shadowFocus),
+  );
   await userEvent.keyboard("{ArrowLeft}");
   expect(computed(fill, "width")).toBe("44px");
 });
@@ -278,7 +276,7 @@ test("custom parts keep token categories, one input and right-to-left interactio
   await userEvent.click(bar);
   expect(document.activeElement).toBe(ref.current);
   expect(ref.current?.value).toBe("50");
-  expect(focusRing(handle).boxShadow).toBe(
+  expect(computed(handle, "box-shadow")).toBe(
     resolve("box-shadow", lightTheme.boxShadows.shadowFocus),
   );
   await userEvent.keyboard("{ArrowLeft}");
@@ -313,7 +311,7 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
             overflow="hidden"
             position="relative"
             ref={thumbRef}
-            style={{ boxShadow: "0 1px 2px red" }}
+            style={{ boxShadow: "0 1px 2px red", top: "4px" }}
             width="sizeBase80"
           />
         }
@@ -341,26 +339,24 @@ test("Tab paints the theme ring outside clipped thumbs with and without custom s
   expect(computed(square, "box-shadow")).toBe(inline);
   await userEvent.tab();
   await expect.element(page.getByRole("slider", { name: "Volume" })).toHaveFocus();
-  expect(focusRing(round).boxShadow).toBe(ring);
-  expect(focusRing(round).borderRadius).toBe(computed(round, "border-radius"));
-  expect(focusRing(round).width).toBe(computed(round, "width"));
-  expect(computed(round, "position")).toBe("static");
-  expect(computed(round, "box-shadow")).toBe(border);
+  expect(computed(round, "box-shadow")).toBe(`${border}, ${ring}`);
   await userEvent.tab();
   await expect.element(page.getByRole("slider", { name: "Scale" })).toHaveFocus();
-  expect(focusRing(round).boxShadow).toBe("none");
+  expect(computed(round, "box-shadow")).toBe(border);
   expect(root.querySelectorAll(".square")).toHaveLength(1);
   expect(thumbRef.current).toBe(square);
   expect(computed(square, "border-radius")).toBe("0px");
-  expect(focusRing(square).boxShadow).toBe(ring);
-  expect(focusRing(square).borderRadius).toBe(computed(square, "border-radius"));
-  expect(focusRing(square).width).toBe(computed(square, "width"));
   expect(computed(square, "position")).toBe("relative");
+  expect(computed(square, "top")).toBe("4px");
   expect(computed(square, "overflow")).toBe("hidden");
-  expect(computed(square, "box-shadow")).toBe(inline);
+  expect(computed(square, "box-shadow")).toBe(`${inline}, ${ring}`);
   await userEvent.tab();
-  expect(focusRing(plain).boxShadow).toBe(ring);
-  expect(focusRing(plain).outlineStyle).toBe("solid");
-  expect(focusRing(square).boxShadow).toBe("none");
+  expect(computed(plain, "box-shadow")).toBe(ring);
+  expect(computed(plain, "outline-style")).toBe("solid");
+  expect(computed(plain, "outline-color")).toBe("rgba(0, 0, 0, 0)");
+  plain.setAttribute("style", "animation: none");
+  expect(computed(plain, "outline-color")).toBe(
+    resolve("color", lightTheme.borderColors.colorBorderPrimary),
+  );
   expect(computed(square, "box-shadow")).toBe(inline);
 });
