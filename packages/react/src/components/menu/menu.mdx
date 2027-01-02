@@ -1,0 +1,149 @@
+# Menu
+
+Use a menu to offer related actions when there is little room for buttons.
+
+## About Menu
+
+Open **Actions you can take**. Each item can run a command, go to a page or
+open a submenu. Give each item one action. If you put another button or link
+inside an item, keyboard users cannot reach it.
+
+## Accessibility
+
+Give the trigger a clear name. Supply the menu name in `aria-label`. Use the
+language of the app for both. A native button opens the menu. React Aria
+manages focus, keyboard navigation and selection.
+
+- Press Enter or Space on the button to open the menu. Press either key on an item to activate it.
+- Press Up or Down to move between items. Focus skips disabled items, group labels and separators.
+- Type the start of a label to find an item. Supply `textValue` for a label with icons or other markup.
+- Press Escape to close the menu and return focus to its button.
+
+## Examples
+
+### Basic menu
+
+Open the menu and type **V**. Focus moves to the action that starts with “Vote”.
+
+### Menu with groups
+
+Group related items in a long menu. Give each group a visible label that
+makes sense on its own. Use a [decorative icon](../icon/icon.mdx) before
+the label if it helps people scan the list. Add a separator between groups
+and between a group and other items.
+
+### Menu with sub items
+
+Open **Code**. Move to **Preferences** and press Right to open the submenu.
+Press Down to skip **Extensions**. Press Left to return to **Preferences**.
+In a right-to-left layout, the horizontal arrow keys reverse direction.
+
+### Choosing a menu trigger
+
+Use the [Button](../button/button.mdx) sizes, variants and
+styles for the trigger. This reset button shows only an icon. Its title gives
+the button the accessible name “More options”.
+
+### Single select menu items
+
+Use radio items when one choice must persist. Choose **Bar chart** and
+reopen the menu. The check mark shows the current view. Choose **List**
+to replace it. **Pie chart** is unavailable.
+
+### Multi select menu items
+
+Use checkboxes for independent choices. Select **Bold** and **Italic**.
+Clear one and check that the other stays selected.
+
+### Menu Badge
+
+Use a [Badge](../badge/badge.mdx) when the current account or an agent's
+availability can change. Open **Change account** and choose an account.
+The badge shows the new name.
+
+### Performing actions
+
+Use `onAction` for a command such as switching from a grid to a list.
+**Perform Action** shows a message. Use `href` for navigation.
+**Go to new page** opens an external page in a new tab.
+
+### Composing menu items
+
+Use familiar words. Keep labels short, usually fewer than 20 characters.
+Use parallel forms such as “Edit” and “Copy”. Compare the default item
+with the destructive item. Reserve the destructive style for actions that
+can cause loss.
+
+Use [Media Object](../media-object/media-object.mdx) to place icons on
+either side of a label or to align a shortcut. A displayed shortcut does
+not register a key handler. See [Keyboard Key](../keyboard-key/keyboard-key.mdx)
+for disabled shortcuts and key combinations.
+
+## API
+
+[Install Insert and set up Panda](../../../README.md#install). Include
+the files that render menus in the Panda scan.
+
+```tsx
+import {
+  Button,
+  Menu,
+  MenuBadge,
+  MenuHeader,
+  MenuItem,
+  MenuSection,
+  MenuSeparator,
+  MenuTrigger,
+  SubmenuTrigger,
+} from "@insert-ui/react";
+import { Popover } from "react-aria-components/Popover";
+```
+
+### Preferences
+
+Put a Button and a Popover inside MenuTrigger. Put the Menu inside the
+Popover. The examples use a React Aria portal provider so the open menu
+inherits the local theme. Without a provider, overlays use the document body.
+
+### Open and position a menu
+
+MenuTrigger starts closed. Set `defaultOpen` to start open. To control it,
+pass `isOpen` and `onOpenChange`. A Popover positions the menu below the
+button at the start edge. Set `placement`, `offset` and `crossOffset` on
+Popover. Both offsets are in pixels. Set `shouldFlip={false}` to prevent
+a change of side when space is limited. Long menus scroll.
+
+MenuBadge accepts every [Badge variant](../badge/badge.mdx) and defaults
+to `default`. Supply the visible value as children and the button name as
+the required string `i18nButtonLabel`. MenuBadgeContent supplies the same
+value and button without the badge.
+
+### Items and groups
+
+Menu accepts MenuItem children or an `items` collection with a function
+that renders each item. MenuItem accepts children, an optional `isDisabled`
+flag and a `variant` of `default` or `destructive`. External links use
+`target="_blank"` and `rel="noreferrer noopener"`.
+
+Put the parent MenuItem and a second Popover inside SubmenuTrigger.
+Put the nested Menu inside that Popover. Set `delay` on SubmenuTrigger to
+change the hover delay in milliseconds.
+
+Use MenuSection to indent a group of items. Put a MenuHeader first for
+a visible label. MenuSeparator draws a horizontal rule.
+
+Set `selectionMode` on Menu or MenuSection. The default is `none`.
+Use `single` for radio items or `multiple` for checkboxes. Give each choice
+a unique string or number `id`. Set `defaultSelectedKeys` for initial
+choices. Closing the popover unmounts the menu. To keep choices across
+openings, store them in the app and pass `selectedKeys` and
+`onSelectionChange`. Use `shouldCloseOnSelect={false}` to keep the menu open.
+
+### Migrate from Paste
+
+- Replace MenuButton with [Button](../button/button.mdx) inside MenuTrigger. Replace `useMenuState` and state spreads with the trigger props above.
+- Replace SubMenuButton and custom `as` components with SubmenuTrigger. Use `href` for navigation and `onAction` for commands.
+- Replace MenuGroup and its `label` and `icon` props with MenuSection and MenuHeader. Put the icon beside the label. The section handles group styles.
+- Replace MenuItemRadio and MenuItemCheckbox with MenuItem. Use the parent selection mode and item IDs instead of `name` and `value`.
+- Replace `disabled` on menu items with `isDisabled`. Use [Box style props](../box/box.mdx), `className` and `style` instead of `element` and Paste styling helpers.
+- Insert removed the account-specific `subaccount` badge. Choose a variant that describes the account in your app.

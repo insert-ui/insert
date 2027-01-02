@@ -40,6 +40,8 @@ export * from "./components/screen-reader-only/index.ts";
 
 export * from "./components/separator/index.ts";
 
+export * from "./components/menu/index.ts";
+
 export * from "./components/select/index.ts";
 
 export * from "./components/date-picker/index.ts";
