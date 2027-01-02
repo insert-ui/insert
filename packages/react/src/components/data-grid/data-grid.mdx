@@ -1,0 +1,151 @@
+# Data Grid
+
+Use Data Grid to scan and work with a large set of records. Data Grid is in alpha. Its API can change.
+
+## About Data Grid
+
+Choose Data Grid when people need to sort columns, edit cells or select rows.
+For static data that needs no sorting, use the lighter [Table](../table/table.mdx).
+
+Data Grid adds keyboard navigation to Table. It can scroll horizontally on
+narrow screens. Combine it with other components to edit values, select rows
+and move between pages. In this striped directory, follow one row to match a
+name with a country, email address and phone number.
+
+## Accessibility
+
+### Semantics
+
+Data Grid uses a native HTML table so screen readers can associate each value
+with its headers. Give the table a name with `aria-label`. The table has
+`role="grid"`. Each `tr` has `role="row"`. Set `selected` on selectable rows
+to communicate `aria-selected`. Put `aria-sort` on the sorted column header.
+
+Use `DataGridHeader` for each column. If a cell identifies its row, use
+`<DataGridCell as="th" scope="row">`. For complex headings, use `id` and
+`headers` to associate the cells. Check that a screen reader announces the
+grid name, the correct headers, selection and sort direction.
+
+### Keyboard navigation
+
+In **navigation mode**, the whole grid has one Tab stop.
+
+- Press Tab to enter. Use the arrow keys to move between cells. In a right-to-left grid, Left moves to the next column.
+- Press Home or End for the first or last cell in the row. Hold Control with Home or End for the first or last cell in the grid.
+- Use Page Up and Page Down to move several rows at a time.
+- Press Tab to leave. Shift+Tab brings you back to the last cell you visited.
+- Press Enter for **actionable mode**. If the cell contains a control, focus moves to the first available control.
+
+In actionable mode, cells leave the Tab order and their controls regain their
+original Tab order. Use Tab and Shift+Tab to move between controls across
+the grid. Arrow keys now work inside the control. Press Escape to return to
+the containing cell. If a menu uses Escape to close, press Escape again to
+resume cell navigation.
+
+## Examples
+
+### Data grid with custom cell content
+
+Move to a first name and press Enter. Edit the [Input](../input/input.mdx),
+then press Tab to reach the last name, phone [Select](../select/select.mdx)
+and Options menu. Data Grid manages their Tab order. The menu uses React Aria
+Components directly.
+
+### Data grid with selectable rows
+
+Select a user to promote. The checkbox and the row highlight share the same
+state. The group uses native checkboxes. The header checkbox shows a mixed
+state when you select only some users. Use it to select or clear all rows.
+
+### Data grid with sortable columns
+
+Activate the sort button beside a heading. Activate it again to reverse
+the order. The app sorts the rows. Give `DataGridHeaderSort` the same
+`direction` as the header's `aria-sort`. Remove `aria-sort` from the previous
+header so only one column reports the current order.
+
+### Data grid with pagination
+
+Keep the list short so people can find their place. Start with ten rows per
+page. This example uses five so you can try both pages with ten users.
+Select a row, use [Pagination](../pagination/pagination.mdx) and come back.
+The selection stays with the user.
+
+### Data grid in a loading state
+
+Use a [Skeleton Loader](../skeleton-loader/skeleton-loader.mdx) in each
+cell to show where values will appear. A single spinner cannot show that
+layout. Announce loading once for the grid and hide the placeholders from
+screen readers.
+
+### Layouts
+
+Use the [Table layout examples](../table/table.mdx#examples) to set fixed
+or automatic column widths and control wrapping. Scroll this directory
+vertically and horizontally. The header stays at the top of the scroll region.
+Use one container for both axes so the sticky header follows that container.
+
+### Combined features
+
+Select a user and edit their phone number. Sort by last name, then change
+pages. Find the user again. The edit and selection stay with their email
+address even when their position changes.
+
+### Internationalization
+
+Translate the grid name and the text in each part. Use the three label props
+on `DataGridHeaderSort` to translate the icon's meaning. For example,
+`i18nAscendingLabel` supplies the ascending label. Sort by **Apellido** to
+check the Spanish label and direction.
+
+## Composition
+
+Use `DataGrid` for the table. Put `DataGridRow` in `DataGridHead`,
+`DataGridBody` and `DataGridFoot`. Put `DataGridHeaderSort` inside a
+`DataGridHeader`. Compose other controls in a `DataGridCell` so keyboard
+users can reach each task without tabbing through every row first.
+
+Test controls that change their own `tabIndex`. They can interfere with the
+grid's Tab order. React Aria manages focus entry into controls. The grid uses
+native table rows for cell movement. You do not need Reakit or composite state.
+
+### Displaying missing data
+
+- Leave a cell blank if the value is not ready, for example in a draft.
+- Show `0` for an active metric whose value is zero.
+- If the metric does not apply to the row, use `<abbr title="Not applicable">N/A</abbr>` so assistive technology can present the full meaning.
+
+### Errors
+
+Keep the row easy to scan. Show an icon alone or with a short message in the
+cell or in a popover on the icon. Put the full error and instructions to fix
+it in a popover, a side modal or a separate page.
+
+- For several errors in one row, show the count. Give details and a fix for each error.
+- For a column error, put an indicator near the header. Offer more information in a popover or another control.
+- If no data loads, replace the grid with an error empty state that explains how to retry.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install). Open
+**View TSX** for the public imports from `@insert-ui/react` and a striped
+grid with a footer. Each part exports a matching props type, such as
+`DataGridCellProps`. Use [Box style props](../box/box.mdx), responsive
+values, states, `className` and `style` to customize each part. Native events
+and refs reach the corresponding element. The optional `element` string
+sets `data-paste-element`. Names default to the part name in upper snake case,
+such as `DATA_GRID_HEADER_SORT`.
+
+### Table and sections
+
+- `DataGrid` requires children and an `aria-label` string. The role defaults to `grid`. Use `treegrid` only when your app supplies the hierarchy and expand or collapse behavior.
+- `variant` defaults to `default`. Use `borderless` to remove the outer border. `tableLayout` defaults to `auto`.
+- `striped`, `noWrap` and `scrollHorizontally` default to false. They highlight even rows, prevent line breaks and allow horizontal scrolling, respectively. As in Table, the wrapper receives `id`. The table receives the ref.
+- `DataGridHead`, `DataGridBody` and `DataGridFoot` require rows and render `thead`, `tbody` and `tfoot`. Set `stickyHeader` on the head to keep headings visible. It defaults to false.
+- `DataGridRow` requires children. Its optional boolean `selected` sets the highlight and selection state. Omit it for rows that cannot be selected.
+
+### Cells and sort buttons
+
+- `DataGridHeader` renders a `th` with `scope="col"`. `DataGridCell` defaults to `td` and accepts `as="th"`. Both accept `colSpan`, `width`, `whiteSpace` and `textAlign`. The default alignment is left.
+- `DataGridHeaderSort` requires a `direction` of type `SortDirection`. Use `onClick` to update the rows and direction. The button accepts `tabIndex` of 0 or -1. A value of -1 excludes it from the actionable Tab order.
+- For `ascending`, `i18nAscendingLabel` defaults to “Sort ascending”. For `descending`, `i18nDescendingLabel` defaults to “Sort descending”. For `none`, `i18nUnsortedLabel` defaults to “Unsorted”. The button announces label changes in a polite live region.
