@@ -181,3 +181,25 @@ export const MixedActions = meta.story({
     </ButtonGroup>
   ),
 });
+
+export const Responsive = meta.story({
+  render: () => (
+    <ButtonGroup aria-label="File actions" attached>
+      <Button
+        as="a"
+        display={{ base: "none", md: "inline-block" }}
+        href="#files"
+        variant="secondary"
+      >
+        Files
+      </Button>
+      <Button variant="secondary">Save</Button>
+      <Button as="a" href="#history" variant="secondary">
+        History
+      </Button>
+      <Button display={["inline-block", null, "none", "inline-block"]} variant="secondary">
+        Share
+      </Button>
+    </ButtonGroup>
+  ),
+});

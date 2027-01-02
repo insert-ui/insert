@@ -235,3 +235,31 @@ test("attached action styles allow consumer radius and layer overrides", () => {
   expect(computed(group.children[1]!, "border-start-start-radius")).toBe("12px");
   expect(layer(group.children[1]!)).toBe(70);
 });
+
+test.each(["ltr", "rtl"])("attached edges follow responsive actions in %s", async (dir) => {
+  const group = render(
+    <ButtonGroup aria-label="File" attached dir={dir}>
+      <Button as="a" display={{ base: "none", md: "inline-block" }} href="/files">
+        Files
+      </Button>
+      <Button>Save</Button>
+      <span hidden>More</span>
+      <Button as="a" href="/history">
+        History
+      </Button>
+      <Button display={["inline-block", null, "none", "inline-block"]}>Delete</Button>
+    </ButtonGroup>,
+  );
+
+  const [files, save, history, remove] = group.querySelectorAll("button, a");
+
+  for (const width of [399, 400, 1023, 1024, 1232, 800]) {
+    await page.viewport(width, 600);
+    const showFiles = width >= 1024;
+    const showDelete = width < 1024 || width >= 1232;
+    expect(computed(files!, "display")).toBe(showFiles ? "block" : "none");
+    expect(computed(remove!, "display")).toBe(showDelete ? "block" : "none");
+    expect(computed(save!, "border-start-start-radius")).toBe(showFiles ? "0px" : "8px");
+    expect(computed(history!, "border-end-end-radius")).toBe(showDelete ? "0px" : "8px");
+  }
+});

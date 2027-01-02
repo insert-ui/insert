@@ -69,7 +69,7 @@ const StyledAction = /* @__PURE__ */ styled(Box<typeof ActionElement>, buttonSty
 
 const StyledAnchor = /* @__PURE__ */ styled(Box<typeof AnchorElement>, buttonStyles);
 
-function isString(value: ReactNode): value is string {
+function isString(value: ReactNode | BoxProps["display"]): value is string {
   return typeof value === "string";
 }
 
@@ -244,9 +244,31 @@ function AnchorButton({
   );
 }
 
+const breakpoints = ["base", "sm", "md", "lg"] as const;
+
+function visibleAt(display: BoxProps["display"] | string): string | undefined {
+  if (!display || isString(display)) {
+    return display === "none" ? undefined : "base sm md lg";
+  }
+
+  let visible = true;
+
+  return breakpoints
+    .filter((name, index) => {
+      const value = Array.isArray(display) ? display[index] : display[name];
+
+      if (value != null) {
+        visible = value !== "none";
+      }
+
+      return visible;
+    })
+    .join(" ");
+}
+
 export function Button(props: ButtonProps): JSX.Element {
-  const display = props.style?.display ?? props.display;
-  const marker = display === "none" ? undefined : "";
+  const display = props.style?.display || props.display;
+  const marker = visibleAt(display);
 
   return props.as === "a" ? (
     <AnchorButton {...props} data-insert-button={marker} />
