@@ -32,13 +32,14 @@ Select the call type to check that the panel stays closed. Use the chevron to se
 
 ### Open by default
 
-Set `visible` to show the details on the first render. Select the chevron to hide them.
+Set `defaultExpanded` to show the details on the first render. Select the chevron to hide them.
 The button takes its name from the call type and date.
 
 ### State hook
 
-Use `useSummaryDetailState` when a parent needs to control the panel.
-Pass the state to `SummaryDetail` and replace its `toggle` action to wait for a response.
+Use React’s `useState` in the parent. Pass `isExpanded` to `SummaryDetail`.
+In `onExpandedChange`, wait for the response before you set the requested
+value. Use `isPending` to keep focus on the toggle during the request.
 Select the chevron. The label changes to “Please wait...” for half a second
 before the panel opens. Select it again to close the panel after the same delay.
 
@@ -59,30 +60,28 @@ All parts accept [Box style props](../box/box.mdx#api), responsive values, state
 The `element` prop sets `data-paste-element` for existing selectors.
 
 - [SummaryDetail](./summary-detail.tsx) renders a column with a `space40` gap.
-  The panel starts closed without animation. Set `visible` to start open.
-  Set `animated` to `true` for a 100 ms fade or give a duration in milliseconds.
-  Set `baseId` to supply the panel ID. Otherwise Insert generates it.
+  It takes the same [expansion props and render functions](../disclosure/disclosure.mdx#props-and-defaults)
+  as Disclosure. The panel starts closed without animation.
 - [SummaryDetailHeading](./summary-detail-heading.tsx) centers the items in a row with a `space40` gap.
 - [SummaryDetailHeadingContent](./summary-detail-heading-content.tsx) fills the available width.
   Insert assigns its ID and uses it for the toggle's `aria-labelledby`.
-- [SummaryDetailToggleButton](./summary-detail-toggle-button.tsx) renders a native button
-  with a decorative `sizeIcon30` chevron. An explicit `aria-label` takes precedence.
-  Set `disabled` to remove the toggle from the tab order and prevent activation.
-  An open panel stays open. Its actions remain available.
-- [SummaryDetailContent](./summary-detail-content.tsx) keeps its children mounted.
-  A closed panel stays hidden even with a custom display style.
-  Use `baseId` on the root or hook so the panel ID matches the button's `aria-controls`.
+- [SummaryDetailToggleButton](./summary-detail-toggle-button.tsx) renders a React Aria Button
+  with `slot="trigger"` and a decorative `sizeIcon30` chevron by default.
+  An explicit `aria-label` takes precedence. Set `isDisabled` to remove the toggle
+  from the tab order and prevent activation. An open panel and its actions stay available.
+- [SummaryDetailContent](./summary-detail-content.tsx) renders a React Aria DisclosurePanel.
+  It keeps its children mounted. Browsers that support `hidden="until-found"`
+  can open a closed panel to show a search match. Set `transition="opacity 100ms ease"`
+  for a fade.
 
-### useSummaryDetailState
+### Migrate from Paste or earlier Insert versions
 
-Import `useSummaryDetailState` from `@insert-ui/react`. It uses the
-[Disclosure state hook](../disclosure/disclosure.mdx#usedisclosurestate).
-Pass an optional `SummaryDetailInitialState` with `visible`, `baseId` and `animated`.
-When you supply `state`, its values take precedence over the root props.
-
-The returned `SummaryDetailStateReturn` includes those values and their setters,
-`setVisible`, `setBaseId` and `setAnimated`. Call `show()`, `hide()` or `toggle()` from another control.
-Read `animating` during a fade. Call `stopAnimation()` to finish it early.
+Replace `visible` with `defaultExpanded` and `disabled` with `isDisabled`.
+Replace `useSummaryDetailState` and the `state` prop with
+[controlled state](#state-hook). Use CSS `transition` instead of `animated`.
+Remove `baseId`. React Aria connects the button and panel.
+For unstyled parts, import `Disclosure`, `Button` and `DisclosurePanel`
+from `react-aria-components`. Set `slot="trigger"` on that Button.
 
 ### Attribution
 

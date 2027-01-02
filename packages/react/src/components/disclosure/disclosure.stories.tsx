@@ -2,7 +2,7 @@ import {
   Box,
   Button,
   Disclosure,
-  DisclosureContent,
+  DisclosurePanel,
   DisclosureHeading,
   type DisclosureVariants,
   Icon,
@@ -11,7 +11,6 @@ import {
   MediaObject,
   Stack,
   Truncate,
-  useDisclosureState,
 } from "@insert-ui/react";
 import IconPhone from "@tabler/icons-react/icons/IconPhone";
 import { useState } from "react";
@@ -25,11 +24,11 @@ function Examples({ variant }: { variant: DisclosureVariants }) {
       {(
         ["heading10", "heading20", "heading30", "heading40", "heading50", "heading60"] as const
       ).map((size, index) => (
-        <Disclosure key={size} variant={variant} visible={index % 2 === 0}>
+        <Disclosure defaultExpanded={index % 2 === 0} key={size} variant={variant}>
           <DisclosureHeading as="h2" variant={size}>
             Heading variant {size}
           </DisclosureHeading>
-          <DisclosureContent>Content for {size}</DisclosureContent>
+          <DisclosurePanel>Content for {size}</DisclosurePanel>
         </Disclosure>
       ))}
       <Disclosure variant={variant}>
@@ -38,7 +37,7 @@ function Examples({ variant }: { variant: DisclosureVariants }) {
           <br />
           Ut fermentum massa justo sit amet risus.
         </DisclosureHeading>
-        <DisclosureContent>More information</DisclosureContent>
+        <DisclosurePanel>More information</DisclosurePanel>
       </Disclosure>
     </Stack>
   );
@@ -51,17 +50,17 @@ export const Contained = meta.story({ render: () => <Examples variant="contained
 export const Disabled = meta.story({
   render: () => (
     <Stack gap="space70" orientation="vertical">
-      <Disclosure visible>
-        <DisclosureHeading as="h2" disabled variant="heading10">
+      <Disclosure defaultExpanded>
+        <DisclosureHeading as="h2" isDisabled variant="heading10">
           Account details
         </DisclosureHeading>
-        <DisclosureContent>Read only</DisclosureContent>
+        <DisclosurePanel>Read only</DisclosurePanel>
       </Disclosure>
       <Disclosure variant="contained">
-        <DisclosureHeading as="h2" disabled focusable variant="heading10">
+        <DisclosureHeading as="h2" isDisabled variant="heading10">
           Billing details
         </DisclosureHeading>
-        <DisclosureContent>Unavailable</DisclosureContent>
+        <DisclosurePanel>Unavailable</DisclosurePanel>
       </Disclosure>
     </Stack>
   ),
@@ -76,7 +75,7 @@ export const TruncatedHeader = meta.story({
             This is a really long header with truncation
           </Truncate>
         </DisclosureHeading>
-        <DisclosureContent>More information</DisclosureContent>
+        <DisclosurePanel>More information</DisclosurePanel>
       </Disclosure>
     </Box>
   ),
@@ -96,42 +95,47 @@ export const MediaObjectHeading = meta.story({
           </MediaBody>
         </MediaObject>
       </DisclosureHeading>
-      <DisclosureContent>It works!</DisclosureContent>
+      <DisclosurePanel>It works!</DisclosurePanel>
     </Disclosure>
   ),
 });
 
 function Delayed() {
-  const state = useDisclosureState({ animated: 100 });
+  const [expanded, setExpanded] = useState(false);
   const [waiting, setWaiting] = useState(false);
 
-  function toggle() {
+  function requestChange(next: boolean) {
     setWaiting(true);
     setTimeout(() => {
-      state.toggle();
+      setExpanded(next);
       setWaiting(false);
     }, 500);
   }
 
-  const label = state.visible ? "Hide with delay" : "Show with delay";
+  const label = expanded ? "Hide with delay" : "Show with delay";
 
   return (
-    <Disclosure state={{ ...state, toggle }} variant="contained">
-      <DisclosureHeading as="h2" disabled={waiting} focusable variant="heading20">
+    <Disclosure isExpanded={expanded} onExpandedChange={requestChange} variant="contained">
+      <DisclosureHeading as="h2" isPending={waiting} variant="heading20">
         {waiting ? "Please wait..." : label}
       </DisclosureHeading>
-      <DisclosureContent>Disclosure content</DisclosureContent>
+      <DisclosurePanel>Disclosure content</DisclosurePanel>
     </Disclosure>
   );
 }
 
-export const StateHook = meta.story({ render: () => <Delayed /> });
+export const DelayedResponse = meta.story({ render: () => <Delayed /> });
 
 function Custom() {
-  const state = useDisclosureState({ baseId: "delivery", visible: true });
+  const [expanded, setExpanded] = useState(true);
 
   return (
-    <Disclosure padding="space30" state={state} variant="contained">
+    <Disclosure
+      isExpanded={expanded}
+      onExpandedChange={setExpanded}
+      padding="space30"
+      variant="contained"
+    >
       <DisclosureHeading
         _hover={{ backgroundColor: "colorBackgroundWeakest" }}
         as="h2"
@@ -140,10 +144,10 @@ function Custom() {
       >
         Delivery options
       </DisclosureHeading>
-      <DisclosureContent display="flex" gap="space40" padding="space30">
-        <Button onPress={state.hide}>Close</Button>
+      <DisclosurePanel display="flex" gap="space40" padding="space30">
+        <Button onPress={() => setExpanded(false)}>Close</Button>
         <Button variant="secondary">Change address</Button>
-      </DisclosureContent>
+      </DisclosurePanel>
     </Disclosure>
   );
 }

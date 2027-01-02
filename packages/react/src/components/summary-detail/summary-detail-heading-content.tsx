@@ -10,7 +10,7 @@ export type SummaryDetailHeadingContentProps = Omit<SummaryDetailHeadingProps, "
 
 const Label = /* @__PURE__ */ styled(Box<"div">, {
   base: {
-    '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     minWidth: { base: "size0" },
     width: { base: "[100%]" },
   },

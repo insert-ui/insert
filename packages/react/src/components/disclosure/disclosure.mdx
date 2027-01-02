@@ -13,7 +13,7 @@ hide the passage.
 
 Keep links, buttons and other focusable elements out of `DisclosureHeading`.
 The heading contains a button. Assistive technology can announce the button
-without announcing the controls inside it. Put actions in `DisclosureContent`
+without announcing the controls inside it. Put actions in `DisclosurePanel`
 or beside the Disclosure.
 
 Use Tab to reach the button. Press Enter or Space to show or hide the
@@ -37,34 +37,32 @@ props work in both variants. The contained variant does not expose Card props.
 
 ### Controlling initial state
 
-Set `visible` to start with the section open. Omit it or set it to
-`false` to start closed. You can still toggle the section.
+Set `defaultExpanded` to start with the section open. Omit it to start
+closed. You can still toggle the section.
 
 ## Using state hooks
 
-Use [useDisclosureState](#usedisclosurestate) to set the initial state and
-keep the section in sync with your app. Pass the result to `state`.
-You can combine the returned values and actions with your own.
-When you supply `state`, Disclosure ignores its own `visible`, `baseId`
-and `animated` props. Pass these options to the hook instead.
+Use React’s `useState` to keep a section in sync with your app. Pass the
+current value to `isExpanded`. React Aria calls `onExpandedChange` with the
+requested value. The panel changes only when you update `isExpanded`.
+Choose either `defaultExpanded` or `isExpanded` for each section.
 
 ### Wait for a response
 
-To wait for an API response before showing the content, replace `toggle`.
-This example simulates the response with a half-second delay. Select
-the heading and watch the label while you wait.
+To wait for an API response, update the state when the request finishes.
+Select the heading. It shows “Please wait...” for half a second. The
+button keeps focus while `isPending` prevents another press.
 
 ### Toggle from another button
 
-Use the hook’s `visible` value and `toggle` action for the heading and a
-separate button. Set `animated` on the hook to fade the panel. Open the
-section with one button and close it with the other.
+Share the expanded value with a separate button. Open the section with
+one button and close it with the other. The panel fades in and out.
 
 ## States
 
 ### Disabled
 
-Set `disabled` on `DisclosureHeading` to prevent changes from the heading.
+Set `isDisabled` on `Disclosure` or `DisclosureHeading` to prevent changes from the heading.
 The open section stays open. Its content is still available.
 
 ## Composition notes
@@ -98,7 +96,7 @@ what happened to the message.
 Include the files that use Disclosure in Panda's scan.
 
 ```tsx
-import { Disclosure, DisclosureContent, DisclosureHeading } from "@insert-ui/react";
+import { Disclosure, DisclosurePanel, DisclosureHeading } from "@insert-ui/react";
 
 export function Example() {
   return (
@@ -106,7 +104,7 @@ export function Example() {
       <DisclosureHeading as="h2" variant="heading20">
         Disclosure Heading
       </DisclosureHeading>
-      <DisclosureContent>Disclosure content</DisclosureContent>
+      <DisclosurePanel>Disclosure content</DisclosurePanel>
     </Disclosure>
   );
 }
@@ -118,42 +116,38 @@ All three parts require `children`. Each accepts [Box style props](../box/box.md
 responsive values, states, `className` and `style`. Use a [theme](../../../README.md#themes)
 for shared values. The `element` prop sets `data-paste-element` for existing selectors.
 
-- [DisclosureProps](./disclosure.tsx) applies to the outer div. `variant`
-  accepts `default` or `contained`. The default is `default`. Content starts
-  closed and fades over 100 ms. Set `animated={false}` to skip the fade.
-  Set `baseId` to choose the panel ID. Otherwise Insert generates it.
-  When you migrate from Paste, move `id` from `DisclosureContent` to
-  `baseId` on `Disclosure` or its hook. The button uses this ID for
-  `aria-controls` and always has `type="button"`.
+- [DisclosureProps](./disclosure.tsx) applies to the outer div. Use
+  `variant="default"` or `variant="contained"`. The default is `default`.
+  A function child receives `isExpanded`, `isDisabled`, `isFocusVisibleWithin`
+  and `state`. For example, call `state.collapse()` from an action in the panel.
+  In a React Aria `DisclosureGroup`, `id` identifies the item.
 - [DisclosureHeadingProps](./disclosure-heading.tsx) requires `as` and
   `variant`. Use `h1` through `h6` for heading navigation. Use `heading10`
-  through `heading60` for size. The ref, events, attributes and styles
-  apply to the button. A disabled button leaves the tab order unless you
-  also set `focusable`. Both options default to false.
-- [DisclosureContentProps](./disclosure-content.tsx) applies to the panel
-  div. It keeps its children mounted. A closed panel stays hidden even
-  with a custom display style. The default padding is `space50`.
+  through `heading60` for size. The ref, events, attributes and styles apply
+  to the React Aria Button. It uses `slot="trigger"` by default. Use
+  `onPress` to handle a press and `onExpandedChange` to respond to expansion.
+- [DisclosurePanelProps](./disclosure-panel.tsx) applies to the panel div.
+  Its role is `group` by default. Use `role="region"` for a landmark.
+  The panel keeps its children mounted. Its default padding is `space50`.
+  The 100 ms fade respects reduced motion. Set `transition="none"` to skip it.
 
-Use `hidden={false}` to let Disclosure control visibility. Use `hidden`
-to hide the panel even when the section is open. With `hidden="until-found"`,
-the browser can reveal a search match in an open section. React sends a
-boolean `hidden` attribute in the server HTML. Browser search can find the
-panel after hydration, when Insert restores `until-found`.
+React Aria connects the button and panel. After hydration it sets
+`hidden="until-found"` on closed panels. Browsers that support this value
+can open a panel to show a search match. A custom `display` does not
+expose the closed content.
 
-### useDisclosureState
+### Migrate from Paste or earlier Insert versions
 
-Import `useDisclosureState` from `@insert-ui/react`. It provides the state
-controls that Paste exposed through its Reakit disclosure primitive.
-Insert uses React Aria for button interactions.
+Replace `DisclosureContent` with `DisclosurePanel`. Replace `visible` with
+`defaultExpanded` for the initial state. Replace `useDisclosureState` and
+the `state` prop with [controlled state](#using-state-hooks). Use CSS
+`transition` instead of `animated` and let React Aria assign the IDs
+instead of setting `baseId`. Remove manual `hidden="until-found"` handling.
 
-Pass an optional `DisclosureInitialState` with `baseId`, `visible` and
-`animated`. The hook starts closed without animation. Set `animated` to
-`true` for the standard fade or give a duration in milliseconds.
-
-The returned `DisclosureStateReturn` includes those values, `setBaseId`,
-`setVisible` and `setAnimated`. Call `show()`, `hide()` or `toggle()`.
-During a transition, `animating` is true. The panel calls `stopAnimation()`
-at the end. Call it yourself to finish early.
+Replace `disabled` with `isDisabled`. Disabled buttons leave the tab order.
+Remove `focusable`. For an action in progress, use `isPending` to keep focus.
+For unstyled parts, import `Disclosure`, `Button` and `DisclosurePanel`
+from `react-aria-components`. Set `slot="trigger"` on that Button.
 
 ### Attribution
 
