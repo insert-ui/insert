@@ -9,24 +9,25 @@ import { Box, type BoxProps } from "../box/index.ts";
 import { Button } from "../button/index.ts";
 import { Icon } from "../icon/index.ts";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
-import { Tooltip, useTooltipState } from "../tooltip/index.ts";
+import { Tooltip, TooltipTrigger } from "../tooltip/index.ts";
 import { highlight, type Language } from "./highlight.tsx";
 
 export type CodeBlockProps = Omit<BoxProps, "as" | "children" | "dangerouslySetInnerHTML"> & {
   code: string;
   copyTextFormatter?: (code: string) => string;
   element?: string;
-  externalLink?: string;
-  i18nCopyLabelAfter?: string;
-  i18nCopyLabelBefore?: string;
-  i18nCopyLabelError?: string;
-  i18nLinkLabel?: string;
+  i18nCopyLabelAfter: string;
+  i18nCopyLabelBefore: string;
+  i18nCopyLabelError: string;
   language: Language;
   maxLines?: number;
   showLineNumbers?: boolean;
   variant?: "single-line" | "multi-line";
   wrapLines?: boolean;
-};
+} & (
+    | { externalLink: string; i18nLinkLabel: string }
+    | { externalLink?: never; i18nLinkLabel?: never }
+  );
 
 const styles = /* @__PURE__ */ cva({
   base: {
@@ -62,9 +63,9 @@ function CopyButton({
   code,
   copyTextFormatter,
   element,
-  i18nCopyLabelAfter = "Copied!",
-  i18nCopyLabelBefore = "Copy code block",
-  i18nCopyLabelError = "Copy failed. Select and copy the code manually.",
+  i18nCopyLabelAfter,
+  i18nCopyLabelBefore,
+  i18nCopyLabelError,
 }: Pick<
   CodeBlockProps,
   | "code"
@@ -74,7 +75,7 @@ function CopyButton({
   | "i18nCopyLabelBefore"
   | "i18nCopyLabelError"
 >): JSX.Element {
-  const tooltip = useTooltipState();
+  const [isOpen, setOpen] = useState(false);
   const [feedback, setFeedback] = useState<string>();
   const timer = useRef<number>(undefined);
 
@@ -89,7 +90,7 @@ function CopyButton({
     }
 
     if (target.matches(":focus, :hover")) {
-      tooltip.show();
+      setOpen(true);
     }
 
     window.clearTimeout(timer.current);
@@ -99,7 +100,7 @@ function CopyButton({
   const label = feedback ?? i18nCopyLabelBefore;
 
   return (
-    <Tooltip state={tooltip} text={label}>
+    <TooltipTrigger isOpen={isOpen} onOpenChange={setOpen}>
       <Button
         data-element={element}
         onPress={({ target }) => void copy(target)}
@@ -109,7 +110,8 @@ function CopyButton({
         <Icon decorative icon={IconCopy} />
         <ScreenReaderOnly aria-live="polite">{label}</ScreenReaderOnly>
       </Button>
-    </Tooltip>
+      <Tooltip>{label}</Tooltip>
+    </TooltipTrigger>
   );
 }
 
@@ -121,7 +123,7 @@ export function CodeBlock({
   i18nCopyLabelAfter,
   i18nCopyLabelBefore,
   i18nCopyLabelError,
-  i18nLinkLabel = "Open code block in new page",
+  i18nLinkLabel,
   language,
   maxLines,
   showLineNumbers,
@@ -149,7 +151,7 @@ export function CodeBlock({
           i18nCopyLabelError={i18nCopyLabelError}
         />
         {externalLink && (
-          <Tooltip text={i18nLinkLabel}>
+          <TooltipTrigger>
             <Button
               as="a"
               data-element={element + "_EXTERNAL_LINK"}
@@ -161,7 +163,8 @@ export function CodeBlock({
               <Icon decorative icon={IconExternalLink} />
               <ScreenReaderOnly>{i18nLinkLabel}</ScreenReaderOnly>
             </Button>
-          </Tooltip>
+            <Tooltip>{i18nLinkLabel}</Tooltip>
+          </TooltipTrigger>
         )}
       </Box>
       <Box

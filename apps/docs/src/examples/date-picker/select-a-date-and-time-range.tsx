@@ -1,6 +1,21 @@
-import { Box, DatePicker, HelpText, Icon, Input, Label, Stack, TimePicker } from "@insert-ui/react";
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
+import { Label as FieldLabel } from "react-aria-components/Label";
+import {
+  Box,
+  DatePicker,
+  HelpText,
+  Icon,
+  Combobox,
+  ComboboxInput,
+  ComboboxPopover,
+  ComboboxListbox,
+  ComboboxListboxOption,
+  Label,
+  Stack,
+  TimePicker,
+} from "@insert-ui/react";
 import IconCalendar from "@tabler/icons-react/icons/IconCalendar";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useRef, useId, useState, useSyncExternalStore } from "react";
 
 const subscribeToNothing = () => () => {};
 
@@ -15,6 +30,8 @@ export default function DateTimeRange() {
   const [range, setRange] = useState("");
   const [start, setStart] = useState("");
 
+  const container = useRef<HTMLDivElement>(null);
+
   return (
     <Stack
       as="form"
@@ -22,23 +39,35 @@ export default function DateTimeRange() {
       onSubmit={(event) => event.preventDefault()}
       orientation="vertical"
     >
-      <Box>
-        <Label htmlFor={id}>Date range</Label>
-        <Input
-          disabled={!hydrated}
-          id={id}
-          insertAfter={<Icon decorative icon={IconCalendar} />}
-          list={id + "-options"}
-          name="range"
-          onChange={(event) => setRange(event.currentTarget.value)}
-          value={range}
-        />
-        <datalist id={id + "-options"}>
-          <option value="Last 7 days" />
-          <option value="Last 30 days" />
-          <option value="Last 6 months" />
-          <option value="Custom" />
-        </datalist>
+      <Box ref={container}>
+        <UNSAFE_PortalProvider getContainer={() => container.current}>
+          <Combobox
+            allowsCustomValue
+            inputValue={range}
+            isDisabled={!hydrated}
+            name="range"
+            onInputChange={setRange}
+          >
+            <Box
+              as={FieldLabel}
+              display="block"
+              fontWeight="fontWeightMedium"
+              marginBottom="space20"
+            >
+              Date range
+            </Box>
+            <ComboboxInput insertAfter={<Icon decorative icon={IconCalendar} />} />
+            <ComboboxPopover>
+              <ComboboxListbox>
+                {["Last 7 days", "Last 30 days", "Last 6 months", "Custom"].map((option) => (
+                  <ComboboxListboxOption id={option} key={option}>
+                    {option}
+                  </ComboboxListboxOption>
+                ))}
+              </ComboboxListbox>
+            </ComboboxPopover>
+          </Combobox>
+        </UNSAFE_PortalProvider>
       </Box>
       {range === "Custom" && (
         <>

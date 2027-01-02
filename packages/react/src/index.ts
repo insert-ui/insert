@@ -6,6 +6,10 @@ export * from "./components/avatar/index.ts";
 
 export * from "./components/badge/index.ts";
 
+export * from "./components/status-badge/index.ts";
+
+export * from "./components/status-menu/index.ts";
+
 export * from "./components/alert/index.ts";
 
 export * from "./components/box/index.ts";
@@ -15,6 +19,8 @@ export * from "./components/aspect-ratio/index.ts";
 export * from "./components/input-box/index.ts";
 
 export * from "./components/input/index.ts";
+
+export * from "./components/combobox/index.ts";
 
 export * from "./components/display-pill-group/index.ts";
 
@@ -145,6 +151,8 @@ export * from "./components/tabs/index.ts";
 export * from "./components/footnote/index.ts";
 
 export * from "./components/side-modal/index.ts";
+
+export * from "./components/side-panel/index.ts";
 
 export * from "./components/display-heading/index.ts";
 

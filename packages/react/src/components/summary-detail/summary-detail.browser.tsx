@@ -12,7 +12,6 @@ import {
   SummaryDetailHeadingContent,
   SummaryDetailToggleButton,
   SummaryDetailContent,
-  useSummaryDetailState,
 } from "./index.ts";
 
 test("the heading and link stay independent of the labelled toggle", async () => {
@@ -24,7 +23,7 @@ test("the heading and link stay independent of the labelled toggle", async () =>
   const press = vi.fn();
 
   const root = render(
-    <SummaryDetail baseId="call">
+    <SummaryDetail>
       <SummaryDetailHeading ref={row}>
         <SummaryDetailToggleButton onClick={click} onPress={press} ref={trigger} />
         <SummaryDetailHeadingContent ref={label}>
@@ -52,9 +51,9 @@ test("the heading and link stay independent of the labelled toggle", async () =>
   });
   expect(trigger.current).toHaveAccessibleName("Inbound call View transcript");
   expect(trigger.current).toHaveAttribute("aria-labelledby", label.current?.id);
-  expect(trigger.current).toHaveAttribute("aria-controls", "call");
-  expect(panel.current).toHaveAttribute("id", "call");
-  expect(panel.current).not.toBeVisible();
+  expect(trigger.current).toHaveAttribute("aria-controls", panel.current?.id);
+
+  expect(panel.current).toHaveAttribute("hidden", "until-found");
   await page.getByRole("heading", { level: 3, name: "Inbound call" }).click();
   expect(trigger.current).toHaveAttribute("aria-expanded", "false");
   await userEvent.tab({ shift: true });
@@ -72,14 +71,13 @@ test("the heading and link stay independent of the labelled toggle", async () =>
   expect(panel.current).toBeVisible();
   await userEvent.tab({ shift: true });
   await userEvent.keyboard("[Space]");
-  expect(panel.current).not.toBeVisible();
+  expect(panel.current).toHaveAttribute("hidden", "until-found");
   expect(trigger.current).toHaveFocus();
   expect(click).toHaveBeenCalledTimes(2);
   expect(press).toHaveBeenCalledTimes(2);
 });
 
 function Controlled() {
-  const state = useSummaryDetailState({ baseId: "controlled" });
   const [visible, setVisible] = useState(false);
 
   function toggle() {
@@ -87,7 +85,7 @@ function Controlled() {
   }
 
   return (
-    <SummaryDetail baseId="ignored" state={{ ...state, toggle, visible }} visible>
+    <SummaryDetail isExpanded={visible} onExpandedChange={setVisible}>
       <SummaryDetailContent display="flex">
         <Button onPress={toggle}>Close</Button>
       </SummaryDetailContent>
@@ -104,15 +102,15 @@ test("controlled state wins and focus returns only when the closing panel contai
   render(<Controlled />);
   const toggle = page.getByRole("button", { name: "Call details" });
   expect(toggle.element()).not.toHaveAttribute("aria-labelledby");
-  expect(toggle.element()).toHaveAttribute("aria-controls", "controlled");
+  const panel = document.getElementById(toggle.element().getAttribute("aria-controls") ?? "");
   expect(toggle.element()).toHaveAttribute("aria-expanded", "false");
   await toggle.click();
   await page.getByRole("button", { name: "Close" }).click();
   await expect.element(toggle).toHaveFocus();
-  expect(document.getElementById("controlled")).not.toBeVisible();
+  expect(panel).toHaveAttribute("hidden", "until-found");
   const external = page.getByRole("button", { name: "External" });
   await external.click();
-  expect(document.getElementById("controlled")).toBeVisible();
+  expect(panel).toBeVisible();
   await external.click();
   await expect.element(external).toHaveFocus();
 });
@@ -120,9 +118,9 @@ test("controlled state wins and focus returns only when the closing panel contai
 test("a disabled toggle leaves the open panel and its actions available", async () => {
   const action = vi.fn();
   render(
-    <SummaryDetail visible>
+    <SummaryDetail defaultExpanded>
       <SummaryDetailHeading>
-        <SummaryDetailToggleButton disabled />
+        <SummaryDetailToggleButton isDisabled />
         <SummaryDetailHeadingContent>Notes</SummaryDetailHeadingContent>
       </SummaryDetailHeading>
       <SummaryDetailContent>
@@ -143,7 +141,7 @@ test("custom styles and element names apply to each part", async () => {
   const ref = createRef<HTMLDivElement>();
 
   const root = render(
-    <SummaryDetail element="CALL" ref={ref} rowGap="space0" visible>
+    <SummaryDetail defaultExpanded element="CALL" ref={ref} rowGap="space0">
       <SummaryDetailHeading columnGap="space0" element="ROW">
         <SummaryDetailToggleButton
           _hover={{ backgroundColor: "colorBackgroundStrong" }}
@@ -192,7 +190,7 @@ test("display styles cannot expose hidden parts", () => {
     </SummaryDetail>,
   );
 
-  for (const part of [root, ...root.querySelectorAll("[hidden]")]) {
+  for (const part of [root, ...root.querySelectorAll('[hidden=""]')]) {
     expect(computed(part, "display"), part.getAttribute("data-paste-element") ?? "").toBe("none");
   }
 });
@@ -202,10 +200,10 @@ test("responsive overrides keep the base layout and unrelated hover styles", asy
 
   const root = render(
     <SummaryDetail
+      defaultExpanded
       display={{ md: "grid" }}
       flexDirection={{ md: "row" }}
       rowGap={{ md: "space60" }}
-      visible
     >
       <SummaryDetailHeading columnGap={{ md: "space0" }}>
         <SummaryDetailToggleButton _hover={{ color: "colorText" }} width={{ md: "sizeIcon50" }} />
@@ -253,7 +251,7 @@ test.each(["colorTextWeaker", "colorText"] as const)(
         <SummaryDetailHeading>
           <SummaryDetailToggleButton
             _disabled={color === "colorText" ? { color: "colorText" } : undefined}
-            disabled
+            isDisabled
           />
           <SummaryDetailHeadingContent>History</SummaryDetailHeadingContent>
         </SummaryDetailHeading>
@@ -270,3 +268,21 @@ test.each(["colorTextWeaker", "colorText"] as const)(
     expect(toggle.element()).toHaveStyle({ backgroundColor: "rgba(0, 0, 0, 0)" });
   },
 );
+
+test("a translated Timeline label overrides the timestamp and identifies the panel", async () => {
+  render(
+    <SummaryDetail>
+      <SummaryDetailHeading columnGap="space10">
+        <SummaryDetailToggleButton aria-label="Afficher les détails" slot="trigger" />
+        <SummaryDetailHeadingContent>Hier à 14 h</SummaryDetailHeadingContent>
+      </SummaryDetailHeading>
+      <SummaryDetailContent>Appel entrant</SummaryDetailContent>
+    </SummaryDetail>,
+  );
+  const trigger = page.getByRole("button", { name: "Afficher les détails" });
+  await expect.element(page.getByText("Hier à 14 h")).toBeVisible();
+  await trigger.click();
+  await expect
+    .element(page.getByRole("group", { name: "Afficher les détails" }))
+    .toHaveTextContent("Appel entrant");
+});

@@ -1,7 +1,7 @@
 import IconCircleCheck from "@tabler/icons-react/icons/IconCircleCheck";
 import {
   Disclosure,
-  DisclosureContent,
+  DisclosurePanel,
   DisclosureHeading,
   Icon,
   MediaBody,
@@ -12,7 +12,7 @@ import {
 
 export default function SuccessfulSend() {
   return (
-    <Disclosure variant="contained" visible>
+    <Disclosure defaultExpanded variant="contained">
       <DisclosureHeading as="h2" variant="heading30">
         <MediaObject verticalAlign="center">
           <MediaBody>
@@ -31,7 +31,7 @@ export default function SuccessfulSend() {
           </MediaFigure>
         </MediaObject>
       </DisclosureHeading>
-      <DisclosureContent>Your message was sent successfully.</DisclosureContent>
+      <DisclosurePanel>Your message was sent successfully.</DisclosurePanel>
     </Disclosure>
   );
 }

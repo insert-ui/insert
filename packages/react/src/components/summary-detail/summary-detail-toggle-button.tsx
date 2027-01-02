@@ -1,34 +1,22 @@
 "use client";
 
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
-import { type JSX, useContext, useMemo } from "react";
-import { mergeRefs } from "react-aria/mergeRefs";
+import { type JSX, useContext } from "react";
+import { DisclosureStateContext } from "react-aria-components/Disclosure";
+import { TriggerButton, type TriggerProps } from "../disclosure/disclosure-trigger.tsx";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box } from "../box/index.ts";
-import { ActionElement } from "../button/button-element.tsx";
-import type { ButtonProps } from "../button/index.ts";
-import { useDisclosureContext } from "../disclosure/disclosure.tsx";
 import { Icon } from "../icon/index.ts";
 import { SummaryLabelContext } from "./summary-detail.tsx";
 
-export type SummaryDetailToggleButtonProps = Omit<
-  Extract<ButtonProps, { as?: "button" }>,
-  | "aria-controls"
-  | "aria-expanded"
-  | "as"
-  | "children"
-  | "fullWidth"
-  | "loading"
-  | "size"
-  | "type"
-  | "variant"
-> & { "aria-controls"?: never; "aria-expanded"?: never; children?: never; element?: string };
+export type SummaryDetailToggleButtonProps = TriggerProps;
 
-const Toggle = /* @__PURE__ */ styled(Box<typeof ActionElement>, {
+const Toggle = /* @__PURE__ */ styled(Box<typeof TriggerButton>, {
   base: {
     _disabled: { color: { base: "colorTextWeaker" }, cursor: { base: "not-allowed" } },
     _focus: { boxShadow: { base: "shadowFocus" } },
     _hover: { backgroundColor: { base: "colorBackground" } },
+    '&[hidden]:not([hidden="until-found" i])': { display: "none!" },
     alignItems: { base: "center" },
     appearance: { base: "none" },
     background: { base: "none" },
@@ -51,45 +39,37 @@ const Toggle = /* @__PURE__ */ styled(Box<typeof ActionElement>, {
 });
 
 export function SummaryDetailToggleButton({
+  children,
+  className,
   element = "SUMMARY_DETAIL_TOGGLE_BUTTON",
-  onPress,
-  ref,
   ...props
 }: SummaryDetailToggleButtonProps): JSX.Element {
   const labelId = useContext(SummaryLabelContext);
-  const { state, trigger } = useDisclosureContext();
-  const buttonRef = useMemo(() => mergeRefs(trigger, ref), [trigger, ref]);
+  const expanded = useContext(DisclosureStateContext)?.isExpanded;
 
   return (
     <Toggle
       {...props}
-      aria-controls={state.baseId}
-      aria-expanded={state.visible}
       aria-labelledby={props["aria-label"] ? undefined : (props["aria-labelledby"] ?? labelId)}
-      as={ActionElement}
+      as={TriggerButton}
+      buttonClassName={className}
       data-paste-element={element}
-      isPending={false}
-      onPress={(event) => {
-        state.toggle();
-        onPress?.(event);
-      }}
-      ref={buttonRef}
-      style={props.hidden ? { ...props.style, display: "none" } : props.style}
-      type="button"
     >
-      <Box
-        as="span"
-        data-paste-element={element + "_ICON_WRAPPER"}
-        display="flex"
-        transform={state.visible ? "rotate(90deg)" : "rotate(0deg)"}
-      >
-        <Icon
-          data-paste-element={element + "_ICON"}
-          decorative
-          icon={IconChevronRight}
-          size="sizeIcon30"
-        />
-      </Box>
+      {children ?? (
+        <Box
+          as="span"
+          data-paste-element={element + "_ICON_WRAPPER"}
+          display="flex"
+          transform={expanded ? "rotate(90deg)" : "rotate(0deg)"}
+        >
+          <Icon
+            data-paste-element={element + "_ICON"}
+            decorative
+            icon={IconChevronRight}
+            size="sizeIcon30"
+          />
+        </Box>
+      )}
     </Toggle>
   );
 }

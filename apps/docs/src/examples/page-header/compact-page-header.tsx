@@ -12,7 +12,7 @@ import {
   PageHeaderInPageNavigation,
   PageHeaderMeta,
   PageHeaderPrefix,
-  Text,
+  StatusBadge,
 } from "@insert-ui/react";
 import IconDots from "@tabler/icons-react/icons/IconDots";
 import IconUser from "@tabler/icons-react/icons/IconUser";
@@ -43,15 +43,7 @@ export default function CompactExample() {
           </PageHeaderActions>
           <PageHeaderMeta>
             Customer since June 11, 2009
-            <Text
-              as="span"
-              backgroundColor="colorBackgroundSuccessWeakest"
-              borderRadius="borderRadius20"
-              color="colorText"
-              paddingX="space20"
-            >
-              Online
-            </Text>
+            <StatusBadge variant="ConnectivityAvailable">Online</StatusBadge>
           </PageHeaderMeta>
         </PageHeaderDetails>
         <PageHeaderInPageNavigation>

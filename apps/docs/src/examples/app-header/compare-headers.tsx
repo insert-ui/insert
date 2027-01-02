@@ -1,5 +1,73 @@
-import { Box, Button, Input, Label, Option, Select, Text } from "@insert-ui/react";
-import { useId, useState, useSyncExternalStore } from "react";
+import {
+  Box,
+  Button,
+  Combobox,
+  ComboboxInput,
+  ComboboxListbox,
+  ComboboxListboxOption,
+  ComboboxPopover,
+  Label,
+  Menu,
+  MenuItem,
+  MenuTrigger,
+  Option,
+  Popover,
+  Select,
+  StatusMenuBadge,
+  StatusMenuItemChild,
+  Text,
+} from "@insert-ui/react";
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
+import { useRef, useId, useState, useSyncExternalStore } from "react";
+
+const choices = [
+  { id: "ConnectivityAvailable", label: "Available" },
+  { id: "ConnectivityBusy", label: "Busy" },
+  { id: "ConnectivityUnavailable", label: "Unavailable" },
+  { id: "ConnectivityNeutral", label: "Neutral" },
+  { id: "ConnectivityOffline", label: "Offline" },
+] as const;
+
+function Availability({ disabled }: { disabled: boolean }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState<(typeof choices)[number]>(choices[0]);
+
+  return (
+    <Box ref={container}>
+      <UNSAFE_PortalProvider getContainer={() => container.current}>
+        <MenuTrigger>
+          <StatusMenuBadge
+            disabled={disabled}
+            i18nButtonLabel="Change availability"
+            variant={current.id}
+          >
+            {current.label}
+          </StatusMenuBadge>
+          <Popover>
+            <Menu
+              disallowEmptySelection
+              onSelectionChange={(keys) => {
+                const selected = choices.find((choice) => keys !== "all" && keys.has(choice.id));
+
+                if (selected) {
+                  setCurrent(selected);
+                }
+              }}
+              selectedKeys={[current.id]}
+              selectionMode="single"
+            >
+              {choices.map(({ id, label }) => (
+                <MenuItem id={id} key={id} textValue={label}>
+                  <StatusMenuItemChild variant={id}>{label}</StatusMenuItemChild>
+                </MenuItem>
+              ))}
+            </Menu>
+          </Popover>
+        </MenuTrigger>
+      </UNSAFE_PortalProvider>
+    </Box>
+  );
+}
 
 const subscribeToNothing = () => () => {};
 
@@ -15,6 +83,8 @@ export default function CompareHeaders() {
   const [message, setMessage] = useState("");
   const consoleApp = configuration === "Twilio Console";
   const segment = configuration === "Twilio Segment";
+
+  const container = useRef<HTMLDivElement>(null);
 
   return (
     <Box backgroundColor="colorBackgroundBody" padding="space40">
@@ -87,15 +157,7 @@ export default function CompareHeaders() {
             </>
           ) : (
             <>
-              <Box minWidth="size0">
-                <Select aria-label="Availability" id={id + "-availability"}>
-                  {["Available", "Busy", "Unavailable", "Neutral", "Offline"].map((status) => (
-                    <Option key={status} value={status}>
-                      {status}
-                    </Option>
-                  ))}
-                </Select>
-              </Box>
+              <Availability disabled={!hydrated} />
               <Text as="span">3h 50min</Text>
             </>
           )}
@@ -110,18 +172,21 @@ export default function CompareHeaders() {
           minWidth="size0"
         >
           {(consoleApp || segment) && (
-            <Box minWidth="size0">
-              <Input
-                aria-label="Search application"
-                id={id + "-search"}
-                list={id + "-pages"}
-                placeholder="Search"
-                type="search"
-              />
-              <datalist id={id + "-pages"}>
-                <option value="Settings" />
-                <option value="Support" />
-              </datalist>
+            <Box minWidth="size0" ref={container}>
+              <UNSAFE_PortalProvider getContainer={() => container.current}>
+                <Combobox allowsCustomValue aria-label="Search application">
+                  <ComboboxInput placeholder="Search" />
+                  <ComboboxPopover>
+                    <ComboboxListbox>
+                      {["Settings", "Support"].map((option) => (
+                        <ComboboxListboxOption id={option} key={option}>
+                          {option}
+                        </ComboboxListboxOption>
+                      ))}
+                    </ComboboxListbox>
+                  </ComboboxPopover>
+                </Combobox>
+              </UNSAFE_PortalProvider>
             </Box>
           )}
           {consoleApp && (

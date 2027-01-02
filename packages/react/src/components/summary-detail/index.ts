@@ -13,9 +13,3 @@ export {
 } from "./summary-detail-toggle-button.tsx";
 
 export { SummaryDetailContent, type SummaryDetailContentProps } from "./summary-detail-content.tsx";
-
-export {
-  useDisclosureState as useSummaryDetailState,
-  type DisclosureInitialState as SummaryDetailInitialState,
-  type DisclosureStateReturn as SummaryDetailStateReturn,
-} from "../disclosure/index.ts";

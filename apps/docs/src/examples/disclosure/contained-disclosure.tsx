@@ -1,4 +1,4 @@
-import { Disclosure, DisclosureContent, DisclosureHeading, Stack } from "@insert-ui/react";
+import { Disclosure, DisclosurePanel, DisclosureHeading, Stack } from "@insert-ui/react";
 
 export default function ContainedDisclosure() {
   return (
@@ -7,37 +7,37 @@ export default function ContainedDisclosure() {
         <DisclosureHeading as="h2" variant="heading10">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Content</DisclosureContent>
+        <DisclosurePanel>Content</DisclosurePanel>
       </Disclosure>
       <Disclosure variant="contained">
         <DisclosureHeading as="h2" variant="heading20">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Content</DisclosureContent>
+        <DisclosurePanel>Content</DisclosurePanel>
       </Disclosure>
       <Disclosure variant="contained">
         <DisclosureHeading as="h2" variant="heading30">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Content</DisclosureContent>
+        <DisclosurePanel>Content</DisclosurePanel>
       </Disclosure>
       <Disclosure variant="contained">
         <DisclosureHeading as="h2" variant="heading40">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Content</DisclosureContent>
+        <DisclosurePanel>Content</DisclosurePanel>
       </Disclosure>
       <Disclosure variant="contained">
         <DisclosureHeading as="h2" variant="heading50">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Content</DisclosureContent>
+        <DisclosurePanel>Content</DisclosurePanel>
       </Disclosure>
       <Disclosure variant="contained">
         <DisclosureHeading as="h2" variant="heading60">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Content</DisclosureContent>
+        <DisclosurePanel>Content</DisclosurePanel>
       </Disclosure>
     </Stack>
   );
