@@ -1,4 +1,4 @@
-import { Box, Button, Card, Icon, Paragraph, Separator, Stack, Text } from "@insert-ui/react";
+import { Box, Button, Card, Heading, Icon, Paragraph, Separator, Stack } from "@insert-ui/react";
 import IconBrandTwilio from "@tabler/icons-react/icons/IconBrandTwilio";
 import IconCheck from "@tabler/icons-react/icons/IconCheck";
 import IconUserCircle from "@tabler/icons-react/icons/IconUserCircle";
@@ -34,15 +34,16 @@ export default function ComparePlans() {
                 <Icon decorative icon={IconUserCircle} size="sizeIcon90" />
                 {!free && <Icon decorative icon={IconUserCircle} size="sizeIcon90" />}
               </Box>
-              <Text
+              <Heading
                 as="h4"
                 fontSize="fontSize50"
                 fontWeight="fontWeightBold"
-                lineHeight="lineHeight60"
+                letterSpacing="normal"
                 marginBottom="space30"
+                variant="heading30"
               >
                 {plan}
-              </Text>
+              </Heading>
               <Paragraph marginBottom="space0">$0 / month</Paragraph>
               <Button
                 as="a"

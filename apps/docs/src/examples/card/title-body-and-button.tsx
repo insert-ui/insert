@@ -1,18 +1,18 @@
-import { Button, Card, Paragraph, Stack, Text } from "@insert-ui/react";
+import { Button, Card, Heading, Paragraph, Stack } from "@insert-ui/react";
 
 export default function TitleBodyAndButton() {
   return (
     <Stack gap="space40" orientation="vertical">
       <Card padding={{ base: "space50", md: "space120" }}>
-        <Text
+        <Heading
           as="h4"
-          fontSize="fontSize60"
           fontWeight="fontWeightBold"
-          lineHeight="lineHeight60"
+          letterSpacing="normal"
           marginBottom="space30"
+          variant="heading30"
         >
           The Transgender District
-        </Text>
+        </Heading>
         <Paragraph>
           The mission of the Transgender District is to create an urban environment that fosters the
           rich history, culture, legacy, and empowerment of transgender people and its deep roots in
@@ -30,15 +30,15 @@ export default function TitleBodyAndButton() {
         </Button>
       </Card>
       <Card padding={{ base: "space50", md: "space120" }}>
-        <Text
+        <Heading
           as="h4"
-          fontSize="fontSize60"
           fontWeight="fontWeightBold"
-          lineHeight="lineHeight60"
+          letterSpacing="normal"
           marginBottom="space30"
+          variant="heading30"
         >
           Inside Out
-        </Text>
+        </Heading>
         <Paragraph>
           Inside Out empowers, educates, and advocates for LGBTQ+ of youth from the Pikes Peak
           Region in Southern Colorado. Inside Out does this by creating safe spaces, support systems
@@ -55,15 +55,15 @@ export default function TitleBodyAndButton() {
         </Button>
       </Card>
       <Card padding={{ base: "space50", md: "space120" }}>
-        <Text
+        <Heading
           as="h4"
-          fontSize="fontSize60"
           fontWeight="fontWeightBold"
-          lineHeight="lineHeight60"
+          letterSpacing="normal"
           marginBottom="space30"
+          variant="heading30"
         >
           The Audre Lorde Project
-        </Text>
+        </Heading>
         <Paragraph>
           The Audre Lorde Project is a Lesbian, Gay, Bisexual, Two Spirit, Trans and Gender Non
           Conforming People of Color center for community organizing, focusing on the New York City

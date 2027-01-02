@@ -1,4 +1,4 @@
-import { Box, Button, Card, Paragraph, Separator, Text } from "@insert-ui/react";
+import { Box, Button, Card, Heading, Paragraph, Separator } from "@insert-ui/react";
 
 export default function AdjustingPadding() {
   return (
@@ -15,15 +15,15 @@ export default function AdjustingPadding() {
         </Box>
         <Separator orientation="horizontal" />
         <Box paddingX="space90" paddingY="space60">
-          <Text
+          <Heading
             as="h4"
-            fontSize="fontSize40"
             fontWeight="fontWeightBold"
+            letterSpacing="normal"
             lineHeight="lineHeight60"
-            marginBottom="space30"
+            variant="heading40"
           >
             Alerts and notifications
-          </Text>
+          </Heading>
           <Paragraph>
             Inform, engage, and drive customers to take action. Deliver reliable multichannel
             notifications through Twilio.
