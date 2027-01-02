@@ -263,6 +263,7 @@ test("a dynamic language tab selects and copies its translated sample", async ()
     <CodeBlockWrapper data-target orientation="vertical">
       {({ orientation }) => (
         <>
+          <CodeBlockHeader>Ejemplos</CodeBlockHeader>
           <CodeBlockTabList
             aria-label="Lenguaje"
             items={items}
@@ -303,6 +304,22 @@ test("a dynamic language tab selects and copies its translated sample", async ()
   expect(list.current?.dataset.axis).toBe("vertical");
   expect(document.activeElement).toBe(language.current);
   expect(page.getByRole("tabpanel", { name: "Python ✓" }).element()).toBe(panel.current);
+  const heading = page.getByRole("heading", { name: "Ejemplos" }).element();
+
+  for (const width of [320, 960]) {
+    wrapper.setAttribute("style", `width: ${width}px`);
+    const bounds = wrapper.getBoundingClientRect();
+    const header = heading.getBoundingClientRect();
+    const languages = list.current!.getBoundingClientRect();
+    const sample = panel.current!.getBoundingClientRect();
+    expect(header.width).toBe(bounds.width);
+    expect(header.bottom).toBe(languages.top);
+    expect(sample.top).toBe(languages.top);
+    expect(sample.left).toBeGreaterThanOrEqual(languages.right);
+    expect(sample.width).toBeGreaterThan(width / 2);
+    expect(sample.right).toBe(bounds.right);
+  }
+
   const source = wrapper.querySelector("pre")!;
   window.getSelection()?.selectAllChildren(source);
   expect(window.getSelection()?.toString()).toBe(items[1].code);

@@ -98,7 +98,8 @@ and states for an instance. Inline styles take precedence. Set `element`
 to change the `data-element` name.
 
 - [CodeBlockWrapper](./code-block-wrapper.tsx) groups the header and content
-  in inverse horizontal Tabs by default. Use `orientation="vertical"` for a side list.
+  in inverse horizontal Tabs by default. Use `orientation="vertical"` for a side list
+  below the header. The code fills the remaining width.
   The first enabled tab opens by default.
   Set `defaultSelectedKey` for a different initial tab. Use `selectedKey`
   and `onSelectionChange` to control it.
@@ -110,7 +111,8 @@ to change the `data-element` name.
   Give each static [CodeBlockTab](./code-block-tab.tsx) a unique string or number
   as its `id`. Set `isDisabled` to skip a tab.
 - Match each [CodeBlockTabPanel](./code-block-tab-panel.tsx) to its tab by
-  `id`. Inactive panels stay mounted and hidden by default. Panels have no top padding.
+  `id`. Supply the ID on both static parts. A dynamic list can infer the tab ID
+  from the item’s `key` or `id`. Inactive panels stay mounted and hidden by default. Panels have no top padding.
   Set `shouldForceMount={false}` to discard inactive samples.
 - Use [React Aria render functions](../tabs/tabs.mdx#react-aria-render-functions)
   on the wrapper and tab parts. Pass `items` and a function to `CodeBlockTabList`

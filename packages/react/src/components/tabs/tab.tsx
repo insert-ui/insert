@@ -180,6 +180,12 @@ export function Tab({
   const fitted = variant === "fitted" || variant === "inverse_fitted";
   const full = variant === "full_width" || variant === "inverse_full_width";
 
+  if (id == null) {
+    throw new Error(
+      "Tab requires an id. Give the tab and panel the same id or supply keyed items.",
+    );
+  }
+
   return (
     <AriaTab
       {...{ value }}

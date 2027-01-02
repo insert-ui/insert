@@ -70,7 +70,7 @@ update the same value. Try both buttons to move forward and back.
 ### Render tabs from data
 
 Pass the same items to both collections. Each folder has a stable `id`.
-React Aria uses it for the tab. Match the panel to that ID. Select Images
+React Aria uses it for the tab and panel. You can also set the same ID explicitly. Select Images
 to see its file count in the label and its filename in the panel.
 
 ## Variants and states
@@ -84,7 +84,9 @@ to horizontal lists.
 ## Composition
 
 Group the controls in `TabList` and their views in `TabPanels` inside
-`Tabs`. Each `Tab` selects one `TabPanel`. Give the tab and its panel the same ID.
+`Tabs`. Each `Tab` selects one `TabPanel`. For static children, give each tab and its panel the same explicit `id`.
+React Aria supplies IDs only for items with a `key` or `id` in a dynamic
+collection. If a part has no ID, Insert throws an error during rendering.
 Inactive panels stay mounted so form values survive a switch.
 
 ### When to use Tabs

@@ -1,7 +1,9 @@
 import { I18nProvider } from "react-aria-components/I18nProvider";
 import { expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { renderToString } from "react-dom/server";
 import { createRef, useState } from "react";
+import { CodeBlockTab, CodeBlockTabPanel } from "../code-block/index.ts";
 import { computed, render } from "../../../browser-setup/render.ts";
 import { Tab, TabList, type TabListProps, TabPanel, TabPanels, Tabs } from "./index.ts";
 
@@ -281,8 +283,8 @@ test("disabled keys and no wrapping restrict keyboard navigation", async () => {
 
 test("collection renderers preserve styles, names, refs and React Aria state", async () => {
   const items = [
-    { id: 1, name: "Fotos" },
-    { id: 2, name: "Vídeos" },
+    { key: 0, name: "Fotos" },
+    { key: 2, name: "Vídeos" },
   ];
 
   const tabs = createRef<HTMLDivElement>();
@@ -329,8 +331,7 @@ test("collection renderers preserve styles, names, refs and React Aria state", a
           >
             {(item) => (
               <TabPanel
-                id={item.id}
-                ref={item.id === 2 ? panel : undefined}
+                ref={item.key === 2 ? panel : undefined}
                 render={(dom, { isInert }) => <div {...dom} data-inactive={isInert} />}
                 shouldForceMount={false}
               >
@@ -386,4 +387,15 @@ test("a routed view retains the tab role and anchor attributes", async () => {
 
 test("tab lists require an accessible name", () => {
   expectTypeOf<{ children: string }>().not.toExtend<TabListProps>();
+});
+
+test("static tabs and panels require explicit IDs before selection", () => {
+  for (const part of [
+    <Tab key="Tab">Voice</Tab>,
+    <TabPanel key="TabPanel">Calls</TabPanel>,
+    <CodeBlockTab key="CodeBlockTab">Ruby</CodeBlockTab>,
+    <CodeBlockTabPanel key="CodeBlockTabPanel">puts</CodeBlockTabPanel>,
+  ]) {
+    expect(() => renderToString(part)).toThrow(/requires an id/);
+  }
 });

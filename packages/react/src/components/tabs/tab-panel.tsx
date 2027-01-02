@@ -29,6 +29,12 @@ export function TabPanel({
 }: TabPanelProps & { value?: unknown }): JSX.Element {
   const { orientation = "horizontal" } = useContext(TabAppearance);
 
+  if (id == null) {
+    throw new Error(
+      "TabPanel requires an id. Give the tab and panel the same id or supply keyed items.",
+    );
+  }
+
   return (
     <AriaTabPanel
       {...{ value }}

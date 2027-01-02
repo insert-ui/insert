@@ -12,6 +12,7 @@ export function CodeBlockWrapper({
       backgroundColor="colorBackgroundInverseStrong"
       borderRadius="borderRadius20"
       element={element}
+      flexWrap={props.orientation === "vertical" ? "wrap" : undefined}
       overflow="hidden"
       variant="inverse"
       {...props}
