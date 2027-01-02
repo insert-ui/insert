@@ -273,3 +273,46 @@ test("a controlled close preserves focus moved to the page", async () => {
   expect(dialog.query()).toBeNull();
   expect(trigger.element()).toHaveFocus();
 });
+
+test("the dialog keeps its heading and description when switching from push to modal", async () => {
+  const ref = createRef<HTMLDivElement>();
+
+  const container = render(
+    <SidePanelContainer
+      i18nCloseSidePanelTitle="Cerrar panel"
+      isOpen
+      setIsOpen={vi.fn()}
+      style={{ width: 800 }}
+    >
+      <SidePanel aria-describedby="hint" aria-labelledby="title" label="Asistente" ref={ref}>
+        <SidePanelHeader>
+          <h2 id="title">Ayuda con mensajes</h2>
+        </SidePanelHeader>
+        <SidePanelBody>
+          <p id="hint">Escribe una pregunta.</p>
+        </SidePanelBody>
+      </SidePanel>
+      <SidePanelPushContentWrapper>
+        <SidePanelButton>Consultar</SidePanelButton>
+      </SidePanelPushContentWrapper>
+    </SidePanelContainer>,
+  );
+
+  const panel = page.getByRole("dialog").element();
+  expect(panel.id).not.toBe("");
+  expect(trigger.element()).toHaveAttribute("aria-controls", panel.id);
+  expect(ref.current).not.toHaveAttribute("aria-labelledby");
+  expect(ref.current).not.toHaveAttribute("aria-describedby");
+
+  for (const modal of [false, true]) {
+    if (modal) {
+      container.setAttribute("style", "width:360px");
+    }
+
+    await vi.waitFor(() => expect(panel.matches(":modal")).toBe(modal));
+    expect(panel).toHaveAccessibleName("Ayuda con mensajes");
+    expect(panel).toHaveAccessibleDescription("Escribe una pregunta.");
+    expect(panel).toHaveAttribute("aria-label", "Asistente");
+    expect(close.element()).toHaveFocus();
+  }
+});

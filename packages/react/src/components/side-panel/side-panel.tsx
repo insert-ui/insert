@@ -80,7 +80,13 @@ const Surface = /* @__PURE__ */ styled(Box<"div">, {
   },
 });
 
-function OpenPanel({ element = "SIDE_PANEL", label, ...props }: SidePanelProps): JSX.Element {
+function OpenPanel({
+  "aria-describedby": describedBy,
+  "aria-labelledby": labelledBy,
+  element = "SIDE_PANEL",
+  label,
+  ...props
+}: SidePanelProps): JSX.Element {
   const { setIsOpen, sidePanelId } = useSidePanel();
   const dialog = useRef<HTMLDialogElement>(null);
   const [modal, setModal] = useState(false);
@@ -172,7 +178,9 @@ function OpenPanel({ element = "SIDE_PANEL", label, ...props }: SidePanelProps):
   return (
     <Rail data-paste-element={"ANIMATED_" + element + "_WRAPPER"}>
       <Dialog
+        aria-describedby={describedBy}
         aria-label={label}
+        aria-labelledby={labelledBy}
         as="dialog"
         id={sidePanelId}
         onCancel={(event) => {
