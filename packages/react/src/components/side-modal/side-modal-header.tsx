@@ -6,7 +6,6 @@ import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Button } from "../button/index.ts";
 import { Icon } from "../icon/index.ts";
-import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
 import { useSideModalContext } from "./side-modal-container.tsx";
 
 export type SideModalHeaderProps = Omit<BoxProps, "as"> & {
@@ -39,6 +38,7 @@ export function SideModalHeader({
         {children}
       </Box>
       <Button
+        aria-label={i18nDismissLabel}
         data-paste-element={element + "_CLOSE_BUTTON"}
         onPress={state.close}
         size="reset"
@@ -50,7 +50,6 @@ export function SideModalHeader({
           icon={IconX}
           size="sizeIcon50"
         />
-        <ScreenReaderOnly>{i18nDismissLabel}</ScreenReaderOnly>
       </Button>
     </Header>
   );

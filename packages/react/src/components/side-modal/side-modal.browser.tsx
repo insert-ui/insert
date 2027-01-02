@@ -44,6 +44,8 @@ test("the trigger names its dialog, confines focus and restores it on Escape", a
   await userEvent.keyboard("{Enter}");
   await expect.element(dialog).toHaveFocus();
   expect(press).toHaveBeenCalledOnce();
+  expect(dialog.element()).toHaveAccessibleName("Live chat");
+  expect(close.element()).toHaveAccessibleName("Fermer");
   expect(ref.current).toBe(dialog.element());
   expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(trigger).toHaveAttribute("aria-controls", dialog.element().id);

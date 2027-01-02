@@ -93,3 +93,16 @@ to control it. The hook accepts the same options. Its result exposes `isOpen`,
 
 Use style props, `className` or `style` on each visual part.
 Set `element` to change its `data-paste-element` attribute.
+
+### Migrating from Paste
+
+Pass your app's translation of “Close dialog” to `i18nDismissLabel` on every
+`SideModalHeader`. Insert has no default English label.
+
+Replace `visible` with `defaultOpen` for the initial state. Use `isOpen` to read
+the current state. Replace `show()` and `hide()` with `open()` and `close()`.
+Move any close action inside the dialog. Both the container and the hook block
+interaction with the page while the dialog is open.
+
+React Aria locks page scrolling. People can still scroll the dialog body and
+pinch to zoom.
