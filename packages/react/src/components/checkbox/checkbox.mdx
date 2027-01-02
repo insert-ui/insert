@@ -1,0 +1,219 @@
+# Checkbox
+
+Use a checkbox for a choice that people can turn on or off before they submit a form.
+
+## About Checkboxes
+
+A single checkbox can enable certificate validation. Clear it to turn validation
+off. Save the choice when the person submits the form. For a setting that takes
+effect immediately, such as enabling a system feature, use a switch.
+
+Use CheckboxGroup for several independent choices that answer one question.
+For example, when people search for a Twilio phone number, they can request
+both voice and SMS. The legend identifies the capabilities and shows how
+the choices relate to each other.
+
+## Accessibility
+
+Keep each choice and its instructions together.
+
+- Put a visible label next to each checkbox. Give each group a descriptive,
+  visible legend. If the group is the only field in the form and the grouping
+  is clear, you can put the legend in [ScreenReaderOnly](../screen-reader-only/screen-reader-only.mdx)
+  or give the group an `aria-label` and hide the legend text visually.
+- Mark required choices with a dot. State what the person must confirm in the label.
+  A native required checkbox must be checked. A group minimum applies to the
+  collection. Marking each item as required would force people to select all of them.
+- Put an inline error and a severity icon below the field or group. Explain
+  how to correct the problem. Use [Help Text](../help-text/help-text.mdx)
+  with the error variant for a single checkbox and link it with `aria-describedby`.
+- Put any content that a selection reveals after the checkbox. People who use
+  assistive technology can then find it next in reading order.
+
+## Controlled vs. uncontrolled checkboxes
+
+### Uncontrolled checkbox
+
+Let the browser manage the choice. Omit `checked` and `onChange`.
+Use `defaultChecked` to start with a check. Clear it and read the current
+value from the form on submission.
+
+### Controlled checkbox
+
+Use `checked` when another part of the app needs the selection. In `onChange`,
+set the state to `event.currentTarget.checked`. Select the label twice to
+restore the initial value. Do not combine `checked` with `defaultChecked`.
+
+## Examples
+
+### Basic checkbox with label
+
+Click the certificate validation label. The checkbox next to it changes with it.
+
+### Checkbox with help text
+
+Keep the label short. Put the scope of certificate validation in `helpText`
+so that the explanation appears below the label with the correct spacing
+and the input refers to it.
+
+### Required checkbox
+
+Use a required marker and a label that asks the person to confirm deletion.
+Tab to the checkbox and press Space to confirm.
+
+### Basic checkbox group
+
+Put the question in `legend`. It comes first, before the instructions and
+choices. Select both desktop clients to test them together.
+
+### Checkbox group with help text
+
+Give the minimum after the legend and before the first partner. Each option
+can have its own help below the label. Tab to the links separately.
+
+### Checkbox with suffix
+
+Add a noninteractive element after the option name. The badge identifies
+a new call status. Clicking the badge selects Busy. Keep links and buttons
+outside the label.
+
+### Checkbox Disclaimer
+
+Use a separate panel for a long declaration. Read how Twilio uses the
+information for identity verification before you confirm its accuracy.
+
+### Internationalization
+
+Translate the legend, options, help and errors in your app. Supply
+`i18nRequiredLabel` for each required checkbox, disclaimer or group.
+Hover over the dot to see “(requis)”. The group name includes it once.
+
+## States
+
+### Unchecked, checked and indeterminate
+
+A checkbox starts unchecked unless you supply an initial or controlled
+selection. Click it or press Space while it has focus to select it.
+Repeat the action to clear it.
+
+A minus means that only some dependent options are selected. Choose
+“Select all” to include both results. Clear one result to restore the
+mixed state. Clear both to remove the mark. Your app calculates the state.
+The summary uses an empty name so only the individual results submit values.
+
+### Disabled checkbox
+
+Disable a choice when people cannot change it and can safely skip it.
+This checked option skips the tab order and contributes no form value.
+
+### Required checkbox group
+
+Put the marker by the legend. Use the help text to explain that people must
+select at least one notification. Validate that minimum on submission.
+
+### Disabled checkbox group
+
+Disable the group to make every capability unavailable. Tab skips the row.
+
+### Checkbox group with an inline error
+
+When the selection fails validation, show one correction below the group.
+Here the app supplies a fixed error. In a form, clear it when the selection
+meets the requirement.
+
+## Composition notes
+
+### Checkbox labels, legends, and help text
+
+Aim for three words or fewer. Let long labels wrap when space is limited.
+Use the same structure for each option, such as a noun. Omit articles and
+unnecessary punctuation. Shorten “The SIM registration code” to “SIM registration code”.
+
+Describe what checking the box does. Use “Send message” so people do not
+have to check a box to say “Don't send message”.
+
+Write a complete legend that stands on its own. Word order varies across
+languages. “Phone number capabilities” works even if a translation cannot
+finish “Phone number capabilities include” with the option names.
+
+Use one or two sentences of help to prevent mistakes. For example, tell
+people when they can select several options.
+
+### Validation and errors
+
+Validate the whole group on submission. Space is limited, so focus on the
+action that fixes the error. See the [Paste error state pattern](https://paste.twilio.design/patterns/error-state)
+for more examples.
+
+## Do and don't
+
+- Allow multiple choices with checkboxes. For exactly one choice, use a radio group or [Select](../select/select.mdx).
+- Save the choices on submission. Do not save each click.
+- Keep help and errors to two short sentences at most. Link to instructions or open a popover for more detail.
+- Show a label for each checkbox and a legend for the set. Avoid isolated, unlabelled boxes.
+- Name each requested value clearly. Do not use the options to complete a sentence in the legend.
+- Explain how the choices relate in the legend. Use a separate heading for the section.
+- Tell people how to correct the selection. A system message or field name alone gives no next step.
+- Say “Accept the terms of agreement.” Avoid “Accepting the terms of agreement is required.”
+
+## API
+
+Follow the [installation guide](../../../README.md#install). Import
+`Checkbox`, `CheckboxGroup`, `CheckboxDisclaimer`, `HiddenCheckbox` and
+`CheckboxIcon` from `@insert-ui/react`. Each export has a matching props type.
+
+### Usage
+
+Select Foo to submit the value `foo` under the group name `foo`.
+
+### Checkbox props
+
+- Supply the visible label as children. The ref, native events, `name`, `value`,
+  `id` and ARIA attributes reach the input. Insert generates an ID if you omit it.
+  Only checked, enabled inputs with a name submit a value. The default value is `on`.
+- `checked` and `defaultChecked` are mutually exclusive booleans. Only controlled
+  choices call `onChange` with the input change event.
+- `indeterminate` shows a mixed selection. It does not change the submitted value.
+  `disabled`, `hasError`, `required` and `indeterminate` default to false outside a group.
+  Use `helpText` for a description. Set `hasError` for an invalid choice.
+- If `required` can be true, supply a translated string in `i18nRequiredLabel`.
+  The same rule applies to groups and disclaimers.
+- `isSelectAll` highlights the summary. `isSelectAllChild` aligns a choice
+  below it. Both default to false.
+
+### CheckboxGroup
+
+Supply a string `name`, a `legend` and children. The fieldset accepts
+[Inline Control Group](../inline-control-group/inline-control-group.mdx)
+props including `orientation` (vertical by default, or horizontal),
+`fieldStyleProps`, `helpText`, `errorText`, `required` and `disabled`.
+The ref points to the fieldset.
+
+Choices inherit the group name and error state unless they supply their own.
+A disabled fieldset disables all choices. A controlled choice without its own
+handler calls the group’s `onChange` with the new boolean.
+Set `isSelectAll` to style the first choice as a summary and indent the
+remaining choices in a vertical group. Supply the selection logic in your app.
+
+### CheckboxDisclaimer
+
+Use Checkbox props with `errorText` in place of `hasError`. The message
+appears below the panel and describes the invalid input. Disclaimers do
+not support mixed selection or select-all layout.
+
+### Custom controls
+
+HiddenCheckbox is a visually clipped native checkbox. Supply a label and
+a visible focus indicator. It accepts native input attributes, an input ref
+and `indeterminate`. CheckboxIcon displays a decorative minus for
+`indeterminate`, a check for `checked` and nothing otherwise.
+Use [Base Radio Checkbox](../base-radio-checkbox/base-radio-checkbox.mdx)
+for the control, label and help layout.
+
+### Migrating from Paste
+
+Keep native input refs, form values and controlled change events. Supply
+the required marker translation explicitly. A disabled fieldset also
+disables children with `disabled={false}`. Use [Box](../box/box.mdx)
+style props, `className` and `style` on the visible option, group or disclaimer
+panel. Use `element` to change its `data-paste-element` name.
