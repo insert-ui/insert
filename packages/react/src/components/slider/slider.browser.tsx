@@ -20,6 +20,10 @@ import {
 
 const colors = lightTheme.backgroundColors;
 
+function focusRing(thumb: Element) {
+  return getComputedStyle(thumb.parentElement!, "::after");
+}
+
 test("visible or potentially visible endpoints require both translated labels", () => {
   type Field = { id: string };
 
@@ -160,7 +164,7 @@ test("track clicks move the thumb and focus follows it", async () => {
   await expect.element(field).toHaveFocus();
   await expect.element(field).toHaveValue("50");
   expect(computed(fill, "width")).toBe("88px");
-  expect(computed(thumb, "outline-style")).toBe("solid");
+  expect(focusRing(thumb).boxShadow).toBe(resolve("box-shadow", lightTheme.boxShadows.shadowFocus));
   await userEvent.keyboard("{ArrowLeft}");
   expect(computed(fill, "width")).toBe("44px");
 });
@@ -274,7 +278,9 @@ test("custom parts keep token categories, one input and right-to-left interactio
   await userEvent.click(bar);
   expect(document.activeElement).toBe(ref.current);
   expect(ref.current?.value).toBe("50");
-  expect(computed(handle, "outline-style")).toBe("solid");
+  expect(focusRing(handle).boxShadow).toBe(
+    resolve("box-shadow", lightTheme.boxShadows.shadowFocus),
+  );
   await userEvent.keyboard("{ArrowLeft}");
   expect(ref.current?.value).toBe("75");
   expect(fill.getBoundingClientRect().width).toBeCloseTo(
@@ -284,7 +290,7 @@ test("custom parts keep token categories, one input and right-to-left interactio
   expect(fill.getBoundingClientRect().right).toBe(bar.getBoundingClientRect().right);
 });
 
-test("Tab outlines clipped thumbs with and without custom shadows", async () => {
+test("Tab paints the theme ring outside clipped thumbs with and without custom shadows", async () => {
   const root = render(
     <div>
       <Slider
@@ -321,7 +327,9 @@ test("Tab outlines clipped thumbs with and without custom shadows", async () => 
   const round = root.querySelector(".round")!;
   const square = root.querySelector(".square")!;
   const plain = root.querySelector(".plain")!;
-  const ring = resolve("outline", "3px solid " + lightTheme.borderColors.colorBorderPrimary);
+  const customFocus = "0 0 0 4px rgb(194 65 12 / 0.8)";
+  root.setAttribute("style", `--box-shadows-shadow-focus: ${customFocus}`);
+  const ring = resolve("box-shadow", customFocus);
   const border = resolve("box-shadow", lightTheme.boxShadows.shadowBorder);
   const inline = resolve("box-shadow", "0 1px 2px red");
 
@@ -329,16 +337,22 @@ test("Tab outlines clipped thumbs with and without custom shadows", async () => 
   expect(computed(square, "box-shadow")).toBe(inline);
   await userEvent.tab();
   await expect.element(page.getByRole("slider", { name: "Volume" })).toHaveFocus();
-  expect(computed(round, "outline")).toBe(ring);
+  expect(focusRing(round).boxShadow).toBe(ring);
+  expect(focusRing(round).borderRadius).toBe(computed(round, "border-radius"));
+  expect(focusRing(round).width).toBe(computed(round, "width"));
+  expect(computed(round.parentElement!, "overflow")).toBe("visible");
   expect(computed(round, "box-shadow")).toBe(border);
   await userEvent.tab();
   await expect.element(page.getByRole("slider", { name: "Scale" })).toHaveFocus();
-  expect(computed(round, "outline-style")).toBe("none");
-  expect(computed(square, "outline")).toBe(ring);
+  expect(focusRing(round).boxShadow).toBe("none");
+  expect(focusRing(square).boxShadow).toBe(ring);
+  expect(focusRing(square).borderRadius).toBe(computed(square, "border-radius"));
+  expect(focusRing(square).width).toBe(computed(square, "width"));
+  expect(computed(square.parentElement!, "overflow")).toBe("visible");
   expect(computed(square, "box-shadow")).toBe(inline);
   await userEvent.tab();
-  expect(computed(plain, "outline")).toBe(ring);
-  expect(computed(plain, "outline-offset")).toBe("2px");
-  expect(computed(square, "outline-style")).toBe("none");
+  expect(focusRing(plain).boxShadow).toBe(ring);
+  expect(focusRing(plain).outlineStyle).toBe("solid");
+  expect(focusRing(square).boxShadow).toBe("none");
   expect(computed(square, "box-shadow")).toBe(inline);
 });
