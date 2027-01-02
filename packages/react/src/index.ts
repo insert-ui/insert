@@ -32,6 +32,8 @@ export * from "./components/button/index.ts";
 
 export * from "./components/button-group/index.ts";
 
+export * from "./components/radio-button-group/index.ts";
+
 export * from "./components/disclosure/index.ts";
 
 export * from "./components/toggle-button/index.ts";
