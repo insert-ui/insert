@@ -16,6 +16,8 @@ export * from "./components/meter/index.ts";
 
 export * from "./components/list/index.ts";
 
+export * from "./components/pagination/index.ts";
+
 export * from "./components/button/index.ts";
 
 export * from "./components/disclosure/index.ts";

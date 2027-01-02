@@ -1,0 +1,160 @@
+# Pagination
+
+Use Pagination to help people find an item in a long list and open it.
+
+## About Pagination
+
+Split results into pages when people need to [find a specific item](https://www.nngroup.com/articles/item-list-view-all/).
+A [Table](../table/table.mdx) often holds more results than fit on one screen.
+Pagination shows which part of the table is in view and where to go next.
+For a form with several steps, use Progress Steps to show which steps are complete.
+
+Look for page 5 of 9. The two gaps stand for pages between the first page,
+the current group and the last page.
+
+- `Pagination` names the navigation area.
+- `PaginationItems` lays out the controls and labels in a list.
+- `PaginationArrow` moves back or forward. You can add visible text.
+- `PaginationLabel` shows a position such as “Page 2” or “1–10 of 50 results”.
+- `PaginationNumbers` groups page numbers and can show a total below them.
+- `PaginationNumber` selects a page.
+- `PaginationEllipsis` marks a gap in the list.
+
+## Accessibility
+
+Use a [link](../anchor/anchor.mdx) when the URL changes. Use a
+[button](../button/button.mdx) when the results change in place.
+This lets people open a destination in a new tab when it has its own URL.
+
+Use Pagination for a large area such as a full-width table. People must be
+able to tell that the controls apply to the content above them. On a dashboard
+with a small table in a card, let people expand the table first. Show the
+controls in the expanded view.
+
+Give each navigation area a distinct name. Include the visible words in
+each control's accessible label. Mark the current number with `isCurrent`.
+Tab through the controls in order. Press Enter to follow a link or activate
+a button. Space also activates a button. In right-to-left text, the arrows
+point in the opposite direction. The first control still goes back.
+
+## Examples
+
+### Default pagination
+
+Use arrows for a growing event log or when the total is unknown. Arrows
+alone are enough, but show the current page whenever possible. The change
+confirms that the action worked.
+
+Go forward from page 1 to page 5. At each end, the unavailable arrow
+disappears and the label stays in place.
+
+### Default pagination as anchor
+
+If each page has a URL, set `as="a"` and `href` on each arrow or number.
+Compare the pair with “Page 2” to the pair without a label. Inspect the
+links to see the example page query parameters.
+
+### Default pagination as button
+
+Arrows and numbers are buttons by default. Compare the same two layouts
+for results that change without a new URL. The first example above shows
+how to connect these buttons to page state.
+
+### Pagination with custom labels
+
+For dates, “Next” can mean earlier or later. Consider February 2021.
+Can you tell whether the next page shows January or March?
+
+### Label the range
+
+Name the content in the current range. Use the text on each arrow to tell
+people which way they will move. Compare “Newer templates” and “Older
+templates” with the month example.
+
+### Pagination with total page count
+
+Show a total when the size matters and you can fetch it quickly. For
+example, people may need to know how many phone numbers fail a compliance
+check. Page numbers also let people skip ahead, though this is less common.
+
+**Check the cost of a total.** Some [Twilio APIs](https://www.twilio.com/blog/replacing-absolute-paging-and-related-properties)
+omit the page number or total. Twilio designers found that a total helps
+when customers control the size of a collection, such as their SIMs.
+An event log can grow too fast for an exact count to stay useful.
+If you know only a lower bound, show “1–10 of 100+ results”.
+
+Select page 3. Check that the dates change and the current page moves to 3.
+
+## Composition notes
+
+Show the current page whenever possible. Say which results are in view
+and where the arrows lead. Use sentence case. Keep each custom label
+under 30 characters.
+
+### Positioning Pagination
+
+Center Pagination below the content it controls. Set the gap to `space70`
+on the surrounding layout. Go to page 2 and check the range below the
+numbers. It should read “6–10 of 20 results”.
+
+### Using PaginationEllipsis
+
+When there are more than seven pages, mark omitted numbers with an
+ellipsis. Compare the gap before page 4 with the gap after page 5.
+Keep the first and last pages available.
+
+### Two gaps
+
+When the current page is more than three pages from both ends, use two
+ellipses. On page 5 of 9, the gaps stand for pages 2–3 and 7–8.
+
+### Paging through chronological data
+
+Use “Older” and “Newer” or “Previous month” and “Next month” for results
+sorted by time. If people reverse the sort order, swap the labels too.
+
+### Determining how many items to show per page
+
+Show more items when comparing them is central to the task. Show fewer
+when each item takes more space or effort to read, as with cards or tall
+table rows. Twilio products often show 10 or 50 rows. Use research to
+choose a default for your content.
+
+If one size cannot meet everyone's needs, offer a small choice.
+[Nielsen Norman Group](https://www.nngroup.com/articles/item-list-view-all/)
+suggests one default such as 10 or 20, or two distinct sizes such as 10
+and 50. Choosing between 10 and 20 can take more effort than going to the
+next page. Avoid this extra decision when page size is secondary.
+
+Consider [proposing a Table Actions pattern](https://github.com/insert-ui/insert/issues)
+to give people the same page size controls across tables.
+
+## Do and don't
+
+- Use Pagination to find an item. Avoid it for linear forms where people need to see the status of each step.
+- Give short labels enough context to explain direction. Put longer descriptions elsewhere on the page.
+- Show the current page when you can. Without it, people can miss that the results changed.
+
+## API
+
+[Set up Insert](../../../README.md#install) and import the seven parts from
+`@insert-ui/react`. Open **View TSX** to see the imports and how the
+controls fit together on page 5 of 10.
+
+All parts accept style props, `className`, `style`, a ref and native attributes.
+Use `element` to change the `data-paste-element` name. It defaults to the
+uppercase part name with underscores, such as `PAGINATION_ITEMS`.
+List entries add `_ITEM`. Arrows add `_BUTTON`, `_ICON_WRAPPER`, `_ICON`
+and `_TEXT`. Number text adds `_TEXT`.
+
+- `Pagination` requires a string `label` and `children`. It renders a named `nav`.
+- `PaginationItems` and `PaginationNumbers` require `children`. Each child element becomes a list item. The optional string `pageLabel` on `PaginationNumbers` appears below its list.
+- `PaginationLabel` requires `children` and renders a centered `div`.
+- `PaginationArrow` requires a string `label` and a `variant` of `"back"` or `"forward"`. The optional string `visibleLabel` appears beside the icon. Set `disabled` to hide the arrow and reserve its space. The booleans `isHovered` and `isFocused` set initial icon states. All three default to false.
+- `PaginationNumber` requires a string `label` and `children`. Set `isCurrent` to true on the current page to highlight it and set `aria-current`. Omit it for other pages.
+- `PaginationEllipsis` requires a string `label` that describes the missing pages. It renders a noninteractive ellipsis.
+
+`PaginationButtonProps` describes the controls shared by arrows and numbers.
+Use `as="button"` (the default) without `href`, or `as="a"` with a nonempty
+`href`. Your app supplies the labels, page state and destinations. For
+buttons, handle `onClick` or React Aria's `onPress` on the control itself.
