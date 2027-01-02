@@ -20,6 +20,10 @@ export function SidePanelButton({
       aria-expanded={isOpen}
       data-paste-element={element}
       onPress={(event) => {
+        if (!isOpen) {
+          event.target.closest("button")?.focus({ preventScroll: true });
+        }
+
         setIsOpen(!isOpen);
         onPress?.(event);
       }}

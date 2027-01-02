@@ -1,9 +1,10 @@
 "use client";
 
-import { type JSX, type ReactNode, useId } from "react";
+import { Children, isValidElement, type JSX, type ReactNode, useId } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
 import { SidePanelContext, type SidePanelStateReturn } from "./side-panel-context.ts";
+import { SidePanel, type SidePanelProps } from "./side-panel.tsx";
 
 export type SidePanelContainerProps = Omit<BoxProps, "as"> &
   SidePanelStateReturn & {
@@ -32,9 +33,19 @@ export function SidePanelContainer({
 }: SidePanelContainerProps): JSX.Element {
   const id = useId();
 
+  const hidden = Children.toArray(props.children).some(
+    (child) =>
+      isValidElement<SidePanelProps>(child) && child.type === SidePanel && child.props.hidden,
+  );
+
   return (
     <SidePanelContext
-      value={{ i18nCloseSidePanelTitle, isOpen, setIsOpen, sidePanelId: sidePanelId ?? id }}
+      value={{
+        i18nCloseSidePanelTitle,
+        isOpen: isOpen && !hidden,
+        setIsOpen,
+        sidePanelId: sidePanelId ?? id,
+      }}
     >
       <Container {...props} data-paste-element={element} />
     </SidePanelContext>

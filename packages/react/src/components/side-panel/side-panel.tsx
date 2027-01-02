@@ -93,8 +93,23 @@ function OpenPanel({ element = "SIDE_PANEL", label, ...props }: SidePanelProps):
 
     dialog.current = node;
     const rail = node.parentElement;
+    // Both triggers focus themselves before opening because Safari can skip pointer focus.
     const opener = document.querySelector<HTMLElement>(":focus");
     const viewport = window.visualViewport;
+    const close = node.querySelector<HTMLElement>("[data-insert-panel-close]");
+
+    const updateOffset = () => {
+      rail.style.setProperty(
+        "--panel-offset",
+        Math.max(0, rail.getBoundingClientRect().top) + "px",
+      );
+    };
+
+    const onScroll = (event: Event) => {
+      if (!node.matches(":modal") && !event.composedPath().includes(node)) {
+        updateOffset();
+      }
+    };
 
     const measure = () => {
       const narrow = rail.getClientRects().length > 0 && rail.offsetWidth === 0;
@@ -110,30 +125,38 @@ function OpenPanel({ element = "SIDE_PANEL", label, ...props }: SidePanelProps):
         }
 
         setModal(narrow);
-        focused?.focus({ preventScroll: true });
+        (focused ?? close ?? node).focus({ preventScroll: true });
       }
 
       if (narrow && viewport) {
         node.style.setProperty("--panel-top", viewport.offsetTop + "px");
         node.style.setProperty("--panel-height", viewport.height + "px");
       } else {
-        rail.style.setProperty(
-          "--panel-offset",
-          Math.max(0, rail.getBoundingClientRect().top) + "px",
-        );
+        updateOffset();
       }
     };
 
     measure();
-    const close = node.querySelector<HTMLElement>("[data-insert-panel-close]");
-    (close ?? node).focus({ preventScroll: true });
+
+    if (!node.matches(":modal")) {
+      (close ?? node).focus({ preventScroll: true });
+    }
+
     const observer = new ResizeObserver(measure);
     observer.observe(rail);
+
+    // The narrow rail stays zero-sized when its container becomes visible.
+    if (rail.parentElement) {
+      observer.observe(rail.parentElement);
+    }
+
+    document.addEventListener("scroll", onScroll, true);
     viewport?.addEventListener("resize", measure);
     viewport?.addEventListener("scroll", measure);
 
     return () => {
       observer.disconnect();
+      document.removeEventListener("scroll", onScroll, true);
       viewport?.removeEventListener("resize", measure);
       viewport?.removeEventListener("scroll", measure);
       const restore = node.contains(document.activeElement);

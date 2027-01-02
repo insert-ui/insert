@@ -24,9 +24,15 @@ export function SidePanelBadgeButton({
       onClick={(event) => {
         onClick?.(event);
 
-        if (!event.defaultPrevented) {
-          setIsOpen(!isOpen);
+        if (event.defaultPrevented) {
+          return;
         }
+
+        if (!isOpen) {
+          event.currentTarget.focus({ preventScroll: true });
+        }
+
+        setIsOpen(!isOpen);
       }}
     />
   );

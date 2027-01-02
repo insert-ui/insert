@@ -30,8 +30,8 @@ const badge = page.getByRole("button", { name: "Ayuda" });
 
 const input = page.getByRole("textbox", { name: "Pregunta" });
 
-function Assistant({ onPress = () => {}, width = 800 } = {}) {
-  const panel = useSidePanelState();
+function Assistant({ hidden = false, onPress = () => {}, open = false, width = 800 } = {}) {
+  const panel = useSidePanelState({ open });
 
   return (
     <SidePanelContainer
@@ -40,7 +40,7 @@ function Assistant({ onPress = () => {}, width = 800 } = {}) {
       sidePanelId="assistant"
       style={{ width }}
     >
-      <SidePanel label="Asistente">
+      <SidePanel hidden={hidden} label="Asistente">
         <SidePanelHeader>
           Asistente
           <SidePanelHeaderActions>
@@ -210,4 +210,66 @@ test("a trigger near the bottom of the page leaves room for the panel body", asy
     Math.min(window.innerHeight, 400) - 24,
   );
   expect(input.element().parentElement?.clientHeight).toBeGreaterThan(0);
+});
+
+test("revealing a hidden narrow container opens the dialog and focuses close", async () => {
+  const wrapper = render(
+    <div hidden>
+      <Assistant open width={360} />
+    </div>,
+  );
+
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+  wrapper.removeAttribute("hidden");
+  await vi.waitFor(() => expect(dialog.element().matches(":modal")).toBe(true));
+  expect(close.element()).toHaveFocus();
+  expect(computed(document.documentElement, "overflow")).toBe("hidden");
+});
+
+test("both triggers report a hidden controlled panel as collapsed", () => {
+  render(<Assistant hidden open />);
+  expect(dialog.query()).toBeNull();
+
+  for (const button of [trigger, badge]) {
+    expect(button.element()).toHaveAttribute("aria-expanded", "false");
+    expect(button.element()).not.toHaveAttribute("aria-controls");
+  }
+});
+
+test("the sticky panel gains the space above it as the page scrolls", async () => {
+  const scroller = render(
+    <div style={{ height: window.innerHeight, overflow: "auto" }}>
+      <div style={{ paddingTop: 80 }}>
+        <Assistant open />
+      </div>
+      <div style={{ height: window.innerHeight }} />
+    </div>,
+  );
+
+  await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+  const height = dialog.element().clientHeight;
+  scroller.scrollTop = 80;
+  await vi.waitFor(() => expect(dialog.element().clientHeight).toBe(height + 80));
+});
+
+test("closing returns to the initiating trigger even when pointer activation leaves focus elsewhere", async () => {
+  render(<Assistant width={360} />);
+
+  for (const button of [badge, trigger]) {
+    const target = button.element();
+    target.addEventListener("mousedown", (event) => event.preventDefault(), { once: true });
+    await button.click();
+    await close.click();
+    expect(target).toHaveFocus();
+  }
+});
+
+test("a controlled close preserves focus moved to the page", async () => {
+  render(<Assistant />);
+  await badge.click();
+  await trigger.click();
+  expect(dialog.query()).toBeNull();
+  expect(trigger.element()).toHaveFocus();
 });
