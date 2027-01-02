@@ -7,7 +7,7 @@ import { cva } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "./index.ts";
 
-const { space100, space20, space40, space60, space70 } = lightTheme.spacings;
+const { space100, space190, space20, space40, space60 } = lightTheme.spacings;
 
 const { size10, size40 } = lightTheme.sizings;
 
@@ -224,9 +224,9 @@ test("Box and its variants ignore css and keep it off the element", () => {
 test.fails("paddingInline applies when a later paddingX is undefined", () => {
   const isOpen: boolean = document.body.hasAttribute("data-open");
 
-  const box = render(<Box paddingInline="space70" paddingX={isOpen ? "space20" : undefined} />);
+  const box = render(<Box paddingInline="space190" paddingX={isOpen ? "space20" : undefined} />);
 
-  expect(computed(box, "padding-left")).toBe(resolve("padding-left", space70));
+  expect(computed(box, "padding-left")).toBe(resolve("padding-left", space190));
 });
 
 test("a disabled native button ignores hover styles", async () => {
