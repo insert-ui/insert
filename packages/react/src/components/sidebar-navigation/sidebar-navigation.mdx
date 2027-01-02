@@ -1,0 +1,71 @@
+# Sidebar Navigation
+
+Use links for pages and disclosures for groups of pages within a [Sidebar](../sidebar/sidebar.mdx).
+
+## About Sidebar Navigation
+
+Choose a flat list for a small app or a single product. Group related pages in larger apps. Limit nesting to three levels so people can follow the path to the current page. For more detail within a page, add [In-page Navigation](../in-page-navigation/in-page-navigation.mdx).
+
+Open **Connections** and **Reverse ETL**. The current page and the Beta label give different information about these groups.
+
+## Accessibility
+
+Give the navigation a short `aria-label`. A screen reader can announce “Main navigation” from “Main” and the native navigation landmark.
+
+- Give every item a valid `href`. Native links support keyboard navigation, the context menu and opening another tab with Command-click or Ctrl-click.
+- Set `selected` on the current page. The link gets `aria-current="page"`. Mark each parent heading as selected to show the path.
+- Follow the [disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/). Press Enter or Space on a heading to show or hide the links. Tab moves to the next available control.
+- Keep actions beside their heading. A button inside another button or link can be impossible to discover with assistive technology.
+
+## Examples
+
+Compare the same navigation parts in flat, nested and mixed lists. Replace the example documentation links with your app's page URLs.
+
+### Flat
+
+Use an [Icon](../icon/icon.mdx) in the `icon` prop to help people recognize each destination. **Admin** is the current page in this Flex example.
+
+### Hierarchical
+
+Set `hierarchical` on `SidebarNavigation` to align nested items. Use `SidebarNavigationSeparator` to divide groups. Pair a short heading that describes the child pages with a panel of links. An icon can identify the group.
+
+Follow **Messaging**, then **Try it out**, to **Send a WhatsApp message**. Collapse either parent. Its selected style still shows which section contains the current page.
+
+### Mixed
+
+Use `hierarchical` whenever the list includes groups so that links and triggers line up. **Home** opens a page directly. **Connections** reveals a link to **Overview**.
+
+## Composition
+
+Choose which destinations to keep available when the Sidebar collapses. Disclosures and separators always disappear on collapse. Reopening the Sidebar preserves each group's state.
+
+### Collapsing with icons
+
+Collapse the compact Sidebar. Only icons remain for the flat links. Each link keeps its text for screen readers. Paste required titled icons for this layout. In Insert, keep the icon decorative and give the link meaningful text once.
+
+### Hiding items on collapse
+
+Set `hideItemsOnCollapse` on the navigation to hide even the flat links. Collapse the Sidebar and check that **Home** disappears with the groups.
+
+### Navigation item actions
+
+Put actions on parent groups. Inside `SidebarNavigationDisclosureHeadingWrapper`, put a menu or an interactive badge beside `SidebarNavigationDisclosureHeading`. The wrapper aligns them. Choose **Beta** to read the note or open **More Messaging actions** to unpin the group. Neither action toggles the disclosure.
+
+### Controlled groups
+
+Use app state when another control or a central store such as Redux must open a group. Choose **Toggle messaging** or **Toggle lookup**, then use the corresponding heading. Both controls change the same state.
+
+## API
+
+Import the styled parts from `@insert-ui/react`. Use style props, `className`, `style` and refs on each part. The `element` prop sets `data-paste-element`.
+
+- `SidebarNavigation` requires `aria-label`. Both `hierarchical` and `hideItemsOnCollapse` default to false.
+- `SidebarNavigationItem` requires `href` and children. It accepts anchor attributes. Both items and disclosure headings accept `icon` and `selected`.
+- `SidebarNavigationDisclosure` uses React Aria Disclosure. Set `defaultExpanded` for the initial state or pass `isExpanded` and `onExpandedChange` together. Use `isDisabled` to disable the trigger.
+- Put `SidebarNavigationDisclosureHeading` in `SidebarNavigationDisclosureHeadingWrapper`. The heading is a React Aria Button with `slot="trigger"` by default. Put links and nested disclosures inside `SidebarNavigationDisclosurePanel`.
+
+### Migrating from Paste
+
+Remove `useSidebarNavigationDisclosureState`, the state spread and `visible`. Use the controlled props above or let React Aria manage the group. Replace `SidebarNavigationDisclosureContent` with `SidebarNavigationDisclosurePanel`. Use `onPress` for trigger actions and render functions for state-dependent content. Keep Sidebar collapse and skip links separate from group state.
+
+For unstyled groups, import `Disclosure`, `DisclosureGroup`, `Button` and `DisclosurePanel` directly from `react-aria-components`. Set `slot="trigger"` on the Button. React Aria connects it to the panel and handles keyboard activation.
