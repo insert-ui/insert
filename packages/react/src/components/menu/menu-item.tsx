@@ -1,14 +1,22 @@
 "use client";
 
 import IconCheck from "@tabler/icons-react/icons/IconCheck";
+import IconChevronLeft from "@tabler/icons-react/icons/IconChevronLeft";
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
-import type { JSX } from "react";
-import { MenuItem as AriaItem } from "react-aria-components/Menu";
-import { cva } from "../../../styled-system/css/index.js";
+import { type ComponentPropsWithRef, type JSX, useContext } from "react";
+import { useLocale } from "react-aria/I18nProvider";
+import { composeRenderProps } from "react-aria-components/composeRenderProps";
+import {
+  MenuItem as AriaItem,
+  type MenuItemProps as AriaItemProps,
+} from "react-aria-components/Menu";
+import { cva, cx } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { secureExternalLink } from "../anchor/index.ts";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
+
+import { InMenuSection } from "./menu-section.tsx";
 
 export type MenuItemVariant = "default" | "destructive";
 
@@ -36,8 +44,12 @@ const styles = /* @__PURE__ */ cva({
       cursor: "not-allowed",
     },
     _focus: { outline: "none" },
-    _focusVisible: { boxShadow: "shadowFocus", position: "relative" },
-    '[role="group"] > &': { paddingInlineStart: "space90" },
+    _focusVisible: {
+      boxShadow: "shadowFocus",
+      outline: "2px solid transparent",
+      outlineOffset: "-2px",
+      position: "relative",
+    },
     alignItems: "center",
     borderRadius: "borderRadius30",
     columnGap: "space50",
@@ -52,12 +64,13 @@ const styles = /* @__PURE__ */ cva({
     marginY: "space10",
     overflowWrap: "anywhere",
     paddingInlineEnd: "space70",
-    paddingInlineStart: "space70",
+    paddingInlineStart: { base: "space70" },
     paddingY: "space30",
     textAlign: "start",
     textDecoration: "none",
   },
   variants: {
+    grouped: { true: { paddingInlineStart: { base: "space90" } } },
     variant: {
       default: standard,
       destructive,
@@ -65,32 +78,50 @@ const styles = /* @__PURE__ */ cva({
   },
 });
 
-const Item = /* @__PURE__ */ styled(Box<typeof AriaItem>, styles);
-
-export type MenuItemProps = Omit<BoxProps<typeof AriaItem>, "as"> & {
-  "aria-keyshortcuts"?: string;
-  variant?: MenuItemVariant;
+type ItemProps = Omit<ComponentPropsWithRef<typeof AriaItem>, "className"> & {
+  className?: string;
+  itemClassName?: AriaItemProps["className"];
 };
+
+function ItemElement({ className, itemClassName, ...props }: ItemProps): JSX.Element {
+  return (
+    <AriaItem
+      {...props}
+      className={composeRenderProps(itemClassName, (name) => cx(className, name))}
+    />
+  );
+}
+
+const Item = /* @__PURE__ */ styled(Box<typeof ItemElement>, styles);
+
+export type MenuItemProps = Omit<BoxProps<typeof AriaItem>, "as" | "className"> &
+  Pick<AriaItemProps, "className"> & {
+    "aria-keyshortcuts"?: string;
+    variant?: MenuItemVariant;
+  };
 
 function isLabel(value: MenuItemProps["children"]): value is string {
   return typeof value === "string";
 }
 
-function isRenderer(
-  value: MenuItemProps["children"],
-): value is Exclude<MenuItemProps["children"], React.ReactNode> {
-  return typeof value === "function";
+function SubmenuIcon(): JSX.Element {
+  const { direction } = useLocale();
+
+  return <Icon decorative icon={direction === "rtl" ? IconChevronLeft : IconChevronRight} />;
 }
 
 export function MenuItem({
   "aria-keyshortcuts": shortcuts,
   children,
+  className,
   href,
   render,
   textValue,
   variant = "default",
   ...props
 }: MenuItemProps): JSX.Element | null {
+  const grouped = useContext(InMenuSection);
+
   if (props.hidden) {
     return null;
   }
@@ -108,15 +139,17 @@ export function MenuItem({
       }}
       {...(href && secureExternalLink(href))}
       {...props}
-      as={AriaItem}
+      as={ItemElement}
+      grouped={grouped}
       href={href}
+      itemClassName={className}
       textValue={textValue ?? (isLabel(children) ? children : undefined)}
       variant={variant}
     >
-      {(state) => (
+      {composeRenderProps(children, (content, state) => (
         <>
-          {isRenderer(children) ? children(state) : children}
-          {state.hasSubmenu && <Icon decorative icon={IconChevronRight} />}
+          {content}
+          {state.hasSubmenu && <SubmenuIcon />}
           {state.selectionMode !== "none" && (
             <Icon
               color={state.isDisabled || variant === "destructive" ? undefined : "colorTextPrimary"}
@@ -126,7 +159,7 @@ export function MenuItem({
             />
           )}
         </>
-      )}
+      ))}
     </Item>
   );
 }

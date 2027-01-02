@@ -1,5 +1,7 @@
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import type { JSX, ReactNode } from "react";
+import { splitCssProps } from "../../../styled-system/jsx/index.js";
+import type { StyleProps } from "../../styling/style-props.ts";
 import { Badge, type BadgeProps } from "../badge/index.ts";
 import { Box } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
@@ -33,10 +35,26 @@ export function MenuBadgeContent({
   );
 }
 
-export function MenuBadge({ variant = "default", ...props }: MenuBadgeProps): JSX.Element {
+export function MenuBadge({
+  className,
+  style,
+  variant = "default",
+  ...props
+}: MenuBadgeProps): JSX.Element {
+  const [styles, trigger] = splitCssProps(props);
+  // SAFETY: splitCssProps widens the checked input to all Panda properties, including size.
+  const badgeStyles = styles as Omit<StyleProps, "size">;
+
   return (
-    <Badge as="span" hidden={props.hidden} variant={variant}>
-      <MenuBadgeContent {...props} />
+    <Badge
+      {...badgeStyles}
+      as="span"
+      className={className}
+      hidden={props.hidden}
+      style={style}
+      variant={variant}
+    >
+      <MenuBadgeContent {...trigger} />
     </Badge>
   );
 }

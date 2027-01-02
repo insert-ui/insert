@@ -27,3 +27,16 @@ for (const theme of ["light", "dark", "forest"]) {
     await expect(button).toBeFocused();
   });
 }
+
+test("keyboard focus remains visible when forced colors remove shadows", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/keyboard-key");
+  await page.getByRole("radio", { name: "Dark" }).check();
+  await page.getByRole("button", { exact: true, name: "Edit" }).press("Enter");
+  const item = page.getByRole("menuitem", { name: /Cut/ });
+  await expect(item).toBeFocused();
+  await expect(item).toHaveCSS("box-shadow", "none");
+  await expect(item).toHaveCSS("outline-style", "solid");
+  await expect(item).toHaveCSS("outline-width", "2px");
+  await expect(item).not.toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
+});

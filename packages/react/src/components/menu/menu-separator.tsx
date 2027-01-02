@@ -1,3 +1,5 @@
+"use client";
+
 import { mergeRefs } from "react-aria/mergeRefs";
 import type { JSX, Ref } from "react";
 import { Separator as AriaSeparator } from "react-aria-components/Separator";

@@ -1,3 +1,4 @@
+import { I18nProvider } from "react-aria/I18nProvider";
 import { Popover } from "react-aria-components/Popover";
 import type { Selection } from "react-aria-components";
 import { Button } from "../button/index.ts";
@@ -220,7 +221,7 @@ test("applies section styling, item overrides, refs and render props to the inte
     <MenuTrigger>
       <Button>Actions</Button>
       <Popover>
-        <Menu aria-label="Actions" paddingTop="space0">
+        <Menu aria-label="Actions" className="surface" paddingTop="space0">
           <MenuSection>
             <MenuHeader color="colorText">Tools</MenuHeader>
             <MenuItem className="custom" href="#tools" ref={link} textValue="Tools link">
@@ -243,6 +244,7 @@ test("applies section styling, item overrides, refs and render props to the inte
   expect(link.current).toBe(item.element());
   expect(item.element()).toHaveClass("custom");
   expect(rule.current).toBe(page.getByRole("separator").element());
+  expect(page.getByRole("menu").element()).toHaveClass("surface");
   expect(computed(page.getByRole("menu").element(), "padding-top")).toBe("0px");
   expect(computed(item.element(), "display")).toBe("flex");
   const danger = page.getByRole("menuitem", { name: "Delete" });
@@ -256,4 +258,146 @@ test("applies section styling, item overrides, refs and render props to the inte
   await userEvent.keyboard("{ArrowUp}{Enter}");
   await expect.element(page.getByRole("button")).toHaveFocus();
   expect(window.location.hash).toBe("#tools");
+});
+
+function Formats() {
+  const [visible, setVisible] = useState(true);
+
+  return (
+    <>
+      <Button onPress={() => setVisible(false)}>Clear</Button>
+      <Menu
+        aria-label="Formats"
+        className={({ isEmpty }) => (isEmpty ? "empty" : "full")}
+        paddingTop="space0"
+        selectionMode="multiple"
+        shouldCloseOnSelect={false}
+        style={({ isEmpty }) => ({ opacity: isEmpty ? 0.5 : 0.9 })}
+      >
+        {visible && (
+          <MenuItem
+            className={({ isSelected }) => (isSelected ? "on" : "off")}
+            id="bold"
+            paddingBottom="space0"
+            style={({ isSelected }) => ({ opacity: isSelected ? 1 : 0.7 })}
+          >
+            Bold
+          </MenuItem>
+        )}
+      </Menu>
+    </>
+  );
+}
+
+test("updates class and style callbacks when selection and menu contents change", async () => {
+  render(<Formats />);
+  const menu = page.getByRole("menu").element();
+  const bold = page.getByRole("menuitemcheckbox", { name: "Bold" });
+  expect(menu).toHaveClass("full");
+  expect(computed(menu, "opacity")).toBe("0.9");
+  expect(computed(menu, "box-sizing")).toBe("border-box");
+  expect(computed(bold.element(), "box-sizing")).toBe("border-box");
+  expect(computed(menu, "box-shadow")).not.toBe("none");
+  expect(computed(menu, "padding-top")).toBe("0px");
+  expect(bold.element()).toHaveClass("off");
+  expect(computed(bold.element(), "opacity")).toBe("0.7");
+  await bold.click();
+  await expect.element(bold).toHaveClass("on");
+  expect(bold.element()).not.toHaveClass("off");
+  expect(computed(bold.element(), "opacity")).toBe("1");
+  expect(computed(bold.element(), "display")).toBe("flex");
+  expect(computed(bold.element(), "padding-bottom")).toBe("0px");
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect.element(page.getByRole("menu")).toHaveClass("empty");
+  expect(computed(menu, "opacity")).toBe("0.5");
+});
+
+test("styles the whole badge and keeps trigger events and the ref on its button", async () => {
+  const ref = createRef<HTMLButtonElement>();
+  const onPressStart = vi.fn();
+
+  const badge = render(
+    <MenuTrigger>
+      <MenuBadge
+        className="account"
+        i18nButtonLabel="Changer de compte"
+        onPressStart={onPressStart}
+        paddingInlineStart="space0"
+        ref={ref}
+        style={{ opacity: 0.8 }}
+      >
+        Travail
+      </MenuBadge>
+      <Popover>
+        <Menu aria-label="Comptes">
+          <MenuItem>Maison</MenuItem>
+        </Menu>
+      </Popover>
+    </MenuTrigger>,
+  );
+
+  const button = page.getByRole("button", { name: "Changer de compte" });
+  expect(badge).toHaveClass("account");
+  expect(computed(badge, "padding-inline-start")).toBe("0px");
+  expect(computed(badge, "opacity")).toBe("0.8");
+  expect(ref.current).toBe(button.element());
+  expect(button.element()).not.toHaveClass("account");
+  expect(computed(button.element(), "opacity")).toBe("1");
+  await button.click();
+  expect(onPressStart).toHaveBeenCalledOnce();
+  await expect.element(page.getByRole("menuitem", { name: "Maison" })).toBeVisible();
+});
+
+test("group indentation yields to base and responsive padding", async () => {
+  await page.viewport(375, 600);
+  render(
+    <Menu aria-label="View">
+      <MenuSection>
+        <MenuHeader>Layout</MenuHeader>
+        <MenuItem>Default</MenuItem>
+        <MenuItem paddingInlineStart="space0">Flush</MenuItem>
+        <MenuItem paddingInlineStart={{ md: "space0" }}>Responsive</MenuItem>
+      </MenuSection>
+    </Menu>,
+  );
+
+  const menu = page.getByRole("menu");
+
+  const padding = (name: string) =>
+    computed(menu.getByRole("menuitem", { name }).element(), "padding-inline-start");
+
+  expect(padding("Flush")).toBe("0px");
+  expect(padding("Responsive")).toBe(padding("Default"));
+  expect(padding("Default")).not.toBe("0px");
+  await page.viewport(1100, 600);
+  expect(padding("Responsive")).toBe("0px");
+});
+
+test("the submenu chevron follows the opening key in a right-to-left locale", async () => {
+  render(
+    <I18nProvider locale="ar">
+      <MenuTrigger>
+        <Button>ملف</Button>
+        <Popover>
+          <Menu aria-label="ملف">
+            <SubmenuTrigger>
+              <MenuItem>خيارات</MenuItem>
+              <Popover>
+                <Menu aria-label="خيارات">
+                  <MenuItem>حفظ</MenuItem>
+                </Menu>
+              </Popover>
+            </SubmenuTrigger>
+          </Menu>
+        </Popover>
+      </MenuTrigger>
+    </I18nProvider>,
+  );
+  await userEvent.tab();
+  await userEvent.keyboard("{ArrowDown}");
+  const trigger = page.getByRole("menuitem", { name: "خيارات" });
+  await expect.element(trigger).toHaveFocus();
+  expect(trigger.element().querySelector("svg")).toHaveClass("tabler-icon-chevron-left");
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(page.getByRole("menuitem", { name: "حفظ" })).toHaveFocus();
 });
