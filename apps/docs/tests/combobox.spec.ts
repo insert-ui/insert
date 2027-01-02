@@ -49,7 +49,8 @@ test("date suggestions accept typing, selection and clearing", async ({ page }) 
     const field = page.getByRole("combobox", { name: label });
     await expect(field).toBeEnabled();
     await field.click();
-    await field.fill(query);
+    await field.selectText();
+    await field.pressSequentially(query);
     await page.getByRole("option", { exact: true, name: choice }).click();
     await expect(field).toHaveValue(choice);
     await field.clear();
