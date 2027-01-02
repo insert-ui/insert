@@ -1,4 +1,4 @@
-import { Box, InlineControlGroup } from "@insert-ui/react";
+import { Box, Checkbox, InlineControlGroup } from "@insert-ui/react";
 
 export default function VerticalErrorText() {
   return (
@@ -7,15 +7,9 @@ export default function VerticalErrorText() {
         errorText="Select a capability to continue."
         legend="Phone number capabilities"
       >
-        <label>
-          <input type="checkbox" /> Voice
-        </label>
-        <label>
-          <input type="checkbox" /> SMS
-        </label>
-        <label>
-          <input type="checkbox" /> Fax
-        </label>
+        <Checkbox>Voice</Checkbox>
+        <Checkbox>SMS</Checkbox>
+        <Checkbox>Fax</Checkbox>
       </InlineControlGroup>
     </Box>
   );

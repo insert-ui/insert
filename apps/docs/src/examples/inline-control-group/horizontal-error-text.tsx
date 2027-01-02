@@ -1,4 +1,4 @@
-import { Box, InlineControlGroup } from "@insert-ui/react";
+import { Box, Checkbox, InlineControlGroup } from "@insert-ui/react";
 
 export default function HorizontalErrorText() {
   return (
@@ -8,15 +8,9 @@ export default function HorizontalErrorText() {
         legend="Phone number capabilities"
         orientation="horizontal"
       >
-        <label>
-          <input type="checkbox" /> Voice
-        </label>
-        <label>
-          <input type="checkbox" /> SMS
-        </label>
-        <label>
-          <input type="checkbox" /> Fax
-        </label>
+        <Checkbox>Voice</Checkbox>
+        <Checkbox>SMS</Checkbox>
+        <Checkbox>Fax</Checkbox>
       </InlineControlGroup>
     </Box>
   );

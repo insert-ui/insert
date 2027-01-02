@@ -1,17 +1,11 @@
-import { InlineControlGroup } from "@insert-ui/react";
+import { Checkbox, InlineControlGroup } from "@insert-ui/react";
 
 export default function Disabled() {
   return (
     <InlineControlGroup disabled legend="Unavailable capabilities">
-      <label>
-        <input type="checkbox" /> Voice
-      </label>
-      <label>
-        <input type="checkbox" /> SMS
-      </label>
-      <label>
-        <input type="checkbox" /> Fax
-      </label>
+      <Checkbox disabled>Voice</Checkbox>
+      <Checkbox disabled>SMS</Checkbox>
+      <Checkbox disabled>Fax</Checkbox>
     </InlineControlGroup>
   );
 }

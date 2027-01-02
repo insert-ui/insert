@@ -115,6 +115,7 @@ export function ActionElement({ isPending, ...props }: ActionElementProps): JSX.
 
   return (
     <AriaButton
+      aria-label={native["aria-label"]}
       className={className}
       id={id}
       isDisabled={disabled}
