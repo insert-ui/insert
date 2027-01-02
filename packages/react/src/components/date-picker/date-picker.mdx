@@ -1,0 +1,116 @@
+# Date Picker
+
+Use Date Picker to let people type a calendar date or choose one from their device's calendar.
+
+## About Date Picker
+
+Choose the first day of Pride Month. In a US browser, you might see month, day and year in that order. The browser chooses the display format for the user's locale. A named field submits the date as `YYYY-MM-DD`.
+
+Date Picker uses the native `input type="date"` to give people a familiar control on desktop and touch devices. The browser controls the calendar. Use [Label](../label/label.mdx) to ask for the date and put any instructions below the field.
+
+### Browser support
+
+Chrome, Edge, Safari and Firefox support date inputs. Their keyboard controls, appearance and accessibility can differ. Check the field with the browsers and assistive technology your users rely on.
+
+These screenshots from Paste show how the controls differed across browser versions. An empty field can show a prompt or a suggested date. Check the value before you treat it as a selection.
+
+- In Chrome and Edge, the empty field shows mm/dd/yyyy. Click the field to focus the date or the calendar icon to open the calendar. Today selects the current date and closes the calendar.
+- In Safari, the field shows the current date. Click the field to focus it and open the calendar. There is no calendar icon. The circle between the arrows returns to the selected date.
+- In Firefox, the field shows mm/dd/yyyy. Click the field to focus it and open the calendar. This version has no calendar icon or shortcut back to today or the selected date.
+
+Use the stable Date Picker props so your form does not depend on one browser's calendar. For tasks such as choosing a range, combine fields. [Tell us about other date tasks](https://github.com/insert-ui/insert/issues/new).
+
+## Accessibility
+
+Give every Date Picker a visible label. Prefer Label with `htmlFor` equal to the field's unique `id`. If other visible text names the field, reference its ID with `aria-labelledby`. You can also set `aria-label` directly. Match the visible name so people can use voice commands.
+
+Identify required fields in each label or at the start of the form. Explain the required indicator in a key before the first field. Set `required` on Date Picker so the browser checks for a value.
+
+Match `aria-describedby` to the ID of the help or error text so screen readers announce it with the date. Include an error icon and a correction below the field so people can see the change without relying on color.
+
+## Examples
+
+Give the date a short title. Add help below the field to explain what makes an answer valid and prevent mistakes.
+
+### Build a field
+
+Select the Juneteenth question to focus the field. The label marks the question as required. The link below it helps people find the answer.
+
+### Select a range
+
+One date field holds one date. Place two related fields side by side when space permits. Choose a start date and open the end calendar. Its `min` follows the start date. Clear the start date to remove that limit.
+
+### Select a date and time range
+
+Offer common periods first. Choose Last 7 days, Last 30 days or Last 6 months. Select or type Custom to show a date and a time for each end of the range. Clear the choice to hide the fields.
+
+## Date formatting
+
+The [browser's locale](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date#value) controls the date you see. To show a different format elsewhere, pass the returned date and a [date-fns format](https://date-fns.org/docs/format) to `formatReturnDate`. For example, `formatReturnDate("2021-03-24", "MM dd yyyy")` returns `03 24 2021`.
+
+Choose or enter a format, then change the South African history date. The result updates on `onChange`. Changing only the format leaves the previous result in place. Use `onBlur` if you want to wait until focus leaves the field. Skip formatting when the value is empty.
+
+## States
+
+Choose the state that tells people what they can do next.
+
+### Show an inline error
+
+Set `hasError` when a date fails validation. Replace the help with an error that repeats the useful instructions. Keep the link available while the person corrects the date.
+
+### Disable a field
+
+Use `disabled` when a field is unavailable. Try tabbing to the Loving Day date. The browser skips it and excludes it from submission. Use static text or a read-only field for information people need to read.
+
+### Keep a date readable
+
+Use `readOnly` when people need to focus a date without changing it. Tab to the publication date. It stays in the form data.
+
+## Composition notes
+
+A field needs at least a label and a Date Picker. The label alone gives enough context for this question.
+
+A native input exposes `stepUp()`, `stepDown()` and `select()`. Avoid relying on these methods. Browser support varies and a future picker might not expose them.
+
+### Position Date Pickers
+
+Stack separate questions vertically so people can scan down the page. Use [Stack](../stack/stack.mdx) or [Box](../box/box.mdx) with a `space80` gap. If the fields need to share a row, use a grid and check that each label stays with its field on narrow screens.
+
+### Labels and help text
+
+Name the value in the label. Put instructions in the help text. Replace “Enter the date you wish to receive your bill below” with “Billing date”. Add “Your account will be automatically billed on the date you choose.”
+
+Omit unnecessary articles and punctuation. Use “SIM registration code” in place of “The SIM registration code”.
+
+Keep sentences complete. Word order can change in translation. Use “Call log expiration date” or “How long should logs be stored?” Avoid “Remove logs after” followed by a field that completes the sentence.
+
+### Required field indicator
+
+When required fields account for half the form or less, mark each one. Set `required` on both Label and Date Picker. The key explains the dot.
+
+### Validation
+
+Validate on submission. Checking syntax on blur can help, but people who Tab through a form can trigger errors before they answer. Screen reader users can miss an error after focus moves.
+
+Keep the submit button available. A disabled button can be hard to find with assistive technology. Explain which dates are missing or incorrect.
+
+Use `min` and `max` to limit dates. Try a day outside 15 to 25 November 2016. The calendar restricts the selection and the browser checks typed dates against the same limits.
+
+### Errors
+
+Tell people how to fix the date. Repeat the original guidance in the error until the date is valid. See the [error state pattern](https://paste.twilio.design/patterns/error-state).
+
+The browser supplies its own date prompt, such as mm/dd/yyyy. Some Safari versions show today's date. A custom `placeholder` has no effect. Keep format instructions visible below the field.
+
+## API
+
+Install `@insert-ui/react`. Import `DatePicker`, `DatePickerProps` and `formatReturnDate` from the package. Choose a start date to see the returned value formatted with slashes.
+
+Date Picker uses [Input](../input/input.mdx) with a fixed date type and no `insertBefore` or `insertAfter`. It forwards the ref, native events, ARIA attributes and form attributes to the input.
+
+- Use `value` with `onChange` for a controlled field or `defaultValue` for an initial date. Use `name` to submit the date and `autoComplete="bday"` for a date of birth.
+- Supply `min` and `max` as date strings. The default maximum is `9999-12-31`. The default step is one day.
+- Use `variant="default"` on a standard surface or `variant="inverse"` on an inverse surface. `hasError` marks an invalid field. It does not enforce a validation rule.
+- Apply responsive style props, state styles, `className` and `style` to the input. `display` controls the whole field. Native `hidden` takes precedence.
+- Set `element` to change the frame's `data-paste-element` from `DATEPICKER`. The input uses the same name with `_ELEMENT` appended.
+- `formatReturnDate(dateValue, dateFormat)` returns a string. Pass a complete `YYYY-MM-DD` value and [date-fns tokens](https://date-fns.org/docs/format). An empty value or timestamp throws an error.
