@@ -353,3 +353,24 @@ for (const mode of ["standalone", "contained"]) {
     },
   );
 }
+
+test("undefined editor state uses the draft but null leaves the root empty", async () => {
+  const editor = createRef<LexicalEditor>();
+  render(
+    <div>
+      <ChatComposer
+        aria-label="Draft"
+        config={{ ...config, editorState: undefined }}
+        initialValue="Draft"
+      />
+      <ChatComposer
+        aria-label="Empty"
+        config={{ ...config, editorState: null }}
+        editorInstanceRef={editor}
+        initialValue="Draft"
+      />
+    </div>,
+  );
+  await expect.element(page.getByRole("textbox", { name: "Draft" })).toHaveTextContent("Draft");
+  expect(editor.current?.getEditorState().read(() => $getRoot().getChildrenSize())).toBe(0);
+});
