@@ -6,7 +6,7 @@ import {
   THead,
   Table,
   Td,
-  Text,
+  StatusBadge,
   Th,
   Timeline,
   TimelineItem,
@@ -31,27 +31,13 @@ export default function CompositionNotesExample() {
                 <Tr>
                   <Td>Customer Updates</Td>
                   <Td>
-                    <Text
-                      as="span"
-                      color="colorTextSuccess"
-                      fontSize="fontSize20"
-                      fontWeight="fontWeightSemibold"
-                    >
-                      Sent
-                    </Text>
+                    <StatusBadge variant="ProcessSuccess">Sent</StatusBadge>
                   </Td>
                 </Tr>
                 <Tr>
                   <Td>Special Promotions</Td>
                   <Td>
-                    <Text
-                      as="span"
-                      color="colorTextSuccess"
-                      fontSize="fontSize20"
-                      fontWeight="fontWeightSemibold"
-                    >
-                      Sent
-                    </Text>
+                    <StatusBadge variant="ProcessSuccess">Sent</StatusBadge>
                   </Td>
                 </Tr>
               </TBody>
@@ -69,14 +55,7 @@ export default function CompositionNotesExample() {
       </TimelineItem>
       <TimelineItem timestamp="August 20, 2024" title="Message created">
         <Box marginTop="space20">
-          <Text
-            as="span"
-            color="colorTextSuccess"
-            fontSize="fontSize20"
-            fontWeight="fontWeightSemibold"
-          >
-            Completed
-          </Text>
+          <StatusBadge variant="ProcessSuccess">Completed</StatusBadge>
         </Box>
       </TimelineItem>
     </Timeline>

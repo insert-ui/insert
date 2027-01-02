@@ -87,7 +87,8 @@ A [Skeleton Loader](../skeleton-loader/skeleton-loader.mdx) shows where delayed 
 
 For a long history, repeated clicks on **Load more** can become tiring.
 Show recent events on the page and put the full list in a side modal with infinite scroll.
-In this illustration, **Show activity history** opens the account security log beside the page.
+Select **Show activity history** to open the [Side Modal](../side-modal/side-modal.mdx).
+Scroll to see earlier events. Press Escape to return to the button.
 
 ## Composition notes
 
@@ -122,7 +123,7 @@ Sign up, email verification and profile setup are tasks. Use Progress Steps if p
 
 ### Show status in words
 
-Use a status badge or explicit text in the details. Readers can tell which message needs attention.
+Use a [Status Badge](../status-badge/status-badge.mdx) or explicit text in the details. Readers can tell which message needs attention.
 
 ### Avoid status markers
 
@@ -160,6 +161,16 @@ Set `element` to change the part's `data-paste-element` name.
 Items and groups accept the same optional `icon` drawing as Icon.
 The default marker is a dot. The connector stops at the last visible event.
 In a React Server Components app, put event handlers in a client component.
+
+### Migrate from Paste
+
+Remove `disabled`, `collapsible` and `collapsibleHeading` from `TimelineItemGroup`.
+Paste accepted these props but did not use them on groups. Set them on each
+`TimelineItem` that needs them. A group click handler receives the native list item.
+An item title handler receives the button.
+
+Summary Detail uses React Aria Disclosure and DisclosurePanel.
+Use `collapsibleLabelText` for a custom toggle name. The visible heading stays in place.
 
 ### Attribution
 

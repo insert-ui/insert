@@ -1,4 +1,4 @@
-import { Box, Paragraph, Text, Timeline, TimelineItem } from "@insert-ui/react";
+import { Box, Paragraph, StatusBadge, Timeline, TimelineItem } from "@insert-ui/react";
 
 export default function TimelineExample() {
   return (
@@ -7,9 +7,7 @@ export default function TimelineExample() {
       <TimelineItem timestamp="From April 6 - April 30, 2024" title="$80" />
       <TimelineItem timestamp="From April 6 - April 30, 2024" title="$199">
         <Box display="flex" flexDirection="column" marginTop="space20" rowGap="space30">
-          <Text as="span" color="colorText" fontSize="fontSize20" fontWeight="fontWeightSemibold">
-            In-progress
-          </Text>
+          <StatusBadge variant="ProcessInProgress">In-progress</StatusBadge>
           <Paragraph marginBottom="space0">Auto renew every month until cancelled</Paragraph>
         </Box>
       </TimelineItem>
