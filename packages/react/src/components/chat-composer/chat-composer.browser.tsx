@@ -310,6 +310,7 @@ for (const mode of ["standalone", "contained"]) {
 
     function Example() {
       const [invalid, setInvalid] = useState(true);
+
       const editor = (
         <ChatComposer
           _invalid={{ backgroundColor: "colorBackgroundError" }}
