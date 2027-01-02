@@ -83,24 +83,29 @@ function observeSteps(list: HTMLDivElement | null) {
       return !collapsed && !item.hasAttribute("hidden");
     });
 
-    const tops = visible.map((item) => item.getBoundingClientRect().top);
+    const bounds = visible.map((item) => item.getBoundingClientRect());
 
     for (const [index, item] of visible.entries()) {
-      item.toggleAttribute("data-row-end", tops[index] !== tops[index + 1]);
+      const current = bounds[index]!;
+      const next = bounds[index + 1];
+      const sameRow = next && current.top < next.bottom && next.top < current.bottom;
+
+      item.toggleAttribute("data-row-end", !sameRow);
     }
   }
 
-  const sizes = new ResizeObserver(update);
+  const Observer = root.ownerDocument.defaultView?.ResizeObserver;
+  const sizes = Observer ? new Observer(update) : undefined;
 
   function observeItems() {
-    sizes.disconnect();
-    sizes.observe(root);
+    sizes?.disconnect();
+    sizes?.observe(root);
 
     for (const item of root.children) {
-      sizes.observe(item);
+      sizes?.observe(item);
 
       if (item.firstElementChild) {
-        sizes.observe(item.firstElementChild);
+        sizes?.observe(item.firstElementChild);
       }
     }
 
@@ -114,7 +119,7 @@ function observeSteps(list: HTMLDivElement | null) {
 
   return () => {
     children.disconnect();
-    sizes.disconnect();
+    sizes?.disconnect();
   };
 }
 

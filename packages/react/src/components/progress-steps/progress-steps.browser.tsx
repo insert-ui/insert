@@ -333,3 +333,59 @@ test("content keeps its defaults below a responsive override and accepts scalar 
     expect(computed(scalar, "padding-bottom")).toBe("4px");
   }
 });
+
+test.each(["center", "flex-end"] as const)(
+  "unequal label heights keep both connectors with %s alignment",
+  async (alignItems) => {
+    await page.viewport(1440, 600);
+
+    const list = render(
+      <ProgressSteps alignItems={alignItems}>
+        <ProgressStepComplete>Sign up</ProgressStepComplete>
+        <ProgressStepError>
+          Validate
+          <br />
+          email
+        </ProgressStepError>
+        <ProgressStepCurrent>Complete profile</ProgressStepCurrent>
+      </ProgressSteps>,
+    );
+
+    const [first, middle, last] = Array.from(list.children);
+
+    expect(middle!.getBoundingClientRect().top).toBeLessThan(first!.getBoundingClientRect().top);
+    expect(middle!.getBoundingClientRect().top).toBeLessThan(last!.getBoundingClientRect().top);
+
+    for (const item of [first, middle]) {
+      const line = getComputedStyle(item!, "::after");
+
+      expect(line.borderBottomWidth).toBe("2px");
+      expect(line.visibility).toBe("visible");
+    }
+  },
+);
+
+test("without ResizeObserver the initial layout and button actions still work", async () => {
+  const click = vi.fn();
+
+  vi.stubGlobal("ResizeObserver", undefined);
+
+  try {
+    const list = render(
+      <ProgressSteps>
+        <ProgressStepComplete as="button" onClick={click}>
+          Sign up
+        </ProgressStepComplete>
+        <ProgressStepError display="none">Validate email</ProgressStepError>
+        <ProgressStepCurrent>Complete profile</ProgressStepCurrent>
+      </ProgressSteps>,
+    );
+
+    expect(list.children[1]!.getClientRects()).toHaveLength(0);
+    await userEvent.tab();
+    await userEvent.keyboard("{Enter}");
+    expect(click).toHaveBeenCalledOnce();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
