@@ -113,4 +113,4 @@ Date Picker uses [Input](../input/input.mdx) with a fixed date type and no `inse
 - Use `variant="default"` on a standard surface or `variant="inverse"` on an inverse surface. `hasError` marks an invalid field. It does not enforce a validation rule.
 - Apply responsive style props, state styles, `className` and `style` to the input. `display` controls the whole field. Native `hidden` takes precedence.
 - Set `element` to change the frame's `data-paste-element` from `DATEPICKER`. The input uses the same name with `_ELEMENT` appended.
-- `formatReturnDate(dateValue, dateFormat)` returns a string. Pass a complete `YYYY-MM-DD` value and [date-fns tokens](https://date-fns.org/docs/format). An empty value or timestamp throws an error.
+- `formatReturnDate(dateValue, dateFormat)` returns a string. Pass a complete `YYYY-MM-DD` value and [date-fns tokens](https://date-fns.org/docs/format). The year must be at least 0001. Empty values, timestamps and impossible dates such as `2021-02-29` throw an error.

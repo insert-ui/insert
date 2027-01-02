@@ -1,9 +1,12 @@
 import { format } from "date-fns/format";
+import { parseISO } from "date-fns/parseISO";
 
 export function formatReturnDate(dateValue: string, dateFormat: string): string {
-  if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(dateValue)) {
-    throw new Error("Enter a date in YYYY-MM-DD format.");
+  const date = parseISO(dateValue + "T12:00:00");
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue) && date.getFullYear() > 0) {
+    return format(date, dateFormat);
   }
 
-  return format(new Date(dateValue + "T12:00:00"), dateFormat);
+  throw new Error("Enter a date in YYYY-MM-DD format.");
 }

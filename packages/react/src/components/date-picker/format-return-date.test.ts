@@ -17,3 +17,17 @@ test("rejects values outside the date input format", () => {
     expect(() => formatReturnDate(value, "yyyy")).toThrow("YYYY-MM-DD");
   }
 });
+
+test("rejects impossible calendar dates instead of rolling into another month", () => {
+  for (const date of ["2021-02-30", "2021-02-29", "1900-02-29", "2024-04-31", "0000-01-01"]) {
+    expect(() => formatReturnDate(date, "MM/dd/yyyy")).toThrow(
+      "Enter a date in YYYY-MM-DD format.",
+    );
+  }
+});
+
+test("keeps leap days and early years on the selected local date", () => {
+  expect(formatReturnDate("2000-02-29", "MM/dd/yyyy")).toBe("02/29/2000");
+  expect(formatReturnDate("2024-02-29", "MM/dd/yyyy")).toBe("02/29/2024");
+  expect(formatReturnDate("0099-01-01", "MM/dd/yyyy")).toBe("01/01/0099");
+});
