@@ -1,6 +1,10 @@
 import {
   Box,
   Button,
+  Callout,
+  CalloutHeading,
+  CalloutList,
+  CalloutListItem,
   Form,
   FormActions,
   FormControl,
@@ -35,16 +39,14 @@ export default function Validation() {
         Settings
       </Heading>
       {(errors.street || errors.zip || errors.email) && (
-        <Box color="colorTextError" role="alert">
-          <Heading as="h5" color="colorTextError" variant="heading40">
-            Check these fields
-          </Heading>
-          <ul>
-            {errors.street && <li>Street address</li>}
-            {errors.zip && <li>ZIP code</li>}
-            {errors.email && <li>Email address</li>}
-          </ul>
-        </Box>
+        <Callout i18nLabel="Error" role="alert" variant="error">
+          <CalloutHeading as="h5">Check these fields</CalloutHeading>
+          <CalloutList as="ul">
+            {errors.street && <CalloutListItem>Street address</CalloutListItem>}
+            {errors.zip && <CalloutListItem>ZIP code</CalloutListItem>}
+            {errors.email && <CalloutListItem>Email address</CalloutListItem>}
+          </CalloutList>
+        </Callout>
       )}
       <FormControl display="grid" gridTemplateColumns="minmax(0, 1fr)">
         <Label htmlFor={id + "-street"} required>

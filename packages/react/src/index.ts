@@ -106,6 +106,8 @@ export * from "./components/example-text/index.ts";
 
 export * from "./components/blockquote/index.ts";
 
+export * from "./components/callout/index.ts";
+
 export * from "./components/stack/index.ts";
 
 export * from "./components/chat-log/index.ts";
