@@ -13,6 +13,7 @@ export type FootnoteProps = Omit<BoxProps<"sup">, "as" | "children" | "dangerous
 const Marker = /* @__PURE__ */ styled(Box<"sup">, {
   base: {
     '&[hidden]:not([hidden="until-found" i])': { display: "none" },
+    "& > button": { lineHeight: "inherit" },
     backgroundColor: "colorBackgroundBodyElevation",
     borderRadius: "borderRadiusCircle",
     color: "colorTextWeak",
@@ -51,7 +52,6 @@ export function Footnote({
             borderRadius="borderRadiusCircle"
             boxShadow="shadowBorderBottom"
             data-paste-element={`${element}_TOOLTIP_BUTTON`}
-            lineHeight="lineHeight10"
             minWidth="sizeIcon40"
             paddingX="space30"
             paddingY="space20"

@@ -73,6 +73,7 @@ test("the tooltip describes the focused button until Escape", async () => {
 
   const button = page.getByRole("button", { name: "12" });
   const tip = page.getByRole("tooltip");
+  expect(button.element().clientHeight).toBe(24);
   expect(marker).toHaveAttribute("aria-details", "sources");
   expect(marker).toHaveAttribute("data-paste-element", "foo");
   await expect.element(button).toHaveAttribute("data-paste-element", "foo_TOOLTIP_BUTTON");
@@ -122,4 +123,31 @@ test("a long translation wraps at double zoom and remains available on hover", a
     .toBe(resolve("box-shadow", boxShadows.shadowBorderWeaker));
   await button.click();
   await expect.element(tip).not.toBeInTheDocument();
+});
+
+test("wrapped markers keep the same responsive line height with a tooltip", async () => {
+  const text = "Quellenverzeichnis der Jahresabschlussberichte";
+
+  const row = render(
+    <div lang="de" style={{ width: 192 }}>
+      <Footnote lineHeight={["lineHeight30", "lineHeight40"]}>{text}</Footnote>
+      <Footnote lineHeight={["lineHeight30", "lineHeight40"]} tooltipText="Quelle">
+        {text}
+      </Footnote>
+    </div>,
+  );
+
+  const plain = row.firstElementChild!;
+  const button = page.getByRole("button", { name: text }).element();
+
+  for (const [width, lineHeight] of [
+    [360, 20],
+    [400, 24],
+  ] as const) {
+    await page.viewport(width, 600);
+    expect(computed(plain, "line-height")).toBe(`${lineHeight}px`);
+    expect(computed(button, "line-height")).toBe(`${lineHeight}px`);
+    expect(plain.clientHeight).toBeGreaterThan(lineHeight + 8);
+    expect(button.clientHeight).toBe(plain.clientHeight);
+  }
 });
