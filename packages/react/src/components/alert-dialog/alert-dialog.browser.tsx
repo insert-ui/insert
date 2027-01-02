@@ -173,3 +173,28 @@ test("a hidden alert leaves its trigger collapsed without closing the parent", a
   expect(trigger.element()).toHaveAttribute("aria-expanded", "false");
   expect(dismiss).not.toHaveBeenCalled();
 });
+
+test("long identifiers wrap in the heading and scrolling message", async () => {
+  const identifier = "TX" + "0123456789abcdef".repeat(5);
+  const message = identifier.repeat(10);
+  render(
+    <DialogTrigger defaultOpen>
+      <Button>Abrir</Button>
+      <AlertDialog {...labels} heading={identifier}>
+        {message}
+      </AlertDialog>
+    </DialogTrigger>,
+  );
+  const dialog = page.getByRole("alertdialog", { name: identifier });
+  await expect.element(dialog).toHaveAccessibleDescription(message);
+  const heading = page.getByRole("heading", { name: identifier }).element();
+  const body = page.getByText(message, { exact: true }).element();
+
+  for (const width of [360, 1024]) {
+    await page.viewport(width, 600);
+    expect(heading.scrollWidth).toBe(heading.clientWidth);
+    expect(body.scrollWidth).toBe(body.clientWidth);
+    expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+    expect(computed(body, "overflow-y")).toBe("auto");
+  }
+});

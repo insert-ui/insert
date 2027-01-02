@@ -56,6 +56,7 @@ export function AlertDialog({
         <Content
           aria-describedby={description}
           aria-labelledby={title}
+          overflowWrap="anywhere"
           {...props}
           as={Dialog}
           role="alertdialog"
