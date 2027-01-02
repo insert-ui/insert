@@ -1,10 +1,11 @@
 "use client";
 
 import type { LexicalEditor } from "lexical";
-import { type JSX, useMemo, useRef, useState } from "react";
+import { Children, isValidElement, type JSX, useMemo, useRef, useState } from "react";
 import { cva } from "../../../styled-system/css/index.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
+import { ChatComposer, type ChatComposerProps } from "./chat-composer.tsx";
 import { ComposerContext } from "./composer-context.ts";
 
 export type ChatComposerContainerProps = Omit<BoxProps, "as"> & {
@@ -42,7 +43,15 @@ export function ChatComposerContainer({
   variant = "default",
   ...props
 }: ChatComposerContainerProps): JSX.Element {
-  const [disabled, setDisabled] = useState(false);
+  const [disabled, setDisabled] = useState(() =>
+    Children.toArray(props.children).some(
+      (child) =>
+        isValidElement<ChatComposerProps>(child) &&
+        child.type === ChatComposer &&
+        (child.props.disabled ?? child.props.config.editable === false),
+    ),
+  );
+
   const editor = useRef<LexicalEditor>(null);
   const context = useMemo(() => ({ disabled, editor, setDisabled }), [disabled]);
 

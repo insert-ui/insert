@@ -118,13 +118,14 @@ export function ChatComposer({
   const [styles, attributes] = splitCssProps(props);
 
   const initialConfig: InitialConfigType = {
-    editorState: initialValue
-      ? () => {
-          $getRoot().append($createParagraphNode().append($createTextNode(initialValue)));
-        }
-      : undefined,
     ...config,
     editable: !disabled,
+    editorState:
+      config.editorState === undefined && initialValue
+        ? () => {
+            $getRoot().append($createParagraphNode().append($createTextNode(initialValue)));
+          }
+        : config.editorState,
     nodes: [AutoLinkNode, ...(config.nodes ?? [])],
     theme: { paragraph: "insert-chat-paragraph", ...config.theme },
   };
