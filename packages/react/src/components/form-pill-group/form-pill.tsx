@@ -6,14 +6,16 @@ import { Children, type JSX, type Ref, useContext, type SyntheticEvent } from "r
 import { ListBoxItem, type ListBoxItemProps } from "react-aria-components/ListBox";
 import { composeRenderProps } from "react-aria-components/composeRenderProps";
 import { cx } from "../../../styled-system/css/index.js";
-import { splitCssProps } from "../../../styled-system/jsx/index.js";
+import { splitCssProps, styled } from "../../../styled-system/jsx/index.js";
 import type { StyleProps } from "../../styling/style-props.ts";
 import { Box } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
 import { ScreenReaderOnly } from "../screen-reader-only/index.ts";
 import { Truncate } from "../truncate/index.ts";
-import { PillGroupContext } from "./form-pill-group.tsx";
-import { pillClass } from "./form-pill.styles.ts";
+import { AriaRoot, PillGroupContext } from "./form-pill-group.tsx";
+import { pillStyles, pillVariants } from "./form-pill.styles.ts";
+
+const StyledPill = /* @__PURE__ */ styled(Box<typeof AriaRoot>, pillStyles);
 
 export type FormPillProps<T = object> = ListBoxItemProps<T> &
   Omit<StyleProps, keyof ListBoxItemProps<T>> & {
@@ -45,6 +47,7 @@ export function FormPill<T>({
   onDismiss,
   onKeyDown,
   ref,
+  render,
   textValue,
   variant = "default",
   ...props
@@ -63,19 +66,7 @@ export function FormPill<T>({
   return (
     <ListBoxItem<T>
       {...attributes}
-      className={composeRenderProps(className, (name, state) =>
-        cx(
-          pillClass(
-            styles,
-            size,
-            state,
-            error,
-            !!onDismiss,
-            hasAction || !!props.onAction || !!props.href,
-          ),
-          name,
-        ),
-      )}
+      className={className}
       data-paste-element={element}
       onKeyDown={(event) => {
         if (onKeyDown) {
@@ -97,6 +88,28 @@ export function FormPill<T>({
       }}
       // SAFETY: React Aria declares a div ref but renders an anchor for href. FormPillProps pairs each ref with its element.
       ref={ref as Ref<HTMLDivElement>}
+      render={(dom, state) => (
+        <StyledPill
+          {...styles}
+          {...pillVariants(
+            size,
+            state,
+            error,
+            !!onDismiss,
+            hasAction || !!props.onAction || !!props.href,
+          )}
+          as={AriaRoot}
+          renderRoot={(classes) => {
+            const root = { ...dom, className: cx(classes, dom.className) };
+
+            if (render) {
+              return render(root, state);
+            }
+
+            return "href" in root ? <a {...root} /> : <div {...root} />;
+          }}
+        />
+      )}
       textValue={textValue ?? (isLabel(children) ? children : undefined)}
     >
       {composeRenderProps(children, (content, state) => (

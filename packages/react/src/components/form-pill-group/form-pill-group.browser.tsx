@@ -336,3 +336,54 @@ test("group actions style enabled pills and respect custom styles", async () => 
     resolve("color", lightTheme.textColors.colorTextError),
   );
 });
+
+test("Box dimensions include padding and borders without a reset", () => {
+  render(
+    <FormPillGroup
+      aria-label="Plans"
+      borderStyle="solid"
+      borderWidth="borderWidth20"
+      className={() => "plans"}
+      defaultSelectedKeys={["pro"]}
+      height="sizeSquare200"
+      i18nKeyboardControls="Use Space"
+      padding="space30"
+      selectionMode="multiple"
+      style={() => ({ letterSpacing: 1 })}
+      width="size20"
+    >
+      <FormPill
+        borderStyle="solid"
+        borderWidth="borderWidth20"
+        className={() => "plan"}
+        height="sizeSquare130"
+        id="pro"
+        paddingBlock="space30"
+        render={(dom, state) =>
+          "href" in dom ? <a {...dom} /> : <div {...dom} data-plan={state.isSelected} />
+        }
+        style={({ isSelected }) => ({ letterSpacing: isSelected ? 2 : 0 })}
+        width="size10"
+      >
+        Pro
+      </FormPill>
+    </FormPillGroup>,
+  );
+  expect(computed(document.body, "box-sizing")).toBe("content-box");
+  const group = page.getByRole("listbox").element();
+  const pill = page.getByRole("option").element();
+  expect(group).toHaveClass("plans");
+  expect(pill).toHaveClass("plan");
+  expect(pill).toHaveAttribute("data-plan", "true");
+  expect(computed(group, "letter-spacing")).toBe("1px");
+  expect(computed(pill, "letter-spacing")).toBe("2px");
+
+  for (const part of [group, pill]) {
+    expect(computed(part, "border-top-width")).not.toBe("0px");
+    expect(computed(part, "padding-top")).not.toBe("0px");
+    expect(computed(part, "box-sizing")).toBe("border-box");
+  }
+
+  expect(group.getBoundingClientRect()).toMatchObject({ height: 76, width: 192 });
+  expect(pill.getBoundingClientRect()).toMatchObject({ height: 48, width: 88 });
+});

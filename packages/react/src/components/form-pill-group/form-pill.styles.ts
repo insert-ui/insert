@@ -1,8 +1,8 @@
 import type { ListBoxItemRenderProps } from "react-aria-components/ListBox";
-import type { SystemStyleObject } from "../../../styled-system/types/system.d.ts";
-import { css, cva } from "../../../styled-system/css/index.js";
 
-const pillStyles = /* @__PURE__ */ cva({
+import { cva } from "../../../styled-system/css/index.js";
+
+export const pillStyles = /* @__PURE__ */ cva({
   base: {
     _focus: { boxShadow: "shadowFocus" },
     "&:focus-visible": { outline: "2px solid transparent" },
@@ -103,8 +103,7 @@ const pillStyles = /* @__PURE__ */ cva({
   },
 });
 
-export function pillClass(
-  styles: SystemStyleObject,
+export function pillVariants(
   pillSize: "large" | "default",
   state: ListBoxItemRenderProps,
   error: boolean,
@@ -115,13 +114,10 @@ export function pillClass(
   const normalTone = error ? "error" : "normal";
   const tone = state.isDisabled ? "disabled" : state.isSelected ? selectedTone : normalTone;
 
-  return css(
-    pillStyles.raw({
-      dismissible: removable && !state.isDisabled,
-      interactive: !state.isDisabled && (state.selectionMode !== "none" || action),
-      pillSize,
-      tone,
-    }),
-    styles,
-  );
+  return {
+    dismissible: removable && !state.isDisabled,
+    interactive: !state.isDisabled && (state.selectionMode !== "none" || action),
+    pillSize,
+    tone,
+  } as const;
 }
