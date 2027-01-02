@@ -6,7 +6,7 @@ import { forest } from "./themes.ts";
 export default defineConfig({
   designSystem: "@insert-ui/react",
   include: [
-    "../docs/src/examples/inline-control-group/*.tsx",
+    "../docs/src/examples/{inline-control-group,visual-picker}/*.tsx",
     "../../packages/react/src/**/*.stories.tsx",
     "./.storybook/preview.tsx",
   ],
