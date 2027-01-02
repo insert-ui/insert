@@ -18,6 +18,8 @@ export * from "./components/label/index.ts";
 
 export * from "./components/meter/index.ts";
 
+export * from "./components/base-radio-checkbox/index.ts";
+
 export * from "./components/list/index.ts";
 
 export * from "./components/pagination/index.ts";
