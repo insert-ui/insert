@@ -1,0 +1,110 @@
+# Blockquote
+
+Use Blockquote to set a quotation apart from your own words and show who said it.
+
+## About Blockquote
+
+The quotation mark helps readers recognize an excerpt from an article, a blog
+post or customer feedback. The credit below the passage identifies the author
+and the work.
+
+## Accessibility
+
+Use Blockquote only for quoted material. A screen reader can announce a
+quotation, so using one to indent instructions can mislead readers about
+who wrote them.
+
+Supply a valid source URL when you have one. BlockquoteContent puts it in the
+native `cite` attribute so assistive technology can identify the source.
+Some screen readers skip that attribute. Include the author and title in
+BlockquoteCitation so everyone can find the source.
+
+### Choose a format
+
+Use Blockquote for someone else's words. Use [Example Text](../example-text/example-text.mdx)
+to show a possible response. Use a Callout for other important information.
+The table uses a [Box](../box/box.mdx) for the Callout.
+
+## Examples
+
+### Link to the source
+
+When the context is clear, the quotation can stand alone. Add a URL and
+a title when readers might want to check the original passage. Press Tab to
+focus the guidebook title. Press Enter to open it in a new tab.
+
+### Name a source without a URL
+
+If you know the work but have no link, keep the title. The poem retains its
+line breaks and the title appears as plain text.
+
+### Name only the author
+
+A familiar name may give readers enough context. You can also omit the title
+when you cannot trace the original work, as with a spoken interview or a
+widely repeated saying. Notice that the credit ends after the author's name.
+
+## Composition notes
+
+Introduce the quotation and follow it with a sentence that connects it to your
+point. Here the introduction explains how new controls can distract customers.
+The next paragraph returns to the risks of AI features.
+
+Link to the original whenever possible so readers can check the context.
+Capitalize names such as Jane Doe. Use sentence case for the source title
+and link text. Capitalize the first word and proper nouns. Keep the URL itself
+unchanged.
+
+## Do and don't
+
+### Shorten a quotation
+
+Keep the author's meaning intact. Use an ellipsis (…) to mark omitted text,
+as in the passage about familiar controls. Avoid stacking quotations.
+Explain how each one supports your point before you introduce the next.
+
+### Keep instructions separate
+
+This example shows a mistake. The quotation mark makes account instructions
+look like someone else's words. Use a [Paragraph](../paragraph/paragraph.mdx)
+for the instructions and set the indentation on the surrounding layout.
+
+## API
+
+[Install Insert](../../../README.md#install) and import the parts together.
+
+```tsx
+import { Blockquote, BlockquoteCitation, BlockquoteContent } from "@insert-ui/react";
+```
+
+- [Blockquote](./blockquote.tsx) renders a `div`. Pass the quotation and its credit
+  as children. The optional `url` string supplies the source for both parts.
+  The decorative icon and text have a gap of `space50`. Text starts at
+  `fontSize30` and `lineHeight30`. Set `marginBottom="space0"` to remove
+  the default `space70` when the layout supplies spacing.
+- [BlockquoteContent](./blockquote-content.tsx) renders its children in a
+  `blockquote` with no margin. Its ref points to an `HTMLQuoteElement`.
+- [BlockquoteCitation](./blockquote-citation.tsx) renders a separate `p` below
+  the quotation with `space30` above it and no bottom margin. Supply the
+  required `author` string. The optional `source` string adds a title in
+  a `cite` element. Only a title with a URL becomes an [Anchor](../anchor/anchor.mdx).
+  HTTP and HTTPS links open in a new tab or window and show an external link icon.
+  Local paths and page fragments have no icon. Pass a translated
+  `i18nExternalLinkLabel` string to announce the link icon. Without it,
+  the icon is decorative.
+
+Each part accepts a ref, HTML and ARIA attributes, events, `className`, `style`
+and [Box style props](../box/box.mdx#api) on its own element. Use responsive
+values and states for individual changes. Inline styles take precedence.
+
+### Move from Paste
+
+Replace Paste's `element` and Customization Provider with style props on each
+part. Use a [theme](../../../README.md#themes) to change shared token values.
+
+### Attribution
+
+Adapted from Twilio Paste's [Blockquote guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/blockquote/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/blockquote/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/blockquote/CHANGELOG.md).
