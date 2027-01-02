@@ -46,6 +46,8 @@ export * from "./components/skeleton-loader/index.ts";
 
 export * from "./components/progress-bar/index.ts";
 
+export * from "./components/progress-steps/index.ts";
+
 export * from "./components/spinner/index.ts";
 
 export * from "./components/keyboard-key/index.ts";
