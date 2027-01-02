@@ -29,6 +29,7 @@ export const TokenCard = memo(function TokenCard({
   return (
     <li>
       <Card
+        aria-label={name}
         fillHeight
         fontSize="fontSize30"
         lineHeight="lineHeight40"

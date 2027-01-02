@@ -10,6 +10,7 @@ test("token cards keep Copy and contrast pairs separate in the keyboard order", 
 
   const copy = page.getByRole("button", { exact: true, name: "Copy colorText" });
   const card = page.getByRole("listitem").filter({ has: copy }).getByRole("article");
+  await expect(card).toHaveAccessibleName("colorText");
   await expect(card).toHaveJSProperty("tabIndex", -1);
   await expect(card).toContainText("#14301f");
   await expect(card).toContainText("var(--text-colors-color-text)");
