@@ -273,3 +273,33 @@ test("inline pills keep separate list rows when a block group expands", async ()
     }
   }
 });
+
+test("group hover hides a pill and its gap until the pointer leaves", async () => {
+  const group = render(
+    <section aria-label="Choices" role="group">
+      <DisplayPillGroup aria-label="Sports">
+        <DisplayPill>First</DisplayPill>
+        <DisplayPill display={{ _groupHover: "none", base: "flex" }} href="/middle">
+          Middle
+        </DisplayPill>
+        <DisplayPill>Last</DisplayPill>
+      </DisplayPillGroup>
+    </section>,
+  );
+
+  const first = page.getByText("First");
+  const last = page.getByText("Last");
+  const middle = page.getByRole("link", { name: "Middle" });
+  await userEvent.unhover(group);
+  await expect.element(middle).toBeVisible();
+  const start = last.element().getBoundingClientRect().left;
+  await userEvent.hover(first);
+  await expect.element(middle).not.toBeInTheDocument();
+  expect(page.getByRole("listitem").elements()).toHaveLength(2);
+  expect(
+    last.element().getBoundingClientRect().left - first.element().getBoundingClientRect().right,
+  ).toBeCloseTo(Number.parseFloat(resolve("column-gap", spacings.space20)));
+  await userEvent.unhover(group);
+  await expect.element(middle).toBeVisible();
+  expect(last.element().getBoundingClientRect().left).toBeCloseTo(start);
+});

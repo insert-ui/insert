@@ -64,6 +64,10 @@ const Link = /* @__PURE__ */ styled(Box<"a">, pillStyles);
 export function DisplayPill({ element = "DISPLAY_PILL", ...props }: DisplayPillProps): JSX.Element {
   const display = props.style?.display || props.display;
 
+  const groupHover = props.style?.display
+    ? undefined
+    : (props._groupHover?.display ?? (isObject(display) ? display._groupHover : undefined));
+
   const [base, sm, md, lg] = isObject(display)
     ? [display.base, display.sm, display.md, display.lg]
     : [display].flat();
@@ -72,6 +76,7 @@ export function DisplayPill({ element = "DISPLAY_PILL", ...props }: DisplayPillP
     <Item
       as="li"
       display={{
+        _groupHover: groupHover == null ? undefined : groupHover === "none" ? "none" : "list-item",
         base: base === "none" ? "none" : undefined,
         lg: lg == null ? undefined : lg === "none" ? "none" : "list-item",
         md: md == null ? undefined : md === "none" ? "none" : "list-item",
