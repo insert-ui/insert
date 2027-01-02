@@ -48,6 +48,8 @@ export * from "./components/keyboard-key/index.ts";
 
 export * from "./components/tooltip/index.ts";
 
+export * from "./components/in-page-navigation/index.ts";
+
 export * from "./components/text/index.ts";
 
 export * from "./components/detail-text/index.ts";
