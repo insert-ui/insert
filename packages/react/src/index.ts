@@ -24,6 +24,8 @@ export * from "./components/pagination/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/button-group/index.ts";
+
 export * from "./components/disclosure/index.ts";
 
 export * from "./components/summary-detail/index.ts";

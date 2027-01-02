@@ -5,6 +5,20 @@ export const buttonStyles = /* @__PURE__ */ cva({
     _active: { textDecoration: "none" },
     _focus: { boxShadow: "shadowFocus", textDecoration: "none" },
     _hover: { textDecoration: "none" },
+    "[data-insert-attached] > &": {
+      "&:disabled": { zIndex: "zIndex0" },
+      '&:enabled:not(:focus):is(:hover, [aria-pressed="true"])': { zIndex: "zIndex20" },
+      "&:focus": { zIndex: "zIndex30" },
+      "&:not(:first-of-type)": {
+        borderEndStartRadius: "borderRadius0",
+        borderStartStartRadius: "borderRadius0",
+      },
+      "&:not(:last-of-type)": {
+        borderEndEndRadius: "borderRadius0",
+        borderStartEndRadius: "borderRadius0",
+      },
+      zIndex: "zIndex10",
+    },
     appearance: "none",
     background: "none",
     border: "none",
