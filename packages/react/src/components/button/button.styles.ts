@@ -21,13 +21,32 @@ export const buttonStyles = /* @__PURE__ */ cva({
   compoundVariants: [
     {
       css: {
-        _active: { boxShadow: "shadowBorderPrimaryStrongest", color: "colorTextPrimaryStrongest" },
-        _hover: { boxShadow: "shadowBorderPrimary", color: "colorTextPrimary" },
+        _pressed: {
+          backgroundColor: "colorBackgroundErrorWeakest",
+          boxShadow: "shadowBorderError",
+          color: "colorTextError",
+        },
+        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
+      },
+      state: ["toggle", "toggleLoading"],
+      variant: "destructive_secondary",
+    },
+    {
+      css: {
         _pressed: {
           backgroundColor: "colorBackgroundPrimaryWeakest",
           boxShadow: "shadowBorderPrimary",
           color: "colorTextPrimaryStrong",
         },
+        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
+      },
+      state: ["toggle", "toggleLoading"],
+      variant: ["secondary", "secondary_icon"],
+    },
+    {
+      css: {
+        _active: { boxShadow: "shadowBorderPrimaryStrongest", color: "colorTextPrimaryStrongest" },
+        _hover: { boxShadow: "shadowBorderPrimary", color: "colorTextPrimary" },
         _pressed_active: {
           boxShadow: "shadowBorderPrimaryStrongest",
           color: "colorTextPrimaryStrongest",
@@ -44,7 +63,10 @@ export const buttonStyles = /* @__PURE__ */ cva({
     },
     {
       css: {
-        _hover: { color: "colorTextPrimaryStronger" },
+        _active: { boxShadow: "none" },
+        _focus: { boxShadow: "none" },
+        _focusVisible: { boxShadow: "shadowFocusShadowBorder" },
+        _hover: { boxShadow: "none", color: "colorTextPrimaryStronger" },
         boxShadow: "none",
         color: "colorTextIcon",
       },
@@ -55,11 +77,6 @@ export const buttonStyles = /* @__PURE__ */ cva({
       css: {
         _active: { boxShadow: "shadowBorderErrorStrongest", color: "colorTextErrorStrongest" },
         _hover: { boxShadow: "shadowBorderError", color: "colorTextError" },
-        _pressed: {
-          backgroundColor: "colorBackgroundErrorWeakest",
-          boxShadow: "shadowBorderError",
-          color: "colorTextError",
-        },
         _pressed_active: { boxShadow: "shadowBorderError", color: "colorTextError" },
         _pressed_hover: { boxShadow: "shadowBorderErrorStronger", color: "colorTextErrorStronger" },
         boxShadow: "shadowBorderWeak",
@@ -335,10 +352,15 @@ export const buttonStyles = /* @__PURE__ */ cva({
       loading: { color: "colorTextIcon", cursor: "wait" },
       toggle: {
         _focus: { boxShadow: "shadowFocusShadowBorder" },
-        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
         backgroundColor: "colorBackgroundBody",
         cursor: "pointer",
         transition: "background-color 150ms ease-in, box-shadow 150ms ease-in, color 150ms ease-in",
+      },
+      toggleLoading: {
+        backgroundColor: "colorBackgroundBody",
+        boxShadow: "shadowBorderWeaker",
+        color: "colorTextIcon",
+        cursor: "wait",
       },
     },
     variant: {

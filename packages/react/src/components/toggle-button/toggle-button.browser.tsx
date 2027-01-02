@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import { Button } from "../button/index.ts";
@@ -75,10 +75,12 @@ test.each(["secondary", "secondary_icon", "destructive_secondary"] as const)(
         </ToggleButton>
         <ToggleButton
           _pressed={{ color: "colorText" }}
+          _pressed_hover={{ color: "colorTextWeak" }}
           className="custom"
           defaultSelected
           paddingY="space0"
           style={{ borderRadius: 7 }}
+          transition="none"
           variant={variant}
         >
           Pin
@@ -118,6 +120,8 @@ test.each(["secondary", "secondary_icon", "destructive_secondary"] as const)(
     expect(computed(custom, "border-radius")).toBe("7px");
     expect(computed(custom, "background-color")).toBe(selected);
     expect(computed(custom, "color")).toBe(resolve("color", textColors.colorText));
+    await userEvent.hover(custom);
+    expect(computed(custom, "color")).toBe(resolve("color", textColors.colorTextWeak));
   },
 );
 
@@ -147,4 +151,83 @@ test("disabled and loading block changes and hidden overrides display", async ()
   await expect.element(disabled).toHaveAttribute("aria-pressed", "true");
   await expect.element(pending).toHaveAttribute("aria-pressed", "true");
   expect(change).not.toHaveBeenCalled();
+});
+
+test.each(["secondary", "secondary_icon", "destructive_secondary"] as const)(
+  "%s keeps selection visible while loading",
+  async (variant) => {
+    const change = vi.fn();
+
+    render(
+      <div>
+        <ToggleButton loading variant={variant}>
+          Off
+        </ToggleButton>
+        <ToggleButton defaultSelected loading onChange={change} transition="none" variant={variant}>
+          On
+        </ToggleButton>
+      </div>,
+    );
+
+    const off = page.getByRole("button", { name: "Off" }).element();
+    const on = page.getByRole("button", { name: "On" }).element();
+
+    expect(computed(off, "background-color")).toBe(
+      resolve("background-color", backgroundColors.colorBackgroundBody),
+    );
+    expect(computed(on, "background-color")).toBe(
+      resolve(
+        "background-color",
+        variant === "destructive_secondary"
+          ? backgroundColors.colorBackgroundErrorWeakest
+          : backgroundColors.colorBackgroundPrimaryWeakest,
+      ),
+    );
+    expect(on.querySelector("svg")).not.toBeNull();
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(on);
+    expect(computed(on, "box-shadow")).toBe(
+      resolve("box-shadow", boxShadows.shadowFocusShadowBorder),
+    );
+    await userEvent.keyboard("[Space]");
+    await userEvent.click(on, { force: true });
+    expect(change).not.toHaveBeenCalled();
+    expect(on.getAttribute("aria-pressed")).toBe("true");
+  },
+);
+
+test("an unselected icon stays borderless during pointer activation", async () => {
+  const button = render(
+    <ToggleButton transition="none" variant="secondary_icon">
+      Bold
+    </ToggleButton>,
+  );
+
+  await userEvent.hover(button);
+  expect(computed(button, "box-shadow")).toBe("none");
+  const { left, top } = button.getBoundingClientRect();
+  const mouse = { button: "left", clickCount: 1, x: left + 5, y: top + 5 } as const;
+
+  await cdp().send("Input.dispatchMouseEvent", { ...mouse, type: "mousePressed" });
+  const shadow = computed(button, "box-shadow");
+  await cdp().send("Input.dispatchMouseEvent", { ...mouse, type: "mouseReleased" });
+  expect(shadow).toBe("none");
+  await expect.element(page.elementLocator(button)).toHaveAttribute("aria-pressed", "true");
+  expect(computed(button, "box-shadow")).not.toBe("none");
+});
+
+test("a tap selects without leaving the mouse hover color", async () => {
+  const button = render(<ToggleButton transition="none">Follow</ToggleButton>);
+  const selected = resolve("color", textColors.colorTextPrimaryStrong);
+
+  await userEvent.unhover(button);
+  const { height, left, top, width } = button.getBoundingClientRect();
+  const touchPoints = [{ x: left + width / 2, y: top + height / 2 }];
+
+  await cdp().send("Input.dispatchTouchEvent", { touchPoints, type: "touchStart" });
+  await cdp().send("Input.dispatchTouchEvent", { touchPoints: [], type: "touchEnd" });
+  await expect.poll(() => computed(button, "color")).toBe(selected);
+  expect(button.matches(":hover")).toBe(true);
+  expect(button.hasAttribute("data-hovered")).toBe(false);
 });

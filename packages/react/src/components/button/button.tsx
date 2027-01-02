@@ -160,6 +160,7 @@ export function ActionButton({
   ...props
 }: ActionProps & { isToggle?: boolean }): JSX.Element {
   const state = getState(disabled, loading);
+  const toggleState = loading ? "toggleLoading" : "toggle";
 
   if (process.env.NODE_ENV !== "production") {
     checkContent({ children, fullWidth, size });
@@ -174,7 +175,7 @@ export function ActionButton({
       fullWidth={fullWidth}
       isPending={state === "loading"}
       size={size}
-      state={isToggle && state === "default" ? "toggle" : state}
+      state={isToggle && !disabled ? toggleState : state}
       variant={variant}
     >
       <ButtonContent isHidden={state === "loading"} variant={variant}>

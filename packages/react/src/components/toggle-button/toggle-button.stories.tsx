@@ -25,8 +25,8 @@ function Follow() {
 
 export const Controlled = meta.story({ render: () => <Follow /> });
 
-export const Variants = meta.story({
-  render: () => (
+function ToggleVariants({ loading = false }: { loading?: boolean }) {
+  return (
     <Box display="grid" gap="space60">
       {[false, true].map((selected) => (
         <Box
@@ -36,20 +36,33 @@ export const Variants = meta.story({
           gap="space60"
           key={String(selected)}
         >
-          <ToggleButton defaultSelected={selected} variant="secondary">
+          <ToggleButton defaultSelected={selected} loading={loading} variant="secondary">
             Follow
           </ToggleButton>
-          <ToggleButton aria-label="Bold" defaultSelected={selected} variant="secondary_icon">
+          <ToggleButton
+            aria-label="Bold"
+            defaultSelected={selected}
+            loading={loading}
+            variant="secondary_icon"
+          >
             <Icon decorative icon={IconBold} />
           </ToggleButton>
-          <ToggleButton defaultSelected={selected} variant="destructive_secondary">
+          <ToggleButton
+            defaultSelected={selected}
+            loading={loading}
+            variant="destructive_secondary"
+          >
             Auto-delete
           </ToggleButton>
         </Box>
       ))}
     </Box>
-  ),
-});
+  );
+}
+
+export const Variants = meta.story({ render: () => <ToggleVariants /> });
+
+export const Loading = meta.story({ render: () => <ToggleVariants loading /> });
 
 export const Sizes = meta.story({
   render: () => (
@@ -76,10 +89,6 @@ export const States = meta.story({
     <Box alignItems="center" display="flex" flexWrap="wrap" gap="space60">
       <ToggleButton disabled>Follow</ToggleButton>
       <ToggleButton defaultSelected disabled>
-        Follow
-      </ToggleButton>
-      <ToggleButton loading>Follow</ToggleButton>
-      <ToggleButton defaultSelected loading>
         Follow
       </ToggleButton>
       <ToggleButton
