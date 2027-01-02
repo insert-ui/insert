@@ -4,6 +4,8 @@ export * from "./components/breadcrumb/index.ts";
 
 export * from "./components/avatar/index.ts";
 
+export * from "./components/badge/index.ts";
+
 export * from "./components/box/index.ts";
 
 export * from "./components/aspect-ratio/index.ts";
@@ -26,7 +28,11 @@ export * from "./components/pagination/index.ts";
 
 export * from "./components/button/index.ts";
 
+export * from "./components/button-group/index.ts";
+
 export * from "./components/disclosure/index.ts";
+
+export * from "./components/toggle-button/index.ts";
 
 export * from "./components/summary-detail/index.ts";
 
@@ -95,6 +101,8 @@ export * from "./components/chat-log/index.ts";
 export * from "./components/chat-composer/index.ts";
 
 export * from "./components/media-object/index.ts";
+
+export * from "./components/modal/index.ts";
 
 export * from "./components/form/index.ts";
 

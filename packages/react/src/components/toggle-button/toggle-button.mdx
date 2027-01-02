@@ -1,0 +1,85 @@
+# ToggleButton
+
+Use a toggle button for a setting that stays on or off after you release the button.
+
+## About toggle buttons
+
+A toggle can contain text, an icon or both. For example, turn **Bold** on
+to type in bold. Activate it again to turn bold off. Use [Button](../button/button.mdx)
+for a single action such as saving a draft.
+
+## Accessibility
+
+ToggleButton changes color and sets `aria-pressed` to `true` when on and
+`false` when off. Give people a visible cue in addition to color, such as
+a check mark. Keep the label the same in both states. If **Follow** changes
+to **Unfollow**, people may hear “Unfollow, pressed” and think they stopped
+following.
+
+Give an icon-only button a translated `aria-label` and mark the [Icon](../icon/icon.mdx)
+as decorative. The drawing can change while the name stays the same.
+
+Tab to a toggle. Check that you can see the focus indicator. Press Space,
+then Enter. Each key changes the state once. Check that the name stays the
+same and a screen reader announces the change in pressed state.
+
+## Examples
+
+### Toggle a setting
+
+Try the four independent controls. Each passes its current value to
+`isSelected`. React Aria calls `onChange` with the next value.
+
+- **Follow** starts off. Select it to replace the plus with a check mark.
+- **Bold** starts off. Select it to see a border around the icon.
+- **Pause** starts on. The play icon shows that you can resume playback.
+  Activate it to see the pause icon. The name stays **Pause**.
+- **Destructive** starts on. Compare the same bold icon with the destructive
+  style. In an app, name the consequence so people can understand the risk
+  without seeing the color.
+
+## Variants and states
+
+Use `secondary` for a standard toggle. Use `secondary_icon` for an icon
+without a border when off. Reserve `destructive_secondary` for a setting
+that can cause data loss.
+
+Use [Box](../box/box.mdx) style props, `className` or `style` to customize
+one toggle. For text sizes with padding, set `paddingX` and `paddingY` separately.
+Use `_pressed` for the selected state and `_active` while someone
+holds the button down. Check contrast and focus in both states in each theme.
+
+## API
+
+Follow the [installation instructions](../../../README.md#install) to set up
+React and Panda CSS. For a toggle that manages its own state, use
+`defaultSelected` to start it on.
+
+```tsx
+import { ToggleButton } from "@insert-ui/react";
+
+<ToggleButton defaultSelected>Follow</ToggleButton>;
+```
+
+- Supply `children`. The default `variant` is `secondary`.
+- Use `isSelected` (boolean) for a controlled toggle or `defaultSelected`
+  (boolean, default false) for an uncontrolled toggle. `onChange` receives
+  the new boolean value. ToggleButton sets `aria-pressed` for you.
+- `size` defaults to `icon` for a single Icon and `default` otherwise.
+  Use `small`, `rounded_small` or `reset` for compact layouts. Use `icon`,
+  `icon_small`, `circle` or `circle_small` for icons alone. These four sizes
+  do not support `fullWidth`, which defaults to false.
+- `disabled` removes the button from the tab order. `loading` shows a spinner
+  and keeps focus. Both default to false and block changes. Disabled takes
+  precedence.
+- The native button accepts a ref, ARIA attributes and events. Its type
+  defaults to `button`. Use `onPress` for activation and `onPressChange` for
+  the brief press and release.
+
+### Migrate from Paste
+
+Replace `<Button pressed={following} onClick={() => setFollowing(!following)}>`
+with `<ToggleButton isSelected={following} onChange={setFollowing}>`.
+Keep the label and variant. Remove the click handler that inverted the value
+so the app updates it only once. Replace Paste's `element` customization
+with style props or theme tokens.
