@@ -28,6 +28,7 @@ export function CodeBlockHeader({
       borderTopRightRadius="borderRadius20"
       color="colorTextInverse"
       data-element={element}
+      flexBasis="100%"
       fontSize="fontSize30"
       fontWeight="fontWeightSemibold"
       margin="space0"

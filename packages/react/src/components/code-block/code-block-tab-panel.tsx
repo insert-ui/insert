@@ -7,5 +7,5 @@ export function CodeBlockTabPanel({
   element = "CODE_BLOCK_TAB_PANEL",
   ...props
 }: CodeBlockTabPanelProps): JSX.Element {
-  return <TabPanel element={element} paddingTop="space0" {...props} />;
+  return <TabPanel element={element} flex="1" minWidth="size0" paddingTop="space0" {...props} />;
 }

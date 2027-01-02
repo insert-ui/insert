@@ -248,3 +248,89 @@ test("copy and link actions require their translated labels", () => {
     Omit<CodeBlockProps, "i18nLinkLabel"> & { externalLink: string }
   >().not.toExtend<CodeBlockProps>();
 });
+
+test("a dynamic language tab selects and copies its translated sample", async () => {
+  const items = [
+    { code: 'puts "Hola"', id: "ruby", label: "Ruby" },
+    { code: 'print("Hola")', id: "python", label: "Python" },
+  ] as const;
+
+  const language = createRef<HTMLDivElement>();
+  const list = createRef<HTMLDivElement>();
+  const panel = createRef<HTMLDivElement>();
+
+  const wrapper = render(
+    <CodeBlockWrapper data-target orientation="vertical">
+      {({ orientation }) => (
+        <>
+          <CodeBlockHeader>Ejemplos</CodeBlockHeader>
+          <CodeBlockTabList
+            aria-label="Lenguaje"
+            items={items}
+            ref={list}
+            render={(dom) => <div {...dom} data-axis={orientation} />}
+          >
+            {(item) => (
+              <CodeBlockTab ref={item.id === "python" ? language : undefined}>
+                {({ isSelected }) => (isSelected ? item.label + " ✓" : item.label)}
+              </CodeBlockTab>
+            )}
+          </CodeBlockTabList>
+          {items.map((item) => (
+            <CodeBlockTabPanel
+              id={item.id}
+              key={item.id}
+              ref={item.id === "python" ? panel : undefined}
+            >
+              {({ isInert }) =>
+                !isInert && (
+                  <CodeBlock
+                    code={item.code}
+                    i18nCopyLabelAfter="¡Copiado!"
+                    i18nCopyLabelBefore="Copiar código"
+                    i18nCopyLabelError="Selecciona el código"
+                    language={item.id}
+                  />
+                )
+              }
+            </CodeBlockTabPanel>
+          ))}
+        </>
+      )}
+    </CodeBlockWrapper>,
+  );
+
+  await userEvent.keyboard("{Tab}{ArrowDown}");
+  expect(list.current?.dataset.axis).toBe("vertical");
+  expect(document.activeElement).toBe(language.current);
+  expect(page.getByRole("tabpanel", { name: "Python ✓" }).element()).toBe(panel.current);
+  const heading = page.getByRole("heading", { name: "Ejemplos" }).element();
+
+  for (const width of [320, 960]) {
+    wrapper.setAttribute("style", `width: ${width}px`);
+    const bounds = wrapper.getBoundingClientRect();
+    const header = heading.getBoundingClientRect();
+    const languages = list.current!.getBoundingClientRect();
+    const sample = panel.current!.getBoundingClientRect();
+    expect(header.width).toBe(bounds.width);
+    expect(header.bottom).toBe(languages.top);
+    expect(sample.top).toBe(languages.top);
+    expect(sample.left).toBeGreaterThanOrEqual(languages.right);
+    expect(sample.width).toBeGreaterThan(width / 2);
+    expect(sample.right).toBe(bounds.right);
+  }
+
+  const source = wrapper.querySelector("pre")!;
+  window.getSelection()?.selectAllChildren(source);
+  expect(window.getSelection()?.toString()).toBe(items[1].code);
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+
+  try {
+    await page.getByRole("button", { name: "Copiar código" }).click();
+    expect(write).toHaveBeenCalledWith(items[1].code);
+    await expect.element(page.getByRole("tooltip")).toHaveTextContent("¡Copiado!");
+    await expect.element(page.getByRole("button", { name: "¡Copiado!" })).toBeVisible();
+  } finally {
+    write.mockRestore();
+  }
+});
