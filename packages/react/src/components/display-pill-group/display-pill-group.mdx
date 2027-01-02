@@ -1,0 +1,122 @@
+# Display Pill Group
+
+Use a Display Pill Group to show a read-only collection of similar items.
+Each pill can link to a page with more information about that item.
+
+## About Display Pill Group
+
+Show saved values, such as products a customer selected earlier. In this
+example, Voice and SMS are labels. Studio, MMS and Agent are links. A pill
+can also show a photo or icon beside its text.
+
+## Accessibility
+
+Give the list an `aria-label` that explains what the items have in common,
+such as “Products” or “People”. Screen readers announce the name even when
+the page has no visible heading for the list.
+
+### Keyboard navigation
+
+Press Tab to move to each [linked pill](#linked) once. Static pills stay
+out of the tab order. Press Enter to open the focused link.
+
+## Display Pill vs. Form Pill
+
+Choose a Display Pill Group to show saved data. Choose a Form Pill Group
+when people need to select items or change the collection.
+
+| Feature                                  | Display Pill | Form Pill |
+| ---------------------------------------- | ------------ | --------- |
+| View saved data                          | Yes          | No        |
+| List and list item semantics             | Yes          | No        |
+| Link to a page                           | Yes          | No        |
+| Edit data in a form                      | No           | Yes       |
+| Listbox and option semantics             | No           | Yes       |
+| Move focus between items with arrow keys | No           | Yes       |
+| Select a pill                            | No           | Yes       |
+| Perform an action                        | No           | Yes       |
+| Remove a pill                            | No           | Yes       |
+
+## Examples
+
+### Basic
+
+Show read-only text such as email addresses or keywords. You can add one
+avatar or icon before or after the text. Compare the plain Notify label
+with the icon beside Verify.
+
+### Linked
+
+If an item has a details page, set `href` to its address. The pill becomes
+a native link and accepts anchor events and handlers. Tab through the five
+links to see the focus ring on each one.
+
+### Mix labels and links
+
+Combine plain and linked pills in one group. Tab moves from Segment to
+SendGrid and skips Flex. Put only `DisplayPill` elements directly inside
+`DisplayPillGroup`. A wrapper around a pill breaks the list structure.
+
+## Composition notes
+
+### Truncating text
+
+Keep each label on one line. Narrow the example to move whole pills onto
+the next row. If a label is wider than the available space, limit its width
+and use [Truncate](../truncate/truncate.mdx). Hover over the shortened
+text to see the full name.
+
+### Adding an avatar
+
+Use one [Avatar](../avatar/avatar.mdx) before or after the text. Prefer
+the start of the label. Use a photo like Customer or an icon like Agent.
+Wide initials can get cut off at this size. Hide the avatar from screen
+readers when the text already names the person.
+
+### Adding an icon
+
+Use at most one [Icon](../icon/icon.mdx) before or after the text. Prefer
+the start of the label so the icons line up with the start of each name.
+Mark the icon as decorative when it repeats the label.
+
+## When to use a Display Pill Group
+
+- Show similar items in a read-only view. In a form or editor, use a
+  multi-select combobox or Form Pill Group to change the collection.
+- List objects, usually nouns such as keywords or email addresses. Use a
+  Badge to highlight an attribute, such as an account status.
+- Put each Display Pill directly in a Display Pill Group. Keep other
+  components and DOM elements out of the space between the list and its items.
+
+## API
+
+Follow the [installation instructions](../../../README.md#install) to set
+up Panda CSS. Install the package with `npm install @insert-ui/react`.
+
+```tsx
+import { DisplayPill, DisplayPillGroup } from "@insert-ui/react";
+```
+
+See the [products example](#about-display-pill-group) for the complete TSX.
+
+### DisplayPillGroup props
+
+- `aria-label` is a required string. Supply the translated list name.
+- `children` is required. Supply Display Pills as React children.
+- The group renders a `ul` with no margin or padding. It wraps with
+  `space20` between items and rows. Its ref points to the `HTMLUListElement`.
+- `element` sets `data-paste-element` and defaults to `DISPLAY_PILL_GROUP`.
+
+### DisplayPill props
+
+- `children` supplies the label and optional visual.
+- Omit `href` or pass an empty string for a static `div`. Supply a URL for an `a`. Each
+  sits inside a list item. The ref points to the div or anchor.
+- HTTP and HTTPS links open in a new tab with `rel="noreferrer noopener"`.
+  Relative links keep native `target` and `rel` behavior.
+- `element` sets `data-paste-element` and defaults to `DISPLAY_PILL`.
+
+Both parts accept native attributes and events for their elements, ARIA
+attributes, [Box](../box/box.mdx) style props, responsive values, states,
+`className` and `style`. Import `DisplayPillGroupProps` and
+`DisplayPillProps` from `@insert-ui/react` for TypeScript.
