@@ -1,0 +1,125 @@
+# Code Block
+
+Use Code Block for a sample that readers can select, copy or open on another page.
+Use [Inline Code](../inline-code/inline-code.mdx) for a name or expression in a sentence.
+
+## About Code Block
+
+Syntax highlighting helps readers distinguish keywords, strings and comments.
+Automatic line numbers help them find a line you refer to in the instructions.
+For the same task in several languages, group the samples in tabs.
+
+Try copying this command. Replace the account details before you run it.
+
+## Accessibility
+
+Readers need to identify each sample and reach all of its code.
+
+- Give the sample a descriptive label, such as the filename or a step in a process.
+  Set the heading level of `CodeBlockHeader` to fit the page outline.
+- Turn on `wrapLines` when possible so readers can follow long lines without
+  scrolling sideways. If the sample scrolls, focus the code and use the arrow keys.
+- Give the tab list a name and label each tab with the language or filename.
+  Keep links separate. A link opens a destination. A tab changes the sample on this page.
+
+## Examples
+
+Choose the layout that fits the task and the length of the sample.
+
+### Single line
+
+Use `variant="single-line"` for one command. Leave line numbers off.
+Scroll horizontally to see the credentials at the end of the command.
+
+### Multi line
+
+The default layout is `multi-line`. Add a header with the language or filename.
+This PHP example sends an SMS. Open the source link to see it on a separate page.
+
+Scroll past the first ten lines. The `maxLines` prop uses
+[line clamping](https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-line-clamp)
+to limit the visible lines. The browser can add an ellipsis to show that more
+code follows. Copy includes the full sample without the ellipsis.
+
+### Tabs
+
+Use `CodeBlockTabList`, `CodeBlockTab` and `CodeBlockTabPanel` to show different
+ways to do the same task. Focus Node.js and press Right Arrow to see how to
+send the same SMS in C#. Home and End move to the first and last tabs.
+If the tabs overflow, use the scroll buttons to see more languages without
+changing the sample.
+
+See [Tabs](../tabs/tabs.mdx#api) for React Aria selection and keyboard options.
+
+### Format the copied text
+
+Use `copyTextFormatter` to change the text that goes to the clipboard.
+Copy the command and paste it into a text editor. The example replaces the
+account SID and auth token placeholders with sample values. The displayed
+command stays the same.
+
+## API
+
+[Install Insert and set up Panda CSS](../../../README.md#install).
+Include the files that render the samples in Panda's scan.
+
+### Build a button
+
+Import the wrapper, header and block from `@insert-ui/react`. In this Ruby
+example, use the line numbers to find the label for the Tk button. Select
+several lines or copy the whole sample. The numbers stay out of the code.
+
+### CodeBlock props
+
+[CodeBlock](./code-block.tsx) requires a `code` string and a `language`.
+Pass the source as text. The component does not execute it.
+
+- Choose `bash`, `c`, `csharp`, `go`, `groovy`, `java`, `javascript`, `json`,
+  `jsx`, `php`, `python`, `ruby` or `shell`. Use `shell` for a terminal session.
+- The `multi-line` variant puts actions above the code. The `single-line`
+  variant puts them beside it.
+- `showLineNumbers` and `wrapLines` default to false. Wrapped lines keep one
+  number per source line. Omit `maxLines` to show all lines or pass a positive integer.
+- Set `externalLink` to a URL to add a link that opens in a new tab.
+  The default `i18nLinkLabel` is “Open code block in new page”.
+- `copyTextFormatter(code)` returns a string. By default, Copy writes the
+  original string. Clipboard access requires a secure context and browser permission.
+- Set `i18nCopyLabelBefore` and `i18nCopyLabelAfter` to translate “Copy code block”
+  and “Copied!”. If the write fails, `i18nCopyLabelError` defaults to
+  “Copy failed. Select and copy the code manually.” The tooltip and screen
+  reader text return to the initial label after 1.5 seconds.
+
+### Parts
+
+Each part exports a matching props type, such as `CodeBlockWrapperProps`.
+Pass HTML attributes, events, a ref, `className`, `style` and
+[Box style props](../box/box.mdx#api) to its root. Use responsive values
+and states for an instance. Inline styles take precedence. Set `element`
+to change the `data-element` name.
+
+- [CodeBlockWrapper](./code-block-wrapper.tsx) groups the header and content
+  in inverse horizontal Tabs. The first enabled tab opens by default.
+  Set `defaultSelectedKey` for a different initial tab. Use `selectedKey`
+  and `onSelectionChange` to control it.
+- [CodeBlockHeader](./code-block-header.tsx) takes a string as children.
+  It renders an `h3` by default. Use `as` to choose a [Heading](../heading/heading.mdx#api)
+  tag. The ref points to that element. Other parts use div refs.
+- [CodeBlockTabList](./code-block-tab-list.tsx) requires an `aria-label`.
+  Give each [CodeBlockTab](./code-block-tab.tsx) a unique string or number
+  as its `id`. Set `isDisabled` to skip a tab.
+- Match each [CodeBlockTabPanel](./code-block-tab-panel.tsx) to its tab by
+  `id`. Inactive panels stay mounted and hidden. Panels have no top padding.
+
+### Move from Paste
+
+Use [Insert Tabs selection props](../tabs/tabs.mdx#migrate-from-paste) and
+matching IDs in place of positional pairing, `state` and `CodeBlockTabStateReturn`.
+React Aria connects the tabs and panels. Use Insert style props and
+[themes](../../../README.md#themes) for customization.
+
+### Attribution
+
+Adapted from Twilio Paste's [Code Block guide](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/code-block/index.mdx)
+and [API](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/components/code-block/api.mdx).
+Copyright (c) 2019 Twilio Inc. Used under the [MIT License](../../../tokens/LICENSE).
+See the [Paste release history](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-core/components/code-block/CHANGELOG.md).

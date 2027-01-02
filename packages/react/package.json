@@ -74,7 +74,8 @@
     "react-aria": "3.54.0",
     "react-aria-components": "1.23.0",
     "react-stately": "3.52.0",
-    "react-textarea-autosize": "8.5.9"
+    "react-textarea-autosize": "8.5.9",
+    "refractor": "5.0.0"
   },
   "devDependencies": {
     "@pandacss/dev": "2.7.0",
