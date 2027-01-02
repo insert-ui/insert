@@ -1,14 +1,23 @@
 import { Alert, Anchor, Button } from "@insert-ui/react";
 import { useState } from "react";
 
-export default function Example() {
-  const [visible, setVisible] = useState(true);
+function focusShowButton(button: HTMLButtonElement | null) {
+  button?.focus();
+}
 
-  return visible ? (
+function focusDismissButton(notice: HTMLDivElement | null) {
+  notice?.querySelector("button")?.focus();
+}
+
+export default function Example() {
+  const [state, setState] = useState<"initial" | "dismissed" | "restored">("initial");
+
+  return state !== "dismissed" ? (
     <Alert
       i18nDismissLabel="Dismiss alert"
       i18nNeutralLabel="Information"
-      onDismiss={() => setVisible(false)}
+      onDismiss={() => setState("dismissed")}
+      ref={state === "restored" ? focusDismissButton : undefined}
       variant="neutral"
     >
       We’ve enabled new security options for your account.{" "}
@@ -20,6 +29,8 @@ export default function Example() {
       </Anchor>
     </Alert>
   ) : (
-    <Button onPress={() => setVisible(true)}>Show security options notice</Button>
+    <Button onPress={() => setState("restored")} ref={focusShowButton}>
+      Show security options notice
+    </Button>
   );
 }

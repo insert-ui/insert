@@ -126,7 +126,6 @@ export function Alert({
               variant="secondary_icon"
             >
               <Icon
-                color="colorTextIcon"
                 data-paste-element={element + "_DISMISS_ICON"}
                 decorative
                 icon={IconX}

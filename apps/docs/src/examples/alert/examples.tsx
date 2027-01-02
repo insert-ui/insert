@@ -1,8 +1,16 @@
 import { Alert, Anchor, Button, Stack } from "@insert-ui/react";
 import { useState } from "react";
 
+function focusShowButton(button: HTMLButtonElement | null) {
+  button?.focus();
+}
+
+function focusDismissButton(notice: HTMLDivElement | null) {
+  notice?.querySelector("button")?.focus();
+}
+
 export default function Example() {
-  const [visible, setVisible] = useState(true);
+  const [state, setState] = useState<"initial" | "dismissed" | "restored">("initial");
 
   return (
     <Stack gap="space30" orientation="vertical">
@@ -30,11 +38,12 @@ export default function Example() {
           Update billing information
         </Anchor>
       </Alert>
-      {visible ? (
+      {state !== "dismissed" ? (
         <Alert
           i18nDismissLabel="Dismiss alert"
           i18nNeutralLabel="Information"
-          onDismiss={() => setVisible(false)}
+          onDismiss={() => setState("dismissed")}
+          ref={state === "restored" ? focusDismissButton : undefined}
           variant="neutral"
         >
           <strong>Set up your contact preferences.</strong> You can now set up your contact
@@ -47,7 +56,9 @@ export default function Example() {
           </Anchor>
         </Alert>
       ) : (
-        <Button onPress={() => setVisible(true)}>Show contact preferences notice</Button>
+        <Button onPress={() => setState("restored")} ref={focusShowButton}>
+          Show contact preferences notice
+        </Button>
       )}
     </Stack>
   );
