@@ -34,6 +34,8 @@ export * from "./components/button/index.ts";
 
 export * from "./components/button-group/index.ts";
 
+export * from "./components/radio-button-group/index.ts";
+
 export * from "./components/disclosure/index.ts";
 
 export * from "./components/toggle-button/index.ts";
@@ -47,6 +49,8 @@ export * from "./components/description-list/index.ts";
 export * from "./components/screen-reader-only/index.ts";
 
 export * from "./components/separator/index.ts";
+
+export * from "./components/menu/index.ts";
 
 export * from "./components/select/index.ts";
 

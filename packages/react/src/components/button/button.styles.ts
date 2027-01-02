@@ -10,6 +10,25 @@ const squareEnd = {
   borderStartEndRadius: "borderRadius0",
 } as const;
 
+export const attachedCorners = {
+  lg: {
+    '&:has(~ [data-insert-button~="lg"])': squareEnd,
+    '&:is([data-insert-button~="lg"] ~ *)': squareStart,
+  },
+  mdOnly: {
+    '&:has(~ [data-insert-button~="md"])': squareEnd,
+    '&:is([data-insert-button~="md"] ~ *)': squareStart,
+  },
+  smDown: {
+    '&:has(~ [data-insert-button~="base"])': squareEnd,
+    '&:is([data-insert-button~="base"] ~ *)': squareStart,
+  },
+  smOnly: {
+    '&:has(~ [data-insert-button~="sm"])': squareEnd,
+    '&:is([data-insert-button~="sm"] ~ *)': squareStart,
+  },
+} as const;
+
 export const buttonStyles = /* @__PURE__ */ cva({
   base: {
     _active: { textDecoration: "none" },
@@ -20,22 +39,7 @@ export const buttonStyles = /* @__PURE__ */ cva({
         "&:disabled": { zIndex: "zIndex0" },
         "&:focus": { zIndex: "zIndex30" },
         '&:not(:disabled, :focus):is(:hover, [aria-pressed="true"])': { zIndex: "zIndex20" },
-        lg: {
-          '&:has(~ [data-insert-button~="lg"])': squareEnd,
-          '&:is([data-insert-button~="lg"] ~ *)': squareStart,
-        },
-        mdOnly: {
-          '&:has(~ [data-insert-button~="md"])': squareEnd,
-          '&:is([data-insert-button~="md"] ~ *)': squareStart,
-        },
-        smDown: {
-          '&:has(~ [data-insert-button~="base"])': squareEnd,
-          '&:is([data-insert-button~="base"] ~ *)': squareStart,
-        },
-        smOnly: {
-          '&:has(~ [data-insert-button~="sm"])': squareEnd,
-          '&:is([data-insert-button~="sm"] ~ *)': squareStart,
-        },
+        ...attachedCorners,
         zIndex: "zIndex10",
       },
       borderRadius: "borderRadius20",

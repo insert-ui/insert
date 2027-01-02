@@ -1,0 +1,80 @@
+# Radio Button Group
+
+Use a Radio Button Group for two to six related options when people can select only one.
+
+## About Radio Button Group
+
+Let people change how they see the same data. For example, they can switch from a bar chart to a line chart without leaving the report.
+
+### In forms
+
+Give the group a visible label. With just two buttons, it can be hard to tell which one is selected. Check that the extra border around the selection is clear. More than six choices can overwhelm people.
+
+### When to use Tabs
+
+Use [Tabs](../tabs/tabs.mdx) to show one layer of related information at a time. A tab replaces the whole view in the same context. Use a Radio Button Group to change the data or function within one view.
+
+### When to use ordinary radios
+
+Both controls let people choose one option. A list of ordinary radio labels is easy to scan in a long form and competes less with the primary action. Button shapes give choices more emphasis. They work well for graphics and simple choices such as weekdays or contact by phone, text or email.
+
+## Accessibility
+
+Assistive technology identifies the choices as radios. Use `legend` to tell people what the group controls. Give each icon-only choice an accessible name. When text already names the choice, make the [Icon](../icon/icon.mdx) decorative.
+
+Press Tab to enter the group. Check for a focus outline around the selected option. Use the arrow keys to move the selection. Space selects a focused option. Tab leaves the group.
+
+## Examples
+
+### Text
+
+Use up to three words per option. Tuesday is selected for message delivery. Select Friday and check that Tuesday loses its extra border.
+
+### Text and icon
+
+Choose a product for a new role. Pair an unfamiliar icon with text, especially when the symbol is specific to your product. People should understand each option at a glance.
+
+## States
+
+### Error
+
+Explain how to correct the error below the buttons. Here the hint explains which language to choose. The error asks for a selection. Your app must clear the error when the answer is valid. See the [error state pattern](https://github.com/twilio-labs/paste/blob/080ab853ecbe94008f8337c68d917d4e1f637d85/packages/paste-website/src/pages/patterns/error-state/index.mdx).
+
+### Disabled
+
+Select A and press the right arrow twice. The selection moves to B and back to A because C is unavailable.
+
+## Composition
+
+Use sentence case and one to three words per label so the group stays compact. Order options to suit the task. Keep weekdays in calendar order. For programming languages, consider putting the most popular choices first. Select a sensible default when possible.
+
+## Do and don't
+
+- Offer one valid choice at a time. Use checkboxes if people can select several options.
+- Group related choices such as chart types. Keep unrelated settings separate.
+- Add text when an icon needs context. Use an icon alone only if people can recognize it easily.
+- Use radios to choose a value. For actions such as Save, Edit and Delete, use a [Button](../button/button.mdx) or [Button Group](../button-group/button-group.mdx).
+
+## API
+
+Follow the [installation guide](../../../README.md#install). Import `RadioButtonGroup`, `RadioButton` and their types `RadioButtonGroupProps` and `RadioButtonProps` from `@insert-ui/react`.
+
+### RadioButtonGroup
+
+- Supply a string `name`, a visible `legend` and `RadioButton` children. The ref points to the fieldset.
+- Set `attached` to join the buttons on one line. Separate buttons wrap by default.
+- Set `value` to a string to control the selection. Update it in `onChange`, which receives the selected string.
+- Set `disabled` to disable every option and omit the value from form submission. Set `required` to require a selection. Supply translated `i18nRequiredLabel` text for the dot whenever `required` can be true.
+- Supply `helpText` above the options and `errorText` below them. Both accept React nodes and describe the fieldset. An error marks all options invalid.
+
+### RadioButton
+
+- Supply the label as children and give each option a distinct string `value`. Native input attributes, events and the ref reach the radio input.
+- Use `defaultChecked` for an initial selection or `checked` with an input `onChange` handler for a controlled option. The group value takes precedence. An option's `onChange` receives the native input change through React and replaces the group callback. An option's `name` overrides the group name and changes which radios exclude each other.
+- Set `disabled` to skip one option. Use `hasError` to override its error state.
+
+### Moving from Paste
+
+Keep the fieldset and native radio API. Supply the required text in your app's language. Insert has no default translation. TypeScript rejects a radio with both `checked` and `defaultChecked`.
+
+Use [Box](../box/box.mdx) style props, responsive values, states, `className` and `style` on the fieldset or the button label. The `element` prop sets `data-paste-element` and defaults to `RADIO_BUTTON_GROUP` or `RADIO_BUTTON`.
