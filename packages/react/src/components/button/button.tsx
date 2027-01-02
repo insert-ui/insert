@@ -258,7 +258,7 @@ function sameRange(first: BoxProps["display"], second: BoxProps["display"]) {
   return isString(first) && isString(second) && first > second ? first : (second ?? first);
 }
 
-function visibleAt(props: Pick<BoxProps, "display" | "style">): string | undefined {
+export function visibleAt(props: Pick<BoxProps, "display" | "style">): string | undefined {
   const display = props.style?.display || props.display;
 
   if (!display || isString(display)) {

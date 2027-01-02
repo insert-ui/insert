@@ -71,7 +71,11 @@ function fields(
   });
 }
 
-export function InlineControlGroup({
+export function InlineControlGroup(props: InlineControlGroupProps): JSX.Element {
+  return <InlineControlGroupLayout {...props} />;
+}
+
+export function InlineControlGroupLayout({
   "aria-describedby": describedBy,
   children,
   disabled,
@@ -81,10 +85,11 @@ export function InlineControlGroup({
   helpText,
   i18nRequiredLabel,
   legend,
+  legendDisabled,
   orientation = "vertical",
   required,
   ...props
-}: InlineControlGroupProps): JSX.Element {
+}: InlineControlGroupProps & { legendDisabled?: boolean }): JSX.Element {
   const id = useId();
   const helpId = helpText ? id + "-help" : undefined;
   const errorId = errorText ? id + "-error" : undefined;
@@ -104,7 +109,7 @@ export function InlineControlGroup({
       <Label
         as="legend"
         data-paste-element="LEGEND"
-        disabled={disabled}
+        disabled={legendDisabled ?? disabled}
         i18nRequiredLabel={i18nRequiredLabel}
         marginBottom="space0"
         required={required}
