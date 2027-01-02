@@ -16,6 +16,8 @@ export * from "./components/input-box/index.ts";
 
 export * from "./components/input/index.ts";
 
+export * from "./components/combobox/index.ts";
+
 export * from "./components/display-pill-group/index.ts";
 
 export * from "./components/form-pill-group/index.ts";

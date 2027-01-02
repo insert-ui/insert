@@ -1,0 +1,99 @@
+# Combobox
+
+Let people type to find one value or choose it from a styled list.
+
+## About Combobox
+
+Use a [Select](../select/select.mdx) for a native picker, especially on mobile. The browser supplies familiar controls across devices. Select works well for four to ten text options or a familiar sorted list, such as countries in alphabetical order.
+
+For fewer than four choices, show them together in a [Radio Group](../radio-group/radio-group.mdx).
+
+Choose a combobox when you need Insert styles, labeled groups, unavailable options or extra information such as an icon beside a name. Search helps when there are more than ten choices. For a very long list, load matches as people type to reduce the initial page load.
+
+## Accessibility
+
+Follow the [ARIA combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/). Give the input a visible React Aria Label. If the purpose is clear without a visible label, supply `aria-label` or `aria-labelledby` on Combobox. Connect help and errors with `aria-describedby`.
+
+By default, type to open the list. These examples set `menuTrigger="focus"` to open it when the input receives focus. Use Up and Down to move through available options. Focus stays on the input. React Aria identifies the active option for screen readers. Press Enter to select it. Press Escape to close the list.
+
+A selection closes the list so screen readers can announce the value. Escape with the list closed can clear the field. Give people a visible way to clear it when that action matters.
+
+## Examples
+
+### Basic
+
+Choose an author from a predefined list. Octavia Butler is the initial choice. Type to narrow the list or use the chevron to see all the names.
+
+### Autocomplete
+
+Type part of an artist's name. The list filters as you type. With more than 15 choices, scrolling alone can make a match difficult to find. Omit the chevron when people expect a search field. A chevron can suggest that they must open the list before typing.
+
+### Add-ons
+
+Use prefix or suffix text to show the expected format. The country code shows which part of the phone number the user needs to select. Follow the information link for guidance. Give an action icon an accessible name. Use a noninteractive icon only when it helps explain the field, such as a search icon.
+
+### Groups
+
+Group components by type. Give each category a stable ID and a Header. Type a name to filter the groups. Omit empty groups. Try Box to find a primitive.
+
+### Group icons
+
+Choose a decorative icon from the category name. Keep the name visible so the group is clear without the icon.
+
+### Option content
+
+Show a calendar icon, an abbreviation and the full month and year. Set `textValue` to the plain text used for search and selection. A native text input cannot display images or SVGs. Keep buttons and checkboxes outside options. A second control would compete with option selection.
+
+### Controlled
+
+Type a month and watch the query, matches and selected value change. The app owns the input text and the selected ID separately. Update both when the user selects an option.
+
+### Reset
+
+Search for a country by its first letters. Choose a result and use Clear country to reset the input and selection. Check the values below the field. Only control state that the app needs. If you supply a value without updating it in the change handler, the field cannot reflect edits.
+
+## Variants and states
+
+### Disabled
+
+Disable the entire field when the choice does not apply. Use `isReadOnly` if people still need to focus the field and read the value.
+
+### Disabled options
+
+Keep unavailable choices visible with `disabledKeys`. Use the arrow keys to check that focus skips them.
+
+### Error
+
+Explain how to correct the selection below the field. Use `isInvalid` and [Help Text](../help-text/help-text.mdx) with the error variant. Provide instructions before an error occurs when you can prevent it.
+
+### No results
+
+Type a name that does not exist. Use `allowsEmptyCollection` and `renderEmptyState` to show why the list is empty.
+
+## Composition
+
+### Inside a popover
+
+Open the dialog and choose an item. The field combines a label, an input and a listbox. React Aria positions the list in a separate layer and coordinates focus across both layers. Remove Paste's `usePortal={false}` workaround for nested portals.
+
+## Usage guidelines
+
+Stack fields vertically with `space80` between them so people can scan the form in one direction. Use short option names. Long labels can be cut off at the edge of the list. Sort choices alphabetically, by value or in the order people expect. Choose a safe default that people can undo.
+
+Use at least seven choices. For a shorter list or choices that need more explanation, consider Radio Group with help for each option. For several answers, use [Multiselect Combobox](../multiselect-combobox/multiselect-combobox.mdx).
+
+## API
+
+Install `@insert-ui/react` and `react-aria-components`. Open **View TSX** under Basic for the imports and a complete example. Use React Aria directly for an unstyled field. The examples use React Aria’s portal provider so the list inherits the local theme. Omit it when the theme applies to the whole document.
+
+- Import `Combobox` from `@insert-ui/react`. It accepts React Aria `ComboBox` props and Insert style props. The default `menuTrigger` is `"input"`. Use `"focus"` to open on focus or `"manual"` for explicit opening.
+- Use `ComboboxInput` for the input ref, placeholder, `insertBefore`, `insertAfter` and `variant` (`"default"` or `"inverse"`). Put a React Aria Button in the suffix for a trigger. Supply its translated action. React Aria associates it with the field label and disables it for read-only and disabled fields. Use React Aria Label for the field name.
+- Put `ComboboxListbox` inside `ComboboxPopover`. The popover accepts React Aria placement, flip and offset props. The default gap is 8 pixels. Set `maxHeight` on ComboboxPopover in pixels to cap the list. The listbox owns the collection and empty content.
+- Give each `ComboboxListboxOption` a unique string or number `id`. Put related options in `ComboboxListboxGroup` with a React Aria Header. Use children for rich content and group labels. Pass `defaultItems` for automatic filtering or `items` for results the app filters. For groups, use the controlled filter in Groups. In Chromium with React 19.3.1 development profiling and React Aria Components 1.23.0, typing into a list with sections triggered a `childNodes is not supported` error with the built-in filter.
+- Set `isRequired`, `isDisabled`, `isReadOnly` and `isInvalid` on the root. Set `name` to submit IDs with the form. Use `allowsCustomValue` for free text. Provide translated names, instructions, help and empty content. React Aria localizes its own announcements through `I18nProvider`.
+
+### Migrate from Paste
+
+Replace `initialSelectedItem` with `defaultValue`. Replace `selectedItem` and `onSelectedItemChange` with `value` and `onChange`. Use an ID or `null` for no selection. Filtering is built in. Use `defaultFilter` to change the match rule.
+
+Remove `useCombobox`. Paste's Downshift `state` object took precedence over individual props. Use Insert style props, `className` and `style` in place of `element`. Remove the spread and choose either a default or a controlled value for each part. Use `inputValue` and `onInputChange` for the query, `onOpenChange` for visibility and React Aria's `ComboBoxStateContext` inside the field for state actions. React Aria handles active options, keyboard interaction and focus.
