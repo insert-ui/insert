@@ -16,7 +16,7 @@ import { useId, useRef, useState } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
 
 export default function BadgeWithButtonFunctionalityExample() {
-  const details = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const id = useId();
   const container = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -53,8 +53,10 @@ export default function BadgeWithButtonFunctionalityExample() {
       </UNSAFE_PortalProvider>
       <Badge
         aria-controls={id}
+        aria-expanded={expanded}
         as="button"
-        onClick={() => details.current?.togglePopover()}
+        onClick={(event) => event.currentTarget.focus()}
+        popoverTarget={id}
         variant="new"
       >
         <Icon decorative icon={IconSparkles} />
@@ -66,9 +68,9 @@ export default function BadgeWithButtonFunctionalityExample() {
         color="colorText"
         id={id}
         maxWidth="size40"
+        onToggle={(event) => setExpanded(event.newState === "open")}
         padding="space50"
         popover="auto"
-        ref={details}
       >
         This product is in beta. We’re still working out the details. Let us know if you find a bug.
       </Box>

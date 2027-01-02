@@ -27,7 +27,7 @@ export const badgeBaseStyles = {
   borderRadius: "borderRadius20",
   borderStyle: "none",
   columnGap: "space20",
-  display: "flex",
+  display: "inline-flex",
   fontFamily: "inherit",
   fontSize: "fontSize20",
   fontWeight: "fontWeightSemibold",
@@ -191,6 +191,7 @@ const badgeAnchorStyles = {
 } as const;
 
 const buttonStates = {
+  _disabled: { cursor: "not-allowed" },
   _focus: { boxShadow: "shadowFocus", top: "[1px]" },
   _hover: { boxShadow: "none", top: "[1px]" },
   cursor: "pointer",

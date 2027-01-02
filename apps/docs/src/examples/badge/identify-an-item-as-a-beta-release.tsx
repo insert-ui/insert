@@ -1,9 +1,9 @@
 import { Badge, Box, Icon, Heading, Paragraph, Card } from "@insert-ui/react";
 import IconSparkles from "@tabler/icons-react/icons/IconSparkles";
-import { useId, useRef } from "react";
+import { useId, useState } from "react";
 
 export default function IdentifyAnItemAsABetaReleaseExample() {
-  const details = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const id = useId();
 
   return (
@@ -14,8 +14,10 @@ export default function IdentifyAnItemAsABetaReleaseExample() {
         </Heading>
         <Badge
           aria-controls={id}
+          aria-expanded={expanded}
           as="button"
-          onClick={() => details.current?.togglePopover()}
+          onClick={(event) => event.currentTarget.focus()}
+          popoverTarget={id}
           variant="new"
         >
           <Icon decorative icon={IconSparkles} />
@@ -27,9 +29,9 @@ export default function IdentifyAnItemAsABetaReleaseExample() {
           color="colorText"
           id={id}
           maxWidth="size40"
+          onToggle={(event) => setExpanded(event.newState === "open")}
           padding="space50"
           popover="auto"
-          ref={details}
         >
           This product is in beta. We’re still working out the details. Let us know if you find a
           bug.

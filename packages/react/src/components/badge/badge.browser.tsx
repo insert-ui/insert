@@ -120,6 +120,7 @@ test("style props override the recipe and inline styles win", async () => {
       as="button"
       className="custom"
       color="colorText"
+      display="block"
       onClick={vi.fn()}
       paddingX={{ base: "space60" }}
       style={{ color: "purple" }}
@@ -129,9 +130,55 @@ test("style props override the recipe and inline styles win", async () => {
     </Badge>,
   );
 
+  expect(computed(badge, "display")).toBe("block");
   expect(badge.classList.contains("custom")).toBe(true);
   expect(computed(badge, "color")).toBe("rgb(128, 0, 128)");
   expect(computed(badge, "padding-left")).toBe("20px");
   await userEvent.hover(badge);
   expect(computed(badge, "box-shadow")).toBe(resolve("box-shadow", boxShadows.shadowBorder));
+});
+
+test("a count stays beside the surrounding text and can wrap as a unit", () => {
+  const sentence = render(
+    <p>
+      <span>You have</span>{" "}
+      <Badge as="span" variant="neutral_counter">
+        50
+      </Badge>{" "}
+      <span>invitations.</span>
+    </p>,
+  );
+
+  const prefix = page.getByText("You have").element();
+  const start = prefix.getBoundingClientRect();
+  const count = page.getByText("50").element();
+  const end = page.getByText("invitations.").element().getBoundingClientRect();
+  const rect = count.getBoundingClientRect();
+
+  expect(rect.left).toBeGreaterThan(start.right);
+  expect(rect.right).toBeLessThan(end.left);
+  expect(rect.top).toBeLessThan(start.bottom);
+  expect(rect.bottom).toBeGreaterThan(end.top);
+  sentence.setAttribute("style", "width: " + Math.ceil(start.width) + "px");
+  expect(count.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+    prefix.getBoundingClientRect().bottom,
+  );
+  expect(count.getBoundingClientRect().width).toBe(rect.width);
+});
+
+test("disabled buttons show the disabled cursor and skip activation", async () => {
+  const click = vi.fn();
+
+  const button = render(
+    <Badge as="button" disabled onClick={click} variant="new">
+      Nuevo
+    </Badge>,
+  );
+
+  await userEvent.hover(button);
+  expect(computed(button, "cursor")).toBe("not-allowed");
+  await userEvent.tab();
+  expect(button).not.toBe(document.activeElement);
+  document.querySelector("button")?.click();
+  expect(click).not.toHaveBeenCalled();
 });
