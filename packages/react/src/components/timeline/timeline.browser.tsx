@@ -223,3 +223,37 @@ test("custom connector styles keep the line between events only", () => {
   expect(line.borderInlineStartStyle).toBe("solid");
   expect(getComputedStyle(markers.item(1), "::after").content).toBe("none");
 });
+
+test("connectors follow visible siblings across breakpoint changes in RTL", async () => {
+  const root = render(
+    <Timeline dir="rtl">
+      <TimelineItem title="First" />
+      <TimelineItem display="none" title="Skipped" />
+      <TimelineItem title="Second" />
+      <TimelineItem display={{ base: "none", md: "none", sm: "flex" }} title="Third" />
+      <TimelineItemGroup display={["none", "none", "flex", "none"]}>
+        <TimelineItem title="Fourth" />
+      </TimelineItemGroup>
+      <TimelineItem display="flex" style={{ display: "none" }} title="Archived" />
+      <TimelineItemGroup display="none">
+        <TimelineItem title="Hidden group" />
+      </TimelineItemGroup>
+      <TimelineItem hidden title="Hidden" />
+    </Timeline>,
+  );
+
+  const rows = root.querySelectorAll(":scope > li");
+  const markers = root.querySelectorAll(":scope > li > [aria-hidden=true]");
+  const line = (index: number) => getComputedStyle(markers.item(index), "::after").content;
+
+  for (const width of [320, 400, 1024, 1232, 1024, 400, 320]) {
+    await page.viewport(width, 600);
+    expect(line(0)).toBe('""');
+    const third = width >= 400 && width < 1024;
+    const group = width >= 1024 && width < 1232;
+    expect(computed(rows.item(3), "display")).toBe(third ? "flex" : "none");
+    expect(computed(rows.item(4), "display")).toBe(group ? "flex" : "none");
+    expect(line(2)).toBe(third || group ? '""' : "none");
+    expect(line(group ? 4 : 3)).toBe("none");
+  }
+});

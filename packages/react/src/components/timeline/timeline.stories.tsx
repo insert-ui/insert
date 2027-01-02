@@ -1,13 +1,7 @@
-import {
-  Box,
-  Button,
-  SkeletonLoader,
-  Timeline,
-  TimelineItem,
-  TimelineItemGroup,
-} from "@insert-ui/react";
+import { Box, SkeletonLoader, Timeline, TimelineItem, TimelineItemGroup } from "@insert-ui/react";
 import IconUser from "@tabler/icons-react/icons/IconUser";
 import { useState } from "react";
+import LoadMoreExample from "../../../../../apps/docs/src/examples/timeline/load-more.tsx";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
 
 const meta = preview.meta({ title: "Timeline" });
@@ -107,8 +101,10 @@ function History() {
 
 export const Interactive = meta.story({ render: () => <History /> });
 
-function Events({ scroll = false }: { scroll?: boolean }) {
-  const batch = scroll ? 10 : 3;
+export const LoadMore = meta.story({ render: () => <LoadMoreExample /> });
+
+function ScrollingEvents() {
+  const batch = 10;
   const [count, setCount] = useState(batch);
   const [loading, setLoading] = useState(false);
 
@@ -121,19 +117,6 @@ function Events({ scroll = false }: { scroll?: boolean }) {
       ))}
     </Timeline>
   );
-
-  if (!scroll) {
-    return (
-      <>
-        {events}
-        {count < 30 && (
-          <Button onClick={() => setCount(count + batch)} variant="secondary">
-            Load more
-          </Button>
-        )}
-      </>
-    );
-  }
 
   return (
     <Box
@@ -164,9 +147,7 @@ function Events({ scroll = false }: { scroll?: boolean }) {
   );
 }
 
-export const LoadMore = meta.story({ render: () => <Events /> });
-
-export const InfiniteScroll = meta.story({ render: () => <Events scroll /> });
+export const InfiniteScroll = meta.story({ render: () => <ScrollingEvents /> });
 
 export const Customization = meta.story({
   render: () => (

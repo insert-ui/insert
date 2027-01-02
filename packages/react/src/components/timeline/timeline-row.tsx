@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { styled } from "../../../styled-system/jsx/index.js";
+import { visibleAt } from "../../styling/visible-at.ts";
 import { Box, type BoxProps } from "../box/index.ts";
 import { Icon, type IconProps } from "../icon/index.ts";
 
@@ -22,19 +23,38 @@ const Row = /* @__PURE__ */ styled(Box<"li">, {
 
 const Marker = /* @__PURE__ */ styled(Box<"div">, {
   base: {
-    "&:is([data-timeline-group] > li > *)": { display: "none" },
-    "&:where(li:has(~ li:not([hidden])) > *)::after": {
+    _after: {
       borderInlineStartColor: "colorBorderWeaker",
       borderInlineStartStyle: "solid",
       borderInlineStartWidth: "borderWidth10",
-      content: "''",
       flexGrow: 1,
       minHeight: "sizeBase80",
     },
+    "&:is([data-timeline-group] > li > *)": { display: "none" },
     alignItems: "center",
     display: "flex",
     flexDirection: "column",
     flexShrink: 0,
+    lg: {
+      '&:where(li:has(~ li:not([hidden])[data-timeline-visible~="lg"]) > *)::after': {
+        content: "''",
+      },
+    },
+    mdOnly: {
+      '&:where(li:has(~ li:not([hidden])[data-timeline-visible~="md"]) > *)::after': {
+        content: "''",
+      },
+    },
+    smDown: {
+      '&:where(li:has(~ li:not([hidden])[data-timeline-visible~="base"]) > *)::after': {
+        content: "''",
+      },
+    },
+    smOnly: {
+      '&:where(li:has(~ li:not([hidden])[data-timeline-visible~="sm"]) > *)::after': {
+        content: "''",
+      },
+    },
     width: "sizeBase50",
   },
 });
@@ -46,7 +66,7 @@ export function TimelineRow({
   ...props
 }: Omit<RowProps, "timestamp"> & { element: string }): JSX.Element {
   return (
-    <Row {...props} as="li" data-paste-element={element}>
+    <Row {...props} as="li" data-paste-element={element} data-timeline-visible={visibleAt(props)}>
       <Marker aria-hidden data-paste-element={element + "_SEPARATOR"}>
         <Box data-paste-element={element + "_ICON_WRAPPER"}>
           {icon ? (
