@@ -1,7 +1,15 @@
 import { Anchor, Box, Button, Text } from "@insert-ui/react";
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
+
+const subscribeToNothing = () => () => {};
 
 export default function SidebarLayout() {
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+
   const id = useId();
   const [showHeader, setShowHeader] = useState(true);
   const [compact, setCompact] = useState(false);
@@ -12,6 +20,7 @@ export default function SidebarLayout() {
       <Box alignItems="center" as="label" display="flex" gap="space30">
         <input
           checked={showHeader}
+          disabled={!hydrated}
           onChange={(event) => setShowHeader(event.currentTarget.checked)}
           type="checkbox"
         />
@@ -44,7 +53,12 @@ export default function SidebarLayout() {
             top="0"
             zIndex="zIndex10"
           >
-            <Button onPress={() => setCompact(!compact)} size="small" variant="secondary">
+            <Button
+              disabled={!hydrated}
+              onPress={() => setCompact(!compact)}
+              size="small"
+              variant="secondary"
+            >
               {compact ? "Roomy view" : "Compact view"}
             </Button>
           </Box>

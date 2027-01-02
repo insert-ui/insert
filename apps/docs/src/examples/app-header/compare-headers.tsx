@@ -1,7 +1,15 @@
 import { Box, Button, Input, Label, Option, Select, Text } from "@insert-ui/react";
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
+
+const subscribeToNothing = () => () => {};
 
 export default function CompareHeaders() {
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+
   const id = useId();
   const [configuration, setConfiguration] = useState("Basic");
   const [message, setMessage] = useState("");
@@ -12,6 +20,7 @@ export default function CompareHeaders() {
     <Box backgroundColor="colorBackgroundBody" padding="space40">
       <Label htmlFor={id}>Configuration</Label>
       <Select
+        disabled={!hydrated}
         id={id}
         onChange={(event) => {
           setConfiguration(event.currentTarget.value);
@@ -68,7 +77,11 @@ export default function CompareHeaders() {
                 </Select>
               </Box>
               {consoleApp && <Text as="span">Trial: $15.99</Text>}
-              <Button onPress={() => setMessage("Choose a paid plan to upgrade.")} size="small">
+              <Button
+                disabled={!hydrated}
+                onPress={() => setMessage("Choose a paid plan to upgrade.")}
+                size="small"
+              >
                 Upgrade
               </Button>
             </>
@@ -113,24 +126,44 @@ export default function CompareHeaders() {
           )}
           {consoleApp && (
             <>
-              <Button onPress={() => setMessage("Manage users and API keys.")} variant="link">
+              <Button
+                disabled={!hydrated}
+                onPress={() => setMessage("Manage users and API keys.")}
+                variant="link"
+              >
                 Account
               </Button>
-              <Button onPress={() => setMessage("View payment history and usage.")} variant="link">
+              <Button
+                disabled={!hydrated}
+                onPress={() => setMessage("View payment history and usage.")}
+                variant="link"
+              >
                 Billing
               </Button>
             </>
           )}
-          <Button onPress={() => setMessage("Support center and developer docs")} variant="link">
+          <Button
+            disabled={!hydrated}
+            onPress={() => setMessage("Support center and developer docs")}
+            variant="link"
+          >
             Support
           </Button>
           {configuration === "Twilio Flex" && (
-            <Button onPress={() => setMessage("No errors in the debugger.")} variant="link">
+            <Button
+              disabled={!hydrated}
+              onPress={() => setMessage("No errors in the debugger.")}
+              variant="link"
+            >
               Debugger
             </Button>
           )}
           {segment && (
-            <Button onPress={() => setMessage("No new notifications.")} variant="link">
+            <Button
+              disabled={!hydrated}
+              onPress={() => setMessage("No new notifications.")}
+              variant="link"
+            >
               Notifications
             </Button>
           )}
@@ -144,6 +177,7 @@ export default function CompareHeaders() {
             </Select>
           </Box>
           <Button
+            disabled={!hydrated}
             onPress={() => setMessage("User settings, theme, language, and log out")}
             variant="link"
           >
