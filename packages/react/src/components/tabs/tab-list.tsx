@@ -3,13 +3,20 @@
 import IconChevronLeft from "@tabler/icons-react/icons/IconChevronLeft";
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
 import { useContext, useCallback, useRef, useState, type JSX } from "react";
-import { TabList as AriaTabList, TabListStateContext } from "react-aria-components/Tabs";
+import {
+  TabList as AriaTabList,
+  type TabListProps as AriaTabListProps,
+  TabListStateContext,
+} from "react-aria-components/Tabs";
 import { mergeProps } from "react-aria/mergeProps";
 import { Box } from "../box/index.ts";
 import { Icon } from "../icon/index.ts";
-import { TabAppearance, type PartProps, type Variant } from "./tabs.tsx";
+import { Part, TabAppearance, translateProps, type PartProps, type Variant } from "./tabs.tsx";
 
-export type TabListProps = PartProps & { "aria-label": string; variant?: Variant };
+export type TabListProps<T = object> = PartProps<AriaTabListProps<T>> & { variant?: Variant } & (
+    | { "aria-label": string }
+    | { "aria-labelledby": string }
+  );
 
 const nearest = { block: "nearest", container: "nearest", inline: "nearest" } as const;
 
@@ -30,14 +37,21 @@ function clippedTab(list: HTMLElement, side: "left" | "right") {
   });
 }
 
-export function TabList({
-  "aria-label": label,
+export function TabList<T>({
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
   children,
+  className,
+  dependencies,
   element,
+  items,
   ref,
+  render,
+  style,
+  translate,
   variant,
   ...props
-}: TabListProps): JSX.Element {
+}: TabListProps<T>): JSX.Element {
   const tabs = useContext(TabAppearance);
   const { orientation = "horizontal" } = tabs;
   const state = useContext(TabListStateContext);
@@ -173,10 +187,15 @@ export function TabList({
 
   const row = (
     <AriaTabList
-      aria-label={label}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      className={className}
+      dependencies={dependencies}
+      items={items}
       ref={ref}
-      render={(dom) => (
-        <Box
+      render={(dom, values) => (
+        <Box<typeof Part>
+          as={Part}
           borderInlineEndColor={inverse ? "colorBorderInverseWeaker" : "colorBorderWeak"}
           borderInlineEndStyle={vertical ? "solid" : undefined}
           borderInlineEndWidth={vertical ? "borderWidth10" : undefined}
@@ -190,6 +209,8 @@ export function TabList({
           columnGap="space20"
           data-element={element ?? orientation.toUpperCase() + "_TAB_LIST"}
           display={vertical ? "block" : "flex"}
+          {...translateProps(translate)}
+          renderElement={render && ((attributes) => render(attributes, values))}
           {...{ '&[hidden]:not([hidden="until-found" i])': { display: "none!" } }}
           flexBasis={vertical ? ["40%", "auto"] : undefined}
           flexGrow={vertical ? undefined : 1}
@@ -207,6 +228,7 @@ export function TabList({
           })}
         />
       )}
+      style={style}
     >
       {children}
     </AriaTabList>

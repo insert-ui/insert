@@ -1,9 +1,9 @@
 import { I18nProvider } from "react-aria-components/I18nProvider";
-import { expect, test, vi } from "vitest";
+import { expect, expectTypeOf, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { createRef, useState } from "react";
 import { computed, render } from "../../../browser-setup/render.ts";
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from "./index.ts";
+import { Tab, TabList, type TabListProps, TabPanel, TabPanels, Tabs } from "./index.ts";
 
 test("keyboard selection links explicit IDs, skips disabled tabs and hides mounted flex panels", async () => {
   const ref = createRef<HTMLDivElement>();
@@ -277,4 +277,113 @@ test("disabled keys and no wrapping restrict keyboard navigation", async () => {
   await userEvent.keyboard("{ArrowRight}");
   await expect.element(page.getByRole("tab", { name: "Audio" })).toHaveFocus();
   expect(change).toHaveBeenLastCalledWith("c");
+});
+
+test("collection renderers preserve styles, names, refs and React Aria state", async () => {
+  const items = [
+    { id: 1, name: "Fotos" },
+    { id: 2, name: "Vídeos" },
+  ];
+
+  const tabs = createRef<HTMLDivElement>();
+  const list = createRef<HTMLDivElement>();
+  const panels = createRef<HTMLDivElement>();
+  const panel = createRef<HTMLDivElement>();
+  const focus = vi.fn();
+  const hover = vi.fn();
+  render(
+    <Tabs
+      className={({ orientation }) => orientation}
+      ref={tabs}
+      render={(dom, { orientation }) => <div {...dom} data-axis={orientation} />}
+      translate="2px"
+    >
+      {({ orientation }) => (
+        <>
+          <span id="media">Archivos</span>
+          <TabList
+            aria-labelledby="media"
+            items={items}
+            ref={list}
+            render={(dom, { state }) => <div {...dom} data-count={state.collection.size} />}
+            style={({ state }) => ({ opacity: state.selectedKey === 2 ? 0.9 : 1 })}
+            translate="no"
+          >
+            {(item) => (
+              <Tab
+                className={({ isSelected }) => (isSelected ? "current" : "")}
+                onFocus={focus}
+                onHoverStart={hover}
+                render={(dom, { isSelected }) =>
+                  "href" in dom ? <a {...dom} /> : <div {...dom} data-current={isSelected} />
+                }
+              >
+                {({ isSelected }) => (isSelected ? item.name + " ✓" : item.name)}
+              </Tab>
+            )}
+          </TabList>
+          <TabPanels
+            items={items}
+            ref={panels}
+            render={(dom) => <div {...dom} data-axis={orientation} />}
+          >
+            {(item) => (
+              <TabPanel
+                id={item.id}
+                ref={item.id === 2 ? panel : undefined}
+                render={(dom, { isInert }) => <div {...dom} data-inactive={isInert} />}
+                shouldForceMount={false}
+              >
+                {({ state }) => item.name + " " + state.selectedKey}
+              </TabPanel>
+            )}
+          </TabPanels>
+        </>
+      )}
+    </Tabs>,
+  );
+  const videos = page.getByRole("tab", { name: "Vídeos" });
+  await videos.hover();
+  expect(hover).toHaveBeenCalledOnce();
+  await videos.click();
+  expect(focus).toHaveBeenCalled();
+  expect(tabs.current?.classList.contains("horizontal")).toBe(true);
+  expect(getComputedStyle(tabs.current!).translate).toBe("2px");
+  expect(tabs.current?.dataset.axis).toBe("horizontal");
+  expect(list.current).toBe(page.getByRole("tablist", { name: "Archivos" }).element());
+  expect(list.current?.getAttribute("translate")).toBe("no");
+  expect(list.current?.dataset.count).toBe("2");
+  expect(list.current?.style.opacity).toBe("0.9");
+  expect(panels.current?.dataset.axis).toBe("horizontal");
+  expect(panels.current?.childElementCount).toBe(1);
+  expect(panel.current).toBe(page.getByRole("tabpanel", { name: "Vídeos ✓" }).element());
+  expect(panel.current?.hasAttribute("value")).toBe(false);
+  expect(panel.current?.textContent).toBe("Vídeos 2");
+  expect(panel.current?.dataset.inactive).toBe("false");
+  const current = page.getByRole("tab", { selected: true });
+  await expect.element(current).toHaveClass("current");
+  await expect.element(current).toHaveAttribute("data-current", "true");
+  expect(computed(current.element(), "font-weight")).toBe("500");
+});
+
+test("a routed view retains the tab role and anchor attributes", async () => {
+  const ref = createRef<HTMLAnchorElement>();
+  render(
+    <Tabs>
+      <TabList aria-label="Vistas">
+        <Tab href="/files" id="files" ref={ref} rel="noopener" target="_blank">
+          Archivos
+        </Tab>
+      </TabList>
+    </Tabs>,
+  );
+  const tab = page.getByRole("tab", { name: "Archivos" });
+  expect(ref.current).toBe(tab.element());
+  expect(tab.element().tagName).toBe("A");
+  await expect.element(tab).toHaveAttribute("href", "/files");
+  await expect.element(tab).toHaveAttribute("target", "_blank");
+});
+
+test("tab lists require an accessible name", () => {
+  expectTypeOf<{ children: string }>().not.toExtend<TabListProps>();
 });

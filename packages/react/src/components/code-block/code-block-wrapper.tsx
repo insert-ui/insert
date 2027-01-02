@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { Tabs, type TabsProps } from "../tabs/index.ts";
 
-export type CodeBlockWrapperProps = Omit<TabsProps, "orientation" | "variant">;
+export type CodeBlockWrapperProps = Omit<TabsProps, "variant">;
 
 export function CodeBlockWrapper({
   element = "CODE_BLOCK_WRAPPER",

@@ -12,7 +12,7 @@ Posts, Communities and Related Topics offer different views of one topic.
 
 ### Tabs vs. In Page Navigation
 
-A tab replaces the contents of the panel and keeps the same URL.
+By default, a tab replaces the panel contents and keeps the same URL.
 Use a group of [links](../anchor/anchor.mdx) for in-page navigation when
 each destination has its own URL. For example, Code and Pull requests on
 [GitHub](https://github.com/twilio-labs/paste) look like tabs. Each link
@@ -25,7 +25,8 @@ from Nielsen Norman Group.
 
 ## Accessibility
 
-Give the list a name with `aria-label`. Put buttons and links inside the
+Name the list with `aria-label` or use `aria-labelledby` to refer to a
+visible heading. Put buttons and links inside the
 panel. A control inside a tab makes it difficult for people who use
 assistive technology to focus or activate the tab.
 
@@ -65,6 +66,12 @@ Use React’s `useState` to share the selection with your app. Start with
 the ID of the view to show. Pass the value to `selectedKey` and the setter
 to `onSelectionChange`. The tab list and the buttons in the panels then
 update the same value. Try both buttons to move forward and back.
+
+### Render tabs from data
+
+Pass the same items to both collections. Each folder has a stable `id`.
+React Aria uses it for the tab. Match the panel to that ID. Select Images
+to see its file count in the label and its filename in the panel.
 
 ## Variants and states
 
@@ -111,16 +118,33 @@ Tab 3, disables Tab 2 and adds space above the panels.
 
 ### Parts
 
-Each part accepts children, a div ref, HTML attributes, Insert style
+Each part accepts children, a ref, HTML attributes, Insert style
 props, `className` and `style`. Use `element` to override its `data-element` name.
 
-- `TabList` requires a string `aria-label`. Its optional `variant` sets
+- `TabList` requires `aria-label` or `aria-labelledby`. Its optional `variant` sets
   the list appearance. Set the variant on `Tabs` to style the tabs too.
-- `Tab` requires an `id`. Set `isDisabled` to prevent selection.
+- Give each static `Tab` a unique `id`. Set `isDisabled` to prevent selection.
   Use `onPress` for a press from a pointer, keyboard or touch screen.
 - `TabPanels` groups the views and accepts spacing for the whole group.
 - `TabPanel` requires the same `id` as its tab. Set `paddingTop="space0"`
-  to remove the default `space60`.
+  to remove the default `space60`. Set `shouldForceMount={false}` to unmount
+  inactive panels. This resets their local state.
+
+### React Aria render functions
+
+Use a function as the child of `Tabs`, `Tab` or `TabPanel` to read
+orientation, tab state or panel state. These parts and `TabList` also
+accept functions for `className` and `style`. For [collections](#render-tabs-from-data),
+pass `dependencies` to `TabList` or `TabPanels` when the item renderer
+uses a value outside the items. React Aria updates cached items when
+a dependency changes.
+
+Each part accepts `render`. Spread all supplied DOM props, including the
+ref and children, onto one div. For a router that synchronizes the current
+view with a URL, React Aria supports `href` on a tab. When the supplied
+props contain `href`, return an anchor instead. The ref points to that
+anchor. It still has the tab role. Use [Anchor](../anchor/anchor.mdx)
+for links to other pages.
 
 ### Migrate from Paste
 

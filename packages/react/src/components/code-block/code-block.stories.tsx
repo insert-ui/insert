@@ -117,17 +117,15 @@ function Languages({
   languages: Array<CodeBlockProps["language"]>;
   maxLines?: number;
 }) {
+  const items = languages.map((language) => ({ id: language }));
+
   return (
     <CodeBlockWrapper maxWidth="size50">
       <CodeBlockHeader as="h2" fontWeight="fontWeightBold">
         Code samples
       </CodeBlockHeader>
-      <CodeBlockTabList aria-label="Language" columnGap="space30">
-        {languages.map((language) => (
-          <CodeBlockTab id={language} key={language} textTransform="capitalize">
-            {language}
-          </CodeBlockTab>
-        ))}
+      <CodeBlockTabList aria-label="Language" columnGap="space30" items={items}>
+        {({ id: language }) => <CodeBlockTab textTransform="capitalize">{language}</CodeBlockTab>}
       </CodeBlockTabList>
       {languages.map((language) => (
         <CodeBlockTabPanel id={language} key={language} paddingTop="space20">

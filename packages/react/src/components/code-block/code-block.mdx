@@ -98,17 +98,23 @@ and states for an instance. Inline styles take precedence. Set `element`
 to change the `data-element` name.
 
 - [CodeBlockWrapper](./code-block-wrapper.tsx) groups the header and content
-  in inverse horizontal Tabs. The first enabled tab opens by default.
+  in inverse horizontal Tabs by default. Use `orientation="vertical"` for a side list.
+  The first enabled tab opens by default.
   Set `defaultSelectedKey` for a different initial tab. Use `selectedKey`
   and `onSelectionChange` to control it.
 - [CodeBlockHeader](./code-block-header.tsx) takes a string as children.
   It renders an `h3` by default. Use `as` to choose a [Heading](../heading/heading.mdx#api)
-  tag. The ref points to that element. Other parts use div refs.
-- [CodeBlockTabList](./code-block-tab-list.tsx) requires an `aria-label`.
-  Give each [CodeBlockTab](./code-block-tab.tsx) a unique string or number
+  tag. The ref points to that element. A tab with `href` uses an anchor ref.
+  Other parts use div refs.
+- [CodeBlockTabList](./code-block-tab-list.tsx) requires `aria-label` or `aria-labelledby`.
+  Give each static [CodeBlockTab](./code-block-tab.tsx) a unique string or number
   as its `id`. Set `isDisabled` to skip a tab.
 - Match each [CodeBlockTabPanel](./code-block-tab-panel.tsx) to its tab by
-  `id`. Inactive panels stay mounted and hidden. Panels have no top padding.
+  `id`. Inactive panels stay mounted and hidden by default. Panels have no top padding.
+  Set `shouldForceMount={false}` to discard inactive samples.
+- Use [React Aria render functions](../tabs/tabs.mdx#react-aria-render-functions)
+  on the wrapper and tab parts. Pass `items` and a function to `CodeBlockTabList`
+  to generate tabs from language or file data.
 
 ### Move from Paste
 

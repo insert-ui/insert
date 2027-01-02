@@ -1,11 +1,11 @@
 import type { JSX } from "react";
 import { TabList, type TabListProps } from "../tabs/index.ts";
 
-export type CodeBlockTabListProps = TabListProps;
+export type CodeBlockTabListProps<T = object> = TabListProps<T>;
 
-export function CodeBlockTabList({
+export function CodeBlockTabList<T>({
   element = "CODE_BLOCK_TAB_LIST",
   ...props
-}: CodeBlockTabListProps): JSX.Element {
+}: CodeBlockTabListProps<T>): JSX.Element {
   return <TabList element={element} {...props} />;
 }
