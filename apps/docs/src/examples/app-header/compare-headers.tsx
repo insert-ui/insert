@@ -1,5 +1,18 @@
-import { Box, Button, Input, Label, Option, Select, Text } from "@insert-ui/react";
-import { useId, useState, useSyncExternalStore } from "react";
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
+import {
+  Box,
+  Button,
+  Combobox,
+  ComboboxInput,
+  ComboboxPopover,
+  ComboboxListbox,
+  ComboboxListboxOption,
+  Label,
+  Option,
+  Select,
+  Text,
+} from "@insert-ui/react";
+import { useRef, useId, useState, useSyncExternalStore } from "react";
 
 const subscribeToNothing = () => () => {};
 
@@ -15,6 +28,8 @@ export default function CompareHeaders() {
   const [message, setMessage] = useState("");
   const consoleApp = configuration === "Twilio Console";
   const segment = configuration === "Twilio Segment";
+
+  const container = useRef<HTMLDivElement>(null);
 
   return (
     <Box backgroundColor="colorBackgroundBody" padding="space40">
@@ -110,18 +125,21 @@ export default function CompareHeaders() {
           minWidth="size0"
         >
           {(consoleApp || segment) && (
-            <Box minWidth="size0">
-              <Input
-                aria-label="Search application"
-                id={id + "-search"}
-                list={id + "-pages"}
-                placeholder="Search"
-                type="search"
-              />
-              <datalist id={id + "-pages"}>
-                <option value="Settings" />
-                <option value="Support" />
-              </datalist>
+            <Box minWidth="size0" ref={container}>
+              <UNSAFE_PortalProvider getContainer={() => container.current}>
+                <Combobox allowsCustomValue aria-label="Search application">
+                  <ComboboxInput placeholder="Search" />
+                  <ComboboxPopover>
+                    <ComboboxListbox>
+                      {["Settings", "Support"].map((option) => (
+                        <ComboboxListboxOption id={option} key={option}>
+                          {option}
+                        </ComboboxListboxOption>
+                      ))}
+                    </ComboboxListbox>
+                  </ComboboxPopover>
+                </Combobox>
+              </UNSAFE_PortalProvider>
             </Box>
           )}
           {consoleApp && (

@@ -1,37 +1,67 @@
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
+import { Label as FieldLabel } from "react-aria-components/Label";
 import {
   Anchor,
   Box,
   DatePicker,
   HelpText,
-  Input,
+  Combobox,
+  ComboboxInput,
+  ComboboxPopover,
+  ComboboxListbox,
+  ComboboxListboxOption,
   Label,
   formatReturnDate,
 } from "@insert-ui/react";
-import { useId, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
+
+const subscribeToNothing = () => () => {};
 
 export default function DateFormatting() {
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+
   const [value, setValue] = useState("");
   const [dateFormat, setDateFormat] = useState("MM dd yy");
   const id = useId();
   const help = useId();
   const dateFormatOptions = ["MM dd yyyy", "MMMM do yyyy", "EEEEEE MMM do yy", "MM/dd/yyyy"];
-  const formats = useId();
+
+  const container = useRef<HTMLDivElement>(null);
 
   return (
     <Box backgroundColor="colorBackgroundBody" padding="space50">
-      <Box marginBottom="space60">
-        <Label htmlFor={formats}>Return date format</Label>
-        <Input
-          id={formats}
-          list={formats + "-options"}
-          onChange={(event) => setDateFormat(event.currentTarget.value)}
-          value={dateFormat}
-        />
-        <datalist id={formats + "-options"}>
-          {dateFormatOptions.map((option) => (
-            <option key={option} value={option} />
-          ))}
-        </datalist>
+      <Box marginBottom="space60" ref={container}>
+        <UNSAFE_PortalProvider getContainer={() => container.current}>
+          <Combobox
+            allowsCustomValue
+            inputValue={dateFormat}
+            isDisabled={!hydrated}
+            onInputChange={setDateFormat}
+          >
+            <Box
+              as={FieldLabel}
+              display="block"
+              fontWeight="fontWeightMedium"
+              marginBottom="space20"
+            >
+              Return date format
+            </Box>
+            <ComboboxInput />
+            <ComboboxPopover>
+              <ComboboxListbox>
+                {dateFormatOptions.map((option) => (
+                  <ComboboxListboxOption id={option} key={option}>
+                    {option}
+                  </ComboboxListboxOption>
+                ))}
+              </ComboboxListbox>
+            </ComboboxPopover>
+          </Combobox>
+        </UNSAFE_PortalProvider>
       </Box>
       <Label htmlFor={id}>On what day was Apartheid legislation repealed in South Africa?</Label>
       <DatePicker

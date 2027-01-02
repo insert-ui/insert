@@ -1,0 +1,68 @@
+import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";
+import {
+  Box,
+  Combobox,
+  ComboboxInput,
+  ComboboxListbox,
+  ComboboxListboxOption,
+  ComboboxPopover,
+  HelpText,
+} from "@insert-ui/react";
+import { Label } from "react-aria-components/Label";
+import { useRef, useId } from "react";
+
+const items = [
+  "Alert",
+  "Anchor",
+  "Button",
+  "Card",
+  "Heading",
+  "List",
+  "Modal",
+  "Paragraph",
+  "Popover",
+  "Tooltip",
+];
+
+export default function Example() {
+  const help = useId();
+
+  const container = useRef<HTMLDivElement>(null);
+
+  return (
+    <Box ref={container}>
+      <UNSAFE_PortalProvider getContainer={() => container.current}>
+        <Combobox
+          aria-describedby={help}
+          defaultValue={["Anchor", "Button"]}
+          isInvalid
+          menuTrigger="focus"
+          selectionMode="multiple"
+        >
+          <Box as={Label} display="block" fontWeight="fontWeightMedium" marginBottom="space20">
+            Choose a component
+          </Box>
+          <ComboboxInput
+            pills={{
+              i18nKeyboardControls:
+                "Use Left and Right to move. Press Delete or Backspace to remove.",
+              i18nSelectedItemsLabel: "Selected components",
+            }}
+          />
+          <ComboboxPopover>
+            <ComboboxListbox>
+              {items.map((item) => (
+                <ComboboxListboxOption id={item} key={item} textValue={item}>
+                  {item}
+                </ComboboxListboxOption>
+              ))}
+            </ComboboxListbox>
+          </ComboboxPopover>
+          <HelpText id={help} variant="error">
+            Use Tooltip with an anchor or a button.
+          </HelpText>
+        </Combobox>
+      </UNSAFE_PortalProvider>
+    </Box>
+  );
+}
