@@ -1,5 +1,4 @@
-import { Popover } from "react-aria-components/Popover";
-import { Box, Button, Icon, Menu, MenuItem, MenuTrigger } from "@insert-ui/react";
+import { Popover, Box, Button, Icon, Menu, MenuItem, MenuTrigger } from "@insert-ui/react";
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import { useRef } from "react";
 import { UNSAFE_PortalProvider } from "react-aria/PortalProvider";

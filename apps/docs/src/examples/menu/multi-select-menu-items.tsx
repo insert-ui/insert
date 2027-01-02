@@ -1,6 +1,14 @@
-import { Popover } from "react-aria-components/Popover";
 import type { Selection } from "react-aria-components";
-import { Box, Button, Icon, Menu, MenuItem, MenuSeparator, MenuTrigger } from "@insert-ui/react";
+import {
+  Popover,
+  Box,
+  Button,
+  Icon,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@insert-ui/react";
 import IconBold from "@tabler/icons-react/icons/IconBold";
 import IconChevronDown from "@tabler/icons-react/icons/IconChevronDown";
 import IconItalic from "@tabler/icons-react/icons/IconItalic";

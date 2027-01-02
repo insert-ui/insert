@@ -1,6 +1,14 @@
-import { Popover } from "react-aria-components/Popover";
 import type { Selection } from "react-aria-components";
-import { Box, Button, Icon, Menu, MenuItem, MenuSeparator, MenuTrigger } from "@insert-ui/react";
+import {
+  Popover,
+  Box,
+  Button,
+  Icon,
+  Menu,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "@insert-ui/react";
 import IconChartBar from "@tabler/icons-react/icons/IconChartBar";
 import IconChartLine from "@tabler/icons-react/icons/IconChartLine";
 import IconChartPie from "@tabler/icons-react/icons/IconChartPie";
