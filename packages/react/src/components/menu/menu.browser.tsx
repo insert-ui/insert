@@ -5,7 +5,8 @@ import { Button } from "../button/index.ts";
 import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { computed, render } from "../../../browser-setup/render.ts";
+import { computed, render, resolve } from "../../../browser-setup/render.ts";
+import { darkTheme } from "../../tokens/index.ts";
 import {
   Menu,
   MenuBadge,
@@ -400,4 +401,33 @@ test("the submenu chevron follows the opening key in a right-to-left locale", as
   expect(trigger.element().querySelector("svg")).toHaveClass("tabler-icon-chevron-left");
   await userEvent.keyboard("{ArrowLeft}");
   await expect.element(page.getByRole("menuitem", { name: "حفظ" })).toHaveFocus();
+});
+
+test("partial responsive styles preserve the menu surface below the breakpoint", async () => {
+  await page.viewport(375, 600);
+  render(
+    <div data-panda-theme="dark">
+      <Menu
+        aria-label="Actions"
+        backgroundColor={{ md: "colorBackgroundBody" }}
+        className={({ isEmpty }) => (isEmpty ? "empty" : "full")}
+        paddingY={{ md: "space0" }}
+      >
+        <MenuItem>Copy</MenuItem>
+      </Menu>
+    </div>,
+  );
+  const menu = page.getByRole("menu").element();
+  expect(menu).toHaveClass("full");
+  expect(computed(menu, "padding-block-start")).toBe(
+    resolve("padding-top", darkTheme.spacings.space30),
+  );
+  expect(computed(menu, "background-color")).toBe(
+    resolve("background-color", darkTheme.backgroundColors.colorBackgroundWeaker),
+  );
+  await page.viewport(1100, 600);
+  expect(computed(menu, "padding-block-start")).toBe("0px");
+  expect(computed(menu, "background-color")).toBe(
+    resolve("background-color", darkTheme.backgroundColors.colorBackgroundBody),
+  );
 });
