@@ -31,7 +31,7 @@ export function RadioGroup({
 
   return (
     <RadioContext
-      value={{ disabled, hasError: errorText != null, name, onChange, required, value }}
+      value={{ disabled, hasError: Boolean(errorText), name, onChange, required, value }}
     >
       <InlineControlGroup {...props} element={element} />
     </RadioContext>

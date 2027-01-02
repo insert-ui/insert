@@ -218,3 +218,54 @@ for (const [name, theme] of Object.entries({ dark: darkTheme, light: lightTheme 
     await expect.poll(() => background(sms!)).toBe(color("colorBackgroundError"));
   });
 }
+
+function ConditionalError() {
+  const [error, setError] = useState<string | false>(false);
+
+  return (
+    <div data-panda-theme="light">
+      <RadioGroup errorText={error} legend="Delivery" name="delivery">
+        <Radio defaultChecked value="email">
+          Email
+        </Radio>
+        <Radio hasError={false} value="sms">
+          SMS
+        </Radio>
+        <Radio hasError value="post">
+          Post
+        </Radio>
+      </RadioGroup>
+      <button onClick={() => setError("Choose another method.")} type="button">
+        Validate
+      </button>
+      <button onClick={() => setError("")} type="button">
+        Clear
+      </button>
+    </div>
+  );
+}
+
+test("radios follow the visible group error unless an option overrides it", async () => {
+  const root = render(<ConditionalError />);
+  const group = page.getByRole("group", { name: "Delivery" });
+  const label = root.querySelector("label")!;
+  const primary = resolve("background-color", lightTheme.backgroundColors.colorBackgroundPrimary);
+  const error = resolve("background-color", lightTheme.backgroundColors.colorBackgroundError);
+  const invalid = () => [...root.querySelectorAll("input")].map((input) => input.ariaInvalid);
+
+  await userEvent.unhover(root);
+  expect(invalid()).toEqual(["false", "false", "true"]);
+  await expect.element(group).not.toHaveAccessibleDescription();
+  await expect.poll(() => background(label)).toBe(primary);
+
+  await page.getByRole("button", { name: "Validate" }).click();
+  await expect.element(group).toHaveAccessibleDescription("Choose another method.");
+  await expect.element(page.getByText("Choose another method.")).toBeVisible();
+  expect(invalid()).toEqual(["true", "false", "true"]);
+  await expect.poll(() => background(label)).toBe(error);
+
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect.element(group).not.toHaveAccessibleDescription();
+  expect(invalid()).toEqual(["false", "false", "true"]);
+  await expect.poll(() => background(label)).toBe(primary);
+});
