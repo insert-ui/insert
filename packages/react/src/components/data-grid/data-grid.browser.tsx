@@ -376,3 +376,149 @@ test.each([false, true])(
     expect(cells[0]).toHaveFocus();
   },
 );
+
+test("Tab skips inline editors until Enter and respects explicit opt-outs", async () => {
+  render(
+    <>
+      <DataGrid aria-label="Notes">
+        <DataGridBody>
+          <DataGridRow>
+            <DataGridCell>
+              <div aria-label="Excluded" contentEditable role="textbox" tabIndex={-1} />
+              <div aria-label="Note" contentEditable role="textbox" />
+            </DataGridCell>
+          </DataGridRow>
+        </DataGridBody>
+      </DataGrid>
+      <Button>After</Button>
+    </>,
+  );
+
+  const editor = page.getByRole("textbox", { name: "Note" });
+  await userEvent.keyboard("{Tab}{Tab}");
+  await expect.element(page.getByRole("button", { name: "After" })).toHaveFocus();
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}{Enter}");
+  await expect.element(editor).toHaveFocus();
+  await expect.element(editor).not.toHaveAttribute("tabindex");
+  await expect
+    .element(page.getByRole("textbox", { name: "Excluded" }))
+    .toHaveAttribute("tabindex", "-1");
+  await userEvent.keyboard("a{Escape}");
+  await expect.element(editor).toHaveTextContent("a");
+  await expect.element(page.getByRole("gridcell")).toHaveFocus();
+});
+
+function suppressBlur(event: Event) {
+  event.stopPropagation();
+}
+
+test.each(["editor", "row"])(
+  "removing the focused %s without blur restores one stop",
+  async (removed) => {
+    const grid = render(
+      <>
+        <Button>Before</Button>
+        <DataGrid aria-label="Contacts" data-target>
+          <DataGridBody>
+            <DataGridRow>
+              <DataGridCell>
+                <Input aria-label="Name" />
+              </DataGridCell>
+            </DataGridRow>
+            <DataGridRow>
+              <DataGridCell>Lee</DataGridCell>
+            </DataGridRow>
+          </DataGridBody>
+        </DataGrid>
+        <Button>After</Button>
+      </>,
+    );
+
+    await userEvent.keyboard("{Tab}{Tab}{Enter}");
+    await expect.element(page.getByRole("textbox")).toHaveFocus();
+
+    // Firefox can remove the focused element without sending blur.
+    document.addEventListener("focusout", suppressBlur, true);
+
+    try {
+      if (removed === "row") {
+        grid.querySelector("tr")!.remove();
+      } else {
+        grid.querySelector("td")!.textContent = "Ada";
+      }
+    } finally {
+      document.removeEventListener("focusout", suppressBlur, true);
+    }
+
+    await expect.poll(() => grid.querySelectorAll('[tabindex="0"]').length).toBe(1);
+    expect(document.body).toHaveFocus();
+    await userEvent.click(page.getByRole("button", { name: "Before" }));
+    await userEvent.keyboard("{Tab}");
+    expect(grid.querySelector("td")).toHaveFocus();
+    await userEvent.keyboard("{Tab}");
+    await expect.element(page.getByRole("button", { name: "After" })).toHaveFocus();
+  },
+);
+
+test("Page keys at the grid boundaries do not scroll the surrounding page", async () => {
+  const grid = render(
+    <DataGrid aria-label="Names" data-target>
+      <DataGridBody>
+        <DataGridRow>
+          <DataGridCell>Ada</DataGridCell>
+        </DataGridRow>
+        <DataGridRow>
+          <DataGridCell>Jules</DataGridCell>
+        </DataGridRow>
+      </DataGridBody>
+    </DataGrid>,
+  );
+
+  const prevented: Array<string> = [];
+
+  function record(event: KeyboardEvent) {
+    if (event.defaultPrevented) {
+      prevented.push(event.key);
+    }
+  }
+
+  document.addEventListener("keydown", record);
+
+  try {
+    grid.querySelector("td")!.focus();
+    await userEvent.keyboard("{PageUp}{ArrowDown}{PageDown}");
+  } finally {
+    document.removeEventListener("keydown", record);
+  }
+
+  expect(prevented).toEqual(["PageUp", "ArrowDown", "PageDown"]);
+});
+
+test("vertical arrows keep hidden columns, skip their cells and omit display none", async () => {
+  const grid = render(
+    <DataGrid aria-label="Team" data-target>
+      <DataGridBody>
+        <DataGridRow>
+          <DataGridCell>Ada</DataGridCell>
+          <DataGridCell visibility="hidden">101</DataGridCell>
+          <DataGridCell>Yes</DataGridCell>
+        </DataGridRow>
+        <DataGridRow>
+          <DataGridCell>Jules</DataGridCell>
+          <DataGridCell>102</DataGridCell>
+          <DataGridCell>No</DataGridCell>
+        </DataGridRow>
+      </DataGridBody>
+    </DataGrid>,
+  );
+
+  const cells = grid.querySelectorAll("td");
+  cells[2]!.focus();
+  await userEvent.keyboard("{ArrowDown}");
+  expect(cells[5]).toHaveFocus();
+  await userEvent.keyboard("{ArrowLeft}{ArrowUp}");
+  expect(cells[4]).toHaveFocus();
+  cells[1]!.style.display = "none";
+  await userEvent.keyboard("{ArrowUp}");
+  expect(cells[2]).toHaveFocus();
+});

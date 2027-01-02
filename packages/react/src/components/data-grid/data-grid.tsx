@@ -17,6 +17,7 @@ function observeTabStops(
   root: HTMLTableElement,
   active: RefObject<HTMLTableCellElement | null>,
   saved: Map<Element, string | null>,
+  setActionable: (value: boolean) => void,
 ) {
   function restore(all: boolean) {
     for (const [node, index] of saved) {
@@ -36,6 +37,12 @@ function observeTabStops(
 
   const sync = () => {
     if (root.dataset.actionable === "true") {
+      if (!root.contains(root.ownerDocument.activeElement)) {
+        setActionable(false);
+
+        return;
+      }
+
       if (active.current?.tabIndex === 0) {
         active.current.tabIndex = -1;
       }
@@ -65,7 +72,12 @@ function observeTabStops(
     for (const node of root.querySelectorAll<HTMLElement>(
       "a[href],button,input,select,textarea,summary,[contenteditable],[tabindex],audio[controls],video[controls],iframe",
     )) {
-      if (node.matches("td,th") || node.tabIndex < 0) {
+      const implicitEditor =
+        node.isContentEditable &&
+        !node.parentElement?.isContentEditable &&
+        !node.hasAttribute("tabindex");
+
+      if (node.matches("td,th") || (node.tabIndex < 0 && !implicitEditor)) {
         continue;
       }
 
@@ -89,7 +101,14 @@ function observeTabStops(
   view?.addEventListener("resize", sync);
 
   observer.observe(root, {
-    attributeFilter: [...visibility, "data-actionable", "disabled", "href", "tabindex"],
+    attributeFilter: [
+      ...visibility,
+      "data-actionable",
+      "contenteditable",
+      "disabled",
+      "href",
+      "tabindex",
+    ],
     attributes: true,
     childList: true,
     subtree: true,
@@ -122,7 +141,7 @@ function GridTable({
   const table = useMemo(
     () =>
       mergeRefs(ref, (root: HTMLTableElement | null) =>
-        root ? observeTabStops(root, active, controls.current) : undefined,
+        root ? observeTabStops(root, active, controls.current, setActionable) : undefined,
       ),
     [ref],
   );
@@ -213,7 +232,12 @@ function GridTable({
 
         const next = destination(event, cell);
 
-        if (next || event.key.startsWith("Arrow")) {
+        if (
+          next ||
+          event.key.startsWith("Arrow") ||
+          event.key === "PageUp" ||
+          event.key === "PageDown"
+        ) {
           event.preventDefault();
         }
 

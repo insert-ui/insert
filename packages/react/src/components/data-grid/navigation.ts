@@ -13,7 +13,7 @@ function visualRows(table: HTMLTableElement) {
     let column = 0;
 
     for (const cell of row.cells) {
-      if (!cell.checkVisibility({ visibilityProperty: true })) {
+      if (!cell.checkVisibility()) {
         continue;
       }
 
@@ -91,7 +91,7 @@ function verticalDestination(
 
     const next = cells[column] ?? cells.at(-1);
 
-    if (next !== cell) {
+    if (next !== cell && next?.checkVisibility({ visibilityProperty: true })) {
       target = next;
     }
   }
