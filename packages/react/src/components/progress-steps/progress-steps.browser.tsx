@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
 import { lightTheme } from "../../tokens/index.ts";
 import {
@@ -355,6 +355,27 @@ test.each(["center", "flex-end"] as const)(
 
     expect(middle!.getBoundingClientRect().top).toBeLessThan(first!.getBoundingClientRect().top);
     expect(middle!.getBoundingClientRect().top).toBeLessThan(last!.getBoundingClientRect().top);
+
+    const { documents, strings } = await cdp().send("DOMSnapshot.captureSnapshot", {
+      computedStyles: [],
+    });
+
+    const lines = documents.flatMap(({ layout, nodes }) =>
+      layout.bounds.filter((bounds, index) => {
+        const node = layout.nodeIndex[index]!;
+        const parent = nodes.parentIndex?.[node];
+
+        return (
+          bounds[2]! > 0 &&
+          nodes.nodeName?.[node] === strings.indexOf("::after") &&
+          parent !== undefined &&
+          nodes.attributes?.[parent]?.includes(strings.indexOf("listitem"))
+        );
+      }),
+    );
+
+    expect(lines).toHaveLength(2);
+    expect(lines[0]![1]).toBe(lines[1]![1]);
 
     for (const item of [first, middle]) {
       const line = getComputedStyle(item!, "::after");
