@@ -15,7 +15,8 @@ const Root = /* @__PURE__ */ styled(Part, {
     containerType: { base: "inline-size" },
     display: { base: "grid" },
     gridTemplateColumns: { base: "minmax(0, 1fr)" },
-    width: { base: "[100%]" },
+    // Firefox and Safari support this spelling before they support width: stretch.
+    width: { base: "[-webkit-fill-available]" },
   },
 });
 

@@ -297,3 +297,57 @@ test("a header beside a fixed sidebar fills the remaining row without overflow",
   expect(header.scrollWidth).toBe(header.clientWidth);
   expect(row.scrollWidth).toBe(row.clientWidth);
 });
+
+test.each(["ltr", "rtl"])("inline margins fit inside block and flex parents in %s", (dir) => {
+  const content = (
+    <PageHeader marginInline="space40">
+      <PageHeaderDetails>
+        <PageHeaderHeading>Plans</PageHeaderHeading>
+        <PageHeaderActions>
+          <Button>Compare</Button>
+        </PageHeaderActions>
+      </PageHeaderDetails>
+    </PageHeader>
+  );
+
+  const layout = render(
+    <div dir={dir}>
+      <div style={{ width: 400 }}>{content}</div>
+      <div style={{ display: "flex", width: 800 }}>
+        <aside style={{ flex: "0 0 200px" }}>Navigation</aside>
+        {content}
+      </div>
+    </div>,
+  );
+
+  for (const parent of layout.children) {
+    const header = parent.lastElementChild!;
+    const sidebar = parent.querySelector("aside");
+    const bounds = parent.getBoundingClientRect();
+    const rect = header.getBoundingClientRect();
+
+    expect(rect.left - bounds.left).toBe(sidebar && dir === "ltr" ? 212 : 12);
+    expect(bounds.right - rect.right).toBe(sidebar && dir === "rtl" ? 212 : 12);
+    expect(header.scrollWidth).toBe(header.clientWidth);
+  }
+});
+
+test("a desktop width override keeps the available width on mobile", async () => {
+  await page.viewport(360, 600);
+
+  const parent = render(
+    <div style={{ width: 320 }}>
+      <PageHeader marginInline="space40" width={{ md: "size20" }}>
+        <PageHeaderDetails>
+          <PageHeaderHeading>Plans</PageHeaderHeading>
+        </PageHeaderDetails>
+      </PageHeader>
+    </div>,
+  );
+
+  const header = parent.firstElementChild!;
+
+  expect(header.clientWidth).toBe(296);
+  await page.viewport(1024, 600);
+  expect(header.clientWidth).toBe(192);
+});
