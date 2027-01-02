@@ -49,9 +49,12 @@ test("positions the layer and keeps translated actions and focus inside the dial
   expect(surface).toHaveClass("layer-bottom");
   expect(computed(surface, "opacity")).toBe("0.95");
   expect(computed(surface, "max-height")).toBe("160px");
-  const anchor = trigger.getBoundingClientRect();
-  expect(surface.getBoundingClientRect().top - anchor.bottom).toBeCloseTo(25, 0);
-  expect(surface.getBoundingClientRect().left - anchor.left).toBeCloseTo(20, 0);
+  await expect
+    .poll(() => surface.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom)
+    .toBeCloseTo(25, 0);
+  await expect
+    .poll(() => surface.getBoundingClientRect().left - trigger.getBoundingClientRect().left)
+    .toBeCloseTo(20, 0);
   await userEvent.tab();
   const dismiss = page.getByRole("button", { name: "Cerrar" });
   await expect.element(dismiss).toHaveFocus();
