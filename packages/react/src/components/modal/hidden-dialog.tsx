@@ -22,8 +22,8 @@ function CloseHiddenTrigger({ close }: { close: () => void }): JSX.Element {
 }
 
 export function HiddenDialog({
-  isOpen,
   defaultOpen,
+  isOpen,
 }: Pick<ModalOverlayProps, "isOpen" | "defaultOpen">): JSX.Element | null {
   const trigger = useContext(OverlayTriggerStateContext);
   // DialogTrigger supplies both contexts. Only the overlay state belongs inside the dialog.
