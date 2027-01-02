@@ -55,6 +55,72 @@ export const buttonStyles = /* @__PURE__ */ cva({
   compoundVariants: [
     {
       css: {
+        _pressed: {
+          backgroundColor: "colorBackgroundErrorWeakest",
+          boxShadow: "shadowBorderError",
+          color: "colorTextError",
+        },
+        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
+      },
+      state: ["toggle", "toggleLoading"],
+      variant: "destructive_secondary",
+    },
+    {
+      css: {
+        _pressed: {
+          backgroundColor: "colorBackgroundPrimaryWeakest",
+          boxShadow: "shadowBorderPrimary",
+          color: "colorTextPrimaryStrong",
+        },
+        _pressed_focus: { boxShadow: "shadowFocusShadowBorder" },
+      },
+      state: ["toggle", "toggleLoading"],
+      variant: ["secondary", "secondary_icon"],
+    },
+    {
+      css: {
+        _active: { boxShadow: "shadowBorderPrimaryStrongest", color: "colorTextPrimaryStrongest" },
+        _hover: { boxShadow: "shadowBorderPrimary", color: "colorTextPrimary" },
+        _pressed_active: {
+          boxShadow: "shadowBorderPrimaryStrongest",
+          color: "colorTextPrimaryStrongest",
+        },
+        _pressed_hover: {
+          boxShadow: "shadowBorderPrimaryStronger",
+          color: "colorTextPrimaryStronger",
+        },
+        boxShadow: "shadowBorderWeak",
+        color: "colorText",
+      },
+      state: "toggle",
+      variant: ["secondary", "secondary_icon"],
+    },
+    {
+      css: {
+        _active: { boxShadow: "none" },
+        _focus: { boxShadow: "none" },
+        _focusVisible: { boxShadow: "shadowFocusShadowBorder" },
+        _hover: { boxShadow: "none", color: "colorTextPrimaryStronger" },
+        boxShadow: "none",
+        color: "colorTextIcon",
+      },
+      state: "toggle",
+      variant: "secondary_icon",
+    },
+    {
+      css: {
+        _active: { boxShadow: "shadowBorderErrorStrongest", color: "colorTextErrorStrongest" },
+        _hover: { boxShadow: "shadowBorderError", color: "colorTextError" },
+        _pressed_active: { boxShadow: "shadowBorderError", color: "colorTextError" },
+        _pressed_hover: { boxShadow: "shadowBorderErrorStronger", color: "colorTextErrorStronger" },
+        boxShadow: "shadowBorderWeak",
+        color: "colorTextError",
+      },
+      state: "toggle",
+      variant: "destructive_secondary",
+    },
+    {
+      css: {
         _active: {
           backgroundColor: "colorBackgroundPrimaryWeakest",
           boxShadow: "shadowBorderPrimaryStrong",
@@ -234,7 +300,7 @@ export const buttonStyles = /* @__PURE__ */ cva({
         backgroundColor: "colorBackgroundBody",
         boxShadow: "shadowBorderWeaker",
       },
-      state: "loading",
+      state: ["loading", "toggleLoading"],
       variant: ["primary", "destructive", "secondary", "destructive_secondary"],
     },
     {
@@ -318,6 +384,17 @@ export const buttonStyles = /* @__PURE__ */ cva({
       default: { _active: { boxShadow: "none" }, cursor: "pointer" },
       disabled: { cursor: "not-allowed" },
       loading: { color: "colorTextIcon", cursor: "wait" },
+      toggle: {
+        _focus: { boxShadow: "shadowFocusShadowBorder" },
+        backgroundColor: "colorBackgroundBody",
+        cursor: "pointer",
+        transition: "background-color 150ms ease-in, box-shadow 150ms ease-in, color 150ms ease-in",
+      },
+      toggleLoading: {
+        backgroundColor: "colorBackgroundBody",
+        color: "colorTextIcon",
+        cursor: "wait",
+      },
     },
     variant: {
       destructive: {},

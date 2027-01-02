@@ -10,6 +10,11 @@ const invalid = "[aria-invalid=true]";
 
 const hover = ":hover:not(:disabled)";
 
+const hoverGuard = {
+  "&:where(:not(:disabled, [aria-disabled=true], [data-rac]:not([data-hovered])))":
+    "@slot" as const,
+};
+
 export const states = {
   __moz_focus_inner: "&::-moz-focus-inner",
   __webkit_calendar_picker_indicator_hover: "&::-webkit-calendar-picker-indicator:hover",
@@ -56,12 +61,7 @@ export const states = {
   _invalidSibling: sibling(invalid),
   // React Aria sets data-hovered for a mouse, but not for touch or a disabled control. A tap leaves
   // :hover on, so elements with data-rac ignore it. Panda sorts hover after active if this is one selector.
-  _hover: {
-    "&:hover, &[data-hovered]": {
-      "&:where(:not(:disabled, [aria-disabled=true], [data-rac]:not([data-hovered])))":
-        "@slot" as const,
-    },
-  },
+  _hover: { "&:hover, &[data-hovered]": hoverGuard },
   _invalid: "&:invalid, &[aria-invalid=true]",
   _last: "&:last-of-type",
   _mixed: "&:indeterminate, &[aria-checked=mixed]",
@@ -73,7 +73,9 @@ export const states = {
   _pressed_active: "&[aria-pressed=true]:active, &[aria-pressed=true][data-active=true]",
   _pressed_disabled: "&[aria-pressed=true]:disabled, &[aria-pressed=true][aria-disabled=true]",
   _pressed_focus: "&[aria-pressed=true]:focus",
-  _pressed_hover: "&[aria-pressed=true]:hover",
+  _pressed_hover: {
+    "&[aria-pressed=true]:hover, &[aria-pressed=true][data-hovered]": hoverGuard,
+  },
   _readOnly: "&[aria-readonly=true], &[readonly]",
   _selected: "&[aria-selected=true]",
   _selected_after: "&[aria-selected=true]:after",

@@ -30,6 +30,8 @@ export * from "./components/button-group/index.ts";
 
 export * from "./components/disclosure/index.ts";
 
+export * from "./components/toggle-button/index.ts";
+
 export * from "./components/summary-detail/index.ts";
 
 export * from "./components/card/index.ts";

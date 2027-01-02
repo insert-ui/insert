@@ -28,10 +28,13 @@ type IconSize = "circle" | "circle_small" | "icon" | "icon_small";
 
 type TextSize = "default" | "reset" | "rounded_small" | "small";
 
+export type ButtonSize =
+  | { fullWidth?: boolean; size?: TextSize }
+  | { fullWidth?: false; size: IconSize };
+
 type Appearance<Variant extends ActionVariant> =
   | { fullWidth?: boolean; size?: "reset"; variant?: Variant | "reset" }
-  | { fullWidth?: boolean; size?: TextSize; variant?: Variant }
-  | { fullWidth?: false; size: IconSize; variant?: Variant };
+  | (ButtonSize & { variant?: Variant });
 
 type ElementProps<Element extends "a" | "button"> = Omit<
   BoxProps<Element>,
@@ -146,16 +149,18 @@ function getState(disabled: boolean, loading: boolean): "default" | "disabled" |
   return loading ? "loading" : "default";
 }
 
-function ActionButton({
+export function ActionButton({
   children,
   disabled = false,
   fullWidth = false,
+  isToggle = false,
   loading = false,
   variant = "primary",
   size = inferSize(variant, children),
   ...props
-}: ActionProps): JSX.Element {
+}: ActionProps & { isToggle?: boolean }): JSX.Element {
   const state = getState(disabled, loading);
+  const toggleState = loading ? "toggleLoading" : "toggle";
 
   if (process.env.NODE_ENV !== "production") {
     checkContent({ children, fullWidth, size });
@@ -166,11 +171,12 @@ function ActionButton({
       {...props}
       aria-busy={state === "loading" ? true : (props["aria-busy"] ?? false)}
       as={ActionElement}
+      data-insert-button={visibleAt(props)}
       disabled={state === "disabled"}
       fullWidth={fullWidth}
       isPending={state === "loading"}
       size={size}
-      state={state}
+      state={isToggle && !disabled ? toggleState : state}
       variant={variant}
     >
       <ButtonContent isHidden={state === "loading"} variant={variant}>
@@ -223,6 +229,7 @@ function AnchorButton({
       {...external}
       {...props}
       as={AnchorElement}
+      data-insert-button={visibleAt(props)}
       fullWidth={fullWidth}
       href={href}
       size={size}
@@ -251,7 +258,9 @@ function sameRange(first: BoxProps["display"], second: BoxProps["display"]) {
   return isString(first) && isString(second) && first > second ? first : (second ?? first);
 }
 
-function visibleAt(display: BoxProps["display"] | string): string | undefined {
+function visibleAt(props: Pick<BoxProps, "display" | "style">): string | undefined {
+  const display = props.style?.display || props.display;
+
   if (!display || isString(display)) {
     return display === "none" ? undefined : "base sm md lg";
   }
@@ -276,12 +285,5 @@ function visibleAt(display: BoxProps["display"] | string): string | undefined {
 }
 
 export function Button(props: ButtonProps): JSX.Element {
-  const display = props.style?.display || props.display;
-  const marker = visibleAt(display);
-
-  return props.as === "a" ? (
-    <AnchorButton {...props} data-insert-button={marker} />
-  ) : (
-    <ActionButton {...props} data-insert-button={marker} />
-  );
+  return props.as === "a" ? <AnchorButton {...props} /> : <ActionButton {...props} />;
 }
