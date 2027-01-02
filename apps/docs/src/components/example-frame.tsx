@@ -6,7 +6,7 @@ import IconCode from "@tabler/icons-react/icons/IconCode";
 import IconLeaf from "@tabler/icons-react/icons/IconLeaf";
 import IconMoon from "@tabler/icons-react/icons/IconMoon";
 import IconSun from "@tabler/icons-react/icons/IconSun";
-import { useExampleTheme } from "../example-theme.ts";
+import { type ThemeName, useExampleTheme } from "../example-theme.ts";
 import { CodeBlock } from "./code-block.tsx";
 
 const themes = [
@@ -66,14 +66,14 @@ export function ExampleFrame({
   header,
   section,
   source,
+  theme,
 }: {
   children: ReactNode;
   header?: ReactNode;
   section: string;
   source: string;
+  theme: ThemeName;
 }) {
-  const { theme } = useExampleTheme();
-
   return (
     <Box
       aria-labelledby={section}

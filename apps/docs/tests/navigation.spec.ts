@@ -1,4 +1,5 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 test("navigate to Tokens while a Box example is still loading", async ({ page }) => {
   const errors: Array<Error> = [];
@@ -48,3 +49,25 @@ test("the example theme follows keyboard selection and the token explorer", asyn
   ).toHaveAttribute("data-panda-theme", "forest");
   await expect(page.locator("body")).toHaveAttribute("data-panda-theme", "docs");
 });
+
+for (const slug of ["box", "menu"]) {
+  test("all " + slug + " demos use the theme selected while loading", async ({ page }) => {
+    const example = "**/assets/about-" + slug + "-*.js";
+    const pending = page.waitForRequest(example);
+    const scripts = Promise.withResolvers<void>();
+    await page.route(example, async (route) => {
+      await scripts.promise;
+      await route.continue();
+    });
+
+    await page.goto("/" + slug, { waitUntil: "domcontentloaded" });
+    await pending;
+    const demos = page.locator("main section > [data-panda-theme]");
+    const count = await demos.count();
+    expect(count).toBeGreaterThan(1);
+    await selectExampleTheme(page, "Forest");
+    scripts.resolve();
+
+    await expect(page.locator('main section > [data-panda-theme="forest"]')).toHaveCount(count);
+  });
+}
