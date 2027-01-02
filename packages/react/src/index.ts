@@ -72,6 +72,8 @@ export * from "./components/spinner/index.ts";
 
 export * from "./components/slider/index.ts";
 
+export * from "./components/switch/index.ts";
+
 export * from "./components/keyboard-key/index.ts";
 
 export * from "./components/minimizable-dialog/index.ts";
