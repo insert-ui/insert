@@ -1,5 +1,6 @@
 import {
   Box,
+  CodeBlock,
   ExampleText,
   InlineCode,
   InputBox,
@@ -50,9 +51,12 @@ export default function ChooseAFormat() {
           <Th scope="row">Code Block</Th>
           <Td>Display a block of code or a command to copy into a terminal.</Td>
           <Td>
-            <Box as="pre" whiteSpace="pre-wrap">
-              <code>const accountSID = process.env.TWILIO_ACCOUNT_SID</code>
-            </Box>
+            <CodeBlock
+              code="const accountSID = process.env.TWILIO_ACCOUNT_SID"
+              language="javascript"
+              variant="single-line"
+              wrapLines
+            />
           </Td>
         </Tr>
         <Tr>

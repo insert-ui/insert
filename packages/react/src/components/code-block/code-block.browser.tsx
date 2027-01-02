@@ -1,0 +1,205 @@
+import { createRef } from "react";
+import { expect, test, vi } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { computed, render } from "../../../browser-setup/render.ts";
+import {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTab,
+  CodeBlockTabList,
+  CodeBlockTabPanel,
+  CodeBlockWrapper,
+} from "./index.ts";
+
+test("numbered, limited code stays selectable and copies the full formatted source", async () => {
+  const code = "const a = '<button>';\n\n/* two\nlines */";
+  const ref = createRef<HTMLDivElement>();
+
+  const root = render(
+    <CodeBlockWrapper data-target>
+      <CodeBlockHeader>Example.js</CodeBlockHeader>
+      <CodeBlock
+        code={code}
+        copyTextFormatter={(text) => text.toUpperCase()}
+        externalLink="https://example.com"
+        language="javascript"
+        maxLines={2}
+        ref={ref}
+        showLineNumbers
+      />
+    </CodeBlockWrapper>,
+  );
+
+  await expect.element(page.getByRole("heading", { level: 3 })).toHaveTextContent("Example.js");
+  const pre = root.querySelector("pre")!;
+  expect(pre.scrollHeight).toBeGreaterThan(pre.clientHeight);
+  expect(computed(ref.current!, "display")).toBe("grid");
+  expect(computed(ref.current!, "padding")).toBe("16px 24px 32px");
+  expect(computed(root.querySelector("h3")!, "padding")).toBe("16px 24px");
+  expect(pre.textContent).toBe(code);
+  expect(pre.querySelector("button")).toBeNull();
+  expect(computed(pre.querySelector(".keyword")!, "color")).not.toBe(computed(pre, "color"));
+  expect(getComputedStyle(pre.querySelector("[data-line]")!, "::before").content).toBe('"1"');
+  window.getSelection()?.selectAllChildren(pre);
+  expect(window.getSelection()?.toString()).toBe(code);
+  const link = page.getByRole("link", { name: "Open code block in new page" });
+  await expect.element(link).toHaveAttribute("target", "_blank");
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+
+  try {
+    page.getByRole("button").element().focus();
+    await userEvent.keyboard("{Enter}");
+    await expect.element(page.getByRole("button", { name: "Copied!" })).toHaveFocus();
+    await expect.element(page.getByRole("tooltip")).toHaveTextContent("Copied!");
+    expect(write).toHaveBeenCalledWith(code.toUpperCase());
+  } finally {
+    write.mockRestore();
+  }
+});
+
+test("a rejected write reports failure and leaves the source available", async () => {
+  const root = render(
+    <CodeBlock
+      code="$ curl"
+      i18nCopyLabelBefore="Copy command"
+      i18nCopyLabelError="Select the command"
+      language="shell"
+      variant="single-line"
+    />,
+  );
+
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("Denied"));
+
+  try {
+    await page.getByRole("button", { name: "Copy command" }).click();
+    await expect.element(page.getByRole("button", { name: "Select the command" })).toBeVisible();
+    await expect.element(page.getByRole("tooltip")).toHaveTextContent("Select the command");
+    expect(root.querySelector("code")?.textContent).toBe("$ curl");
+    await expect.element(page.getByRole("button", { name: "Copy command" })).toBeVisible();
+  } finally {
+    write.mockRestore();
+  }
+});
+
+test("style overrides, wrapping and native hidden work in both layouts", () => {
+  const root = render(
+    <div style={{ width: 240 }}>
+      <CodeBlock
+        code={"x".repeat(100)}
+        language="c"
+        paddingX="space0"
+        variant="single-line"
+        wrapLines
+      />
+      <CodeBlock code={"x".repeat(100)} language="c" />
+      <CodeBlock code="hidden" hidden language="c" style={{ display: "flex" }} />
+      <CodeBlockHeader display="block" hidden>
+        hidden
+      </CodeBlockHeader>
+    </div>,
+  );
+
+  const [wrapped, plain] = root.querySelectorAll("pre");
+  expect(wrapped!.scrollWidth).toBe(wrapped!.clientWidth);
+  expect(plain!.scrollWidth).toBeGreaterThan(plain!.clientWidth);
+  expect(computed(root.children[0]!, "padding")).toBe("20px 0px");
+  expect(computed(root.children[2]!, "display")).toBe("none");
+  expect(computed(root.children[3]!, "display")).toBe("none");
+});
+
+test("overflow controls browse independently and keyboard focus reveals the active language", async () => {
+  const names = ["JavaScript", "Python", "Ruby", "C sharp", "Groovy"];
+
+  const root = render(
+    <CodeBlockWrapper data-target defaultSelectedKey="Groovy" style={{ width: 230 }}>
+      <CodeBlockTabList aria-label="Language">
+        {names.map((name) => (
+          <CodeBlockTab id={name} key={name}>
+            {name}
+          </CodeBlockTab>
+        ))}
+      </CodeBlockTabList>
+      {names.map((name) => (
+        <CodeBlockTabPanel display="flex" id={name} key={name}>
+          <CodeBlock code={name} language="javascript" />
+        </CodeBlockTabPanel>
+      ))}
+    </CodeBlockWrapper>,
+  );
+
+  const list = page.getByRole("tablist").element();
+  const active = page.getByRole("tab", { selected: true });
+
+  function visible() {
+    const bounds = list.getBoundingClientRect();
+    const tab = active.element().getBoundingClientRect();
+    expect(tab.left).toBeGreaterThanOrEqual(bounds.left - 1);
+    expect(tab.right).toBeLessThanOrEqual(bounds.right + 1);
+  }
+
+  await vi.waitFor(visible);
+  expect(computed(list, "scroll-padding-inline-start")).not.toBe("auto");
+  const offset = list.scrollLeft;
+  root.querySelector<HTMLButtonElement>("button[aria-hidden]")!.click();
+  await vi.waitFor(() => expect(list.scrollLeft).toBeLessThan(offset));
+  await expect.element(page.getByRole("tabpanel")).toHaveAccessibleName("Groovy");
+  await userEvent.keyboard("{Tab}{Home}{ArrowRight}");
+  await expect.element(active).toHaveFocus();
+  await expect.element(page.getByRole("tabpanel")).toHaveAccessibleName("Python");
+  await vi.waitFor(visible);
+  await userEvent.keyboard("{End}");
+  await vi.waitFor(visible);
+});
+
+test("each part forwards consumer styles, attributes and interactions", async () => {
+  const heading = createRef<HTMLHeadingElement>();
+  const press = vi.fn();
+
+  const wrapper = render(
+    <CodeBlockWrapper borderRadius="borderRadius0" data-target>
+      <CodeBlockHeader as="h2" paddingX="space0" ref={heading}>
+        Requests
+      </CodeBlockHeader>
+      <CodeBlockTabList aria-label="Request" columnGap="space0">
+        <CodeBlockTab id="get" onPress={press} paddingX="space0">
+          GET
+        </CodeBlockTab>
+        <CodeBlockTab id="post" isDisabled>
+          POST
+        </CodeBlockTab>
+      </CodeBlockTabList>
+      <CodeBlockTabPanel id="get" paddingTop="space40">
+        <CodeBlock
+          aria-label="Fetch a message"
+          className="request"
+          code="curl"
+          element="REQUEST"
+          language="shell"
+          paddingBottom="space0"
+          role="group"
+          style={{ paddingTop: 3 }}
+        />
+      </CodeBlockTabPanel>
+      <CodeBlockTabPanel id="post">POST</CodeBlockTabPanel>
+    </CodeBlockWrapper>,
+  );
+
+  const tab = page.getByRole("tab", { name: "GET" });
+  const block = page.getByRole("group", { name: "Fetch a message" });
+
+  expect(computed(wrapper, "border-radius")).toBe("0px");
+  expect(heading.current).toBe(page.getByRole("heading", { level: 2 }).element());
+  expect(computed(heading.current!, "padding-left")).toBe("0px");
+  expect(computed(page.getByRole("tablist").element(), "column-gap")).toBe("0px");
+  expect(computed(tab.element(), "padding-left")).toBe("0px");
+  expect(computed(page.getByRole("tabpanel").element(), "padding-top")).not.toBe("0px");
+  await expect.element(block).toHaveClass("request");
+  await expect.element(block).toHaveAttribute("data-element", "REQUEST");
+  expect(computed(block.element(), "padding-bottom")).toBe("0px");
+  expect(computed(block.element(), "padding-top")).toBe("3px");
+  await tab.click();
+  expect(press).toHaveBeenCalledOnce();
+  await expect
+    .element(page.getByRole("tab", { name: "POST" }))
+    .toHaveAttribute("aria-disabled", "true");
+});
