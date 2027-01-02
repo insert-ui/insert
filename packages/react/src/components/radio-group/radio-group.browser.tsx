@@ -335,7 +335,9 @@ test("Radio style props follow the native input through keyboard selection and r
   expect(email.padding).toBe("0px");
   expect(sms.paddingLeft).toBe("12px");
 
-  await page.getByRole("button").click();
+  await userEvent.tab();
+  await expect.element(page.getByRole("button", { name: "Reset" })).toHaveFocus();
+  await userEvent.keyboard("[Space]");
   expect(email.paddingLeft).toBe("12px");
   expect(sms.paddingLeft).toBe("0px");
 });
