@@ -1,29 +1,23 @@
-import {
-  Button,
-  Disclosure,
-  DisclosureContent,
-  DisclosureHeading,
-  Stack,
-  useDisclosureState,
-} from "@insert-ui/react";
+import { useState } from "react";
+import { Button, Disclosure, DisclosurePanel, DisclosureHeading, Stack } from "@insert-ui/react";
 
 export default function ToggleFromAnotherButton() {
-  const disclosure = useDisclosureState({ animated: true });
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <Stack alignItems="flex-start" gap="space60" orientation="vertical">
-      <Disclosure alignSelf="stretch" state={disclosure} variant="contained">
+      <Disclosure
+        alignSelf="stretch"
+        isExpanded={expanded}
+        onExpandedChange={setExpanded}
+        variant="contained"
+      >
         <DisclosureHeading as="h2" variant="heading20">
           Disclosure Heading
         </DisclosureHeading>
-        <DisclosureContent>Disclosure content</DisclosureContent>
+        <DisclosurePanel>Disclosure content</DisclosurePanel>
       </Disclosure>
-      <Button
-        aria-controls={disclosure.baseId}
-        aria-expanded={disclosure.visible}
-        onPress={disclosure.toggle}
-        variant="primary"
-      >
+      <Button aria-expanded={expanded} onPress={() => setExpanded(!expanded)} variant="primary">
         Toggle Disclosure
       </Button>
     </Stack>

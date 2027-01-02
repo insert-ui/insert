@@ -1,7 +1,7 @@
 import IconCircleX from "@tabler/icons-react/icons/IconCircleX";
 import {
   Disclosure,
-  DisclosureContent,
+  DisclosurePanel,
   DisclosureHeading,
   Icon,
   MediaBody,
@@ -12,7 +12,7 @@ import {
 
 export default function RequestTimeout() {
   return (
-    <Disclosure variant="contained" visible>
+    <Disclosure defaultExpanded variant="contained">
       <DisclosureHeading as="h2" variant="heading30">
         <MediaObject verticalAlign="center">
           <MediaBody>
@@ -26,7 +26,7 @@ export default function RequestTimeout() {
           </MediaFigure>
         </MediaObject>
       </DisclosureHeading>
-      <DisclosureContent>Server connection failed. Try again later.</DisclosureContent>
+      <DisclosurePanel>Server connection failed. Try again later.</DisclosurePanel>
     </Disclosure>
   );
 }

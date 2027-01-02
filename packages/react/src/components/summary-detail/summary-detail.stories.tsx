@@ -10,7 +10,6 @@ import {
   SummaryDetailHeadingContent,
   SummaryDetailToggleButton,
   Text,
-  useSummaryDetailState,
 } from "@insert-ui/react";
 import { useState } from "react";
 import preview from "../../../../../apps/storybook/.storybook/preview.tsx";
@@ -69,7 +68,7 @@ export const Default = meta.story({
 
 export const OpenByDefault = meta.story({
   render: () => (
-    <SummaryDetail visible>
+    <SummaryDetail defaultExpanded>
       <SummaryDetailHeading>
         <SummaryDetailToggleButton />
         <CallTitle />
@@ -83,7 +82,7 @@ export const InContainer = meta.story({
   render: () => (
     <Box width="size20">
       <Card>
-        <SummaryDetail visible>
+        <SummaryDetail defaultExpanded>
           <SummaryDetailHeading>
             <SummaryDetailToggleButton />
             <CallTitle />
@@ -105,7 +104,7 @@ export const InContainer = meta.story({
 export const AlternateComposition = meta.story({
   render: () => (
     <Box width="size30">
-      <SummaryDetail visible>
+      <SummaryDetail defaultExpanded>
         <CallDetails />
         <SummaryDetailHeading>
           <CallTitle />
@@ -117,27 +116,23 @@ export const AlternateComposition = meta.story({
 });
 
 function Delayed() {
-  const state = useSummaryDetailState();
+  const [expanded, setExpanded] = useState(false);
   const [waiting, setWaiting] = useState(false);
 
-  function toggle() {
-    if (waiting) {
-      return;
-    }
-
+  function requestChange(next: boolean) {
     setWaiting(true);
     setTimeout(() => {
-      state.toggle();
+      setExpanded(next);
       setWaiting(false);
     }, 500);
   }
 
-  const label = state.visible ? "Hide with delay" : "Show with delay";
+  const label = expanded ? "Hide with delay" : "Show with delay";
 
   return (
-    <SummaryDetail state={{ ...state, toggle }}>
+    <SummaryDetail isExpanded={expanded} onExpandedChange={requestChange}>
       <SummaryDetailHeading>
-        <SummaryDetailToggleButton aria-disabled={waiting} />
+        <SummaryDetailToggleButton isPending={waiting} />
         <SummaryDetailHeadingContent aria-live="polite">
           {waiting ? "Please wait..." : label}
         </SummaryDetailHeadingContent>
@@ -147,13 +142,13 @@ function Delayed() {
   );
 }
 
-export const StateHook = meta.story({ render: () => <Delayed /> });
+export const DelayedResponse = meta.story({ render: () => <Delayed /> });
 
 export const Disabled = meta.story({
   render: () => (
-    <SummaryDetail visible>
+    <SummaryDetail defaultExpanded>
       <SummaryDetailHeading>
-        <SummaryDetailToggleButton disabled />
+        <SummaryDetailToggleButton isDisabled />
         <CallTitle />
       </SummaryDetailHeading>
       <CallDetails />
@@ -162,20 +157,20 @@ export const Disabled = meta.story({
 });
 
 function Controlled() {
-  const state = useSummaryDetailState({ animated: true, baseId: "notes" });
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <SummaryDetail state={state}>
+    <SummaryDetail isExpanded={expanded} onExpandedChange={setExpanded}>
       <SummaryDetailHeading>
         <SummaryDetailToggleButton aria-label="Call notes" />
         <SummaryDetailHeadingContent>Call notes</SummaryDetailHeadingContent>
-        <Button onPress={state.show} size="small">
+        <Button onPress={() => setExpanded(true)} size="small">
           Read
         </Button>
       </SummaryDetailHeading>
-      <SummaryDetailContent>
+      <SummaryDetailContent transition="opacity 100ms ease">
         Call back on Friday.{" "}
-        <Button onPress={state.hide} size="small">
+        <Button onPress={() => setExpanded(false)} size="small">
           Close
         </Button>
       </SummaryDetailContent>
@@ -191,9 +186,9 @@ function Customized({ custom = false }: { custom?: boolean }) {
       backgroundColor="colorBackgroundPrimaryWeaker"
       borderRadius="borderRadius30"
       boxShadow="shadowElevation10"
+      defaultExpanded
       element={custom ? "CALL" : undefined}
       padding="space60"
-      visible
     >
       <SummaryDetailHeading element={custom ? "CALL_HEADING" : undefined} fontSize="fontSize60">
         <SummaryDetailToggleButton
