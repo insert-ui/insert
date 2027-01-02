@@ -1,4 +1,4 @@
-import { Label, Option, Select, Text } from "@insert-ui/react";
+import { HelpText, Label, Option, Select } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function SelectWithDisabledOptionsExample() {
@@ -16,9 +16,7 @@ export default function SelectWithDisabledOptionsExample() {
         </Option>
         <Option value="sms">SMS</Option>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-        Some options in this select are disabled.
-      </Text>
+      <HelpText id={id + "-help0"}>Some options in this select are disabled.</HelpText>
     </>
   );
 }

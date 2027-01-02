@@ -1,4 +1,4 @@
-import { Label, Option, Select, Text } from "@insert-ui/react";
+import { HelpText, Label, Option, Select } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function SelectExample() {
@@ -14,9 +14,7 @@ export default function SelectExample() {
         <Option value="numbers">Phone Numbers</Option>
         <Option value="video">Video</Option>
       </Select>
-      <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-        Choose a Twilio product.
-      </Text>
+      <HelpText id={id + "-help0"}>Choose a Twilio product.</HelpText>
     </>
   );
 }

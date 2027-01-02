@@ -1,4 +1,4 @@
-import { Box, Label, Option, Select, Text } from "@insert-ui/react";
+import { Box, HelpText, Label, Option, Select, Text } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function ExplainDisabledFieldsExample() {
@@ -21,9 +21,7 @@ export default function ExplainDisabledFieldsExample() {
           <Option value="post">POST</Option>
           <Option value="put">PUT</Option>
         </Select>
-        <Text as="p" color="colorTextWeak" id={id + "-help0"} marginTop="space20">
-          Sign in again to change the HTTP method.
-        </Text>
+        <HelpText id={id + "-help0"}>Sign in again to change the HTTP method.</HelpText>
       </Box>
       <Box>
         <Text as="p" fontWeight="fontWeightBold" marginBottom="space30">

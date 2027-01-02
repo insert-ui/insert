@@ -1,4 +1,4 @@
-import { DetailText, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
+import { HelpText, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
 import { useId } from "react";
 
 export default function Download() {
@@ -9,7 +9,7 @@ export default function Download() {
     <>
       <ProgressBarLabel htmlFor={id}>Downloading more RAM…</ProgressBarLabel>
       <ProgressBar aria-describedby={help} id={id} isIndeterminate />
-      <DetailText id={help}>Increasing your RAM helps your computer run faster.</DetailText>
+      <HelpText id={help}>Increasing your RAM helps your computer run faster.</HelpText>
     </>
   );
 }

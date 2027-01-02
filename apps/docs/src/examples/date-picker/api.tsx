@@ -1,4 +1,12 @@
-import { Box, DatePicker, Label, RequiredDot, Text, formatReturnDate } from "@insert-ui/react";
+import {
+  Box,
+  DatePicker,
+  HelpText,
+  Label,
+  RequiredDot,
+  Text,
+  formatReturnDate,
+} from "@insert-ui/react";
 import { useId, useState } from "react";
 
 export default function StartDate() {
@@ -23,9 +31,7 @@ export default function StartDate() {
         }}
         required
       />
-      <Text as="p" color="colorTextWeak" id={id + "-help"} marginTop="space20">
-        Select a date.
-      </Text>
+      <HelpText id={id + "-help"}>Select a date.</HelpText>
       <Box as="output">{result}</Box>
     </Box>
   );

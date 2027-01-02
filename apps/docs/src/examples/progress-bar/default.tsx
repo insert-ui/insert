@@ -1,4 +1,4 @@
-import { Box, Button, DetailText, Icon, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
+import { Box, Button, HelpText, Icon, ProgressBar, ProgressBarLabel } from "@insert-ui/react";
 import IconCheck from "@tabler/icons-react/icons/IconCheck";
 import { useId, useState } from "react";
 
@@ -38,9 +38,9 @@ export default function ReviewSubmission() {
               value={value}
               valueLabel={`${value}%`}
             />
-            <DetailText id={help}>
+            <HelpText id={help}>
               Automatically reviewing your submission with our AI agents.
-            </DetailText>
+            </HelpText>
           </>
         )}
       </Box>
