@@ -303,3 +303,53 @@ test("unmounting a disabled editor releases the container and editor ref", async
   expect(container.getAttribute("aria-disabled")).toBe("false");
   expect(editor.current).toBeNull();
 });
+
+for (const mode of ["standalone", "contained"]) {
+  test.each(["default", "custom"])(
+    mode + " editor applies %s disabled styles until enabled",
+    async (appearance) => {
+      const root = createRef<HTMLDivElement>();
+      const custom = appearance === "custom";
+
+      function Example() {
+        const [disabled, setDisabled] = useState(true);
+
+        const editor = (
+          <ChatComposer
+            _disabled={custom ? { backgroundColor: "colorBackgroundError" } : undefined}
+            aria-label="Draft"
+            config={config}
+            disabled={disabled}
+            ref={root}
+          />
+        );
+
+        return (
+          <>
+            <button onClick={() => setDisabled(false)} type="button">
+              Enable
+            </button>
+            {mode === "contained" ? (
+              <ChatComposerContainer variant="contained">{editor}</ChatComposerContainer>
+            ) : (
+              editor
+            )}
+          </>
+        );
+      }
+
+      render(<Example />);
+      const token = custom ? "colorBackgroundError" : "colorBackground";
+      const background = () => computed(root.current!, "background-color");
+      expect(background()).toBe(resolve("background-color", lightTheme.backgroundColors[token]));
+      expect(root.current?.getAttribute("aria-disabled")).toBe("true");
+      await userEvent.tab();
+      await userEvent.keyboard("{Enter}");
+      await expect.poll(background).toBe("rgba(0, 0, 0, 0)");
+      expect(root.current?.getAttribute("aria-disabled")).toBe("false");
+      await userEvent.tab();
+      await userEvent.keyboard("Hello");
+      expect(field().textContent).toBe("Hello");
+    },
+  );
+}
