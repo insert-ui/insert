@@ -303,3 +303,36 @@ test("group hover hides a pill and its gap until the pointer leaves", async () =
   await expect.element(middle).toBeVisible();
   expect(last.element().getBoundingClientRect().left).toBeCloseTo(start);
 });
+
+test("group hover follows responsive display values across breakpoints", async () => {
+  await page.viewport(375, 600);
+
+  const group = render(
+    <section aria-label="Choices" role="group">
+      <DisplayPillGroup aria-label="Sports">
+        <DisplayPill>First</DisplayPill>
+        <DisplayPill _groupHover={{ display: { base: "none", md: "flex" } }}>Middle</DisplayPill>
+        <DisplayPill _groupHover={{ display: ["none", null, "inline-flex"] }} href="/more">
+          More
+        </DisplayPill>
+        <DisplayPill>Last</DisplayPill>
+      </DisplayPillGroup>
+    </section>,
+  );
+
+  const first = page.getByText("First");
+  const last = page.getByText("Last");
+  const items = page.getByRole("listitem");
+  await userEvent.hover(first);
+  expect(items.elements()).toHaveLength(2);
+  expect(
+    last.element().getBoundingClientRect().left - first.element().getBoundingClientRect().right,
+  ).toBeCloseTo(Number.parseFloat(resolve("column-gap", spacings.space20)));
+  await page.viewport(1024, 600);
+  expect(items.elements()).toHaveLength(4);
+  await expect.element(page.getByRole("link", { name: "More" })).toBeVisible();
+  await page.viewport(375, 600);
+  expect(items.elements()).toHaveLength(2);
+  await userEvent.unhover(group);
+  expect(items.elements()).toHaveLength(4);
+});

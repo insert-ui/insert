@@ -1,6 +1,6 @@
-import type { JSX } from "react";
-import { cva } from "../../../styled-system/css/index.js";
-import { isObject } from "../../../styled-system/helpers.js";
+import type { CSSProperties, JSX } from "react";
+import { css, cva } from "../../../styled-system/css/index.js";
+import { mapObject } from "../../../styled-system/helpers.js";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { secureExternalLink } from "../anchor/index.ts";
 import { Box, type BoxProps } from "../box/index.ts";
@@ -61,27 +61,27 @@ const Label = /* @__PURE__ */ styled(Box<"div">, pillStyles);
 
 const Link = /* @__PURE__ */ styled(Box<"a">, pillStyles);
 
+// Panda cannot extract the list-item values that replace visible pill styles at runtime.
+css.raw({
+  _groupHover: {
+    display: { base: "list-item", lg: "list-item", md: "list-item", sm: "list-item" },
+  },
+  display: { base: "list-item", lg: "list-item", md: "list-item", sm: "list-item" },
+});
+
+function itemDisplay(display: BoxProps["display"] | CSSProperties["display"]): BoxProps["display"] {
+  return mapObject(display, (value) => (value == null || value === "none" ? value : "list-item"));
+}
+
 export function DisplayPill({ element = "DISPLAY_PILL", ...props }: DisplayPillProps): JSX.Element {
   const display = props.style?.display || props.display;
-
-  const groupHover = props.style?.display
-    ? undefined
-    : (props._groupHover?.display ?? (isObject(display) ? display._groupHover : undefined));
-
-  const [base, sm, md, lg] = isObject(display)
-    ? [display.base, display.sm, display.md, display.lg]
-    : [display].flat();
+  const hoverDisplay = props.style?.display ? undefined : props._groupHover?.display;
 
   return (
     <Item
+      _groupHover={{ display: itemDisplay(hoverDisplay) }}
       as="li"
-      display={{
-        _groupHover: groupHover == null ? undefined : groupHover === "none" ? "none" : "list-item",
-        base: base === "none" ? "none" : undefined,
-        lg: lg == null ? undefined : lg === "none" ? "none" : "list-item",
-        md: md == null ? undefined : md === "none" ? "none" : "list-item",
-        sm: sm == null ? undefined : sm === "none" ? "none" : "list-item",
-      }}
+      display={itemDisplay(display)}
     >
       {hasDestination(props) ? (
         <Link
