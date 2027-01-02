@@ -1,4 +1,4 @@
-import { Button, ScreenReaderOnly, SkeletonLoader, Stack, Text } from "@insert-ui/react";
+import { Button, Heading, ScreenReaderOnly, SkeletonLoader, Stack } from "@insert-ui/react";
 import { useState } from "react";
 
 export default function LoadingAHeading() {
@@ -11,24 +11,24 @@ export default function LoadingAHeading() {
       </ScreenReaderOnly>
       {loaded ? (
         <Stack gap="space60" orientation="vertical">
-          <Text as="h1" fontSize="fontSize90" fontWeight="fontWeightBold" lineHeight="lineHeight90">
+          <Heading as="h1" marginBottom="space0" variant="heading10">
             Heading one
-          </Text>
-          <Text as="h2" fontSize="fontSize70" fontWeight="fontWeightBold" lineHeight="lineHeight70">
+          </Heading>
+          <Heading as="h2" marginBottom="space0" variant="heading20">
             Heading two
-          </Text>
-          <Text as="h3" fontSize="fontSize60" fontWeight="fontWeightBold" lineHeight="lineHeight60">
+          </Heading>
+          <Heading as="h3" marginBottom="space0" variant="heading30">
             Heading three
-          </Text>
-          <Text as="h4" fontSize="fontSize50" fontWeight="fontWeightBold" lineHeight="lineHeight40">
+          </Heading>
+          <Heading as="h4" marginBottom="space0" variant="heading40">
             Heading four
-          </Text>
-          <Text as="h5" fontSize="fontSize40" fontWeight="fontWeightBold" lineHeight="lineHeight30">
+          </Heading>
+          <Heading as="h5" marginBottom="space0" variant="heading50">
             Heading five
-          </Text>
-          <Text as="h6" fontSize="fontSize30" fontWeight="fontWeightBold" lineHeight="lineHeight20">
+          </Heading>
+          <Heading as="h6" marginBottom="space0" variant="heading60">
             Heading six
-          </Text>
+          </Heading>
         </Stack>
       ) : (
         <Stack aria-hidden gap="space60" orientation="vertical">
