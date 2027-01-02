@@ -1,4 +1,5 @@
 import { cva } from "../../../styled-system/css/index.js";
+import { attachedCorners } from "../button/button.styles.ts";
 
 export const radioButtonStyles = /* @__PURE__ */ cva({
   base: {
@@ -8,16 +9,7 @@ export const radioButtonStyles = /* @__PURE__ */ cva({
       zIndex: "zIndex30",
     },
     "@layer button": {
-      "[data-insert-attached] > &": {
-        "&:has(~ label:not([hidden]))": {
-          borderEndEndRadius: "borderRadius0",
-          borderStartEndRadius: "borderRadius0",
-        },
-        "&:is(label:not([hidden]) ~ *)": {
-          borderEndStartRadius: "borderRadius0",
-          borderStartStartRadius: "borderRadius0",
-        },
-      },
+      "[data-insert-attached] > &": attachedCorners,
       borderRadius: "borderRadius30",
     },
     "@media (forced-colors: active)": {

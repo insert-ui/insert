@@ -1,4 +1,4 @@
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { computed, render, resolve } from "../../../browser-setup/render.ts";
@@ -194,4 +194,156 @@ test("separate choices follow native form reset and option names", async () => {
   ]);
   expect(getComputedStyle(phone!, "::after").borderWidth).toBe("2px");
   expect(getComputedStyle(email!, "::after").content).toBe("none");
+});
+
+function Contact() {
+  const [error, setError] = useState<string | false>(false);
+
+  return (
+    <>
+      <RadioButtonGroup errorText={error} helpText="Choose one." legend="Contact" name="contact">
+        <RadioButton value="phone">Phone</RadioButton>
+        <RadioButton hasError value="text">
+          Text
+        </RadioButton>
+        <RadioButton hasError={false} value="email">
+          Email
+        </RadioButton>
+      </RadioButtonGroup>
+      <button onClick={() => setError("Contact required.")} type="button">
+        Validate
+      </button>
+      <button onClick={() => setError("")} type="button">
+        Clear
+      </button>
+    </>
+  );
+}
+
+test("only a visible group error changes inherited validation and the description", async () => {
+  const group = render(<Contact />);
+  const fieldset = page.getByRole("group", { name: "Contact" });
+  const radios = [...group.querySelectorAll("input")];
+  const normal = resolve("color", lightTheme.textColors.colorText);
+  const invalid = resolve("color", lightTheme.textColors.colorTextError);
+
+  function checkOptions(hasError: boolean) {
+    expect(radios.map((radio) => radio.getAttribute("aria-invalid"))).toEqual([
+      String(hasError),
+      "true",
+      "false",
+    ]);
+    expect(radios.map((radio) => computed(radio.parentElement!, "color"))).toEqual([
+      hasError ? invalid : normal,
+      invalid,
+      normal,
+    ]);
+  }
+
+  await expect.element(fieldset).toHaveAccessibleDescription("Choose one.");
+  checkOptions(false);
+  await userEvent.click(page.getByRole("button", { name: "Validate" }));
+  await expect.element(fieldset).toHaveAccessibleDescription("Choose one. Contact required.");
+  checkOptions(true);
+  await userEvent.click(page.getByRole("button", { name: "Clear" }));
+  await expect.element(fieldset).toHaveAccessibleDescription("Choose one.");
+  checkOptions(false);
+});
+
+test("consumer state styles follow the native input through selection, focus and reset", async () => {
+  render(
+    <form>
+      <RadioButtonGroup legend="Contact" name="contact">
+        <RadioButton
+          _checked={{ backgroundColor: "colorBackgroundStrong" }}
+          _focus={{ fontStyle: "italic" }}
+          _focusVisible={{ textDecoration: "underline" }}
+          defaultChecked
+          value="phone"
+        >
+          Phone
+        </RadioButton>
+        <RadioButton _invalid={{ color: "colorText" }} hasError value="text">
+          Text
+        </RadioButton>
+        <RadioButton _disabled={{ opacity: "0.5" }} disabled value="email">
+          Email
+        </RadioButton>
+      </RadioButtonGroup>
+      <RadioButtonGroup disabled legend="Backup" name="backup">
+        <RadioButton _disabled={{ opacity: "0.5" }} value="mail">
+          Mail
+        </RadioButton>
+      </RadioButtonGroup>
+    </form>,
+  );
+
+  const form = document.querySelector("form")!;
+  const [phone, text, email, mail] = form.querySelectorAll("label");
+  const selected = resolve("background-color", lightTheme.backgroundColors.colorBackgroundStrong);
+
+  expect(computed(phone!, "background-color")).toBe(selected);
+  expect(computed(text!, "color")).toBe(resolve("color", lightTheme.textColors.colorText));
+  expect(computed(email!, "opacity")).toBe("0.5");
+  expect(computed(mail!, "opacity")).toBe("0.5");
+  await userEvent.tab();
+  expect(computed(phone!, "font-style")).toBe("italic");
+  expect(computed(phone!, "text-decoration-line")).toBe("underline");
+  await userEvent.keyboard("{ArrowRight}");
+  expect(computed(phone!, "font-style")).toBe("normal");
+  expect(computed(phone!, "background-color")).not.toBe(selected);
+  form.reset();
+  expect(computed(phone!, "background-color")).toBe(selected);
+});
+
+function ControlledContact() {
+  const [value, setValue] = useState("");
+
+  return (
+    <RadioButtonGroup legend="Contact" name="contact" onChange={setValue} value={value}>
+      <RadioButton>Phone</RadioButton>
+      <RadioButton value="">Text</RadioButton>
+    </RadioButtonGroup>
+  );
+}
+
+test("a controlled radio round-trips the native default value and an explicit empty string", async () => {
+  const group = render(<ControlledContact />);
+  const [phone, text] = group.querySelectorAll("input");
+
+  expect(text!.checked).toBe(true);
+  await userEvent.click(page.getByText("Phone"));
+  expect(phone!.value).toBe("on");
+  expect(phone!.checked).toBe(true);
+  await userEvent.click(page.getByText("Text"));
+  expect(text!.value).toBe("");
+  expect(text!.checked).toBe(true);
+});
+
+test.each(["ltr", "rtl"])("attached corners follow visible options in %s", async (dir) => {
+  const group = render(
+    <RadioButtonGroup attached dir={dir} legend="Day" name="day">
+      <RadioButton hidden>Hidden</RadioButton>
+      <RadioButton display="none">Sunday</RadioButton>
+      <RadioButton display={{ base: "none", md: "inline-flex" }}>Monday</RadioButton>
+      <RadioButton>Tuesday</RadioButton>
+      <RadioButton borderRadius="borderRadiusPill">Wednesday</RadioButton>
+      <RadioButton>Thursday</RadioButton>
+      <RadioButton display={["none", "inline-flex", "none", "inline-flex"]}>Friday</RadioButton>
+      <RadioButton style={{ display: "none" }}>Saturday</RadioButton>
+    </RadioButtonGroup>,
+  );
+
+  const [, , monday, tuesday, wednesday, thursday, friday] = group.querySelectorAll("label");
+
+  for (const width of [390, 600, 1100, 1300]) {
+    await page.viewport(width, 600);
+    expect(computed(tuesday!, "border-start-start-radius")).toBe(
+      computed(monday!, "display") === "none" ? "8px" : "0px",
+    );
+    expect(computed(thursday!, "border-start-end-radius")).toBe(
+      computed(friday!, "display") === "none" ? "8px" : "0px",
+    );
+    expect(computed(wednesday!, "border-radius")).not.toBe("0px");
+  }
 });

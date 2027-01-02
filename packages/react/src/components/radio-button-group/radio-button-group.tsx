@@ -46,7 +46,7 @@ export function RadioButtonGroup({
     <InlineControlGroup {...props} element={element}>
       <Row data-insert-attached={attached || undefined}>
         <RadioButtonContext
-          value={{ disabled, hasError: errorText != null, name, onChange, required, value }}
+          value={{ disabled, hasError: Boolean(errorText), name, onChange, required, value }}
         >
           {children}
         </RadioButtonContext>

@@ -6,6 +6,7 @@ import { useFocusRing } from "react-aria/useFocusRing";
 import { useHover } from "react-aria/useHover";
 import { splitCssProps, styled } from "../../../styled-system/jsx/index.js";
 import { Box, type BoxProps } from "../box/index.ts";
+import { visibleAt } from "../button/button.tsx";
 import { RadioButtonContext } from "./radio-button-group.tsx";
 import { radioButtonStyles } from "./radio-button.styles.ts";
 
@@ -41,7 +42,7 @@ export function RadioButton({
   const group = useContext(RadioButtonContext);
   const isDisabled = group?.disabled || disabled;
   const invalid = hasError ?? group?.hasError;
-  const selected = group?.value === undefined ? checked : group.value === value;
+  const selected = group?.value === undefined ? checked : group.value === (value ?? "on");
   const { focusProps, isFocusVisible } = useFocusRing();
   const { hoverProps, isHovered } = useHover({ isDisabled });
   const [styles, attributes] = splitCssProps(props);
@@ -54,6 +55,8 @@ export function RadioButton({
       className={className}
       data-focus-visible={isFocusVisible || undefined}
       data-hovered={isHovered || undefined}
+      data-insert-button={hidden ? undefined : visibleAt({ display: props.display, style })}
+      data-insert-input-state=""
       data-paste-element={element}
       data-rac=""
       hidden={hidden}
