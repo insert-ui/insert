@@ -1,6 +1,6 @@
 import { CodeBlock, CodeBlockHeader, CodeBlockWrapper } from "@insert-ui/react";
 
-const rubyCode = `#!/usr/bin/ruby
+const rubyCode = String.raw`#!/usr/bin/ruby
 
 # Import the library.
 require 'tk'
