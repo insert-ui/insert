@@ -1,10 +1,11 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 test("a filter opens from the listbox and returns focus to the selected option", async ({
   page,
 }) => {
   await page.goto("/popover");
-  await page.getByRole("radio", { name: "Dark" }).check();
+  await selectExampleTheme(page, "Dark");
   const option = page.getByRole("option", { name: "Open popover" });
   await expect(option).toHaveAttribute("aria-selected", "true");
   await expect(option).not.toHaveAttribute("aria-expanded");
@@ -23,7 +24,7 @@ test("a filter opens from the listbox and returns focus to the selected option",
 
 test("lazy navigation preserves the theme and Spanish dialog names", async ({ page }) => {
   await page.goto("/box");
-  await page.getByRole("radio", { name: "Forest" }).check();
+  await selectExampleTheme(page, "Forest");
   await page.getByRole("link", { exact: true, name: "Popover" }).click();
   const trigger = page.getByRole("button", { name: "Abrir popover" });
   await trigger.press("Enter");
@@ -36,7 +37,7 @@ test("lazy navigation preserves the theme and Spanish dialog names", async ({ pa
 test("Save commits permissions and Cancel discards changes", async ({ page }) => {
   await page.goto("/popover");
   const example = page.getByRole("region", { name: "Popover with interactive content" });
-  await page.getByRole("radio", { name: "Dark" }).check();
+  await selectExampleTheme(page, "Dark");
   await expect(example.locator("[data-panda-theme=dark]")).toBeVisible();
   const trigger = example.getByRole("button", { name: "Open popover" });
   const dialog = page.getByRole("dialog", { name: "Update API key permissions" });

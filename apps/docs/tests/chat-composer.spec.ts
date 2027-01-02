@@ -1,4 +1,5 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 for (const name of ["Support", "AI assistant"]) {
   test(
@@ -40,7 +41,7 @@ for (const name of ["Support", "AI assistant"]) {
 for (const theme of ["Light", "Dark", "Forest"]) {
   test("AI chat history receives focus only when requested in " + theme, async ({ page }) => {
     await page.goto("/chat-composer");
-    await page.getByRole("radio", { name: theme }).check();
+    await selectExampleTheme(page, theme);
     const log = page.getByRole("log", { name: "AI assistant" });
     const example = page.locator("section").filter({ has: log }).last();
     const field = example.getByRole("textbox", { name: "Message" });

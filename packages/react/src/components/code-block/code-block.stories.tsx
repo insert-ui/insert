@@ -113,21 +113,21 @@ const snippets = {
 function Languages({
   languages,
   maxLines,
+  orientation,
 }: {
   languages: Array<CodeBlockProps["language"]>;
   maxLines?: number;
+  orientation?: "horizontal" | "vertical";
 }) {
+  const items = languages.map((language) => ({ id: language }));
+
   return (
-    <CodeBlockWrapper maxWidth="size50">
+    <CodeBlockWrapper maxWidth="size50" orientation={orientation}>
       <CodeBlockHeader as="h2" fontWeight="fontWeightBold">
         Code samples
       </CodeBlockHeader>
-      <CodeBlockTabList aria-label="Language" columnGap="space30">
-        {languages.map((language) => (
-          <CodeBlockTab id={language} key={language} textTransform="capitalize">
-            {language}
-          </CodeBlockTab>
-        ))}
+      <CodeBlockTabList aria-label="Language" columnGap="space30" items={items}>
+        {({ id: language }) => <CodeBlockTab textTransform="capitalize">{language}</CodeBlockTab>}
       </CodeBlockTabList>
       {languages.map((language) => (
         <CodeBlockTabPanel id={language} key={language} paddingTop="space20">
@@ -145,6 +145,10 @@ function Languages({
 
 export const Tabs = meta.story({
   render: () => <Languages languages={["javascript", "python"]} />,
+});
+
+export const Vertical = meta.story({
+  render: () => <Languages languages={["javascript", "python"]} orientation="vertical" />,
 });
 
 export const Overflow = meta.story({

@@ -1,9 +1,10 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 for (const name of ["Badge with button functionality", "Identify an item as a beta release"]) {
   test(name + " returns focus after button, keyboard and outside dismissal", async ({ page }) => {
     await page.goto("/badge");
-    await page.getByRole("radio", { name: "Dark" }).check();
+    await selectExampleTheme(page, "Dark");
     const example = page.getByRole("region", { exact: true, name });
     await expect(example.locator("[data-panda-theme=dark]")).toBeVisible();
     const trigger = example.getByRole("button", { expanded: false, name: "Beta" });

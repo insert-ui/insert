@@ -1,4 +1,5 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 test("dismissible alerts move focus only after dismissal and restoration", async ({ page }) => {
   await page.goto("/box");
@@ -42,7 +43,7 @@ test("the dismiss icon follows the button foreground in each theme", async ({ pa
   }
 
   for (const theme of ["Light", "Dark", "Forest"]) {
-    await page.getByRole("radio", { name: theme }).check();
+    await selectExampleTheme(page, theme);
     await expect(demo.locator("[data-panda-theme]")).toHaveAttribute(
       "data-panda-theme",
       theme.toLowerCase(),

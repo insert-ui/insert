@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { Box, Icon, Text } from "@insert-ui/react";
+import { Box, Icon, Radio, RadioGroup, ScreenReaderOnly, Text } from "@insert-ui/react";
 import { useHydrated } from "@tanstack/react-router";
 import IconChevronRight from "@tabler/icons-react/icons/IconChevronRight";
 import IconCode from "@tabler/icons-react/icons/IconCode";
 import IconLeaf from "@tabler/icons-react/icons/IconLeaf";
 import IconMoon from "@tabler/icons-react/icons/IconMoon";
 import IconSun from "@tabler/icons-react/icons/IconSun";
-import { useExampleTheme } from "../example-theme.ts";
+import { type ThemeName, useExampleTheme } from "../example-theme.ts";
 import { CodeBlock } from "./code-block.tsx";
 
 const themes = [
@@ -40,50 +40,23 @@ export function ExampleThemePicker({ as = "h2", label }: { as?: "h2" | "p"; labe
       >
         {label}
       </Text>
-      <Box
-        aria-label="Example theme"
-        as="fieldset"
-        borderWidth="borderWidth0"
-        columnGap={["space30", "space50", "space60"]}
+      <RadioGroup
         disabled={!hydrated}
-        display="flex"
-        flexWrap="wrap"
-        margin="space0"
-        padding="space0"
-        rowGap="space30"
+        legend={<ScreenReaderOnly>Example theme</ScreenReaderOnly>}
+        marginTop="spaceNegative40"
+        name="example-theme"
+        orientation="horizontal"
+        value={theme}
       >
         {themes.map(({ icon, label, name }) => (
-          <Box
-            alignItems="center"
-            as="label"
-            cursor="pointer"
-            display="flex"
-            gap={["space20", "space30"]}
-            key={name}
-          >
-            <Box
-              _focusVisible={{ boxShadow: "shadowFocus" }}
-              accentColor="currentColor"
-              as="input"
-              borderRadius="borderRadiusCircle"
-              checked={theme === name}
-              color="colorTextLink"
-              cursor="pointer"
-              margin="space0"
-              name="example-theme"
-              onChange={() => {
-                selectTheme(name);
-              }}
-              outline="2px solid transparent"
-              size="sizeSquare60"
-              type="radio"
-              value={name}
-            />
-            <Icon decorative display={["none", "inline-flex"]} icon={icon} />
-            {label}
-          </Box>
+          <Radio key={name} onChange={() => selectTheme(name)} value={name}>
+            <Box alignItems="center" as="span" display="inline-flex" gap="space30">
+              <Icon decorative display={["none", "inline-flex"]} icon={icon} />
+              {label}
+            </Box>
+          </Radio>
         ))}
-      </Box>
+      </RadioGroup>
     </Box>
   );
 }
@@ -93,14 +66,14 @@ export function ExampleFrame({
   header,
   section,
   source,
+  theme,
 }: {
   children: ReactNode;
   header?: ReactNode;
   section: string;
   source: string;
+  theme: ThemeName;
 }) {
-  const { theme } = useExampleTheme();
-
   return (
     <Box
       aria-labelledby={section}

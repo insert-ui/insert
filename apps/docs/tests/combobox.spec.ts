@@ -1,10 +1,11 @@
 import { expect, test } from "playwright/test";
+import { selectExampleTheme } from "./select-example-theme.ts";
 
 test("filter a group, select a component and clear the selection after navigation", async ({
   page,
 }) => {
   await page.goto("/combobox");
-  await page.getByRole("radio", { name: "Forest" }).check();
+  await selectExampleTheme(page, "Forest");
   const groups = page.getByRole("region", { exact: true, name: "Groups" });
   await expect(groups.locator('[data-panda-theme="forest"]')).toBeVisible();
   const field = groups.getByRole("combobox");

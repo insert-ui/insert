@@ -1,22 +1,18 @@
 "use client";
 
-import { useContext, type JSX } from "react";
-import {
-  Tab as AriaTab,
-  type Key,
-  type TabProps as AriaTabProps,
-} from "react-aria-components/Tabs";
+import { useContext, type JSX, type Ref } from "react";
+import { Tab as AriaTab, type TabProps as AriaTabProps } from "react-aria-components/Tabs";
 import { mergeProps } from "react-aria/mergeProps";
 import { Box } from "../box/index.ts";
 import { styled } from "../../../styled-system/jsx/index.js";
 import { cva } from "../../../styled-system/css/index.js";
-import { TabAppearance, type PartProps } from "./tabs.tsx";
+import { Part, TabAppearance, translateProps, type PartProps } from "./tabs.tsx";
 
-export type TabProps = Omit<PartProps, "id" | "aria-disabled"> &
-  Pick<
-    AriaTabProps,
-    "isDisabled" | "onPress" | "onPressStart" | "onPressEnd" | "onPressChange" | "onPressUp"
-  > & { id: Key };
+export type TabProps = Omit<PartProps<AriaTabProps>, "ref" | "href" | "aria-disabled"> &
+  (
+    | { href: NonNullable<AriaTabProps["href"]>; ref?: Ref<HTMLAnchorElement> }
+    | { href?: undefined; ref?: Ref<HTMLDivElement> }
+  );
 
 const styles = /* @__PURE__ */ cva({
   base: {
@@ -143,50 +139,106 @@ const styles = /* @__PURE__ */ cva({
   },
 });
 
-const StyledTab = /* @__PURE__ */ styled(Box<"div">, styles);
+const StyledTab = /* @__PURE__ */ styled(Box<typeof Part>, styles);
 
+export function Tab(props: TabProps): JSX.Element;
+// React Aria adds the item value to collection children. Keep it off the DOM.
 export function Tab({
   children,
+  className,
+  download,
   element,
+  href,
+  hrefLang,
   id,
   isDisabled,
+  onBlur,
+  onClick,
+  onFocus,
+  onFocusChange,
+  onHoverChange,
+  onHoverEnd,
+  onHoverStart,
   onPress,
   onPressChange,
   onPressEnd,
   onPressStart,
   onPressUp,
+  ping,
+  ref,
+  referrerPolicy,
+  rel,
+  render,
+  routerOptions,
+  style,
+  target,
+  translate,
+  value,
   ...props
-}: TabProps): JSX.Element {
+}: TabProps & { value?: unknown }): JSX.Element {
   const { orientation = "horizontal", variant } = useContext(TabAppearance);
   const fitted = variant === "fitted" || variant === "inverse_fitted";
   const full = variant === "full_width" || variant === "inverse_full_width";
 
+  if (id == null) {
+    throw new Error(
+      "Tab requires an id. Give the tab and panel the same id or supply keyed items.",
+    );
+  }
+
   return (
     <AriaTab
+      {...{ value }}
+      className={className}
+      download={download}
+      href={href}
+      hrefLang={hrefLang}
       id={id}
       isDisabled={isDisabled}
+      onBlur={onBlur}
+      onClick={onClick}
+      onFocus={onFocus}
+      onFocusChange={onFocusChange}
+      onHoverChange={onHoverChange}
+      onHoverEnd={onHoverEnd}
+      onHoverStart={onHoverStart}
       onPress={onPress}
       onPressChange={onPressChange}
       onPressEnd={onPressEnd}
       onPressStart={onPressStart}
       onPressUp={onPressUp}
-      render={(dom) => {
-        if ("href" in dom) {
-          throw new Error("Use Anchor for navigation.");
-        }
+      ping={ping}
+      // SAFETY: React Aria declares a div ref for both elements. TabProps pairs href with an anchor ref.
+      ref={ref as Ref<HTMLDivElement>}
+      referrerPolicy={referrerPolicy}
+      rel={rel}
+      render={(dom, values) => (
+        <StyledTab
+          as={Part}
+          axis={orientation}
+          data-element={element ?? orientation.toUpperCase() + "_TAB"}
+          {...translateProps(translate)}
+          renderElement={(attributes) => {
+            if ("href" in dom) {
+              const link = mergeProps(attributes, dom);
 
-        return (
-          <StyledTab
-            axis={orientation}
-            data-element={element ?? orientation.toUpperCase() + "_TAB"}
-            sizing={
-              orientation === "vertical" ? undefined : fitted ? "fitted" : full ? "full" : "natural"
+              return render ? render(link, values) : <a {...link} />;
             }
-            tone={variant?.startsWith("inverse") ? "inverse" : "normal"}
-            {...mergeProps(dom, props)}
-          />
-        );
-      }}
+
+            const tab = mergeProps(attributes, dom);
+
+            return render ? render(tab, values) : <div {...tab} />;
+          }}
+          sizing={
+            orientation === "vertical" ? undefined : fitted ? "fitted" : full ? "full" : "natural"
+          }
+          tone={variant?.startsWith("inverse") ? "inverse" : "normal"}
+          {...props}
+        />
+      )}
+      routerOptions={routerOptions}
+      style={style}
+      target={target}
     >
       {children}
     </AriaTab>
