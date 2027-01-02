@@ -133,11 +133,14 @@ export const EmptyLog = meta.story({ render: () => <Updates /> });
 
 function Retry() {
   const [sent, setSent] = useState(false);
+  const message = useRef<HTMLDivElement>(null);
 
   return (
     <ChatLog aria-label="Delivery">
       <ChatMessage variant="outbound">
-        <ChatBubble>Can I return this?</ChatBubble>
+        <ChatBubble ref={message} tabIndex={-1}>
+          Can I return this?
+        </ChatBubble>
         <ChatMessageMeta aria-label={sent ? "Sent" : "Delivery failed"}>
           <ChatMessageMetaItem>
             {sent ? (
@@ -145,7 +148,16 @@ function Retry() {
             ) : (
               <>
                 <Text color="colorTextError">Check your connection.</Text>
-                <Button onPress={() => setSent(true)} variant="link">
+                <Button
+                  onPress={({ target }) => {
+                    if (target.matches(":focus")) {
+                      message.current?.focus();
+                    }
+
+                    setSent(true);
+                  }}
+                  variant="link"
+                >
                   Retry
                 </Button>
               </>
@@ -158,3 +170,18 @@ function Retry() {
 }
 
 export const DeliveryError = meta.story({ render: () => <Retry /> });
+
+export const RetryWithKeyboard = meta.story({
+  play: async ({ canvas, mount, userEvent }) => {
+    for (const key of ["{Enter}", " "]) {
+      await mount(<Retry key={key} />);
+      canvas.getByRole("button", { name: "Retry" }).focus();
+      await userEvent.keyboard(key);
+      await canvas.findByRole("group", { name: "Sent" });
+
+      if (!canvas.getByText("Can I return this?").matches(":focus")) {
+        throw new Error("Focus did not return to the message.");
+      }
+    }
+  },
+});

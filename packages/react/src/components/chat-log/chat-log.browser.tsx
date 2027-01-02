@@ -346,3 +346,43 @@ test("a new outbound message cannot widen the page while it slides in", () => {
 
   expect(frame.scrollWidth).toBe(frame.clientWidth);
 });
+
+function IdentifiedMessages() {
+  const { chats, pop, push } = useChatLogger({ content: <ChatEvent>Initial</ChatEvent>, id: "" });
+
+  return (
+    <div>
+      <ChatLogger aria-label="History" chats={chats} />
+      <button
+        onClick={() => push({ content: <ChatEvent>Pushed</ChatEvent>, id: "" })}
+        type="button"
+      >
+        Add empty ID
+      </button>
+      <button onClick={() => push({ content: <ChatEvent>Later</ChatEvent> })} type="button">
+        Add later
+      </button>
+      <button onClick={() => pop("")} type="button">
+        Remove empty ID
+      </button>
+      <button onClick={() => pop()} type="button">
+        Remove last
+      </button>
+    </div>
+  );
+}
+
+test("an empty string identifies initial and pushed entries independently of the last entry", async () => {
+  render(<IdentifiedMessages />);
+  const log = page.getByRole("log").element();
+  await click("Add later");
+  await click("Remove empty ID");
+  await expect.poll(() => log.textContent).toBe("Later");
+  await click("Add empty ID");
+  await click("Add later");
+  await expect.poll(() => log.textContent).toBe("LaterPushedLater");
+  await click("Remove empty ID");
+  await expect.poll(() => log.textContent).toBe("LaterLater");
+  await click("Remove last");
+  await expect.poll(() => log.textContent).toBe("Later");
+});
